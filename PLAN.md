@@ -1,6 +1,6 @@
 # Toof — Piano tecnico, regolatorio e dei costi
 
-**Stato:** bozza v2, da approvare · **Data:** 2026-11-30 · **Basi:** `00-codebase-snapshot.md`, `STATE.md`
+**Stato:** v2 approvata il 2026-11-30 (modifiche: D-002, D-003, D-004 in `research/00-coordinamento/DECISIONI.md`) · **Data:** 2026-11-30 · **Basi:** `00-codebase-snapshot.md`, `STATE.md`
 
 ## 0. Perimetro e domanda finale
 
@@ -37,9 +37,9 @@ Sono ammessi solo i dati senza i quali una decisione tecnica, giuridica o di cos
 | Dato | Serve a | Fonte |
 |---|---|---|
 | Volumi dello **studio tipo**: visite al giorno, minuti di audio, turni dell'agente, messaggi, documenti fiscali al mese | Costo AI (04), dimensionamento dell'infrastruttura (05) e costo dei connettori (05) | Telemetria `toof_turni` e dati del design partner |
-| **Scenari di scala** di 10, 50 e 200 studi | Parametri dei calcoli di costo, non previsioni | Fissati a priori |
+| **Scenari di scala** di 10, 50, 200 e 1.000 studi (D-003) | Parametri dei calcoli di costo, non previsioni | Fissati a priori |
 | **Prezzo per studio** | Ricavi nel modello di cassa (07) | Pitch deck esistente |
-| **Capitale disponibile** del fondatore | Verdetto bootstrap o raccolta (07) | Tu |
+| **Capitale disponibile** del fondatore | Verdetto bootstrap o raccolta (07) | Tu, direttamente al G3: **non** in `ASSUNZIONI.md` (D-004) |
 | **Tariffa giornaliera** di sviluppo e consulenza | Conversione dell'effort in euro (07) | Range di mercato, un solo numero |
 | **I 3–5 gestionali** da cui migrano i primi studi | Importatori da costruire (05) | Design partner e una verifica rapida |
 | **Provider email** usati dagli studi (Gmail, Outlook, IMAP o PEC) | Quali connettori email fare nella v1 (05) | Design partner e una verifica rapida |
@@ -229,7 +229,7 @@ Ogni filone produce tre file fissi, più i deliverable indicati nel §5:
 
 **Output:**
 - `CONFRONTO.md`: qualità, costo e compliance per opzione;
-- `COSTO-AI.md`: euro per studio al mese a 10, 50 e 200 studi, con uso basso, medio e alto;
+- `COSTO-AI.md`: euro per studio al mese a 10, 50, 200 e 1.000 studi, con uso basso, medio e alto;
 - `PIANO-EVAL.md`;
 - **verdetto preliminare** per 05 all'inizio dell'Ondata 2 e verdetto finale a G2.
 
@@ -264,7 +264,7 @@ Ogni filone produce tre file fissi, più i deliverable indicati nel §5:
    - RPO e RTO; backup con test di ripristino.
    - Modalità degradata quando lo studio è senza internet.
    - Osservabilità senza dati sanitari.
-6. **Costi di infrastruttura** a 10, 50 e 200 studi, con e senza self-hosting AI.
+6. **Costi di infrastruttura** a 10, 50, 200 e 1.000 studi, con e senza self-hosting AI.
 
 **Domande chiave, parte connettori:**
 
@@ -284,7 +284,7 @@ Per ogni connettore la scheda riporta: metodo, titolare dell'account (studio o T
    - SMS come canale di riserva.
 10. **SDI e Sistema TS.** Integrazione diretta o API di un intermediario: costo per documento, delega, affidabilità, conservazione inclusa.
 11. **Pagamenti e POS.** Link di pagamento e riconciliazione, solo dove servono ai requisiti `F`.
-12. **Imaging e periferiche.** Serve un agente locale in studio per radiologia, firma grafometrica e stampa? Standard (DICOM, bridge) e costo di manutenzione.
+12. **Imaging e periferiche.** Escluso l'agente locale in studio (D-002). Solo import di file (JPEG/PDF/DICOM come allegato), firma e stampa via browser.
 13. **Importazione dai gestionali** in `ASSUNZIONI.md`: formati di export, completezza dei dati, importatori da costruire (estendono `den_importazioni`).
 
 **Output:**
@@ -319,7 +319,7 @@ Per ogni connettore la scheda riporta: metodo, titolare dell'account (studio o T
 
 **Domande chiave:**
 1. **Costi una tantum per milestone.** Sviluppo (effort di 06 per la tariffa di `ASSUNZIONI.md`), validazioni legali, sicurezza e certificazioni, setup dei connettori.
-2. **Costi ricorrenti mensili** a 10, 50 e 200 studi: infrastruttura, AI, connettori (messaggi, documenti, audit annuali), compliance continuativa, assicurazioni obbligatorie o necessarie per contratto.
+2. **Costi ricorrenti mensili** a 10, 50, 200 e 1.000 studi: infrastruttura, AI, connettori (messaggi, documenti, audit annuali), compliance continuativa, assicurazioni obbligatorie o necessarie per contratto.
 3. **Cassa.** Usando il prezzo del deck: burn mensile, fabbisogno massimo, mese del break-even, margine lordo per studio.
 4. **Verdetto.**
    - Fabbisogno confrontato con il capitale disponibile.
@@ -348,7 +348,7 @@ Per ogni connettore la scheda riporta: metodo, titolare dell'account (studio o T
   - Ondata 2: 04 chiusura e 05.
   - Ondate 3 e 4: in sequenza.
 - **Revisione di coerenza.** Dopo ogni ondata controllo gli ID dei requisiti, i numeri contro `ASSUNZIONI.md` e le contraddizioni tra filoni. Poi si fa il gate.
-- **Git.** Un commit per filone sul branch di lavoro.
+- **Git.** Un commit per filone direttamente su `main` (D-000).
 
 **Cosa serve da te prima dell'Ondata 1:**
 - i dati del §2 (volumi del design partner, prezzo del deck, capitale disponibile, gestionali di provenienza, provider email);
