@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Filone 07 — Modello dei costi e verdetto (Toof).
+Filone 07 — Modello dei costi (Toof). Output neutro: nessuna raccomandazione.
 
 Script riproducibile, solo libreria standard (Python >= 3.9).
 Esegue TUTTI i calcoli citati in REPORT.md / SINTESI.md e rigenera
@@ -378,7 +378,9 @@ def simula(strada: str, mesi: int = 36, arpa: float = ARPA_BASE, ramp_post_m2: f
            churn: float = CHURN_BASE, ai_mult: float = 1.0, effort_mult: float = 1.0,
            cac_comm: float = 0.0, promo_y1: float = 0.0, extra_una_tantum: float = 0.0,
            extra_ricorrente_anno: float = 0.0, target_n: int = None) -> Dict[str, object]:
-    """strada: 'A' Bootstrap Lean · 'B0' Raccolta subito (Team da M0) · 'B1' Raccolta post-M1.
+    """strada (modalita' operativa, nessuna ipotesi su chi finanzia):
+    'A' = S1 sviluppo Lean (founder + agenti AI) · 'B0' = S2 sviluppo Team da M0 ·
+    'B1' = S3 Lean fino a M1, Team da M1+1.
     Ritorna serie mensili e KPI. Mese 1 = gennaio 2027."""
     lean_m1 = math.ceil(mid(*una_tantum()["_meta"]["lean_m1_mesi"]) * effort_mult)
     lean_m2 = lean_m1 + math.ceil(mid(*una_tantum()["_meta"]["lean_m2_mesi"]) * effort_mult)
@@ -390,7 +392,7 @@ def simula(strada: str, mesi: int = 36, arpa: float = ARPA_BASE, ramp_post_m2: f
     elif strada == "B0":
         m1, m2 = team_m1, team_m2
         ramp = 40 if ramp_post_m2 is None else ramp_post_m2       # [P-3]
-    else:  # B1: lean fino a M1, raccolta e Team da M1+1; M2 in 3 mesi di Team
+    else:  # B1 (S3): lean fino a M1, Team da M1+1; M2 in 3 mesi di Team
         m1 = lean_m1
         m2 = m1 + math.ceil(mid(*TEAM_M2_MESI) * effort_mult)
         ramp = 40 if ramp_post_m2 is None else ramp_post_m2
@@ -496,6 +498,124 @@ def table(header: List[str], rows: List[List[str]], align: str = None) -> str:
     out = "| " + " | ".join(header) + " |\n|" + al + "\n"
     for r in rows:
         out += "| " + " | ".join(r) + " |\n"
+    return out
+
+
+
+# ---------------------------------------------------------------------------
+# 7-bis. TABELLE NEUTRE (solo presentazione: riusano le funzioni sopra)
+# ---------------------------------------------------------------------------
+MODI = {"A": "S1 — Sviluppo Lean (founder + agenti AI)", "B0": "S2 — Sviluppo Team da M0",
+        "B1": "S3 — Lean fino a M1, Team da M1+1"}
+PREZZO_POLTRONA = 46.08                                    # €/poltrona/mese (100 / 2,17 arrotondato)
+ARPA_POLTRONA = PREZZO_POLTRONA * mix_avg(POLTRONE)        # ricavo medio Mix con prezzo per poltrona
+STS_WS_MAINT = (250, 400)                                  # €/mese manutenzione WS SOAP STS [05b]
+CASA_AL1 = (610, 770)                                      # €/anno [05b]
+CASA_AL2 = 4500                                            # €/anno a >= 5.000 studi [05b]
+ISO27001 = ((12000, 25000), (3000, 6000))                  # opzionale [02]
+MDR_IIA = ((47000, 125000), (23000, 55000))                # condizionale [01]
+EFFORT_M3_AI = (57.5, 83.5)                                # gg-p [06]
+EFFORT_V2_AI = (33, 48)                                    # gg-p [06]
+EFFORT_ADAPTER_ONPREM = (31, 46)                           # gg-p classici, on-demand [05c]
+
+
+def rng(a: float, b: float, dec: int = 0) -> str:
+    return f"{eur(a, dec)} – {eur(b, dec)}" if abs(a - b) > 1e-9 else eur(a, dec)
+
+
+def cronologia() -> List[List[str]]:
+    """Mappa Cosa · Quanto · Quando. Ogni importo e' calcolato dalle costanti di fonte."""
+    ut = una_tantum()
+    meta = ut.pop("_meta")
+    lt, ll = meta["legal_team"], meta["legal_lean"]
+    eff = lambda g: (g[0] * R_FS[0], g[1] * R_FS[1])
+    m1 = (EFFORT_M1_AI[0] * R_FS[0], EFFORT_M1_AI[1] * R_FS[1])
+    m2 = (EFFORT_M2_AI[0] * R_FS[0], EFFORT_M2_AI[1] * R_FS[1])
+    R = []
+    add = lambda q, cosa, tipo, quanto, fonte: R.append([q, cosa, tipo, quanto, fonte])
+    # Pre-M1
+    for name, a, b, t, _, src in BUNDLES:
+        if name.startswith("03-C"):
+            add("Pre-M1", name + " → **0 €** (de-dup: setup gratuito)", "una tantum", rng(0, 0), "[05b]")
+            continue
+        add("Pre-M1", name, "una tantum", rng(a, b), src)
+    add("Pre-M1", "De-dup informativa paziente (quota 1/6 di 02-B)", "una tantum", f"−{eur(DEDUP_INFORMATIVA[0])} – −{eur(DEDUP_INFORMATIVA[1])}", "07 §1.2")
+    add("Pre-M1", "**Totale legale/fiscale netto** (redazione professionale · bozza AI + revisione)", "una tantum",
+        f"{rng(*lt, 2)} · {rng(*ll, 2)}", "07")
+    add("Pre-M1", "RC Prodotto / Tech E&O (D.Lgs. 211/2026 applicabile dal 9/12/2026)", "annuo", rng(*RC_01) + "/anno", "[01]")
+    add("Pre-M1", f"Sviluppo M1: {e(EFFORT_M1_AI[0],1)}–{e(EFFORT_M1_AI[1],0)} gg-p AI-assisted, valore a 310–400 €/gg (esborso di cassa: S1 0 €; S2 vedi §1.3)", "una tantum",
+        rng(*m1), "[06]")
+    add("Pre-M1", "Strumenti AI di sviluppo (1 posto Max/Ultra · 3 posti Team Premium)", "mensile",
+        f"{rng(*LEAN_TOOLING, 2)} · {eur(TEAM_TOOLING)}/mese", "[EXT-6]")
+    add("Pre-M1", "Setup connettori (OAuth Google Sensitive, MCPP, Meta Tech Provider, sandbox A-Cube/Openapi)", "una tantum", rng(0, 0), "[05b]")
+    # M1
+    add("M1 (10 studi)", "Infrastruttura OVH HDS pilota (senza · con Business Support HDS)", "mensile",
+        f"{eur(INFRA_PILOTA_NO_HDS,0)} · {eur(INFRA_OVH_MIX[10],0)}/mese", "[05a]")
+    add("M1 (10 studi)", "AI B1 (17,50 €/studio)", "mensile", eur(ai_tot(10), 0) + "/mese", "[04]")
+    add("M1 (10 studi)", "Connettori pilota (senza · con CASA)", "mensile", f"{eur(CONN_PILOTA,0)} · {eur(CONN_MIX[10],0)}/mese", "[05b]")
+    add("M1 (10 studi)", "Manutenzione normativa fiscale / commercialista", "annuo", rng(*COMPL_03[10]) + "/anno", "[03]")
+    add("M1 (10 studi)", "Legale privacy ricorrente (DPO volontario facoltativo)", "annuo", rng(*COMPL_02[10]) + "/anno", "[02]")
+    add("M1 (10 studi)", "Migrazione chiavi in mano 10 studi (228–342 €/studio)", "per studio", rng(migrazione(0, 10, 0), migrazione(0, 10, 1)), "[05c]")
+    add("M1 (10 studi)", "SRE 0,15 FTE", "mensile", eur(SRE_FTE[10] * SRE_EUR_FTE_MESE, 0) + "/mese", "[05a]")
+    # M2
+    add("M2 (50–200 studi)", "Penetration Test terzo + remediation (P-20)", "una tantum", rng(*PENTEST), "[02]")
+    add("M2 (50–200 studi)", f"Sviluppo M2: {e(EFFORT_M2_AI[0],0)}–{e(EFFORT_M2_AI[1],1)} gg-p AI-assisted (310–400 €/gg)", "una tantum", rng(*m2), "[06]")
+    add("M2 (50–200 studi)", "DPO obbligatorio + pentest annuale + legale privacy (50 → 200 studi)", "annuo",
+        f"{rng(*COMPL_02[50])} → {rng(*COMPL_02[200])}/anno", "[02]")
+    add("M2 (50–200 studi)", "Google CASA AL1 (scope gmail.readonly)", "annuo", rng(*CASA_AL1) + "/anno", "[05b]")
+    add("M2 (50–200 studi)", "Infrastruttura OVH HDS con Business Support (50 → 200)", "mensile",
+        f"{eur(INFRA_OVH_MIX[50],0)} → {eur(INFRA_OVH_MIX[200],0)}/mese", "[05a]")
+    add("M2 (50–200 studi)", "AI B1 (50 → 200)", "mensile", f"{eur(ai_tot(50),0)} → {eur(ai_tot(200),0)}/mese", "[04]")
+    add("M2 (50–200 studi)", "Connettori core incl. CASA (50 → 200)", "mensile", f"{eur(CONN_MIX[50],0)} → {eur(CONN_MIX[200],0)}/mese", "[05b]")
+    add("M2 (50–200 studi)", "SRE 0,20 → 0,35 FTE", "mensile",
+        f"{eur(SRE_FTE[50]*SRE_EUR_FTE_MESE,0)} → {eur(SRE_FTE[200]*SRE_EUR_FTE_MESE,0)}/mese", "[05a]")
+    add("M2 (50–200 studi)", "Manutenzione fiscale (50 → 200)", "annuo", f"{rng(*COMPL_03[50])} → {rng(*COMPL_03[200])}/anno", "[03]")
+    add("M2 (50–200 studi)", "Migrazione nuovi studi 11→50 · 51→200", "per studio",
+        f"{rng(migrazione(10,50,0), migrazione(10,50,1))} · {rng(migrazione(50,200,0), migrazione(50,200,1))}", "[05c]")
+    # M3 trigger
+    add("Trigger ≥ 250", "Switch StsPort su WS SOAP STS diretto (build in effort M3; manutenzione)", "mensile",
+        rng(*STS_WS_MAINT) + "/mese (già nella curva connettori)", "[05b]")
+    add("Trigger ≥ 200–250", "FEA OTP su Namirial / Aruba (pass-through allo studio)", "per firma", "0 € COGS (0,45–0,70 €/firma allo studio)", "[05b]")
+    add("Trigger ~400", "Valkey HA + Read Replica", "mensile", "incluso nella curva infra (200 → 1.000: " +
+        f"{eur(INFRA_OVH_MIX[200],0)} → {eur(INFRA_OVH_MIX[1000],0)}/mese)", "[05a]")
+    add("Trigger 660", "STT self-hosted faster-whisper su GPU UE HDS (stack B2)", "mensile",
+        f"AI {eur(ai_tot(660)/660)} → {eur(ai_tot(1000)/1000)}/studio (660 → 1.000)", "[04]")
+    add("Trigger 1.500–2.000", "Cell-based sharding (celle DB aggiuntive)", "mensile",
+        f"incluso nella curva infra ({eur(INFRA_OVH_MIX[1000],0)} a 1.000 → {eur(INFRA_OVH_MIX[5000],0)} a 5.000)", "[05a]")
+    add("Trigger ≥ 5.000", "Google CASA AL2", "annuo", eur(CASA_AL2, 0) + "/anno (375 €/mese nei connettori)", "[05b]")
+    add("Trigger ≥ 5.000", "Opzione CloudNativePG su OVH HDS (risparmio)", "mensile",
+        f"−{eur(INFRA_OVH_MIX[5000]-INFRA_OVH_CNPG[5000],0)} (5.000) · −{eur(INFRA_OVH_MIX[20000]-INFRA_OVH_CNPG[20000],0)}/mese (20.000)", "[05a]")
+    add("M3 (su trigger)", f"Sviluppo M3: {e(EFFORT_M3_AI[0],1)}–{e(EFFORT_M3_AI[1],1)} gg-p AI-assisted (310–400 €/gg)", "una tantum",
+        rng(EFFORT_M3_AI[0]*R_FS[0], EFFORT_M3_AI[1]*R_FS[1]), "[06]")
+    add("M3 (on-demand)", "4 adapter on-premise XDENT/OrisDent/Windent/UNO: 31–46 gg-p classici (310–400 €/gg)", "una tantum",
+        rng(EFFORT_ADAPTER_ONPREM[0]*R_FS[0], EFFORT_ADAPTER_ONPREM[1]*R_FS[1]), "[05c]")
+    add("Opzionale", "ISO/IEC 27001 (setup · mantenimento)", "una tantum + annuo",
+        f"{rng(*ISO27001[0])} · {rng(*ISO27001[1])}/anno", "[02]")
+    add("Opzionale v2", f"Moduli v2 (FSE 2.0, NRBE, FEQ, compensi, ciclo passivo, POS): {e(EFFORT_V2_AI[0],0)}–{e(EFFORT_V2_AI[1],0)} gg-p", "una tantum",
+        rng(EFFORT_V2_AI[0]*R_FS[0], EFFORT_V2_AI[1]*R_FS[1]), "[06]")
+    add("Condizionale", "Scenario MDR Classe IIa (solo se l'esito ⚖️ lo richiede): una tantum · annuo · 12–24 mesi", "una tantum + annuo",
+        f"{rng(*MDR_IIA[0])} · {rng(*MDR_IIA[1])}/anno", "[01]")
+    return R
+
+
+def economia(n: int, arpa: float) -> Dict[str, float]:
+    """Grandezze economiche a regime (riusa pl_regime). 'Spazio residuo' = EBITDA tecnico."""
+    p = pl_regime(n, arpa)
+    return {"Ricavi": p["Ricavi"], "ARR": p["Ricavi"] * 12, "AI": p["AI"], "Infra": p["Infra"], "Connettori": p["Connettori"],
+            "SRE": p["SRE"], "Compliance": p["Compliance"], "Team": p["Team fisso"], "Migr": p["Migrazioni rimpiazzo churn"],
+            "MargineLordo": p["Margine lordo"], "GM%": p["GM%"], "Spazio": p["EBITDA"]}
+
+
+def griglia_cassa() -> List[Dict[str, object]]:
+    out = []
+    for k in ("A", "B0", "B1"):
+        for ramp in (10, 20, 40):
+            for cac in (0, 500, 1000):
+                for promo in (0.0, 0.5):
+                    r = simula(k, 48, ramp_post_m2=ramp, cac_comm=cac, promo_y1=promo, target_n=1000)
+                    out.append({"modo": k, "ramp": ramp, "cac": cac, "promo": promo, "m1": r["m1"], "m2": r["m2"],
+                                "p18": -r["picco18"], "p48": -r["picco"], "be": r["be_mese"], "n18": r["n18"],
+                                "n48": r["serie"][47]["studi"], "k1000": r["raggiunto"]})
     return out
 
 
@@ -656,31 +776,31 @@ def build() -> str:
              "CAC con referral 3→1 anno gratis", "Payback referral", "Payback + CAC comm. 1.000 €"], rows))
 
     # --- 7. Cassa
-    A("## 7. Simulazione di cassa (mese 1 = gennaio 2027)\n")
+    A("## 7. Simulazione di cassa (mese 1 = gennaio 2027; ritmi di default: S1 10, S2/S3 40 studi/mese post-M2)\n")
     res = {k: simula(k, 48, target_n=1000) for k in ("A", "B0", "B1")}
     rows = []
-    lab = {"A": "A — Bootstrap Lean", "B0": "B — Raccolta subito (Team da M0)", "B1": "B' — Raccolta post-M1 (10 paganti)"}
+    lab = MODI
     for k, r in res.items():
         rows.append([lab[k], str(r["m1"]), str(r["m2"]), e(r["ramp"], 0), e(r["n18"], 1), f"**{eur(-r['picco18'], 0)}**",
                      eur(-r["picco"], 0), str(r["be_mese"]), str(r["raggiunto"] or "> 48")])
-    A(table(["Strada", "Mese M1", "Mese M2", "Nuovi studi/mese post-M2 [P-3]", "Studi al mese 18",
+    A(table(["Modalità", "Mese M1", "Mese M2", "Nuovi studi/mese post-M2 [P-3]", "Studi al mese 18",
              "**Picco cassa 18 mesi**", "Picco cassa 48 mesi", "Mese flusso ≥ 0", "Mese 1.000 studi"], rows))
     A("\n**Serie trimestrale (cassa cumulata, €):**\n")
     rows = []
     for m in (3, 6, 9, 12, 15, 18, 24, 30, 36, 42, 48):
         rows.append([str(m)] + [f"{e(res[k]['serie'][m-1]['studi'],0)} st · {eur(res[k]['serie'][m-1]['cassa'],0)}" for k in res])
     A(table(["Mese", lab["A"], lab["B0"], lab["B1"]], rows))
-    A("\n**Strada B con CAC commerciale (parametro, non da fonte):**\n")
+    A("\n**CAC commerciale (parametro, non da fonte) → picco di fabbisogno a 48 mesi:**\n")
     rows = []
     for cc in (0, 500, 1000, 2000):
         r0 = simula("B0", 48, cac_comm=cc, target_n=1000)
         r1 = simula("B1", 48, cac_comm=cc, target_n=1000)
         ra = simula("A", 48, cac_comm=cc, target_n=1000)
         rows.append([eur(cc, 0), eur(-ra["picco"], 0), eur(-r0["picco"], 0), eur(-r1["picco"], 0)])
-    A(table(["CAC commerciale/studio", "A picco 48m", "B picco 48m", "B' picco 48m"], rows))
+    A(table(["CAC commerciale/studio", "S1 picco 48m", "S2 picco 48m", "S3 picco 48m"], rows))
 
     # --- 8. Sensitività rischi
-    A("## 8. Sensitività sui rischi\n")
+    A("## 8. Sensitività (input → output)\n")
     scen = [
         ("Base", {}),
         ("Churn 3%/mese", {"churn": 0.03}),
@@ -707,7 +827,38 @@ def build() -> str:
         gm = pl_regime(1000, arpa, ai_mult=kw.get("ai_mult", 1.0))["GM%"]
         rows.append([nome, eur(-r["A"]["picco18"], 0), eur(-r["A"]["picco"], 0), eur(-r["B0"]["picco"], 0),
                      eur(-r["B1"]["picco"], 0), str(r["B0"]["raggiunto"] or "> 48"), e(be_t, 0), pct(gm)])
-    A(table(["Scenario", "A picco 18m", "A picco 48m", "B picco 48m", "B' picco 48m", "B mese 1.000 st.", "N* Team", "GM% @1.000"], rows))
+    A(table(["Scenario", "S1 picco 18m", "S1 picco 48m", "S2 picco 48m", "S3 picco 48m", "S2 mese 1.000 st.", "N* Team", "GM% @1.000"], rows))
+    # --- 9. Cronologia
+    A("## 9. Mappa cronologica «Cosa · Quanto · Quando»\n")
+    A(table(["Quando", "Cosa", "Tipo", "Quanto (min – max, IVA escl.)", "Fonte"], cronologia(), "---|---|---|---:|---|"))
+
+    # --- 10. Economia per N
+    A("## 10. Costi, ricavi e margini in funzione degli studi paganti (Mix 74/20/6, a regime)\n")
+    A(f"Prezzo per poltrona {eur(PREZZO_POLTRONA)} × {e(mix_avg(POLTRONE),2)} poltrone medie = ARPA {eur(ARPA_POLTRONA)}. "
+      "Spazio residuo = Ricavi − AI − Infra − Connettori − SRE − Compliance − Team tecnico di prodotto − migrazioni di rimpiazzo churn 1%/mese.\n")
+    for lab_p, arpa in (("100,00 €/studio/mese (flat medio)", 100.0), (f"{eur(PREZZO_POLTRONA)}/poltrona/mese", ARPA_POLTRONA)):
+        rows = []
+        for n in NS:
+            x = economia(n, arpa)
+            rows.append([e(n, 0), eur(x["Ricavi"], 0), eur(x["ARR"], 0), eur(x["AI"], 0), eur(x["Infra"], 0), eur(x["Connettori"], 0),
+                         eur(x["SRE"], 0), eur(x["Compliance"], 0), eur(x["Team"], 0), eur(x["Migr"], 0),
+                         f"{eur(x['MargineLordo'], 0)} ({pct(x['GM%'])})", f"**{eur(x['Spazio'], 0)}**", eur(x["Spazio"] / n)])
+        A(f"\n**Prezzo {lab_p}**\n")
+        A(table(["Studi", "Ricavi/mese", "ARR", "AI", "Infra", "Connettori", "SRE", "Compliance", "Team tecnico",
+                 "Migr. rimpiazzo", "Margine lordo (GM%)", "**Spazio residuo/mese**", "Spazio €/studio/mese"], rows))
+    A(f"\nMigrazione per nuovo studio ([05c]): {rng(*MIGR_INIZ)} (primi 50) · {rng(*MIGR_MATURA)} (oltre).\n")
+
+    # --- 11. Griglia cassa
+    A("## 11. Fabbisogno di cassa — griglia parametrica (input → output, 48 mesi)\n")
+    rows = []
+    for g in griglia_cassa():
+        rows.append([MODI[g["modo"]], e(g["ramp"], 0), eur(g["cac"], 0), pct(g["promo"]), f"{g['m1']} / {g['m2']}",
+                     eur(g["p18"], 0), eur(g["p48"], 0), str(g["be"] or "> 48"), e(g["n18"], 0), e(g["n48"], 0),
+                     str(g["k1000"] or "> 48")])
+    A("Picco = minimo della cassa cumulata nell'orizzonte indicato. Se «Mese flusso ≥ 0» è «> 48», la cassa cumulata è ancora in discesa al mese 48 "
+      "e il picco a 48 mesi non è il picco finale.\n")
+    A(table(["Modalità", "Studi/mese post-M2", "CAC comm./studio", "Promo anno 1", "M1 / M2", "Picco 18m", "Picco 48m",
+             "Mese flusso ≥ 0", "Studi m18", "Studi m48", "Mese 1.000 studi"], rows))
     return "\n".join(md)
 
 
@@ -731,6 +882,10 @@ def verifiche() -> None:
         for tm, tmed, w in ((INFRA_OVH_MIX, INFRA_OVH_MEDIO, VISITE), (CONN_MIX, CONN_MEDIO, FATTURE)):
             f, v = _split_fixed_var(n, tm[n], tmed[n], w)
             assert abs(f + v * n * mix_avg(w) - tm[n]) < 1e-6 and abs(f + v * n * w["Medio"] - tmed[n]) < 1e-6
+    assert abs(PREZZO_POLTRONA * mix_avg(POLTRONE) - 99.9936) < 1e-9, "ARPA per poltrona"
+    for g in griglia_cassa():
+        if g["ramp"] == (10 if g["modo"] == "A" else 40) and g["cac"] == 0 and g["promo"] == 0:
+            assert abs(g["p48"] + min(s_["cassa"] for s_ in simula(g["modo"], 48)["serie"])) < 1e-6
     print("# verifiche: OK")
 
 

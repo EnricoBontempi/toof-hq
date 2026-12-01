@@ -203,18 +203,18 @@ Prezzo per poltrona **neutro sui ricavi** rispetto a 100 € flat sul Mix: 100 /
 | Matura (N=1.000) | 137,50 € | 18,01 € | 81,99 € | 1,68 | 4,30 | 537,50 € | 6,56 | 13,87 |
 | Matura max (N=1.000) | 165,00 € | 18,01 € | 81,99 € | 2,01 | 5,16 | 565,00 € | 6,89 | 14,21 |
 
-## 7. Simulazione di cassa (mese 1 = gennaio 2027)
+## 7. Simulazione di cassa (mese 1 = gennaio 2027; ritmi di default: S1 10, S2/S3 40 studi/mese post-M2)
 
-| Strada | Mese M1 | Mese M2 | Nuovi studi/mese post-M2 [P-3] | Studi al mese 18 | **Picco cassa 18 mesi** | Picco cassa 48 mesi | Mese flusso ≥ 0 | Mese 1.000 studi |
+| Modalità | Mese M1 | Mese M2 | Nuovi studi/mese post-M2 [P-3] | Studi al mese 18 | **Picco cassa 18 mesi** | Picco cassa 48 mesi | Mese flusso ≥ 0 | Mese 1.000 studi |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| A — Bootstrap Lean | 8 | 12 | 10 | 67,9 | **40.989 €** | 40.989 € | 17 | > 48 |
-| B — Raccolta subito (Team da M0) | 5 | 8 | 40 | 391,5 | **274.807 €** | 274.807 € | 17 | 37 |
-| B' — Raccolta post-M1 (10 paganti) | 8 | 11 | 40 | 281,1 | **178.020 €** | 179.103 € | 20 | 40 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 8 | 12 | 10 | 67,9 | **40.989 €** | 40.989 € | 17 | > 48 |
+| S2 — Sviluppo Team da M0 | 5 | 8 | 40 | 391,5 | **274.807 €** | 274.807 € | 17 | 37 |
+| S3 — Lean fino a M1, Team da M1+1 | 8 | 11 | 40 | 281,1 | **178.020 €** | 179.103 € | 20 | 40 |
 
 
 **Serie trimestrale (cassa cumulata, €):**
 
-| Mese | A — Bootstrap Lean | B — Raccolta subito (Team da M0) | B' — Raccolta post-M1 (10 paganti) |
+| Mese | S1 — Sviluppo Lean (founder + agenti AI) | S2 — Sviluppo Team da M0 | S3 — Lean fino a M1, Team da M1+1 |
 |---|---:|---:|---:|
 | 3 | 0 st · -22.457 € | 0 st · -82.309 € | 0 st · -22.457 € |
 | 6 | 0 st · -22.863 € | 10 st · -137.663 € | 0 st · -22.863 € |
@@ -229,18 +229,18 @@ Prezzo per poltrona **neutro sui ricavi** rispetto a 100 € flat sul Mix: 100 /
 | 48 | 311 st · 256.739 € | 1.331 st · 937.243 € | 1.249 st · 820.022 € |
 
 
-**Strada B con CAC commerciale (parametro, non da fonte):**
+**CAC commerciale (parametro, non da fonte) → picco di fabbisogno a 48 mesi:**
 
-| CAC commerciale/studio | A picco 48m | B picco 48m | B' picco 48m |
+| CAC commerciale/studio | S1 picco 48m | S2 picco 48m | S3 picco 48m |
 |---|---:|---:|---:|
 | 0 € | 40.989 € | 274.807 € | 179.103 € |
 | 500 € | 77.133 € | 514.597 € | 419.907 € |
 | 1.000 € | 152.867 € | 923.160 € | 829.004 € |
 | 2.000 € | 463.261 € | 2.262.757 € | 2.139.978 € |
 
-## 8. Sensitività sui rischi
+## 8. Sensitività (input → output)
 
-| Scenario | A picco 18m | A picco 48m | B picco 48m | B' picco 48m | B mese 1.000 st. | N* Team | GM% @1.000 |
+| Scenario | S1 picco 18m | S1 picco 48m | S2 picco 48m | S3 picco 48m | S2 mese 1.000 st. | N* Team | GM% @1.000 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Base | 40.989 € | 40.989 € | 274.807 € | 179.103 € | 37 | 266 | 75,3% |
 | Churn 3%/mese | 41.202 € | 41.202 € | 280.224 € | 184.520 € | > 48 | 277 | 75,3% |
@@ -250,4 +250,145 @@ Prezzo per poltrona **neutro sui ricavi** rispetto a 100 € flat sul Mix: 100 /
 | Prezzo 83,33 €/m | 44.154 € | 44.154 € | 307.287 € | 211.583 € | 37 | 350 | 70,3% |
 | Promo −50% anno 1 su tutti i nuovi | 53.830 € | 62.544 € | 452.833 € | 357.129 € | 37 | 266 | 75,3% |
 | Esito MDR Classe IIa (01, valori medi) | 157.106 € | 158.382 € | 398.279 € | 302.575 € | 37 | 266 | 75,3% |
+
+## 9. Mappa cronologica «Cosa · Quanto · Quando»
+
+| Quando | Cosa | Tipo | Quanto (min – max, IVA escl.) | Fonte |
+|---|---|---|---:|---|
+| Pre-M1 | 01-A Parere MDR/AI Act + Intended Purpose + prompt/UI + Art.50 + Non-MDSW | una tantum | 4.000 € – 10.000 € | [01] REPORT §6 |
+| Pre-M1 | 01-B ToS SaaS B2B + clausole L.24/D.Lgs.211 + informativa IA paziente | una tantum | 3.000 € – 7.000 € | [01] REPORT §6 |
+| Pre-M1 | 02-A Validazione privacy + giuslavorista (Art.4 L.300, Art.11 L.132, base giur. Scribe, TIA) | una tantum | 3.000 € – 7.000 € | [02] REPORT §8.1 |
+| Pre-M1 | 02-B Kit privacy: DPA, DPIA-template, Reg. Art.30, TOMs, informative paz./lav., clausole Data Act | una tantum | 3.500 € – 8.000 € | [02] REPORT §8.1 |
+| Pre-M1 | 03-A Validazione commercialista (B2C/B2B, bollo, deleghe STS, export) | una tantum | 2.000 € – 5.000 € | [03] REPORT §6.1 |
+| Pre-M1 | 03-B Validazione medico-legale (cartella, consenso FEA, FSE 2.0) | una tantum | 2.000 € – 4.500 € | [03] REPORT §6.1 |
+| Pre-M1 | 03-C Setup intermediario SDI+STS+Cons. → **0 €** (de-dup: setup gratuito) | una tantum | 0 € | [05b] |
+| Pre-M1 | De-dup informativa paziente (quota 1/6 di 02-B) | una tantum | −583,33 € – −1.333,33 € | 07 §1.2 |
+| Pre-M1 | **Totale legale/fiscale netto** (redazione professionale · bozza AI + revisione) | una tantum | 16.916,67 € – 40.166,67 € · 13.958,33 € – 23.645,83 € | 07 |
+| Pre-M1 | RC Prodotto / Tech E&O (D.Lgs. 211/2026 applicabile dal 9/12/2026) | annuo | 1.500 € – 5.000 €/anno | [01] |
+| Pre-M1 | Sviluppo M1: 145,5–197 gg-p AI-assisted, valore a 310–400 €/gg (esborso di cassa: S1 0 €; S2 vedi §1.3) | una tantum | 45.105 € – 78.800 € | [06] |
+| Pre-M1 | Strumenti AI di sviluppo (1 posto Max/Ultra · 3 posti Team Premium) | mensile | 90,09 € – 180,18 € · 270,27 €/mese | [EXT-6] |
+| Pre-M1 | Setup connettori (OAuth Google Sensitive, MCPP, Meta Tech Provider, sandbox A-Cube/Openapi) | una tantum | 0 € | [05b] |
+| M1 (10 studi) | Infrastruttura OVH HDS pilota (senza · con Business Support HDS) | mensile | 393 € · 643 €/mese | [05a] |
+| M1 (10 studi) | AI B1 (17,50 €/studio) | mensile | 175 €/mese | [04] |
+| M1 (10 studi) | Connettori pilota (senza · con CASA) | mensile | 52 € · 116 €/mese | [05b] |
+| M1 (10 studi) | Manutenzione normativa fiscale / commercialista | annuo | 1.000 € – 2.500 €/anno | [03] |
+| M1 (10 studi) | Legale privacy ricorrente (DPO volontario facoltativo) | annuo | 1.000 € – 6.000 €/anno | [02] |
+| M1 (10 studi) | Migrazione chiavi in mano 10 studi (228–342 €/studio) | per studio | 2.280 € – 3.420 € | [05c] |
+| M1 (10 studi) | SRE 0,15 FTE | mensile | 975 €/mese | [05a] |
+| M2 (50–200 studi) | Penetration Test terzo + remediation (P-20) | una tantum | 4.000 € – 9.000 € | [02] |
+| M2 (50–200 studi) | Sviluppo M2: 57–79,5 gg-p AI-assisted (310–400 €/gg) | una tantum | 17.670 € – 31.800 € | [06] |
+| M2 (50–200 studi) | DPO obbligatorio + pentest annuale + legale privacy (50 → 200 studi) | annuo | 8.500 € – 16.000 € → 13.500 € – 26.000 €/anno | [02] |
+| M2 (50–200 studi) | Google CASA AL1 (scope gmail.readonly) | annuo | 610 € – 770 €/anno | [05b] |
+| M2 (50–200 studi) | Infrastruttura OVH HDS con Business Support (50 → 200) | mensile | 838 € → 1.309 €/mese | [05a] |
+| M2 (50–200 studi) | AI B1 (50 → 200) | mensile | 875 € → 3.500 €/mese | [04] |
+| M2 (50–200 studi) | Connettori core incl. CASA (50 → 200) | mensile | 259 € → 637 €/mese | [05b] |
+| M2 (50–200 studi) | SRE 0,20 → 0,35 FTE | mensile | 1.300 € → 2.275 €/mese | [05a] |
+| M2 (50–200 studi) | Manutenzione fiscale (50 → 200) | annuo | 1.500 € – 3.000 € → 2.000 € – 4.000 €/anno | [03] |
+| M2 (50–200 studi) | Migrazione nuovi studi 11→50 · 51→200 | per studio | 9.120 € – 13.680 € · 16.500 € – 24.750 € | [05c] |
+| Trigger ≥ 250 | Switch StsPort su WS SOAP STS diretto (build in effort M3; manutenzione) | mensile | 250 € – 400 €/mese (già nella curva connettori) | [05b] |
+| Trigger ≥ 200–250 | FEA OTP su Namirial / Aruba (pass-through allo studio) | per firma | 0 € COGS (0,45–0,70 €/firma allo studio) | [05b] |
+| Trigger ~400 | Valkey HA + Read Replica | mensile | incluso nella curva infra (200 → 1.000: 1.309 € → 3.238 €/mese) | [05a] |
+| Trigger 660 | STT self-hosted faster-whisper su GPU UE HDS (stack B2) | mensile | AI 17,50 € → 16,00 €/studio (660 → 1.000) | [04] |
+| Trigger 1.500–2.000 | Cell-based sharding (celle DB aggiuntive) | mensile | incluso nella curva infra (3.238 € a 1.000 → 10.601 € a 5.000) | [05a] |
+| Trigger ≥ 5.000 | Google CASA AL2 | annuo | 4.500 €/anno (375 €/mese nei connettori) | [05b] |
+| Trigger ≥ 5.000 | Opzione CloudNativePG su OVH HDS (risparmio) | mensile | −4.739 € (5.000) · −16.431 €/mese (20.000) | [05a] |
+| M3 (su trigger) | Sviluppo M3: 57,5–83,5 gg-p AI-assisted (310–400 €/gg) | una tantum | 17.825 € – 33.400 € | [06] |
+| M3 (on-demand) | 4 adapter on-premise XDENT/OrisDent/Windent/UNO: 31–46 gg-p classici (310–400 €/gg) | una tantum | 9.610 € – 18.400 € | [05c] |
+| Opzionale | ISO/IEC 27001 (setup · mantenimento) | una tantum + annuo | 12.000 € – 25.000 € · 3.000 € – 6.000 €/anno | [02] |
+| Opzionale v2 | Moduli v2 (FSE 2.0, NRBE, FEQ, compensi, ciclo passivo, POS): 33–48 gg-p | una tantum | 10.230 € – 19.200 € | [06] |
+| Condizionale | Scenario MDR Classe IIa (solo se l'esito ⚖️ lo richiede): una tantum · annuo · 12–24 mesi | una tantum + annuo | 47.000 € – 125.000 € · 23.000 € – 55.000 €/anno | [01] |
+
+## 10. Costi, ricavi e margini in funzione degli studi paganti (Mix 74/20/6, a regime)
+
+Prezzo per poltrona 46,08 € × 2,17 poltrone medie = ARPA 99,99 €. Spazio residuo = Ricavi − AI − Infra − Connettori − SRE − Compliance − Team tecnico di prodotto − migrazioni di rimpiazzo churn 1%/mese.
+
+
+**Prezzo 100,00 €/studio/mese (flat medio)**
+
+| Studi | Ricavi/mese | ARR | AI | Infra | Connettori | SRE | Compliance | Team tecnico | Migr. rimpiazzo | Margine lordo (GM%) | **Spazio residuo/mese** | Spazio €/studio/mese |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 1.000 € | 12.000 € | 175 € | 643 € | 116 € | 975 € | 708 € | 15.773 € | 28 € | -909 € (-90,9%) | **-17.419 €** | -1.741,92 € |
+| 50 | 5.000 € | 60.000 € | 875 € | 838 € | 259 € | 1.300 € | 1.479 € | 15.418 € | 142 € | 1.728 € (34,6%) | **-15.312 €** | -306,24 € |
+| 200 | 20.000 € | 240.000 € | 3.500 € | 1.309 € | 637 € | 2.275 € | 2.167 € | 14.353 € | 275 € | 12.279 € (61,4%) | **-4.515 €** | -22,58 € |
+| 1.000 | 100.000 € | 1.200.000 € | 16.001 € | 3.238 € | 601 € | 4.875 € | 3.430 € | 19.795 € | 1.375 € | 75.285 € (75,3%) | **50.684 €** | 50,68 € |
+| 5.000 | 500.000 € | 6.000.000 € | 68.543 € | 10.601 € | 1.882 € | 9.750 € | 5.434 € | 26.304 € | 6.875 € | 409.224 € (81,8%) | **370.611 €** | 74,12 € |
+| 10.000 | 1.000.000 € | 12.000.000 € | 134.670 € | 18.305 € | 2.989 € | 11.917 € | 6.626 € | 34.439 € | 13.750 € | 832.119 € (83,2%) | **777.304 €** | 77,73 € |
+| 20.000 | 2.000.000 € | 24.000.000 € | 262.159 € | 35.342 € | 4.161 € | 16.250 € | 8.080 € | 50.710 € | 27.500 € | 1.682.088 € (84,1%) | **1.595.798 €** | 79,79 € |
+
+
+**Prezzo 46,08 €/poltrona/mese**
+
+| Studi | Ricavi/mese | ARR | AI | Infra | Connettori | SRE | Compliance | Team tecnico | Migr. rimpiazzo | Margine lordo (GM%) | **Spazio residuo/mese** | Spazio €/studio/mese |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 1.000 € | 11.999 € | 175 € | 643 € | 116 € | 975 € | 708 € | 15.773 € | 28 € | -909 € (-90,9%) | **-17.419 €** | -1.741,93 € |
+| 50 | 5.000 € | 59.996 € | 875 € | 838 € | 259 € | 1.300 € | 1.479 € | 15.418 € | 142 € | 1.728 € (34,6%) | **-15.312 €** | -306,24 € |
+| 200 | 19.999 € | 239.985 € | 3.500 € | 1.309 € | 637 € | 2.275 € | 2.167 € | 14.353 € | 275 € | 12.278 € (61,4%) | **-4.517 €** | -22,58 € |
+| 1.000 | 99.994 € | 1.199.923 € | 16.001 € | 3.238 € | 601 € | 4.875 € | 3.430 € | 19.795 € | 1.375 € | 75.279 € (75,3%) | **50.678 €** | 50,68 € |
+| 5.000 | 499.968 € | 5.999.616 € | 68.543 € | 10.601 € | 1.882 € | 9.750 € | 5.434 € | 26.304 € | 6.875 € | 409.192 € (81,8%) | **370.579 €** | 74,12 € |
+| 10.000 | 999.936 € | 11.999.232 € | 134.670 € | 18.305 € | 2.989 € | 11.917 € | 6.626 € | 34.439 € | 13.750 € | 832.055 € (83,2%) | **777.240 €** | 77,72 € |
+| 20.000 | 1.999.872 € | 23.998.464 € | 262.159 € | 35.342 € | 4.161 € | 16.250 € | 8.080 € | 50.710 € | 27.500 € | 1.681.960 € (84,1%) | **1.595.670 €** | 79,78 € |
+
+
+Migrazione per nuovo studio ([05c]): 228 € – 342 € (primi 50) · 110 € – 165 € (oltre).
+
+## 11. Fabbisogno di cassa — griglia parametrica (input → output, 48 mesi)
+
+Picco = minimo della cassa cumulata nell'orizzonte indicato. Se «Mese flusso ≥ 0» è «> 48», la cassa cumulata è ancora in discesa al mese 48 e il picco a 48 mesi non è il picco finale.
+
+| Modalità | Studi/mese post-M2 | CAC comm./studio | Promo anno 1 | M1 / M2 | Picco 18m | Picco 48m | Mese flusso ≥ 0 | Studi m18 | Studi m48 | Mese 1.000 studi |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| S1 — Sviluppo Lean (founder + agenti AI) | 10 | 0 € | 0,0% | 8 / 12 | 40.989 € | 40.989 € | 17 | 68 | 311 | > 48 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 10 | 0 € | 50,0% | 8 / 12 | 53.830 € | 62.544 € | 26 | 68 | 311 | > 48 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 10 | 500 € | 0,0% | 8 / 12 | 68.606 € | 77.133 € | 24 | 68 | 311 | > 48 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 10 | 500 € | 50,0% | 8 / 12 | 83.830 € | 150.277 € | 33 | 68 | 311 | > 48 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 10 | 1.000 € | 0,0% | 8 / 12 | 98.606 € | 152.867 € | 32 | 68 | 311 | > 48 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 10 | 1.000 € | 50,0% | 8 / 12 | 113.830 € | 293.749 € | 46 | 68 | 311 | > 48 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 20 | 0 € | 0,0% | 8 / 12 | 42.086 € | 42.086 € | 15 | 126 | 614 | > 48 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 20 | 0 € | 50,0% | 8 / 12 | 58.061 € | 70.855 € | 26 | 126 | 614 | > 48 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 20 | 500 € | 0,0% | 8 / 12 | 92.510 € | 106.140 € | 24 | 126 | 614 | > 48 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 20 | 500 € | 50,0% | 8 / 12 | 118.061 € | 238.040 € | 34 | 126 | 614 | > 48 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 20 | 1.000 € | 0,0% | 8 / 12 | 152.510 € | 259.578 € | 32 | 126 | 614 | > 48 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 20 | 1.000 € | 50,0% | 8 / 12 | 178.061 € | 490.569 € | 42 | 126 | 614 | > 48 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 40 | 0 € | 0,0% | 8 / 12 | 43.621 € | 43.621 € | 15 | 243 | 1.221 | 41 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 40 | 0 € | 50,0% | 8 / 12 | 70.114 € | 77.200 € | 23 | 243 | 1.221 | 41 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 40 | 500 € | 0,0% | 8 / 12 | 143.911 € | 163.702 € | 23 | 243 | 1.221 | 41 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 40 | 500 € | 50,0% | 8 / 12 | 190.114 € | 380.566 € | 32 | 243 | 1.221 | 41 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 40 | 1.000 € | 0,0% | 8 / 12 | 263.911 € | 437.715 € | 30 | 243 | 1.221 | 41 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 40 | 1.000 € | 50,0% | 8 / 12 | 310.114 € | 840.283 € | 40 | 243 | 1.221 | 41 |
+| S2 — Sviluppo Team da M0 | 10 | 0 € | 0,0% | 5 / 8 | 342.521 € | 466.820 € | 40 | 105 | 338 | > 48 |
+| S2 — Sviluppo Team da M0 | 10 | 0 € | 50,0% | 5 / 8 | 375.213 € | 656.697 € | > 48 | 105 | 338 | > 48 |
+| S2 — Sviluppo Team da M0 | 10 | 500 € | 0,0% | 5 / 8 | 392.521 € | 644.505 € | > 48 | 105 | 338 | > 48 |
+| S2 — Sviluppo Team da M0 | 10 | 500 € | 50,0% | 5 / 8 | 425.213 € | 856.697 € | > 48 | 105 | 338 | > 48 |
+| S2 — Sviluppo Team da M0 | 10 | 1.000 € | 0,0% | 5 / 8 | 442.521 € | 844.505 € | > 48 | 105 | 338 | > 48 |
+| S2 — Sviluppo Team da M0 | 10 | 1.000 € | 50,0% | 5 / 8 | 475.213 € | 1.056.697 € | > 48 | 105 | 338 | > 48 |
+| S2 — Sviluppo Team da M0 | 20 | 0 € | 0,0% | 5 / 8 | 317.948 € | 333.063 € | 24 | 200 | 669 | > 48 |
+| S2 — Sviluppo Team da M0 | 20 | 0 € | 50,0% | 5 / 8 | 377.550 € | 513.769 € | 34 | 200 | 669 | > 48 |
+| S2 — Sviluppo Team da M0 | 20 | 500 € | 0,0% | 5 / 8 | 417.948 € | 526.664 € | 32 | 200 | 669 | > 48 |
+| S2 — Sviluppo Team da M0 | 20 | 500 € | 50,0% | 5 / 8 | 477.550 € | 818.214 € | 44 | 200 | 669 | > 48 |
+| S2 — Sviluppo Team da M0 | 20 | 1.000 € | 0,0% | 5 / 8 | 517.948 € | 811.547 € | 42 | 200 | 669 | > 48 |
+| S2 — Sviluppo Team da M0 | 20 | 1.000 € | 50,0% | 5 / 8 | 577.550 € | 1.207.716 € | > 48 | 200 | 669 | > 48 |
+| S2 — Sviluppo Team da M0 | 40 | 0 € | 0,0% | 5 / 8 | 274.807 € | 274.807 € | 17 | 392 | 1.331 | 37 |
+| S2 — Sviluppo Team da M0 | 40 | 0 € | 50,0% | 5 / 8 | 382.164 € | 452.833 € | 27 | 392 | 1.331 | 37 |
+| S2 — Sviluppo Team da M0 | 40 | 500 € | 0,0% | 5 / 8 | 469.166 € | 514.597 € | 26 | 392 | 1.331 | 37 |
+| S2 — Sviluppo Team da M0 | 40 | 500 € | 50,0% | 5 / 8 | 582.164 € | 895.064 € | 36 | 392 | 1.331 | 37 |
+| S2 — Sviluppo Team da M0 | 40 | 1.000 € | 0,0% | 5 / 8 | 669.166 € | 923.160 € | 34 | 392 | 1.331 | 37 |
+| S2 — Sviluppo Team da M0 | 40 | 1.000 € | 50,0% | 5 / 8 | 782.164 € | 1.516.325 € | 44 | 392 | 1.331 | 37 |
+| S3 — Lean fino a M1, Team da M1+1 | 10 | 0 € | 0,0% | 8 / 11 | 207.962 € | 371.117 € | 43 | 77 | 317 | > 48 |
+| S3 — Lean fino a M1, Team da M1+1 | 10 | 0 € | 50,0% | 8 / 11 | 226.548 € | 554.833 € | > 48 | 77 | 317 | > 48 |
+| S3 — Lean fino a M1, Team da M1+1 | 10 | 500 € | 0,0% | 8 / 11 | 242.962 € | 545.641 € | > 48 | 77 | 317 | > 48 |
+| S3 — Lean fino a M1, Team da M1+1 | 10 | 500 € | 50,0% | 8 / 11 | 261.548 € | 739.833 € | > 48 | 77 | 317 | > 48 |
+| S3 — Lean fino a M1, Team da M1+1 | 10 | 1.000 € | 0,0% | 8 / 11 | 277.962 € | 730.641 € | > 48 | 77 | 317 | > 48 |
+| S3 — Lean fino a M1, Team da M1+1 | 10 | 1.000 € | 50,0% | 8 / 11 | 296.548 € | 924.833 € | > 48 | 77 | 317 | > 48 |
+| S3 — Lean fino a M1, Team da M1+1 | 20 | 0 € | 0,0% | 8 / 11 | 198.160 € | 240.100 € | 27 | 145 | 628 | > 48 |
+| S3 — Lean fino a M1, Team da M1+1 | 20 | 0 € | 50,0% | 8 / 11 | 230.470 € | 421.056 € | 38 | 145 | 628 | > 48 |
+| S3 — Lean fino a M1, Team da M1+1 | 20 | 500 € | 0,0% | 8 / 11 | 268.160 € | 430.961 € | 35 | 145 | 628 | > 48 |
+| S3 — Lean fino a M1, Team da M1+1 | 20 | 500 € | 50,0% | 8 / 11 | 300.470 € | 722.511 € | 47 | 145 | 628 | > 48 |
+| S3 — Lean fino a M1, Team da M1+1 | 20 | 1.000 € | 0,0% | 8 / 11 | 338.160 € | 715.844 € | 45 | 145 | 628 | > 48 |
+| S3 — Lean fino a M1, Team da M1+1 | 20 | 1.000 € | 50,0% | 8 / 11 | 370.470 € | 1.091.085 € | > 48 | 145 | 628 | > 48 |
+| S3 — Lean fino a M1, Team da M1+1 | 40 | 0 € | 0,0% | 8 / 11 | 178.020 € | 179.103 € | 20 | 281 | 1.249 | 40 |
+| S3 — Lean fino a M1, Team da M1+1 | 40 | 0 € | 50,0% | 8 / 11 | 237.777 € | 357.129 € | 30 | 281 | 1.249 | 40 |
+| S3 — Lean fino a M1, Team da M1+1 | 40 | 500 € | 0,0% | 8 / 11 | 318.020 € | 419.907 € | 28 | 281 | 1.249 | 40 |
+| S3 — Lean fino a M1, Team da M1+1 | 40 | 500 € | 50,0% | 8 / 11 | 377.777 € | 802.610 € | 39 | 281 | 1.249 | 40 |
+| S3 — Lean fino a M1, Team da M1+1 | 40 | 1.000 € | 0,0% | 8 / 11 | 458.020 € | 829.004 € | 38 | 281 | 1.249 | 40 |
+| S3 — Lean fino a M1, Team da M1+1 | 40 | 1.000 € | 50,0% | 8 / 11 | 517.777 € | 1.420.621 € | 47 | 281 | 1.249 | 40 |
 

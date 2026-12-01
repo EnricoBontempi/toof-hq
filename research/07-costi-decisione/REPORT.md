@@ -1,8 +1,8 @@
-# 07 — Modello dei costi e verdetto · REPORT
+# 07 — Modello dei costi · REPORT
 
-**Versione:** v1 · **Data:** 2026-12-01 · **Basi:** `PLAN.md` v2 §5 (filone 07), `ASSUNZIONI.md` v1, `DECISIONI.md` (D-000…D-008), SINTESI e REPORT di `01`, `02`, `03`, `04`, `05a`, `05b`, `05c`, `06` · **Calcoli:** [`model_07.py`](./model_07.py) → [`MODELLO-COSTI.md`](./MODELLO-COSTI.md) (tutte le tabelle complete) · **Fonti:** [`fonti.md`](./fonti.md)
+**Versione:** v2 (revisione di neutralità: nessuna raccomandazione, nessuna ipotesi su chi finanzia) · **Data:** 2026-12-01 · **Basi:** `PLAN.md` v2 §5 (filone 07), `ASSUNZIONI.md` v1, `DECISIONI.md` (D-000…D-008), SINTESI e REPORT di `01`, `02`, `03`, `04`, `05a`, `05b`, `05c`, `06` · **Calcoli:** [`model_07.py`](./model_07.py) → [`MODELLO-COSTI.md`](./MODELLO-COSTI.md) (tutte le tabelle complete) · **Fonti:** [`fonti.md`](./fonti.md)
 
-> Tutti i valori sono in **euro IVA esclusa**, cambio **1 € = 1,11 USD** (D-007). Ogni numero di questo report è prodotto da `python3 research/07-costi-decisione/model_07.py`, che prima esegue 13 verifiche automatiche di coerenza con le fonti (es. la somma lorda legale deve dare esattamente i 17.500–43.000 € di `06`; il costo AI B1 per profilo deve ridare 17,50 € sul Mix). Se un controllo fallisce lo script si ferma.
+> Tutti i valori sono in **euro IVA esclusa**, cambio **1 € = 1,11 USD** (D-007). Ogni numero di questo report è prodotto da `python3 research/07-costi-decisione/model_07.py`, che prima esegue verifiche automatiche di coerenza con le fonti (es. la somma lorda legale deve dare esattamente i 17.500–43.000 € di `06`; il costo AI B1 per profilo deve ridare 17,50 € sul Mix). Se un controllo fallisce lo script si ferma.
 
 ---
 
@@ -23,14 +23,13 @@
 |---|---|---|---|---|
 | P-1 | Costo di sola revisione/firma su bozza AI rispetto alla redazione professionale | 50% | 30–100% (al 100% Lean = Team sulle voci D) | Modalità Lean, voci documentali `⚖️` |
 | P-2 | Churn mensile studi | 1%/mese | 3%/mese | Rimpiazzo migrazioni, cassa |
-| P-3 | Nuovi studi/mese dopo M2 | Lean 10 · Raccolta 40 | −50% | Cassa, tempo per 1.000 studi |
-| P-4 | CAC commerciale (vendite/marketing) per studio | 0 € | 500 · 1.000 · 2.000 € | Fabbisogno della raccolta |
+| P-3 | Nuovi studi/mese dopo M2 | 10 · 20 · 40 (griglia §7) | −50% (§8) | Cassa, tempo per 1.000 studi |
+| P-4 | CAC commerciale (vendite/marketing) per studio | 0 € | 500 · 1.000 € (griglia §7; 2.000 € in `MODELLO-COSTI.md` §7) | Fabbisogno di cassa |
 | P-5 | ARPA | 100 €/mese (= 1.200 €/anno, `ASSUNZIONI` §12) | 83,33 · 125 €/mese | Ricavi |
 
 ### 0.3 Fuori dal modello (dichiarato)
 - **Vendite, marketing, supporto clienti di 1° livello, G&A, stipendio del founder in Lean, imposte, commissioni d'incasso**: nessuna fonte nei filoni 01–06 e fuori perimetro `PLAN.md` §0. L'EBITDA calcolato è quindi un **EBITDA tecnico**; per ogni scala si riporta lo **spazio €/studio/mese** che resta per coprirli.
-- **Valutazione pre-money e diluizione %**: non stimabili senza dati di mercato (fuori perimetro). Il confronto Bootstrap vs Raccolta è fatto sul **capitale necessario** e sui **tempi**.
-- **Capitale del founder**: non noto (D-004). Il verdetto è espresso come **soglie di capitale**.
+- **Capitale disponibile, fonti di finanziamento, valutazioni, diluizione**: fuori dal modello. Il documento riporta solo fabbisogni di cassa e tempi in funzione di parametri espliciti, senza raccomandazioni né classifiche tra modalità.
 
 ---
 
@@ -110,7 +109,11 @@
 | **Cumulato M0→M2 — 50 studi** | **126.417,45 €** | **216.981,19 €** |
 | **Cumulato M0→M2 — 200 studi** | **142.917,45 €** | **241.731,19 €** |
 
-**Lettura.** La modalità Lean riduce il fabbisogno una tantum fino a 50 studi del **76,7% (minimo) e 75,3% (massimo)** (29,4–53,6 k€ contro 126,4–217,0 k€). La differenza è quasi tutta stipendi: le voci esterne incomprimibili (RC Prodotto, Pentest, validazioni `⚖️`) pesano 19,5–37,6 k€ in Lean contro 22,4–54,2 k€ in Team. Il prezzo della Lean è il **tempo**: M2 al mese ~12 invece che ~8, e il rischio «founder unico» sulle parti critiche (RLS, KMS, fiscale) che `06` segnala.
+**Differenze numeriche tra le due modalità.**
+- **Fabbisogno una tantum fino a 50 studi:** Lean 29,4–53,6 k€, Team 126,4–217,0 k€ (−76,7% sul minimo, −75,3% sul massimo).
+- **Voci esterne incomprimibili** (RC Prodotto, Pentest, validazioni `⚖️`): Lean 19,5–37,6 k€, Team 22,4–54,2 k€.
+- **Durata M0 → M2:** Lean 9,2–12,6 mesi, Team 6–7,5 mesi.
+- **Concentrazione delle attività critiche:** `06` registra che in Lean RLS, KMS e fiscale ricadono su una sola persona.
 
 *Variante con freelance (sensitività, non nel caso base):* con tariffe freelance `06` (FS 400–600, DevOps 500–700 €/gg) gli stipendi M1+M2 Team salgono di circa il 35–55%.
 
@@ -152,7 +155,7 @@
 | 10.000 | 18.305 € | 27.993 € | +9.688 € | +0,97 € | 10.087 € |
 | 20.000 | 35.342 € | 53.673 € | +18.331 € | +0,92 € | 18.911 € |
 
-AWS costa meno solo fino a ~50 studi (−104/−111 €/mese) e meno di 1,1 €/studio in più oltre: **la scelta di cloud non sposta il verdetto economico** (la decisione resta di compliance: CLOUD Act, HDS, egress Data Act, `05a`/`06`). CNPG su OVH a ≥5.000 studi vale −0,95 €/studio/mese a 5.000 e −0,82 € a 20.000.
+AWS costa meno solo fino a ~50 studi (−104/−111 €/mese) e meno di 1,1 €/studio in più oltre: la differenza tra i due provider è inferiore a 1,10 €/studio/mese in tutti i punti da 200 studi in su; i criteri di compliance che li distinguono (CLOUD Act, HDS, egress Data Act) sono in `05a`/`06`. CNPG su OVH a ≥5.000 studi vale −0,95 €/studio/mese a 5.000 e −0,82 € a 20.000.
 
 ### 2.4 Compliance ricorrente per componente (€/anno)
 
@@ -170,7 +173,7 @@ Anche raddoppiando l'estrapolazione, a 20.000 studi la compliance resta < 1 €/
 
 ---
 
-## 3. Pricing: flat 100 €/mese vs struttura per profilo
+## 3. Prezzo: flat 100 €/mese e prezzo per poltrona
 
 ### 3.1 Listini pubblici dei competitor italiani `[EXT-1]` `[EXT-2]` `[EXT-3]`
 
@@ -185,7 +188,7 @@ Anche raddoppiando l'estrapolazione, a 20.000 studi la compliance resta < 1 €/
 
 **Limite.** Sono prezzi **d'ingresso** dichiarati dai produttori (configurazione minima), non il costo di uno studio Medio con moduli, SMS, firme e AI. I due cloud (AlfaDocs, OrisDent Air) hanno alzato l'ingresso del +16,9% e del +3,6% in un anno. Toof flat a 100 €/mese si colloca **+40–45% sopra l'ingresso dei due cloud** e 3,45× sopra XDENT; è coerente solo se l'AI (Scribe + agente) è inclusa, mentre AlfaDocs la vende come modulo a parte.
 
-### 3.2 Costo per profilo: il flat regge sugli studi Grandi?
+### 3.2 Costo e margine per profilo
 
 Metodo `[S-07]`: costo variabile del profilo = AI del profilo (`04`) + quota variabile di Infra (driver: visite/mese) e Connettori (driver: fatture/mese). La quota variabile si ricava risolvendo il sistema a due equazioni `Totale = F + v × w × N` sui due totali che la fonte pubblica (Mix e Medio): lo script verifica che F e v ridiano esattamente entrambi i totali. Quota fissi (F di Infra e Connettori + SRE + Compliance) divisa in parti uguali tra gli studi.
 
@@ -201,9 +204,18 @@ Metodo `[S-07]`: costo variabile del profilo = AI del profilo (`04`) + quota var
 | 20.000 | Medio | 24,74 € | 26,49 € | **73,5%** | 88,31 € | 83,6% |
 | 20.000 | Grande | 59,93 € | 61,68 € | **38,3%** | 205,61 € | 77,7% |
 
-**Risposta netta: il flat ~100 €/mese NON regge sugli studi Grandi.** Il solo costo AI di uno studio Grande è 77,23 € (B1) / 69,63 € (B2 a 1.000 studi): a 200 studi uno studio Grande costa più di quanto paga (GM −16,6%), a 1.000 studi lascia il 16,2%. Il flat funziona sul Mix solo perché il 74% dei clienti è Piccolo e sussidia il 6% Grande; è esposto alla **selezione avversa** (gli studi grandi, a maggior carico AI, sono i più attratti da un flat «all you can eat»).
+**Dati.**
+- Il costo AI di uno studio Grande è 77,23 € (B1) e 69,63 € (B2 a 1.000 studi).
+- Con prezzo flat 100 € il margine lordo pieno dello studio Grande è −16,6% a 200 studi, 16,2% a 1.000 e 38,3% a 20.000.
+- Sul Mix 74/20/6 il margine complessivo resta 61,4% / 75,3% / 84,1%, perché il margine dei profili Piccoli compensa quello dei Grandi.
+- Con un prezzo flat il margine complessivo dipende dalla composizione effettiva dei clienti per profilo.
 
-**Struttura che regge, neutra sui ricavi:** prezzo **per poltrona**. Con 2,17 poltrone medie sul Mix, `100 € / 2,17 = 46,08 €/poltrona/mese` dà lo stesso ricavo medio del flat (Piccolo 69,12 € · Medio 161,29 € · Grande 276,50 €) e porta tutti i profili a **GM pieno ≥ 69,7% già a 1.000 studi**. Il Piccolo a 69,12 € si allinea all'ingresso di AlfaDocs (69 €) e OrisDent Air (71,50 €). Alternativa equivalente: flat con **ore Scribe incluse** (fair use) e sovrapprezzo a consumo — la leva di costo è lo STT, 41–54% della bolletta AI (`04`).
+**Prezzo per poltrona.**
+- Con 2,17 poltrone medie sul Mix, `100 € / 2,17 = 46,08 €/poltrona/mese` dà lo stesso ricavo medio del flat: 99,99 €/studio.
+- Ricavo per profilo: Piccolo 69,12 € · Medio 161,28 € · Grande 276,48 €.
+- Margine lordo pieno a 1.000 studi: 70,5% · 75,1% · 69,7%.
+- Prezzi d'ingresso pubblicati per confronto: AlfaDocs 69,00 €, OrisDent Air 71,50 €.
+- Lo STT pesa il 41–54% del costo AI (`04`): è la componente che varia di più tra i profili.
 
 ---
 
@@ -248,121 +260,253 @@ CAC tecnico = migrazione chiavi in mano gratuita (`05c`). Contribuzione unitaria
 | Fase matura (N=1.000), CAC medio | 137,50 € | 18,01 € | 81,99 € | **1,68 mesi** | 4,30 | 537,50 € | 6,56 | 13,87 |
 | Fase matura, CAC max | 165,00 € | 18,01 € | 81,99 € | 2,01 | 5,16 | 565,00 € | 6,89 | 14,21 |
 
-Formule: promo −50% → contribuzione nei primi 12 mesi = 68,13 − 50 = 18,13 €/mese; referral → ogni nuovo studio costa in più 1/3 di 12 mesi di canone del referente = 400 € di ricavo perso (i COGS del referente restano). **La migrazione gratuita si ripaga in 2–5 mesi; la promo −50% anno 1 porta il payback a 4–14 mesi; il referral a 7–11 mesi.** Tutte le leve restano sotto i 24 mesi anche con 1.000 € di CAC commerciale. Il vero rischio di payback è il **CAC commerciale** (non modellabile da fonti, `[P-4]`).
+Formule: promo −50% → contribuzione nei primi 12 mesi = 68,13 − 50 = 18,13 €/mese; referral → ogni nuovo studio costa in più 1/3 di 12 mesi di canone del referente = 400 € di ricavo perso (i COGS del referente restano). Il payback è nell'intervallo 1,68–5,02 mesi nel caso base, 4,30–13,83 mesi con promo −50% anno 1, 6,56–10,89 mesi con referral e 13,87–19,70 mesi con 1.000 € di CAC commerciale (`[P-4]`).
 
 ---
 
-## 5. Fabbisogno di cassa: Bootstrap Lean vs Fundraising
+## 5. Mappa cronologica «Cosa · Quanto · Quando»
 
-### 5.1 Regole della simulazione mensile (mese 1 = gennaio 2027)
-- **M1** e **M2** dal calendario `06` (arrotondato per eccesso): Lean M1 = mese 8, M2 = mese 12; Team M1 = mese 5, M2 = mese 8; Raccolta post-M1: Lean fino al mese 8, Team da mese 9, M2 = mese 11.
-- 10 studi pilota paganti dal mese M1+1; dopo M2 +10 studi/mese (Lean) o +40 (Raccolta) `[P-3]`; churn 1%/mese dopo M2 `[P-2]`; ARPA 100 €.
-- Una tantum: legale/fiscale nei mesi 1–2; RC Prodotto al mese 1 e ogni 12 mesi; Pentest al mese M2−1; migrazione per ogni nuovo studio (i 10 pilota gratis per il founder nelle strade Lean).
-- Ricorrenti: infrastruttura pilota 393 €/mese + connettori 52 €/mese da M1 a M2, poi tabelle §2; AI 17,50 €/studio (B2 da 660); manutenzione fiscale da M1; DPO + pentest annuale + legale privacy da M2; in Lean oltre 200 studi entra l'SRE pagato.
-- Team dopo M2: FTE di prodotto e SRE come §4.1.
+Per ogni voce: importo minimo–massimo della fonte e momento in cui il costo si attiva.
+- **Pre-M1:** prima di trattare dati reali dei pazienti.
+- **M1:** pilota con 10 studi.
+- **M2:** vendita a 50–200 studi.
+- **Trigger M3:** soglie di scala di `04`, `05a`, `05b`.
 
-### 5.2 Risultati (CAC commerciale = 0)
+Le voci «incluso nella curva» sono già dentro i costi ricorrenti del §2 e del §6 e non vanno sommate una seconda volta. Il valore dell'effort di sviluppo (gg-p × 310–400 €/gg) è un **valore economico**: l'esborso di cassa dipende dalla modalità di esecuzione (§1.3).
 
-| Strada | M1 | M2 | Studi/mese post-M2 | Studi al mese 18 | **Picco di cassa negativo (18 mesi)** | Picco 48 mesi | Primo mese flusso ≥ 0 | Mese 1.000 studi |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **A — Bootstrap Lean** | 8 | 12 | 10 | 68 | **40.989 €** | 40.989 € | 17 | > 48 (311 studi al mese 48) |
-| **B — Raccolta subito** (Team da M0) | 5 | 8 | 40 | 392 | **274.807 €** | 274.807 € | 17 | 37 |
-| **B' — Raccolta post-M1** (10 paganti) | 8 | 11 | 40 | 281 | **178.020 €** | 179.103 € | 20 | 40 |
+| Quando | Cosa | Tipo | Quanto (min – max) | Fonte |
+|---|---|---|---:|---|
+| Pre-M1 | 01-A Parere MDR/AI Act + Intended Purpose + prompt/UI + Art.50 + Non-MDSW | una tantum | 4.000 € – 10.000 € | [01] REPORT §6 |
+| Pre-M1 | 01-B ToS SaaS B2B + clausole L.24/D.Lgs.211 + informativa IA paziente | una tantum | 3.000 € – 7.000 € | [01] REPORT §6 |
+| Pre-M1 | 02-A Validazione privacy + giuslavorista (Art.4 L.300, Art.11 L.132, base giur. Scribe, TIA) | una tantum | 3.000 € – 7.000 € | [02] REPORT §8.1 |
+| Pre-M1 | 02-B Kit privacy: DPA, DPIA-template, Reg. Art.30, TOMs, informative paz./lav., clausole Data Act | una tantum | 3.500 € – 8.000 € | [02] REPORT §8.1 |
+| Pre-M1 | 03-A Validazione commercialista (B2C/B2B, bollo, deleghe STS, export) | una tantum | 2.000 € – 5.000 € | [03] REPORT §6.1 |
+| Pre-M1 | 03-B Validazione medico-legale (cartella, consenso FEA, FSE 2.0) | una tantum | 2.000 € – 4.500 € | [03] REPORT §6.1 |
+| Pre-M1 | 03-C Setup intermediario SDI+STS+Cons. → **0 €** (de-dup: setup gratuito) | una tantum | 0 € | [05b] |
+| Pre-M1 | De-dup informativa paziente (quota 1/6 di 02-B) | una tantum | −583,33 € – −1.333,33 € | 07 §1.2 |
+| Pre-M1 | **Totale legale/fiscale netto** (redazione professionale · bozza AI + revisione) | una tantum | 16.916,67 € – 40.166,67 € · 13.958,33 € – 23.645,83 € | 07 |
+| Pre-M1 | RC Prodotto / Tech E&O (D.Lgs. 211/2026 applicabile dal 9/12/2026) | annuo | 1.500 € – 5.000 €/anno | [01] |
+| Pre-M1 | Sviluppo M1: 145,5–197 gg-p AI-assisted, valore a 310–400 €/gg (esborso di cassa: S1 0 €; S2 vedi §1.3) | una tantum | 45.105 € – 78.800 € | [06] |
+| Pre-M1 | Strumenti AI di sviluppo (1 posto Max/Ultra · 3 posti Team Premium) | mensile | 90,09 € – 180,18 € · 270,27 €/mese | [EXT-6] |
+| Pre-M1 | Setup connettori (OAuth Google Sensitive, MCPP, Meta Tech Provider, sandbox A-Cube/Openapi) | una tantum | 0 € | [05b] |
+| M1 (10 studi) | Infrastruttura OVH HDS pilota (senza · con Business Support HDS) | mensile | 393 € · 643 €/mese | [05a] |
+| M1 (10 studi) | AI B1 (17,50 €/studio) | mensile | 175 €/mese | [04] |
+| M1 (10 studi) | Connettori pilota (senza · con CASA) | mensile | 52 € · 116 €/mese | [05b] |
+| M1 (10 studi) | Manutenzione normativa fiscale / commercialista | annuo | 1.000 € – 2.500 €/anno | [03] |
+| M1 (10 studi) | Legale privacy ricorrente (DPO volontario facoltativo) | annuo | 1.000 € – 6.000 €/anno | [02] |
+| M1 (10 studi) | Migrazione chiavi in mano 10 studi (228–342 €/studio) | per studio | 2.280 € – 3.420 € | [05c] |
+| M1 (10 studi) | SRE 0,15 FTE | mensile | 975 €/mese | [05a] |
+| M2 (50–200 studi) | Penetration Test terzo + remediation (P-20) | una tantum | 4.000 € – 9.000 € | [02] |
+| M2 (50–200 studi) | Sviluppo M2: 57–79,5 gg-p AI-assisted (310–400 €/gg) | una tantum | 17.670 € – 31.800 € | [06] |
+| M2 (50–200 studi) | DPO obbligatorio + pentest annuale + legale privacy (50 → 200 studi) | annuo | 8.500 € – 16.000 € → 13.500 € – 26.000 €/anno | [02] |
+| M2 (50–200 studi) | Google CASA AL1 (scope gmail.readonly) | annuo | 610 € – 770 €/anno | [05b] |
+| M2 (50–200 studi) | Infrastruttura OVH HDS con Business Support (50 → 200) | mensile | 838 € → 1.309 €/mese | [05a] |
+| M2 (50–200 studi) | AI B1 (50 → 200) | mensile | 875 € → 3.500 €/mese | [04] |
+| M2 (50–200 studi) | Connettori core incl. CASA (50 → 200) | mensile | 259 € → 637 €/mese | [05b] |
+| M2 (50–200 studi) | SRE 0,20 → 0,35 FTE | mensile | 1.300 € → 2.275 €/mese | [05a] |
+| M2 (50–200 studi) | Manutenzione fiscale (50 → 200) | annuo | 1.500 € – 3.000 € → 2.000 € – 4.000 €/anno | [03] |
+| M2 (50–200 studi) | Migrazione nuovi studi 11→50 · 51→200 | per studio | 9.120 € – 13.680 € · 16.500 € – 24.750 € | [05c] |
+| Trigger ≥ 250 | Switch StsPort su WS SOAP STS diretto (build in effort M3; manutenzione) | mensile | 250 € – 400 €/mese (già nella curva connettori) | [05b] |
+| Trigger ≥ 200–250 | FEA OTP su Namirial / Aruba (pass-through allo studio) | per firma | 0 € COGS (0,45–0,70 €/firma allo studio) | [05b] |
+| Trigger ~400 | Valkey HA + Read Replica | mensile | incluso nella curva infra (200 → 1.000: 1.309 € → 3.238 €/mese) | [05a] |
+| Trigger 660 | STT self-hosted faster-whisper su GPU UE HDS (stack B2) | mensile | AI 17,50 € → 16,00 €/studio (660 → 1.000) | [04] |
+| Trigger 1.500–2.000 | Cell-based sharding (celle DB aggiuntive) | mensile | incluso nella curva infra (3.238 € a 1.000 → 10.601 € a 5.000) | [05a] |
+| Trigger ≥ 5.000 | Google CASA AL2 | annuo | 4.500 €/anno (375 €/mese nei connettori) | [05b] |
+| Trigger ≥ 5.000 | Opzione CloudNativePG su OVH HDS (risparmio) | mensile | −4.739 € (5.000) · −16.431 €/mese (20.000) | [05a] |
+| M3 (su trigger) | Sviluppo M3: 57,5–83,5 gg-p AI-assisted (310–400 €/gg) | una tantum | 17.825 € – 33.400 € | [06] |
+| M3 (on-demand) | 4 adapter on-premise XDENT/OrisDent/Windent/UNO: 31–46 gg-p classici (310–400 €/gg) | una tantum | 9.610 € – 18.400 € | [05c] |
+| Opzionale | ISO/IEC 27001 (setup · mantenimento) | una tantum + annuo | 12.000 € – 25.000 € · 3.000 € – 6.000 €/anno | [02] |
+| Opzionale v2 | Moduli v2 (FSE 2.0, NRBE, FEQ, compensi, ciclo passivo, POS): 33–48 gg-p | una tantum | 10.230 € – 19.200 € | [06] |
+| Condizionale | Scenario MDR Classe IIa (solo se l'esito ⚖️ lo richiede): una tantum · annuo · 12–24 mesi | una tantum + annuo | 47.000 € – 125.000 € · 23.000 € – 55.000 €/anno | [01] |
 
-Cassa cumulata (studi · €):
+## 6. Costi, ricavi e margini in funzione degli studi paganti (a regime)
 
-| Mese | A — Bootstrap Lean | B — Raccolta subito | B' — Raccolta post-M1 |
-|---:|---:|---:|---:|
-| 3 | 0 · −22.457 € | 0 · −82.309 € | 0 · −22.457 € |
-| 6 | 0 · −22.863 € | 10 · −137.663 € | 0 · −22.863 € |
-| 9 | 10 · −23.479 € | 50 · −207.229 € | 10 · −41.959 € |
-| 12 | 10 · −29.682 € | 167 · −251.292 € | 50 · −111.525 € |
-| 15 | 39 · −39.770 € | 281 · −273.724 € | 167 · −158.839 € |
-| 18 | 68 · −38.606 € | 392 · −269.166 € | 281 · −178.020 € |
-| 24 | 122 · −15.064 € | 603 · −192.360 € | 499 · −145.871 € |
-| 30 | 174 · +28.061 € | 801 · −34.711 € | 704 · −29.927 € |
-| 36 | 222 · +89.248 € | 989 · +208.641 € | 896 · +172.544 € |
-| 48 | 311 · +256.739 € | 1.331 · +937.243 € | 1.249 · +820.022 € |
+**Grandezze per numero di studi.**
+- Ricavi e ARR con le due strutture di prezzo: 100 €/studio/mese oppure 46,08 €/poltrona/mese, cioè ARPA 99,99 €.
+- Costi per categoria:
+  - AI (`04`), infrastruttura cloud (`05a`), connettori (`05b`);
+  - compliance (`01` + `02` + `03`) e SRE (`05a`);
+  - team tecnico di prodotto: 2,0 FTE fino a 200 studi, 3,0 a 1.000, 4,0 da 5.000 (`06`, `[S-07]`);
+  - migrazione di rimpiazzo del churn 1%/mese (`05c`).
+- Margine lordo in € e %.
+- **Spazio residuo per Sales, Marketing, Supporto e G&A**, in totale mensile e per studio.
 
-### 5.3 Il fattore che domina la raccolta: il CAC commerciale `[P-4]`
+Il dettaglio con una tabella separata per ciascun prezzo è in `MODELLO-COSTI.md` §10.
 
-| CAC commerciale per studio | A picco 48m | B picco 48m | B' picco 48m |
-|---:|---:|---:|---:|
-| 0 € | 40.989 € | 274.807 € | 179.103 € |
-| 500 € | 77.133 € | 514.597 € | 419.907 € |
-| 1.000 € | 152.867 € | 923.160 € | 829.004 € |
-| 2.000 € | 463.261 € | 2.262.757 € | 2.139.978 € |
+| Studi | Ricavi/mese (100 € · 46,08 €/poltr.) | ARR (100 € · poltr.) | AI | Infra cloud | Connettori | Compliance | SRE | Team tecnico | Migr. rimpiazzo churn 1% | Margine lordo € (GM%) (100 € · poltr.) | Spazio residuo/mese (100 € · poltr.) | Spazio €/studio/mese (100 € · poltr.) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 1.000 € · 1.000 € | 12.000 € · 11.999 € | 175 € | 643 € | 116 € | 708 € | 975 € | 15.773 € | 28 € | -909 € (-90,9%) · -909 € (-90,9%) | **-17.419 €** · -17.419 € | -1.741,92 € · -1.741,93 € |
+| 50 | 5.000 € · 5.000 € | 60.000 € · 59.996 € | 875 € | 838 € | 259 € | 1.479 € | 1.300 € | 15.418 € | 142 € | 1.728 € (34,6%) · 1.728 € (34,6%) | **-15.312 €** · -15.312 € | -306,24 € · -306,24 € |
+| 200 | 20.000 € · 19.999 € | 240.000 € · 239.985 € | 3.500 € | 1.309 € | 637 € | 2.167 € | 2.275 € | 14.353 € | 275 € | 12.279 € (61,4%) · 12.278 € (61,4%) | **-4.515 €** · -4.517 € | -22,58 € · -22,58 € |
+| 1.000 | 100.000 € · 99.994 € | 1.200.000 € · 1.199.923 € | 16.001 € | 3.238 € | 601 € | 3.430 € | 4.875 € | 19.795 € | 1.375 € | 75.285 € (75,3%) · 75.279 € (75,3%) | **50.684 €** · 50.678 € | 50,68 € · 50,68 € |
+| 5.000 | 500.000 € · 499.968 € | 6.000.000 € · 5.999.616 € | 68.543 € | 10.601 € | 1.882 € | 5.434 € | 9.750 € | 26.304 € | 6.875 € | 409.224 € (81,8%) · 409.192 € (81,8%) | **370.611 €** · 370.579 € | 74,12 € · 74,12 € |
+| 10.000 | 1.000.000 € · 999.936 € | 12.000.000 € · 11.999.232 € | 134.670 € | 18.305 € | 2.989 € | 6.626 € | 11.917 € | 34.439 € | 13.750 € | 832.119 € (83,2%) · 832.055 € (83,2%) | **777.304 €** · 777.240 € | 77,73 € · 77,72 € |
+| 20.000 | 2.000.000 € · 1.999.872 € | 24.000.000 € · 23.998.464 € | 262.159 € | 35.342 € | 4.161 € | 8.080 € | 16.250 € | 50.710 € | 27.500 € | 1.682.088 € (84,1%) · 1.681.960 € (84,1%) | **1.595.798 €** · 1.595.670 € | 79,79 € · 79,78 € |
 
-Spingere verso 1.000 studi a 40 studi/mese è **economicamente sano** (payback < 20 mesi anche con 1.000 € di CAC commerciale), ma il fabbisogno di cassa cresce in modo più che proporzionale al CAC commerciale: per la strada B **+239,8 k€ con 500 €, +648,4 k€ con 1.000 €, +1,99 M€ con 2.000 €** per studio. Oltre 1.000 studi l'EBITDA tecnico (50,7 k€/mese a 1.000) autofinanzia la crescita successiva solo se il CAC commerciale × studi/mese resta sotto il margine mensile.
+Costo per **nuovo** studio migrato (`05c`): 228–342 € per i primi 50, 110–165 € oltre (cumulato 1.000 studi: 115.900–173.850 €).
 
-### 5.4 Confronto oggettivo
+## 7. Scenari di cassa e crescita (parametrici: input → output)
 
-| Criterio | A — Bootstrap Lean | B — Raccolta subito | B' — Raccolta post-M1 |
-|---|---|---|---|
-| Capitale necessario (CAC comm. 0) | **41,0 k€** | 274,8 k€ | 179,1 k€ (di cui 23,6 k€ del founder fino a M1, 155,5 k€ raccolti) |
-| Capitale con CAC comm. 500–1.000 € | 77–153 k€ | 515–923 k€ | 420–829 k€ |
-| Diluizione | 0% | sì, su valutazione pre-prodotto | sì, su valutazione con 10 paganti e `⚖️` chiusi |
-| M2 (pronto a vendere) | mese 12 | mese 8 | mese 11 |
-| 1.000 studi | oltre il mese 48 | mese 37 | mese 40 |
-| Rischio principale | founder unico sul percorso critico (`06`: 7,5–9 mesi M1); 0 stipendio per ~17 mesi | bruciare 207 k€ prima di avere 50 studi; raccolta senza prova di domanda | 3 mesi più lento di B |
+### 7.1 Regole della simulazione mensile (mese 1 = gennaio 2027)
 
-**B costa 95.704 € di cassa in più di B' (274.807 − 179.103) per guadagnare 3 mesi** sia su M2 sia su 1.000 studi. B' raccoglie dopo aver eliminato i rischi che pesano di più su una valutazione pre-seed: MDR/`⚖️` validati, 10 studi paganti, prodotto in regola.
+**Modalità di esecuzione** (non sono modalità di finanziamento):
+- **S1:** sviluppo Lean. Founder non retribuito, strumenti AI 135,14 €/mese, SRE retribuito oltre 200 studi.
+- **S2:** sviluppo Team da M0. 2,5 FTE in M1, 2,75 FTE in M2, poi team tecnico come §6.
+- **S3:** Lean fino a M1, Team dal mese M1+1.
 
----
+**Calendario `06`** (arrotondato per eccesso):
 
-## 6. Sensitività sui rischi
+| Modalità | Mese M1 | Mese M2 |
+|---|---:|---:|
+| S1 | 8 | 12 |
+| S2 | 5 | 8 |
+| S3 | 8 | 11 |
 
-| Scenario | A picco 18m | A picco 48m | B picco 48m | B' picco 48m | B: mese 1.000 studi | N* Team | GM% a 1.000 studi |
+**Studi e ricavi:**
+- 10 studi pilota paganti dal mese M1+1;
+- dopo M2 il ritmo di acquisizione è un parametro (`[P-3]`): 10, 20 o 40 studi/mese;
+- churn 1%/mese dopo M2 (`[P-2]`);
+- ARPA 100 €;
+- CAC commerciale (`[P-4]`): 0, 500 o 1.000 € per nuovo studio dopo M2;
+- promo di lancio: 0% oppure −50% sul primo anno di ogni nuovo studio.
+
+**Costi una tantum:**
+- legale e fiscale nei mesi 1–2 (Team: redazione completa; Lean: bozza AI con revisione);
+- RC Prodotto al mese 1 e ogni 12 mesi;
+- Pentest al mese M2−1;
+- migrazione per ogni nuovo studio; in S1 e S3 i 10 pilota sono migrati dal founder.
+
+**Costi ricorrenti:**
+- infrastruttura pilota 393 €/mese e connettori 52 €/mese da M1 a M2, poi le curve del §2;
+- AI 17,50 €/studio, B2 da 660 studi;
+- manutenzione fiscale da M1;
+- DPO, pentest annuale e legale privacy da M2.
+
+**Definizione di picco.** Il picco è il minimo della cassa cumulata nell'orizzonte. Se il primo mese con flusso ≥ 0 è «> 48», la cassa a 48 mesi è ancora in discesa. La griglia completa, 54 combinazioni, è in `MODELLO-COSTI.md` §11.
+
+### 7.2 Picco del fabbisogno di cassa a 48 mesi — senza promo
+
+| Modalità | Studi/mese post-M2 | CAC 0 € | CAC 500 € | CAC 1.000 € |
+|---|---:|---:|---:|---:|
+| S1 — Sviluppo Lean (founder + agenti AI) | 10 | 40.989 € | 77.133 € | 152.867 € |
+| S1 — Sviluppo Lean (founder + agenti AI) | 20 | 42.086 € | 106.140 € | 259.578 € |
+| S1 — Sviluppo Lean (founder + agenti AI) | 40 | 43.621 € | 163.702 € | 437.715 € |
+| S2 — Sviluppo Team da M0 | 10 | 466.820 € | 644.505 € | 844.505 € |
+| S2 — Sviluppo Team da M0 | 20 | 333.063 € | 526.664 € | 811.547 € |
+| S2 — Sviluppo Team da M0 | 40 | 274.807 € | 514.597 € | 923.160 € |
+| S3 — Lean fino a M1, Team da M1+1 | 10 | 371.117 € | 545.641 € | 730.641 € |
+| S3 — Lean fino a M1, Team da M1+1 | 20 | 240.100 € | 430.961 € | 715.844 € |
+| S3 — Lean fino a M1, Team da M1+1 | 40 | 179.103 € | 419.907 € | 829.004 € |
+
+### 7.3 Picco del fabbisogno di cassa a 48 mesi — promo −50% anno 1
+
+| Modalità | Studi/mese post-M2 | CAC 0 € | CAC 500 € | CAC 1.000 € |
+|---|---:|---:|---:|---:|
+| S1 — Sviluppo Lean (founder + agenti AI) | 10 | 62.544 € | 150.277 € | 293.749 € |
+| S1 — Sviluppo Lean (founder + agenti AI) | 20 | 70.855 € | 238.040 € | 490.569 € |
+| S1 — Sviluppo Lean (founder + agenti AI) | 40 | 77.200 € | 380.566 € | 840.283 € |
+| S2 — Sviluppo Team da M0 | 10 | 656.697 € | 856.697 € | 1.056.697 € |
+| S2 — Sviluppo Team da M0 | 20 | 513.769 € | 818.214 € | 1.207.716 € |
+| S2 — Sviluppo Team da M0 | 40 | 452.833 € | 895.064 € | 1.516.325 € |
+| S3 — Lean fino a M1, Team da M1+1 | 10 | 554.833 € | 739.833 € | 924.833 € |
+| S3 — Lean fino a M1, Team da M1+1 | 20 | 421.056 € | 722.511 € | 1.091.085 € |
+| S3 — Lean fino a M1, Team da M1+1 | 40 | 357.129 € | 802.610 € | 1.420.621 € |
+
+### 7.4 Picco del fabbisogno di cassa a 18 mesi — senza promo
+
+| Modalità | Studi/mese post-M2 | CAC 0 € | CAC 500 € | CAC 1.000 € |
+|---|---:|---:|---:|---:|
+| S1 — Sviluppo Lean (founder + agenti AI) | 10 | 40.989 € | 68.606 € | 98.606 € |
+| S1 — Sviluppo Lean (founder + agenti AI) | 20 | 42.086 € | 92.510 € | 152.510 € |
+| S1 — Sviluppo Lean (founder + agenti AI) | 40 | 43.621 € | 143.911 € | 263.911 € |
+| S2 — Sviluppo Team da M0 | 10 | 342.521 € | 392.521 € | 442.521 € |
+| S2 — Sviluppo Team da M0 | 20 | 317.948 € | 417.948 € | 517.948 € |
+| S2 — Sviluppo Team da M0 | 40 | 274.807 € | 469.166 € | 669.166 € |
+| S3 — Lean fino a M1, Team da M1+1 | 10 | 207.962 € | 242.962 € | 277.962 € |
+| S3 — Lean fino a M1, Team da M1+1 | 20 | 198.160 € | 268.160 € | 338.160 € |
+| S3 — Lean fino a M1, Team da M1+1 | 40 | 178.020 € | 318.020 € | 458.020 € |
+
+### 7.5 Picco del fabbisogno di cassa a 18 mesi — promo −50% anno 1
+
+| Modalità | Studi/mese post-M2 | CAC 0 € | CAC 500 € | CAC 1.000 € |
+|---|---:|---:|---:|---:|
+| S1 — Sviluppo Lean (founder + agenti AI) | 10 | 53.830 € | 83.830 € | 113.830 € |
+| S1 — Sviluppo Lean (founder + agenti AI) | 20 | 58.061 € | 118.061 € | 178.061 € |
+| S1 — Sviluppo Lean (founder + agenti AI) | 40 | 70.114 € | 190.114 € | 310.114 € |
+| S2 — Sviluppo Team da M0 | 10 | 375.213 € | 425.213 € | 475.213 € |
+| S2 — Sviluppo Team da M0 | 20 | 377.550 € | 477.550 € | 577.550 € |
+| S2 — Sviluppo Team da M0 | 40 | 382.164 € | 582.164 € | 782.164 € |
+| S3 — Lean fino a M1, Team da M1+1 | 10 | 226.548 € | 261.548 € | 296.548 € |
+| S3 — Lean fino a M1, Team da M1+1 | 20 | 230.470 € | 300.470 € | 370.470 € |
+| S3 — Lean fino a M1, Team da M1+1 | 40 | 237.777 € | 377.777 € | 517.777 € |
+
+### 7.6 Primo mese con flusso mensile ≥ 0 — senza promo
+
+| Modalità | Studi/mese post-M2 | CAC 0 € | CAC 500 € | CAC 1.000 € |
+|---|---:|---:|---:|---:|
+| S1 — Sviluppo Lean (founder + agenti AI) | 10 | 17 | 24 | 32 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 20 | 15 | 24 | 32 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 40 | 15 | 23 | 30 |
+| S2 — Sviluppo Team da M0 | 10 | 40 | > 48 | > 48 |
+| S2 — Sviluppo Team da M0 | 20 | 24 | 32 | 42 |
+| S2 — Sviluppo Team da M0 | 40 | 17 | 26 | 34 |
+| S3 — Lean fino a M1, Team da M1+1 | 10 | 43 | > 48 | > 48 |
+| S3 — Lean fino a M1, Team da M1+1 | 20 | 27 | 35 | 45 |
+| S3 — Lean fino a M1, Team da M1+1 | 40 | 20 | 28 | 38 |
+
+### 7.7 Crescita risultante (CAC 0, senza promo)
+
+| Modalità | Studi/mese post-M2 | M1 / M2 (mese) | Studi al mese 18 | Studi al mese 48 | Mese 1.000 studi |
+|---|---:|---:|---:|---:|---:|
+| S1 — Sviluppo Lean (founder + agenti AI) | 10 | 8 / 12 | 68 | 311 | > 48 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 20 | 8 / 12 | 126 | 614 | > 48 |
+| S1 — Sviluppo Lean (founder + agenti AI) | 40 | 8 / 12 | 243 | 1.221 | 41 |
+| S2 — Sviluppo Team da M0 | 10 | 5 / 8 | 105 | 338 | > 48 |
+| S2 — Sviluppo Team da M0 | 20 | 5 / 8 | 200 | 669 | > 48 |
+| S2 — Sviluppo Team da M0 | 40 | 5 / 8 | 392 | 1.331 | 37 |
+| S3 — Lean fino a M1, Team da M1+1 | 10 | 8 / 11 | 77 | 317 | > 48 |
+| S3 — Lean fino a M1, Team da M1+1 | 20 | 8 / 11 | 145 | 628 | > 48 |
+| S3 — Lean fino a M1, Team da M1+1 | 40 | 8 / 11 | 281 | 1.249 | 40 |
+
+## 8. Sensitività (input → output)
+
+| Input variato | S1 picco 18m | S1 picco 48m | S2 picco 48m* | S3 picco 48m* | S2 mese 1.000 studi | N* Team | GM% a 1.000 studi |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **Base** | 40.989 € | 40.989 € | 274.807 € | 179.103 € | 37 | 266 | 75,3% |
+| Base | 40.989 € | 40.989 € | 274.807 € | 179.103 € | 37 | 266 | 75,3% |
 | Churn 3%/mese | 41.202 € | 41.202 € | 280.224 € | 184.520 € | > 48 | 277 | 75,3% |
-| AI +30% | 41.924 € | 41.924 € | 283.088 € | 187.385 € | 37 | 288 | 70,5% |
-| Acquisizione lenta (−50%) | 38.978 € | 39.086 € | 333.063 € | 240.100 € | > 48 | 266 | 75,3% |
-| Effort reale +30% (`06`) | 38.330 € | 41.296 € | 291.646 € | 179.509 € | 38 | 266 | 75,3% |
+| Costo AI +30% | 41.924 € | 41.924 € | 283.088 € | 187.385 € | 37 | 288 | 70,5% |
+| Studi/mese −50% | 38.978 € | 39.086 € | 333.063 € | 240.100 € | > 48 | 266 | 75,3% |
+| Effort `06` +30% (S1: M1 mese 11, M2 mese 16) | 38.330 € | 41.296 € | 291.646 € | 179.509 € | 38 | 266 | 75,3% |
 | Prezzo 83,33 €/mese | 44.154 € | 44.154 € | 307.287 € | 211.583 € | 37 | 350 | 70,3% |
-| Promo −50% anno 1 su tutti i nuovi | 53.830 € | 62.544 € | 452.833 € | 357.129 € | 37 | 266 | 75,3% |
-| **Esito MDR Classe IIa** (`01`, valori medi 86 k€ + 39 k€/anno) | **157.106 €** | 158.382 € | 398.279 € | 302.575 € | 37 | 266 | 75,3% |
+| Promo −50% anno 1 | 53.830 € | 62.544 € | 452.833 € | 357.129 € | 37 | 266 | 75,3% |
+| Esito MDR Classe IIa (`01`, valori medi: +86.000 € una tantum, +39.000 €/anno) | 157.106 € | 158.382 € | 398.279 € | 302.575 € | 37 | 266 | 75,3% |
 
-*Nota «Effort +30%» in A a 18 mesi:* il picco a 18 mesi scende perché M1 slitta e con esso i costi ricorrenti; a 48 mesi il picco sale (41.296 €). Il costo vero dello slittamento è il **tempo** (M1 al mese 11 invece che 8, M2 al mese 16 invece che 12).
+\* S1 con 10 studi/mese; S2 e S3 con 40 studi/mese.
 
-**Variabili che ribaltano il verdetto:**
-1. **Esito MDR** (`01` ⚖️): se lo Scribe strutturato fosse Classe IIa, il fabbisogno Lean quadruplica (41 → 157 k€) e la strada Lean pura diventa improbabile. È il primo punto da validare (già in `06` Giorno 1).
-2. **CAC commerciale**: decide l'importo della raccolta (×2–×5), non la sua convenienza.
-3. **Promo aggressive**: −50% anno 1 su tutti i nuovi aggiunge 178 k€ al fabbisogno B e 178 k€ a B'; usarle solo come leva mirata (es. pilota/referral), non come prezzo di lancio generalizzato.
-4. **AI +30%** e **churn 3%**: effetto di cassa < 10 k€ sui picchi; incidono sul GM (−4,8 punti a 1.000 studi con AI +30%) e, il churn, sul tempo per raggiungere 1.000 studi.
+**Variazioni del picco a 48 mesi rispetto al caso base:**
 
----
+| Input variato | S1 | S2 | S3 |
+|---|---:|---:|---:|
+| Esito MDR Classe IIa | +117.393 € | +123.472 € | +123.472 € |
+| Promo −50% anno 1 | +21.555 € | +178.026 € | +178.026 € |
+| Effort +30% | +307 € | +16.839 € | +406 € |
+| Costo AI +30% | +935 € | +8.281 € | +8.282 € |
+| Churn 3% | +213 € | +5.417 € | +5.417 € |
 
-## 7. Verdetto e raccomandazioni numeriche per il founder (G3)
-
-1. **Strada consigliata: A fino a M1, poi B' (raccolta post-M1 con 10 studi paganti).**
-   - Fase A (mesi 1–8, fino a M1): capitale proprio necessario **23,6 k€** (cassa cumulata al mese 8: −23.578 €). La raccolta B' copre il resto del picco: 179.103 − 23.578 = **155.525 €** con CAC commerciale 0.
-   - Fase B': raccolta pre-seed dimensionata sul picco B' **+ CAC commerciale misurato sui primi 10–50 studi**: **0,18 M€** (CAC comm. 0) · **0,42 M€** (500 €) · **0,83 M€** (1.000 €). Con un margine di sicurezza del 25% `[parametro]`: **0,22 / 0,52 / 1,04 M€**.
-2. **Soglie di capitale del founder (D-004):**
-   - **≥ 65 k€ liquidi + sostentamento personale per ~17 mesi** → Bootstrap Lean fino a M2 e oltre è fattibile (flusso ≥ 0 dal mese 17, cassa cumulata positiva dal mese 27; buffer: picco A con promo −50% = 53,8 k€ a 18 mesi, 62,5 k€ a 48) senza diluizione; la raccolta diventa opzionale e serve solo per la velocità (1.000 studi al mese ~40 invece che oltre 48).
-   - **24–65 k€** → Lean fino a M1 (23,6 k€) e raccolta B' subito dopo.
-   - **< 24 k€** → serve capitale esterno già prima di M1 (friends & family o pre-seed piccolo pari alla differenza), oppure ridurre il perimetro M1 alla variante «M1-Alpha» di `06`.
-   - **Se l'esito ⚖️ MDR è Classe IIa** → raccolta necessaria in ogni caso (+86 k€ una tantum medi, +39 k€/anno, +12–24 mesi).
-3. **Pricing:** abbandonare il flat puro. **46,08 €/poltrona/mese** (Piccolo 69,12 € · Medio 161,29 € · Grande 276,50 €) è neutro sui ricavi del Mix e porta tutti i profili a GM pieno ≥ 69,7% a 1.000 studi; il flat 100 € dà GM pieno −16,6% (200 studi) e 16,2% (1.000 studi) sugli studi Grandi.
-4. **Unit economics:** GM 61,4% a 200 studi, 75,3% a 1.000, 84,1% a 20.000; payback della migrazione gratuita 2–5 mesi; N* operativo **26 studi** (Lean, founder non pagato) · **123** (Lean con founder pagato) · **266** (Team).
-5. **Da fare subito (non spostano il fabbisogno ma bloccano i ricavi):** RC Prodotto (D.Lgs. 211/2026 dal 9/12/2026), validazioni `⚖️` MDR / Art. 4 Statuto / STS, sandbox A-Cube, pratiche Meta/MCPP (`06` §4.4).
-
----
-
-## 8. Proposte per `ASSUNZIONI.md` e `STATE.md` (da applicare a cura del coordinamento)
+## 9. Proposte per `ASSUNZIONI.md` e `STATE.md` (da applicare a cura del coordinamento)
 
 | Parametro | Valore attuale | Valore proposto | Fonte |
 |---|---|---|---|
 | Tariffa giornaliera (`ASSUNZIONI` §13) | aperto | 355 €/gg FS · 387,5 €/gg DevOps (dipendente, media) · 6.500 €/mese/FTE SRE | `06` §7.2, `05a` |
-| Prezzo di riferimento | 1.000/1.200/1.500 €/anno flat | Aggiungere variante **46,08 €/poltrona/mese** (neutra sul Mix) | §3.2 |
+| Prezzo di riferimento | 1.000/1.200/1.500 €/anno flat | Aggiungere come parametro la variante 46,08 €/poltrona/mese (ricavo medio sul Mix = 99,99 €) | §3.2 |
 | Benchmark prezzi competitor | assente | XDENT da 29 · OrisDent Q da 35,50 · UNO da 60 · AlfaDocs da 69 · OrisDent Air da 71,50 €/mese (Infodent 8-9/2025) | `[EXT-1]` |
 | Costo migrazione 200 studi | 22,1–33,1 k€ (`05c`) | 27,9–41,9 k€ (primi 50 a tariffa iniziale) | §2.1 |
 
 `STATE.md` non è modificato da questo filone (vincolo di perimetro: scrittura solo in `research/07-costi-decisione/`); il coordinamento lo aggiorna al G3.
 
-## 9. Limiti
+## 10. Limiti
 
-- Gli unici numeri non di fonte sono i parametri `[P-1]`…`[P-5]` e le estrapolazioni `[S-07]`, tutti con sensitività. Nessuno di essi, entro i range testati, cambia l'ordine delle strade (A < B' < B per fabbisogno) né la risposta sul pricing per profilo.
-- L'EBITDA è **tecnico**: mancano vendite, marketing, supporto, G&A. Lo spazio residuo (50,68 €/studio/mese a 1.000 studi; 79,79 € a 20.000) è il budget massimo per queste funzioni a EBITDA zero.
-- I volumi per profilo sono ancora stime `[S, V]` di `ASSUNZIONI.md`: la telemetria `toof_turni` del design partner può spostare il costo AI per profilo (sensitività AI +30% in §6).
+- Gli unici numeri non di fonte sono i parametri `[P-1]`…`[P-5]` e le estrapolazioni `[S-07]`, tutti mostrati su più valori.
+- L'EBITDA è **tecnico**: mancano vendite, marketing, supporto, G&A. Lo spazio residuo (50,68 €/studio/mese a 1.000 studi; 79,79 € a 20.000) è l'importo massimo per queste funzioni con EBITDA pari a zero.
+- I volumi per profilo sono ancora stime `[S, V]` di `ASSUNZIONI.md`: la telemetria `toof_turni` del design partner può spostare il costo AI per profilo (sensitività AI +30% in §8).
 - I listini dei competitor sono prezzi d'ingresso: confrontano il posizionamento, non il costo totale per lo studio.
