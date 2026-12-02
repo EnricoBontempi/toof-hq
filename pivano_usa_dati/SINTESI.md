@@ -1,7 +1,7 @@
-# SINTESI — cartella `pivano_usa_dati/` (Step 1–3)
+# SINTESI — cartella `pivano_usa_dati/` (Step 1–4)
 
 > Cruscotto fattuale. Fonti consultate il **2026-12-02**. Nessun giudizio, consiglio o verdetto.
-> Dettagli e codici fonte: [`01-pivano-agora.md`](./01-pivano-agora.md), [`02-monetizzazione-dati.md`](./02-monetizzazione-dati.md), [`03-mercato-usa.md`](./03-mercato-usa.md), [`fonti.md`](./fonti.md).
+> Dettagli e codici fonte: [`01-pivano-agora.md`](./01-pivano-agora.md), [`02-monetizzazione-dati.md`](./02-monetizzazione-dati.md), [`03-mercato-usa.md`](./03-mercato-usa.md), [`04-confronto-prodotto-it-eu-usa.md`](./04-confronto-prodotto-it-eu-usa.md), [`fonti.md`](./fonti.md).
 > Le cifre dei fornitori sono autodichiarate. `[nv]` = `[non verificato da fonti pubbliche]`.
 
 ## 1. Profilo verificato: Pivano, Infinite Five, Agora Labs
@@ -64,3 +64,16 @@
 8. Trattamento degli AI Scribe dentali nella guidance FDA CDS di gennaio 2026 (testo FDA non letto); costi e tempi di un 510(k).
 9. Prezzi e ricavi di mercato dei dati dentali (UE e USA); numero minimo di studi per un dataset commercialmente rilevante.
 10. Numero ufficiale di studi dentali USA (Census CBP, NAICS 621210).
+
+## 5. Confronto codice Toof e competitività (Italia · Europa · USA)
+
+Base: snapshot del codice al 2026-11-29 (repo del codice non accessibile in questa sessione) e siti dei competitor al 2026-12-02. Dettagli in [`04-confronto-prodotto-it-eu-usa.md`](./04-confronto-prodotto-it-eu-usa.md).
+
+| | Italia | Europa (FR, DE, UK, ES, NL, BE) | USA |
+|---|---|---|---|
+| Cosa ha Toof oggi rispetto ai rivali | Agente con 28 tool e scritture confermate/annullabili (perimetro non documentato dai rivali); Scribe con bozza a sezioni e approvazione; Gmail integrata; moduli preventivi, rate e fondi; tutto in italiano | Motore agentico, Scribe e moduli core portabili; odontogramma FDI | Architettura agentica e HITL riutilizzabili; provider LLM selezionabile (OpenAI o Anthropic, entrambi con BAA) |
+| Cosa manca | SDI, Sistema TS, FEA (dichiarati da quasi tutti i PMS rivali); voice charting, segreteria vocale, messaggi automatici; multi-tenant; nessun cliente | Localizzazione (prompt, STT, formati fissi su IT); integrazione SESAM-Vitale/CCAM (FR), TI e certificazione PVS (DE), NHS (UK); nessun connettore verso PMS locali | Scribe live/ambient, voice perio, write-back su Dentrix/Eaglesoft/Open Dental, CDT, X12, clearinghouse, telefono AI; HIPAA/BAA, stack USA |
+| Densità e capitale dei rivali | ≥10 sfidanti (2 in beta o pre-lancio, 2 solo vocali) + CGM e Henry Schein One. Capitale documentato: AlfaDocs 5,7 M€. Prezzi pubblici 20–408 €/mese; fascia ~100 € già occupata (Clodia 99 €, Askara 99 €) | Incumbent nazionali (Dampsoft 12.500 clienti; Gesden ~14.000 cliniche secondo un concorrente) e HS One in UK, ES, IT. Startup AI monopaese: Allisone 10 M€, Linda 2,6 M€, Aivory (EDG), Vocca 25 M$. Nessuna dichiara l'Italia come mercato | Archy ~95 M$ (899 $/mese con Scribe incluso), CareStack 145 M$, NexHealth 176 M$, Lassie 47 M$ (700+ studi), HeyDonto 20 M$, Vocca 25 M$, più seed YC (Newton, Patientdesk, Avora, Toothy, Denta) |
+
+**Fatti di sintesi.** Il codice di Toof oggi non contiene né i connettori fiscali italiani né quelli assicurativi USA: in nessuno dei tre mercati ha già i requisiti di accesso che i rivali dichiarano. L'elemento senza equivalente documentato nei siti letti è l'agente interno con scritture confermate; Scribe e dettatura sono dichiarati anche da 4–5 rivali italiani e inclusi nei PMS USA. Le lamentele trovate sui PMS cloud USA (curva di apprendimento, billing confuso, dipendenza dalla connessione) vengono da estratti di recensioni con campioni piccoli o datati.
+

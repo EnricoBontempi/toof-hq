@@ -195,3 +195,107 @@ Data di consultazione di tutte le fonti: **2026-12-02**. "(estratto di ricerca)"
 - [CO6] Insureon — SaaS (Tech E&O): https://insureon.com/technology-business-insurance/saas-companies/cost ; Insureon — Cyber: https://www.insureon.com/small-business-insurance/cyber-liability/cost ; Secureframe (start-up sanitarie, fonte secondaria): https://secureframe.com/blog/cyber-insurance-costs.md
 
 Fonti cercate ma non trovate o non accessibili: quote di mercato percentuali dei PMS dentali USA; base installata di Eaglesoft e Open Dental; ripartizione della spesa dentale 2024 per pagatore (solo grafico); percentuale di americani con copertura dentale; costi della licenza CDT; prezzi delle clearinghouse; condizioni dei programmi partner Dentrix/Eaglesoft; testo della guidance FDA CDS 2026 (HTTP 401); costi e tempi di un 510(k); costi di consulenza per la compliance HIPAA; conteggio Census CBP degli studi dentali.
+
+---
+
+## Step 4 — Confronto Codice Toof vs Competitor IT/EU/USA
+
+> Consultazione: **2026-12-02** per tutte le fonti web. "XLS" = file `TOOF_Fundraising_Intelligence_Master.xlsx`, tab `Startup Ecosystem` (righe `S-0xx`) e `Funding Deals` (righe `R-0xx`, solo importi). Le fonti marcate *(secondaria)* sono blog, comparatori o estratti di motori di ricerca; *(estratto)* = pagina non leggibile direttamente, dato preso dal riepilogo dei risultati di ricerca.
+
+**Codice Toof (input interni, nessun accesso diretto alla repo `AI_dentist` in questa sessione)**
+- [S4-C1] `00-codebase-snapshot.md` (fotografia del codice, 2026-11-29)
+- [S4-C2] `research/01-vincoli-legali/MATRICE-FUNZIONI.md`; `research/06-gap-stima/REPORT.md` e `SINTESI.md`; `research/05-architettura-connettori/05c-IMPORTATORI-SINTESI.md`; `research/07-costi-decisione/SINTESI.md`
+
+**USA**
+- [S4-U1] Lassie: https://www.lassie.ai/
+- [S4-U2] Orrick, Lassie Series A (4/6/2026): https://www.orrick.com/en/News/2026/06/Lassie-Raises-35-Million-in-Series-A-Round-Led-By-a16z
+- [S4-U3] a16z, Investing in Lassie (3/6/2026): https://a16z.com/announcement/investing-in-lassie/
+- [S4-U4] Upstarts Media (3/6/2026): https://www.upstartsmedia.com/p/toothy-ai-lassie-raises-35m
+- [S4-U5] Avora: https://getavora.ai/
+- [S4-U6] Group Dentistry Now, Avora seed (15/6/2026, comunicato sponsorizzato): https://www.groupdentistrynow.com/dso-group-blog/avora-raises-2-3m-as-hundreds-adopt-ai-powered-documentation-and-case-acceptance-platform/
+- [S4-U7] DentScribe: https://www.dentscribe.ai/ (pagina /pricing: HTTP 404)
+- [S4-U8] PR Newswire, DentScribe: https://www.prnewswire.com/news-releases/dentscribe-turns-dentistrys-data-advantage-into-revenue-and-efficiency-with-agentic-ai-302703574.html
+- [S4-U9] AiroDental: https://www.airodental.com/ ; XLS S-030 (blog «airodental-raises-0-dollars»)
+- [S4-U10] Newton: https://joinnewtonai.com/
+- [S4-U11] Y Combinator, Newton: https://www.ycombinator.com/companies/newton
+- [S4-U12] Patientdesk.ai: https://patientdesk.ai/
+- [S4-U13] Y Combinator, Patientdesk.ai: https://www.ycombinator.com/companies/patientdeskai
+- [S4-U14] The AI Insider (25/2/2026): https://theaiinsider.tech/2026/02/25/patientdesk-ai-raises-1m-pre-seed-backed-by-y-combinator-to-modernize-dental-front-desks/
+- [S4-U15] VC Tavern (24/8/2026): https://vctavern.com/patientdesk-ai-raises-3-8-million-to-expand-ai-powered-dental-practice-operations-platform/
+- [S4-U16] Y Combinator, Toothy AI: https://www.ycombinator.com/companies/toothy-ai
+- [S4-U17] Peerlogic: https://www.peerlogic.com/
+- [S4-U18] Peerlogic, round 5,65 M$: https://www.peerlogic.com/case-study/peerlogic-raises-5-65m-in-funding-to-fuel-expansion-of-ai-driven-dental-practice-technology (XLS S-022, R-018; non riletta)
+- [S4-U19] Oryx Dental: https://www.oryxdental.com/
+- [S4-U20] Oryx Dental, prezzi: https://www.oryxdental.com/pricing/
+- [S4-U21] NexHealth: https://www.nexhealth.com/
+- [S4-U22] NexHealth, prezzi: https://www.nexhealth.com/pricing
+- [S4-U23] NexHealth, Series C: https://www.nexhealth.com/resources/series-c (XLS S-032, R-025; non riletta)
+- [S4-U24] Archy, prezzi: https://www.archy.com/pricing
+- [S4-U25] Bola AI: https://bola.ai/
+- [S4-U26] Avized, Vocca Series A (6/10/2026): https://avized.com/insights/vocca-20m-series-a-dental-voice-ai-patient-access
+- [S4-U27] Oral Health Group, HeyDonto (8/4/2026): https://www.oralhealthgroup.com/dental-industry/u-s-ai-company-raises-us20m-to-connect-dental-and-medical-data-1003995003/
+- [S4-U28] Extruct, YC S26 (agg. 2/9/2026, *secondaria*): https://www.extruct.ai/data-room/ycombinator-companies-s26/
+- [S4-U29] Extruct, YC W26 (agg. 2/9/2026, *secondaria*): https://www.extruct.ai/data-room/ycombinator-companies-w26/
+- [S4-U30] Avized, Q3 2026 Dental Technology Report (agg. 12/10/2026): https://avized.com/insights/avized-q3-2026-dental-technology-report
+- [S4-U31] Ebiko blog (9/6/2026, *secondaria, senza fonti citate*): https://ebiko.ca/blogs/news/dental-ai-startups-raise-over-100-million-in-early-2026
+- [S4-U32] Business Wire, VideaHealth Voice Notes (29/10/2025, *estratto*): https://www.businesswire.com/news/home/20251029535866/en/VideaHealth-Launches-Voice-Notes-the-First-Ambient-AI-Scribe-Purpose-Built-for-Dentistry
+- [S4-U33] Barchart, Henry Schein One voice workflow (2025, *estratto*): https://www.barchart.com/story/news/36301073/henry-schein-one-unveils-industry-first-natively-embedded-voice-workflow-at-2025-greater-new-york-dental-meeting
+
+**Recensioni (G2, Capterra e Reddit: HTTP 403 o fetch rifiutato; solo estratti di ricerca)**
+- [S4-R1] Archy, *estratto*: https://www.capterra.com/p/10004235/Archy/reviews/ ; https://www.softwareadvice.com/product/510664-Archy/ ; https://www.g2.com/products/archy/reviews
+- [S4-R2] CareStack, *estratto*: https://www.capterra.com/p/176206/CareStack/reviews/
+- [S4-R3] Curve Dental, *estratto*: https://www.capterra.com/p/98688/Curve-Dental-Hero/reviews/
+- [S4-R4] Bola AI, *estratto*: https://www.dentaltown.com/news/details/15001/why-ai-voice-perio-charting-still-feels-hard-in-the-hygiene-chair (solo titolo) ; https://bola.ai/solutions/voice-perio/
+- [S4-R5] Blog di fornitore che cita thread r/Dentistry, *secondaria*: https://www.trytwofold.com/blog/best-ai-for-dental-clinical-notes-and-charting-2026
+- [S4-R6] AlfaDocs, *estratto*: https://www.capterra.com/p/208578/AlfaDocs/ ; https://ca.trustpilot.com/review/alfadocs.com
+
+**Italia**
+- [S4-I1] AlfaDocs: https://www.alfadocs.com/it/gestionale-per-dentisti (pagina /it/prezzi: HTTP 404)
+- [S4-I2] Bayern Kapital, estensione Serie A AlfaDocs: https://bayernkapital.de/news-events/erweiterung-der-series-a-finanzierungsrunde-mit-drei-neuen-investoren-wir-beteiligen-uns-erneut-an-alfadocscom/ (XLS S-001, R-001, R-002; non riletta)
+- [S4-I3] Progetto32: https://www.progetto32.it/
+- [S4-I4] Odontoiatria33 (13/3/2026): https://www.odontoiatria33.it/aziende/26966/nuovo-gestionale-odontoiatrico-partecipa-allo-sviluppo.html
+- [S4-I5] Clodia.ai: https://www.clodia.ai/
+- [S4-I6] Deskvibe: https://www.deskvibe.ai/ ; https://app.deskvibe.ai/
+- [S4-I7] Hydradent: https://hydradent.com/ ; https://hydradent.com/faq
+- [S4-I8] Odontia.cloud (Ingenia): https://www.ingenia.cloud/prodotti/odontiacloud
+- [S4-I9] GestionaleDentale: https://gestionaledentale.it/ ; https://gestionaledentale.it/prezzi
+- [S4-I10] DACOS Dental: https://www.dacos-dental.com/it
+- [S4-I11] ESSIA: https://essia.net/
+- [S4-I12] CGM Italia, XDENT: https://www.cgm.com/ita_it/prodotti/dentisti.html (https://www.xdent.it/: HTTP 503)
+- [S4-I13] Henry Schein One / OrisLine (2019): https://www.nasdaq.com/press-release/henry-schein-enters-the-italian-dental-practice-management-software-market-with (XLS S-009; non riletta; https://orisline.com/it/: risposta vuota)
+- [S4-I14] MedicHub: https://www.medichub.it/software-studio-dentistico
+- [S4-I15] SMAU, Dental Hub Solution: https://www.smau.it/exhibitors/dental-hub-solution (Forbes Italia 29/7/2026: HTTP 403)
+
+**Europa**
+- [S4-E1] Askara (IT): https://www.askara.ai/it
+- [S4-E2] Askara, prezzi: https://www.askara.ai/it/tarifs ; https://www.askara.ai/en/pricing
+- [S4-E3] Askara, CGV e team: https://www.askara.ai/it/conditions-generales-de-vente ; https://www.askara.ai/en/team
+- [S4-E4] European Dental Group, investimento in Aivory (24/7/2026): https://www.europeandentalgroup.eu/news/investment-in-aivory-to-accelerate-ai-transformation/
+- [S4-E5] Aivory: https://www.aivory.nl/
+- [S4-E6] Dentally: https://www.dentally.com/en-gb/ (pagina /en-gb/nhs: HTTP 404)
+- [S4-E7] Dentally, prezzi: https://www.dentally.com/en-gb/pricing
+- [S4-E8] Kiroku: https://www.trykiroku.com/
+- [S4-E9] Kiroku, prezzi: https://www.trykiroku.com/pricing
+- [S4-E10] Linda AI: https://www.meetlinda.ai/
+- [S4-E11] Linda AI, blog raccolta: https://www.meetlinda.ai/dental-ai-blogs/linda-ai-3m-fudraise
+- [S4-E12] Tech.eu (4/2/2026): https://tech.eu/2026/02/04/linda-ai-raises-eur26m-to-expand-ai-workflows-for-dental-practices/
+- [S4-E13] Allisone: https://www.allisone.ai/
+- [S4-E14] Allisone, storia: https://en.allisone.ai/notre-histoire
+- [S4-E15] Spreds, DentistryGPT deal: https://www.spreds.com/en/compartments/10953-dentistrygpt/deal
+- [S4-E16] Spreds, DentistryGPT financials: https://www.spreds.com/en/compartments/10953-dentistrygpt/financials
+- [S4-E17] solutio charly: https://www.solutio.de/ ; https://www.solutio.de/software/zahnarztsoftware-charly-by-solutio/
+- [S4-E18] Dampsoft: https://www.dampsoft.de/
+- [S4-E19] EVIDENT: https://www.evident.de/
+- [S4-E20] Julie Solutions: https://www.julie.fr/
+- [S4-E21] Clinic Cloud (Doctoralia): https://www.clinic-cloud.com/
+- [S4-E22] Software of Excellence UK: https://www.softwareofexcellence.com/uk/
+- [S4-E23] KZBV, Telematikinfrastruktur: https://www.kzbv.de/zahnaerzte/digitales/telematikinfrastruktur-ti/
+- [S4-E24] KZBV: https://www.kzbv.de/
+- [S4-E25] SESAM-Vitale: https://www.sesam-vitale.fr/ (spazio industriali dietro login: https://industriels.sesam-vitale.fr/)
+- [S4-E26] KBV, certificazione PVS (*estratto*): https://www.kbv.de/infothek/ita/zertifizierung ; https://www.kbv.de/praxis/digitalisierung/praxisverwaltungssystem
+- [S4-E27] SESAM-Vitale, decisioni CVH e CCAM bucco-dentaire (*estratto*): https://www.sesam-vitale.fr/documents/20182/55658/htm-Decisions_CVH_Commission-Validation-et-Homologation.pdf ; https://www.sesam-vitale.fr/documents/20195/20695/ccam-bucco-dentaire.pdf/8699fbc5-7981-4815-af87-9fe2bd67833a
+- [S4-E28] Pabau, Gesden/Infomed (*secondaria*, concorrente): https://pabau.com/es/blog/alternativas-a-gesden/ ; https://pabau.com/es/blog/precios-de-infomed/
+- [S4-E29] Business Wire, Doctolib × Weclever Dental (dic. 2024, *estratto*): https://www.businesswire.com/news/home/20241215049580/fr
+- [S4-E30] Lonasanté, LOGOSw (*secondaria*): https://www.lonasante.com/logosw/
+
+**Non raggiungibili in questa sessione:** logosw.com (503), gesden.com (503), doctolib.fr (403), xdent.it (503), orisline.com (vuota), forbes.it (403), G2/Capterra/Reddit (403 o rifiutati).
