@@ -299,3 +299,43 @@ Fonti cercate ma non trovate o non accessibili: quote di mercato percentuali dei
 - [S4-E30] Lonasanté, LOGOSw (*secondaria*): https://www.lonasante.com/logosw/
 
 **Non raggiungibili in questa sessione:** logosw.com (503), gesden.com (503), doctolib.fr (403), xdent.it (503), orisline.com (vuota), forbes.it (403), G2/Capterra/Reddit (403 o rifiutati).
+
+## Step 5 — Pricing Scouting & Scenari
+
+> Consultazione: **2026-12-02** per tutte le fonti web. *(secondaria)* = stampa o sito che riporta un dato altrui; *(paywall)* = testo completo non leggibile, usato solo l'estratto pubblico. I prezzi dei fornitori sono quelli mostrati sulla pagina alla data di consultazione.
+
+**Economia dello studio italiano**
+- [S5-1] Infodent n. 8-9/2025, «A confronto: software gestionali da studio» (PDF; testo estratto con `pdftotext`; «*I prezzi si intendono al netto di IVA»): https://dev.infodent.it/sites/default/files/2025-09/confronti/ID_N8-9_2025_Confronti%20gestionale%20studio.pdf (= `research/07` [EXT-1]; serie 2024 = [EXT-2])
+- [S5-2] Infodent / prof. E. Nuzzolese (Università di Torino), «Riferimento tariffario odontoiatrico nazionale italiano 2025» (PDF, 3 pagine): https://www.infodent.it/sites/default/files/2025-12/Tab-riferimento-tariffario-odontoiatrico-nazionale-italiano-2025_0.pdf
+- [S5-3] — (codice non usato)
+- [S5-4] Odontoiatria33, «Odontoiatri: il reddito è poco più del 30% del fatturato, per gli psicologi il 76%» (07/10/2025; dati ISA 2023 Agenzia Entrate e Osservatorio entrate fiscali 2025 di Itinerari Previdenziali) *(secondaria)*: https://www.odontoiatria33.it/inchieste/26457/odontoiatri-il-reddito-e-poco-piu-del-30-del-fatturato-per-gli-psicologi-il-76.html
+- [S5-5] ANDI, «I dati ISA confermano l'affidabilità fiscale dei dentisti» (23/06/2025): https://andi.it/i-dati-isa-confermano-laffidabilita-fiscale-dei-dentisti/
+- [S5-6] Infodent, «ISA 2023: primi dati per gli studi odontoiatrici» (14/06/2025): https://infodent.it/articoli/isa-2023-primi-dati-gli-studi-odontoiatrici
+- [S5-7] ANDI Centro Studi (M. Pelillo, A. Piperno), «ISA e IPC: due mappe ufficiali…», Analisi congiunturale 2026, ripubblicata da Studio Corneli (21/07/2026) *(secondaria; originale su andi.it non letto)*: https://www.studiocorneli.com/2026/07/21/isa-e-ipc-due-mappe-ufficiali-due-realta-da-leggere-con-attenzione/
+- [S5-8] Odontoiatria33, «Il fatturato e i ricavi dei dentisti: i dati dalle Finanze» (07/02/2012; dati 2009) *(secondaria, datata)*: https://www.odontoiatria33.it/cronaca/1216/il-fatturato-e-i-ricavi-dei-dentisti-i-dati-dalle-finanze.html
+- [S5-9] Money.it, «Quanto guadagna un dentista?» (17/07/2025; **fonte dei dati non dichiarata**) *(secondaria)*: https://www.money.it/quanto-guadagna-un-dentista-lo-stipendio-di-un-odontoiatra-in-italia
+- [S5-10] Quotidiano Nazionale, «In crescita il mercato dentale in Italia» (31/03/2025; Analisi di Settore Unidi–Key-Stone) *(secondaria)*: https://www.quotidiano.net/economia/in-crescita-il-mercato-dentale-in-italia-c0293663
+- [S5-11] My-personaltrainer, ricerca Key-Stone OmniSalus per DentalPro (agg. 13/10/2025; committente di parte) *(secondaria)*: https://www.my-personaltrainer.it/salute/ricerca-dentalpro-cresce-la-prevenzione-scende-il-costo-medio-delle-cure-dentali-7-italiani-su-10-hanno-eseguito-una-seduta-di-igiene-orale-professionale.html
+- [S5-12] `research/00-coordinamento/ASSUNZIONI.md` v1, §0–§2 (46.953 studi, ANDI 2024; ~10 mld €/anno, Key-Stone 2025; 2,2 riuniti/studio, Key-Stone 2015–16; 8 h/giorno e 220 gg/anno come stime `[S]`)
+- [S5-13] `research/07-costi-decisione/SINTESI.md` v2 e `model_07.py` (costi, Mix Reale IT 74/20/6, 2,17 poltrone; funzioni `pl_regime`, `break_even`, `payback_mesi`, `costo_marginale`, `costo_profilo`)
+
+**Competitor — listini e TCO**
+- [S5-C1] Clodia.ai (sezione pricing in home; `/prezzi` = stessa pagina): https://www.clodia.ai/
+- [S5-C2] Deskvibe, prezzi («Tutti i prezzi… al netto dell'IVA»): https://www.deskvibe.ai/prezzi
+- [S5-C3] Hydradent, home (#pricing) e FAQ: https://hydradent.com/ ; https://hydradent.com/faq (pagina `/prezzi` = login)
+- [S5-C4] Askara, tariffe IT/EN: https://www.askara.ai/it/tarifs ; https://www.askara.ai/en/pricing
+- [S5-C5] GestionaleDentale, prezzi: https://gestionaledentale.it/prezzi
+- [S5-C6] Aivory, home e prezzi: https://www.aivory.nl/ ; https://www.aivory.nl/prijzen
+- [S5-C7] Dentally, prezzi (GBP, IVA esclusa): https://www.dentally.com/en-gb/pricing
+- [S5-C8] Archy, prezzi: https://www.archy.com/pricing
+- [S5-C9] Open Dental, «Fees for Support and Services»: https://www.opendental.com/site/fees.html (= Step 3 [PMS5])
+- [S5-C10] Denti.AI, prezzi: https://www.denti.ai/pricing (= Step 3 [AI8])
+- [S5-C11] Oryx Dental, prezzi: https://www.oryxdental.com/pricing/
+- [S5-C12] AlfaDocs, gestionale per dentisti (nessun prezzo; «Richiedi un preventivo gratuito»): https://www.alfadocs.com/it/gestionale-per-dentisti (`/it/prezzi`: HTTP 404)
+- [S5-C13] CGM Italia, XDENT (nessun prezzo; «versione Cloud»): https://www.cgm.com/ita_it/prodotti/dentisti/xdent.html
+- [S5-C14] Dental Trey, UNO (nessun prezzo; pagina «Scegli il tuo piano» vuota): https://www.dentaltrey-uno.it/
+- [S5-C15] Quaderno Elettronico, Windent (nessun prezzo; elenco moduli): https://www.quadernoelettronico.it/
+
+**Non raggiungibili o non utilizzabili in questa sessione:** xdent.it (HTTP 503), unodentalsoftware.it (503), orisline.com (risposta vuota), windent.it (DNS), windent.com (dominio in vendita), finanze.gov.it statistiche ISA (403), pmi.it (403), Altroconsumo tabelle prezzi (login), Odontoiatria33 articoli ISA 2024 n. 27327 e 26099 (paywall).
+
+**Metodo — Van Westendorp.** Price Sensitivity Meter (P. van Westendorp, 1976) con estensione Newton–Miller–Smith (1993): formulazione standard delle 4 domande, adattata al contesto della demo (§4). Nessun dato raccolto finora.
