@@ -1,62 +1,90 @@
-# Step 1 — Pirovano, Agora Labs e Fact-Check riferimenti USA
+# Step 1 — Pivano, Agora Labs e Fact-Check riferimenti USA
 
 > Ricognizione fattuale. Data di consultazione di tutte le fonti: **2026-12-02**.
 > Solo fatti riportati da fonti pubbliche; nessun giudizio, consiglio o verdetto.
 > Dove un dato non è stato trovato: `[non verificato da fonti pubbliche]`.
-> Le fonti complete sono in [`fonti.md`](./fonti.md); i numeri tra parentesi quadre (es. [P1]) rimandano a quel file.
+> Le fonti complete sono in [`fonti.md`](./fonti.md); i numeri tra parentesi quadre (es. [V1]) rimandano a quel file.
 
 ---
 
-## 1. Avv. Giorgio Pirovano — Studio Legale de' Sanna Pirovano (Milano)
+## 1. Avv. Giorgio Pivano — Studio Legale Pivano (Torino)
 
-### 1.1 Lo studio
+> **Correzione (2026-12-02):** una versione precedente di questa sezione riguardava per errore l'Avv. Giorgio Pirovano (Studio de' Sanna Pirovano, Milano). Quel profilo è stato rimosso. Nelle fonti consultate non risulta alcun collegamento tra le due persone.
 
-| Voce | Dato | Fonte |
-|---|---|---|
-| Denominazione | Studio de' Sanna Pirovano ("dSP") | [P1], [P2] |
-| Sede | Piazza Arnoldo Mondadori 4, 20122 Milano | [P3] |
-| Struttura | "Siamo tre avvocati, partner dello studio" | [P1] |
-| Partner | Fabrizio de' Sanna (avvocato dal 1997, penale d'impresa, D.Lgs. 231/2001); Roberto de' Sanna (avvocato dal 1995, civile/societario/assicurativo, agenzia internazionale, famiglia); Giorgio Pirovano | [P2] |
-| Aree dichiarate | Diritto penale, diritto civile, diritto del lavoro; patrocinio in Cassazione e giurisdizioni superiori; collaborazioni con altri specialisti "in ogni settore del diritto, anche in ambito internazionale" | [P1] |
-| Collaboratori elencati | Valentina Piccolo (albo Milano dal 2015), Fabio De Tullio (albo Milano dal 2021), Ilaria Leverone (avvocato dal 2006, lavoro), Chiara Memmi, Nicolò Barbero Mazzucca, Camilla Pirovano | [P4] |
-| Dimensione | 1–10 dipendenti (stima di aggregatore terzo, non dello studio) | [P5] |
+> **Nota sul metodo:** il profilo LinkedIn di Giorgio Pivano (linkedin.com/in/giorgio-pivano-5a11a744) è la fonte indicata per gran parte degli incarichi da verificare, ma non è leggibile senza autenticazione (HTTP 999). Ciò che segue cita come "anteprima di ricerca" il testo restituito dai motori di ricerca per quell'URL, senza lettura diretta della pagina. I dati presenti solo nel profilo sono marcati `[non verificato da fonti pubbliche]`.
 
-### 1.2 Profilo di Giorgio Pirovano
+### 1.1 Identità e studio
 
 | Voce | Dato | Fonte |
 |---|---|---|
-| Ruolo | Partner; definito "partner giuslavorista di dSP" | [P2], [P6] |
-| Inizio professione | "Sono avvocato dal 1991" (la pagina non indica in questi termini l'anno di iscrizione all'albo) | [P2] |
-| Specializzazione dichiarata | "diritto del lavoro privato e del pubblico impiego, sindacale e di agenzia" | [P2] |
-| Privacy / GDPR | "Ho esteso le mie competenze al diritto della privacy, nell'ambito specifico dei rapporti di lavoro" | [P2] |
-| Associazioni | Socio di Avvocati Giuslavoristi Italiani (AGI) "dal 2002" | [P2] |
-| Precedente/parallela realtà | Le pagine premi 2018–2019 lo indicano come partner di "Lab-our" insieme all'Avv. Maria Teresa Noro. Forma giuridica e stato attuale di Lab-our: `[non verificato da fonti pubbliche]` | [P7], [P8] |
-| Formazione (laurea, università) | `[non verificato da fonti pubbliche]` | — |
-| Profilo LinkedIn | linkedin.com/in/giorgio-pirovano-a3482837 (esistenza del profilo; contenuto non consultato) | [P9] |
+| Iscrizione / attività | "Giorgio Pivano è avvocato a torino (provincia di Torino)"; indirizzo Via Bagetti 14, 10143 Torino; tel. 011 4379027 (directory di terzi, senza dati d'albo) | [V1] |
+| Sito "Studio Legale Pivano" | studiolegalepivano.com è intestato a "Studio Legale Avvocato **Mario** Pivano, Torino", stesso indirizzo (Via Bagetti 14) e stesso telefono. Il sito non nomina Giorgio Pivano e non ha una pagina team | [V2], [V3] |
+| Aree dichiarate dal sito dello studio | Tra le altre: separazioni e divorzi; controversie bancarie/anatocismo/usura; malasanità; diritto dello sport; analisi rischi legali; audit; tutela del lavoratore | [V4] |
+| Rapporto tra Giorgio e Mario Pivano | `[non verificato da fonti pubbliche]` (unico elemento comune documentato: indirizzo e telefono) | [V1], [V3] |
+| Ruolo "Owner dal 2011" | `[non verificato da fonti pubbliche]` | — |
+| Anno di iscrizione all'albo | `[non verificato da fonti pubbliche]` | — |
 
-### 1.3 Premi e riconoscimenti documentati
+### 1.2 Profilo professionale
 
-| Anno | Premio / categoria | Destinatario | Fonte |
-|---|---|---|---|
-| 2018 | Le Fonti Awards — "Boutique di Eccellenza dell'anno", categoria Contrattualistica Diritto del Lavoro | Noro e Pirovano (Lab-our) | [P7] |
-| 2019 | Le Fonti Awards — "Team Legale dell'anno"; categoria Consulenza Diritto del Lavoro | Noro e Pirovano (Lab-our) | [P8] |
-| 2021 | Legalcommunity Labour Awards (10ª ed., 9 set 2021) — "Avvocato dell'anno", Pubblico Impiego | Giorgio Pirovano (individuale) | [P6] |
-| 2023 | Legalcommunity Labour Awards (12ª ed., 21 set 2023) — "Studio legale dell'anno", Pubblico Impiego | Studio dSP (team: Pirovano, F. de' Sanna, Leverone, Memmi) | [P10] |
+| Voce | Dato | Fonte |
+|---|---|---|
+| Autodescrizione | Anteprima di ricerca LinkedIn: "Avvocato d'affari con quindici anni di esperienza in diritto societario, commerciale e…"; esperienza indicata: Retailor Media; area: Greater Turin Metropolitan Area | [V5] |
+| Formazione — Università di Torino | Indicata nell'anteprima di ricerca LinkedIn; corso e anno `[non verificato da fonti pubbliche]` | [V5] |
+| Formazione — ADR / Aequitas | Un'anteprima di ricerca LinkedIn cita un "Master in Alternative Dispute Resolution"; ente (Aequitas ADR) e anno `[non verificato da fonti pubbliche]`. Il sito di Aequitas ADR non è stato raggiungibile da questo ambiente | [V5] |
+| Privacy / Data Protection / Cybersecurity / Governance | `[non verificato da fonti pubbliche]` (nessuna fonte consultata documenta pratiche o incarichi in queste aree) | — |
+| M&A / operazioni societarie | Unico elemento: post LinkedIn (anteprima di ricerca) sull'assistenza alla famiglia Mussetto nell'operazione Agora Labs — vedi 1.3. Altre operazioni `[non verificato da fonti pubbliche]` | [V5] |
+| Healthcare, dispositivi medici / MDR, AI | `[non verificato da fonti pubbliche]` | — |
+| Pubblicazioni, convegni, docenze | `[non verificato da fonti pubbliche]` | — |
+| Incarichi di DPO | `[non verificato da fonti pubbliche]` | — |
+| Ranking (Legal 500, Chambers, TopLegal, Legalcommunity) | `[non verificato da fonti pubbliche]` | — |
+| Pagina Facebook "Avvocato Giorgio Pivano" (giorgiopivanocirc8) | Esiste; contenuto non leggibile (richiede login). Eventuale ruolo civico/circoscrizionale `[non verificato da fonti pubbliche]` | [V6] |
 
-Nota: le fonti dei premi sono pagine del sito dello studio. La pagina 2019 riporta nel footer "Articolo pubblicato il 29 Maggio 2021", data che non coincide con l'evento (8 maggio 2019).
+### 1.3 Infinite Five (External legal counsel dal 2023)
 
-### 1.4 Elementi cercati e non trovati
+| Voce | Dato | Fonte |
+|---|---|---|
+| Società | Holding torinese "fondata da Enrico e Vincenzo Mussetto"; Enrico Mussetto CEO | [V7], [V8] |
+| Nascita | 2023 (anno del primo investimento in TNC; anno di nascita indicato da fonti stampa) | [V7], [V8] |
+| Attività | Loyalty marketing (JV Advice Retail), Infinite Five Advisory (trasformazione digitale), Stamperia Artistica Nazionale; descritta come holding attiva in martech, data analysis e robotica | [V8], [V9], [A4] |
+| Partecipazione in The Newco (TNC) | 12,5% dal 2023; salita al 52% ad aprile 2025; il 48% resta ai quattro fondatori di TNC (TNC fondata nel 2018; CEO Andrea Folcio) | [V7], [V8] |
+| Ruolo in Agora Labs | Co-investitore (famiglia Mussetto / Infinite Five) nel round da € 4,3 mln guidato da P101, 27/10/2026 | [A4]–[A7] |
+| Ruolo di Pivano in Infinite Five ("External legal counsel dal 2023") | `[non verificato da fonti pubbliche]` (non nominato negli articoli su Infinite Five/TNC) | — |
+| Collegamento Pivano – Mussetto – Agora Labs | Anteprima di ricerca di un post LinkedIn di Pivano: dichiara di aver assistito come advisor legale/di business la famiglia Mussetto nell'ingresso nell'operazione "attraverso la loro holding Infinite Five", collegata ad Agora Labs. Testo integrale del post non letto direttamente | [V5] |
+| Advisor legali citati nei comunicati del round Agora Labs | Nessun advisor legale nominato nelle fonti stampa consultate | [A4]–[A7] |
 
-| Elemento | Esito |
+### 1.4 I3P — Incubatore Imprese Innovative del Politecnico di Torino (Legal advisor dal 2021)
+
+| Voce | Dato | Fonte |
+|---|---|---|
+| Menzione di Pivano sul sito I3P | Nessuna nelle pagine Team, Chi siamo (/about), Network mentor & partner | [V10], [V11], [V12] |
+| Avvocati/studi presenti sul sito I3P | Governance: Avv. Marina Buoncristiani; mentor: Marco Venturello (Venturello e Bottarini Avvocati); loghi partner tra cui Gianni & Origoni, Jacobacci, Pavesio e Negri-Clementi, Studio Boursier | [V10], [V12] |
+| Ruolo "Legal advisor dal 2021" | `[non verificato da fonti pubbliche]` | — |
+
+### 1.5 Retailor Media (Presidente del CdA dal febbraio 2026)
+
+| Voce | Dato | Fonte |
+|---|---|---|
+| Società | Retailor Media S.r.l., P.IVA 12942320966, Via Privata F. M. Veracini 7, Milano | [V13] |
+| Nascita | Annunciata il 02/10/2023 come "la prima tech & media company 100% italiana dedicata al retail media" | [V14] |
+| Soci fondatori | "The Newco S.r.l., di Andrea Folcio, Franco Milazzo, Mauro Ginelli e Federico Gasparotto insieme a Sara Buluggiu" | [V14] |
+| Controllo | The Newco "detiene la maggioranza di Retailor Media" (Engage, 07/01/2026). The Newco è controllata al 52% da Infinite Five (aprile 2025). Quota indiretta di Infinite Five in Retailor Media `[non verificato da fonti pubbliche]` | [V15], [V8] |
+| Management | CEO Sara Buluggiu; Sales Director Giada Scarafiotti; Head of Data and Adtech Vivian Ceresero | [V13], [V14], [V15] |
+| Attività | Retail media network: "Ci occupiamo di comunicazione retail media, tailor made, su dati di shopping online e offline"; tecnologia "100% cookieless" derivata da TNCiD di The Newco; collaborazione esclusiva con CLINCH (DCO) | [V13], [V14] |
+| Retailor ID | Da gennaio 2026 transizione dei retailer verso "Retailor ID", "identificativo univoco proprietario", "ottimizzato per l'utilizzo dei dati di prima parte", senza cookie di terza parte; il sito: "Profiliamo le audience tramite un ID persistente" | [V15], [V13] |
+| Partnership | Sky Media (18/09/2025): "Sky Media guiderà la vendita degli asset pubblicitari delle insegne partner di Retailor Media", integrando dati first-party dei retailer con le audience Sky | [V16] |
+| Pivano in Retailor Media | L'anteprima di ricerca LinkedIn indica "Experience: Retailor Media"; qualifica non visibile | [V5] |
+| Presidente del CdA dal febbraio 2026 | `[non verificato da fonti pubbliche]` (sito, news e comunicati non indicano presidente o CdA; visura camerale non consultata) | — |
+
+### 1.6 Catena societaria documentata (solo fatti)
+
+| Collegamento | Fonte |
 |---|---|
-| Ranking Legal 500 / Chambers a nome Giorgio Pirovano | `[non verificato da fonti pubbliche]` (nessun risultato nelle ricerche effettuate) |
-| Ranking/menzioni TopLegal | `[non verificato da fonti pubbliche]` |
-| Pubblicazioni, docenze, convegni | `[non verificato da fonti pubbliche]` |
-| Incarichi di DPO | `[non verificato da fonti pubbliche]` |
-| Pratiche documentate in M&A | `[non verificato da fonti pubbliche]` |
-| Pratiche documentate in healthcare, dispositivi medici/MDR, AI | `[non verificato da fonti pubbliche]` |
-| Pratiche documentate su startup / venture capital | `[non verificato da fonti pubbliche]` |
-| Legami pubblici con Agora Labs (founder, investitori, consulenza) | `[non verificato da fonti pubbliche]` — nessuna fonte consultata (sito dello studio, articoli sul round, sito Agora Labs, pagina team Agora Labs) collega Pirovano o lo studio ad Agora Labs |
+| Famiglia Mussetto → fondatori di Infinite Five | [V7], [V8] |
+| Infinite Five → 52% di The Newco (TNC) | [V8] |
+| The Newco → maggioranza di Retailor Media | [V15] |
+| Famiglia Mussetto / Infinite Five → co-investitore Agora Labs (ott. 2026) | [A4]–[A7] |
+| Giorgio Pivano → Retailor Media (esperienza nel profilo LinkedIn) | [V5] (anteprima) |
+| Giorgio Pivano → advisor della famiglia Mussetto nell'operazione Agora Labs | [V5] (anteprima di un post, non letto integralmente) |
 
 ---
 
