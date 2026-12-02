@@ -114,3 +114,84 @@ Note di accesso: EUR-Lex (`eur-lex.europa.eu`) ha restituito HTTP 202 senza cont
 - [M15] Align / Invisalign — Provider: https://invisalign.com/provider ; iTero: https://itero.com/itero-benefits/orthodontic
 
 Fonti cercate ma non trovate o non accessibili: dati pubblici su acquisti di dati da gestionali dentali da parte di Unilever, P&G, Colgate, L'Oréal, Straumann, Dentsply Sirona, Envista e Henry Schein (distribuzione); prezzi di mercato dei dati dentali; provvedimenti Garante/EDPB specifici sulle prestazioni estetiche odontoiatriche; testo integrale delle FAQ HHS (HTTP 403); testo dell'emendamento HIPAA del 19/11/2026.
+
+---
+
+## Step 3 — Mercato Dental USA (PMS, AI, HIPAA, FDA)
+
+Data di consultazione di tutte le fonti: **2026-12-02**. "(estratto di ricerca)" = testo restituito dal motore di ricerca, pagina non letta integralmente. Pagine non raggiungibili da questo ambiente: fda.gov (HTTP 401), hhs.gov (HTTP 403), eaglesoft.net (HTTP 503), tab32.com (risposta vuota), ada.org/publications/licensing e la pagina CMS "adopted standards" (HTTP 404), secureframe.com/hub/soc-2/cost (HTTP 404).
+
+### PMS
+- [PMS1] Dentrix (Henry Schein One): https://www.dentrix.com/
+- [PMS2] Henry Schein One — comunicato "Dentrix Ascend Adoption Accelerates" (estratto di ricerca: 48.000 studi USA, 90% delle top 50 DSO): https://www.henryscheinone.com/about-us/press-release/henry-schein-one-dentrix-ascend-adoption-accelerates/ ; "Next Era of Dentrix Ascend for DSOs" (BusinessWire, 9/3/2026): https://www.businesswire.com/news/home/20260309270533/en/
+- [PMS3] API Dentrix, prezzo da aggregatore (fonte secondaria): https://apis.io/plans/dentrix/dentrix-plans-pricing/
+- [PMS4] G2 — confronto Dentrix / Open Dental / Eaglesoft (utenti Eaglesoft, fonte secondaria): https://www.g2.com/compare/dentrix-vs-open-dental-vs-eaglesoft ; Eaglesoft (non raggiungibile): https://www.eaglesoft.net/
+- [PMS5] Open Dental — Fees for Support and Services: https://www.opendental.com/site/fees.html
+- [PMS6] Open Dental — API Permissions (prezzi API per sede): https://www.opendental.com/site/apipermissions.html ; API Developer Setup: https://www.opendental.com/site/apisetup.html
+- [PMS7] Curve Dental: https://www.curvedental.com/ ; Software Advice (prezzo, fonte secondaria): https://www.softwareadvice.com/dental/curve-dental-profile/
+- [PMS8] Planet DDS / Denticon: https://www.planetdds.com/ ; https://www.planetdds.com/pricing ; StackScored (fonte secondaria affiliata): https://www.stackscored.com/pricing/dental-practice-management/compare/curve-dental-vs-denticon/ ; SourceForge: https://sourceforge.net/software/product/Denticon/ ; SelectHub: https://www.selecthub.com/p/dental-practice-management-software/denticon/
+- [PMS9] CareStack: https://carestack.com/
+- [PMS10] Archy: https://www.archy.com/
+- [PMS11] tab32 — Google Cloud blog (2023): https://cloud.google.com/blog/topics/healthcare-life-sciences/tab32-builds-dental-practice-management-platform-on-google-cloud ; Serie B (PR Newswire): https://www.prnewswire.com/news-releases/tab32-closes-series-b-financing-to-accelerate-dental-cloudtech-transformation-301349197.html ; Orthodontic Products: https://orthodonticproductsonline.com/industry-news/company-news/tab32-secures-series-b-financing-accelerate0dental-cloudtech-transformation/ ; about (non leggibile): https://tab32.com/about/
+- [PMS12] CareStack — round: MedCity News (2018): https://medcitynews.com/2018/09/carestack-cloud-based-dental-offices/ ; Global Venturing (2019): https://globalventuring.com/blog/2019/10/04/carestack-polishes-up-28m-round/ ; MobiHealthNews (2021): https://www.mobihealthnews.com/news/asia/cloud-based-technology-company-carestack-raises-225m-latest-funding-round ; CB Insights: https://www.cbinsights.com/company/good-methods-global/financials ; ZoomInfo: https://www.zoominfo.com/financial/carestack/347902843
+- [PMS13] Archy — round: Crunchbase News (Serie B): https://news.crunchbase.com/venture/dental-saas-provider-archy-raises-seriesb ; TechStartups (30/10/2025): https://techstartups.com/2025/10/30/archy-raises-20m-in-series-b-funding-from-tcv-and-bessemer-to-put-dental-practices-on-autopilot-with-ai/ ; Axios (2022): https://www.axios.com/pro/fintech-deals/2022/11/07/archy-10m ; CityBiz (Serie C, JMI Equity): https://www.citybiz.co/?p=937045 ; CB Insights: https://www.cbinsights.com/company/archy-1
+
+### Dental AI, AI Scribe, front-office
+- [AI1] Overjet: https://www.overjet.com/ ; https://www.overjet.com/press (vuota)
+- [AI2] Overjet — round: Fierce Biotech (Serie C, 53 M$): https://www.fiercebiotech.com/medtech/dentistry-ai-developer-overjet-chows-down-53m-vc-round ; Built In (5/3/2024): https://builtin.com/articles/overjet-raises-53m-series-c-20240305 ; MobiHealthNews (Serie A): https://www.mobihealthnews.com/news/dental-startup-overjet-scoops-27-million-series-funding ; DrBicuspid (Serie B 42,5 M$): https://www.DrBicuspid.com/digital-dentistry/treatment-software/ai/article/15378921/overjet-raises-425m-in-funding ; CB Insights: https://www.cbinsights.com/company/overjet/financials
+- [AI3] Pearl: https://www.hellopearl.com/ (pagina troncata; parte riassunta)
+- [AI4] Pearl — FDA e round: BusinessWire (prima clearance, 8/3/2022): https://www.businesswire.com/news/home/20220308005862/en/FDA-Clears-Worlds-First-AI-Software-to-Read-Dental-X-Rays ; BusinessWire (panoramiche, 18/12/2025): https://www.businesswire.com/news/home/20251218983939/en/ ; BusinessWire (3D, 27/5/2025): https://www.businesswire.com/news/home/20250527510723/en ; TechCrunch (Serie B, 24/7/2024): https://techcrunch.com/2024/07/24/pearl-raises-58m-to-help-dentists-make-better-diagnoses-using-ai ; CB Insights: https://www.cbinsights.com/company/pearl-2/financials
+- [AI5] Videa (VideaHealth): https://www.videa.ai/
+- [AI6] VideaHealth — FDA e round: BusinessWire (510(k) 2022): https://www.businesswire.com/news/home/20220502005468/en ; BusinessWire (Dental Assist 2024): https://businesswire.com/news/home/20240103893972/en ; MobiHealthNews (Serie A): https://www.mobihealthnews.com/news/videahealth-raises-20m-ai-enabled-dental-care ; BusinessWire (Serie B, 28/1/2025): https://www.businesswire.com/news/home/20250128195626/en/ ; CB Insights: https://www.cbinsights.com/company/videahealth/financials
+- [AI7] Denti.AI: https://www.denti.ai/ ; PR Newswire (FDA Auto-Chart): https://prnewswire.com/news-releases/dentiai-receives-fda-clearance-for-the-first-ai-powered-dental-auto-charting-software-301701697.html ; PR Newswire (Voice Perio 1 milione di chart): https://www.prnewswire.com/news-releases/dentiai-voice-perio-surpasses-1-million-completed-charts-driving-efficiency-in-dental-practices-302353285.html
+- [AI8] Denti.AI — Pricing: https://www.denti.ai/pricing
+- [AI9] Bola AI: https://bola.ai/ ; Open Dental — partner Bola: https://opendental.com/site/bolaai.html ; PRWeb (Curve): https://www.prweb.com/releases/bola-ai-and-curve-dental-partner-to-integrate-voice-charting-856125552.html ; PRWeb (Pearl): https://www.prweb.com/releases/bola-ai-partnership-with-pearl-delivers-value-based-technology-to-dental-practices-818815709.html
+- [AI10] Bola — Capterra (prezzo): https://www.capterra.com/p/10003273/Bola-AI/ ; Caplight (anagrafica): https://www.caplight.com/company/bola
+- [AI11] DeepCura — "Best AI scribe for dentists" (articolo del fornitore, agg. 17/8/2026; pagina troncata): https://www.deepcura.com/resources/best-ai-scribe-for-dentists
+- [AI12] Arini: https://www.arini.ai/ ; Y Combinator: https://ycombinator.com/companies/arini ; Seedtable (seed): https://seedtable.com/companies/arini/funding-rounds/seed-2024-02 ; VCBacked: https://www.vcbacked.co/company/arini
+- [AI13] Dental Intelligence: https://www.dentalintel.com/ ; Pulse 2.0 (34 M$): https://pulse2.com/dental-intelligence-34-million-funding/ ; ZoomInfo: https://zoominfo.com/financial/dental-intelligence-inc/358220279
+- [AI14] Sikka: https://sikka.ai/ ; API packages: https://sikka.ai/api-packages
+- [AI15] Freed: https://www.getfreed.ai/
+- [AI16] Heidi Health: https://www.heidihealth.com/ ; https://www.heidihealth.com/en-us/pricing
+
+### Normativa USA (HIPAA, FDA, transazioni)
+- [US1] 45 CFR 160.103 (definizioni, covered entity): https://www.law.cornell.edu/cfr/text/45/160.103
+- [US2] 45 CFR 164.502 (incl. (e) business associate e subcontractor): https://www.law.cornell.edu/cfr/text/45/164.502
+- [US3] 45 CFR 164.312 (audit controls): https://www.law.cornell.edu/cfr/text/45/164.312
+- [US4] 45 CFR 164.316 (documentazione, 6 anni): https://www.law.cornell.edu/cfr/text/45/164.316
+- [US5] 45 CFR 164.404, 164.408, 164.410 (breach notification): https://www.law.cornell.edu/cfr/text/45/164.404 ; https://www.law.cornell.edu/cfr/text/45/164.408 ; https://www.law.cornell.edu/cfr/text/45/164.410
+- [US6] Security Rule — rinvio a luglio 2027 (fonti secondarie): Fierce Healthcare: https://www.fiercehealthcare.com/health-tech/feds-push-back-hipaa-security-rule-overhaul-july-2027 ; Paubox: https://www.paubox.com/blog/hhs-pushes-final-hipaa-security-rule-update-to-2027 ; Davis Wright Tremaine: https://www.dwt.com/blogs/privacy--security-law-blog/2026/07/hhs-updates-hipaa-rulemaking-timeframes ; Holland & Knight (6/7/2026): https://hklaw.com/en/insights/publications/2026/07/hipaa-security-rule-amendments-now-projected-for-july-2027
+- [US7] FDA — lettera 510(k) K242522, Pearl "Second Opinion CC" (16/1/2025): https://www.accessdata.fda.gov/cdrh_docs/pdf24/K242522.pdf
+- [US8] AWS — HIPAA: https://aws.amazon.com/compliance/hipaa-compliance/ ; HIPAA Eligible Services Reference (agg. 16/11/2026): https://aws.amazon.com/compliance/hipaa-eligible-services-reference/
+- [US9] Google Cloud — HIPAA: https://docs.cloud.google.com/docs/security/compliance/hipaa (redirect da https://cloud.google.com/security/compliance/hipaa)
+- [US10] Microsoft — HIPAA/HITECH: https://learn.microsoft.com/en-us/compliance/regulatory/offering-hipaa-hitech
+- [US11] OpenAI — BAA: https://help.openai.com/en/articles/8660679-how-can-i-get-a-business-associate-agreement-baa-with-openai
+- [US12] Anthropic — BAA: https://privacy.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers (redirect da privacy.anthropic.com)
+- [US13] 21 U.S.C. 360j(o) (FD&C Act §520(o); 21st Century Cures Act §3060): https://www.law.cornell.edu/uscode/text/21/360j
+- [US14] FDA — Clinical Decision Support Software guidance (non leggibile, HTTP 401): https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software ; PDF: https://www.fda.gov/media/109618/download ; Town hall 11/3/2026: https://www.fda.gov/medical-devices/medical-devices-news-and-events/town-hall-clinical-decision-support-software-final-guidance-03112026 ; fonti secondarie: Covington (gen. 2026): https://www.cov.com/en/news-and-insights/insights/2026/01/5-key-takeaways-from-fdas-revised-clinical-decision-support-cds-software-guidance ; FDA Law Blog: https://www.thefdalawblog.com/2026/01/a-busy-day-in-the-cdrh-neighborhood-updates-to-the-cds-and-general-wellness-guidance-documents/ ; Cooley (20/1/2026): https://www.cooley.com/news/insight/2026/2026-01-20-automation-bias-and-clinical-practice-fda-makes-incremental-updates-to-clinical-decision-support-software-guidance
+- [US15] 45 CFR 162.1002 (code set; CDT per i servizi dentali): https://www.law.cornell.edu/cfr/text/45/162.1002
+- [US16] 45 CFR 162.1102 (claim, incl. X12 837 Dental 005010X224): https://www.law.cornell.edu/cfr/text/45/162.1102
+- [US17] 45 CFR 162.1602 (X12 835): https://www.law.cornell.edu/cfr/text/45/162.1602
+- [US18] 45 CFR 162.1202 (X12 270/271): https://www.law.cornell.edu/cfr/text/45/162.1202
+
+### Struttura del mercato
+- [MK1] ADA News, "HPI: More new dentists affiliated with DSOs" (17/11/2025): https://adanews.ada.org/new-dentist/2025/november/hpi-more-new-dentists-affiliated-with-dsos/
+- [MK2] ADA HPI — Practice Modalities Among U.S. Dentists (dato 16% 2024 da estratto di ricerca; file XLSX 2025 non letto): https://www.ada.org/resources/research/health-policy-institute/dental-practice-research/practice-modalities-among-us-dentists ; ADA HPI — Dentist workforce (estratto di ricerca, 202.401 dentisti): https://www.ada.org/resources/research/health-policy-institute/dentist-workforce
+- [MK3] NAICS Association, 621210 (database commerciale): https://www.naics.com/six-digit-naics/?code=6212 ; Dun & Bradstreet: https://www.dnb.com/business-directory/company-information.offices_of_dentists.us.html
+- [MK4] Becker's Dental — "1 in 7 US dentists affiliated with a DSO" (16,1%): https://www.beckersdental.com/benchmarking/1-in-7-us-dentists-affiliated-with-a-dso-state-by-state-breakdown
+- [MK5] ADA HPI — National Dental Expenditures, 2024: https://www.ada.org/resources/research/health-policy-institute/dental-care-market/national-dental-expenses
+- [MK6] CMS — NHE Highlights (estratto di ricerca): https://www.cms.gov/files/document/highlights.pdf
+- [MK7] NADP: https://www.nadp.org/ ; 2026 Benefit Utilization: https://www.nadp.org/research/nadp-2026-dental-benefit-report-benefit-utilization/
+- [MK8] ADA — The CDT Code: https://www.ada.org/publications/cdt
+- [MK9] DentalXChange: https://www.dentalxchange.com/
+- [MK10] Change Healthcare (fonti secondarie): HIPAA Journal: https://www.hipaajournal.com/change-healthcare-responding-to-cyberattack/ ; TechCrunch (timeline, 27/1/2025): https://techcrunch.com/2025/01/27/how-the-ransomware-attack-at-Change-Healthcare-went-down-a-timeline/ ; HHS OCR (non leggibile): https://www.hhs.gov/about/news/2024/03/13/hhs-office-civil-rights-issues-letter-opens-investigation-change-healthcare-cyberattack.html
+
+### Costi di ingresso
+- [CO1] Stripe Atlas: https://stripe.com/atlas
+- [CO2] Clerky — Pricing: https://www.clerky.com/pricing
+- [CO3] Delaware Division of Corporations — Franchise Tax: https://corp.delaware.gov/frtax/
+- [CO4] Vanta — SOC 2 audit cost (contenuto di un fornitore): https://www.vanta.com/collection/soc-2/soc-2-audit-cost ; Vanta Pricing: https://www.vanta.com/pricing
+- [CO5] AICPA-CIMA — SOC suite: https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2
+- [CO6] Insureon — SaaS (Tech E&O): https://insureon.com/technology-business-insurance/saas-companies/cost ; Insureon — Cyber: https://www.insureon.com/small-business-insurance/cyber-liability/cost ; Secureframe (start-up sanitarie, fonte secondaria): https://secureframe.com/blog/cyber-insurance-costs.md
+
+Fonti cercate ma non trovate o non accessibili: quote di mercato percentuali dei PMS dentali USA; base installata di Eaglesoft e Open Dental; ripartizione della spesa dentale 2024 per pagatore (solo grafico); percentuale di americani con copertura dentale; costi della licenza CDT; prezzi delle clearinghouse; condizioni dei programmi partner Dentrix/Eaglesoft; testo della guidance FDA CDS 2026 (HTTP 401); costi e tempi di un 510(k); costi di consulenza per la compliance HIPAA; conteggio Census CBP degli studi dentali.
