@@ -1,6 +1,6 @@
-# Fonti — cartella `pirovano_usa_dati/`
+# Fonti — cartella `pivano_usa_dati/`
 
-## Step 1 — Pirovano, Agora Labs e Fact-Check USA
+## Step 1 — Pivano, Agora Labs e Fact-Check USA
 
 Data di consultazione di tutte le fonti: **2026-12-02**.
 
