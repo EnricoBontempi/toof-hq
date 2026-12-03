@@ -1,6 +1,6 @@
 # Roadmap business plan Toof
 
-Aggiornata: 3 dicembre 2026. Stato: passo 1 completato; passo 2 consegnato, da discutere; passo 3 non avviato.
+Aggiornata: 3 dicembre 2026. Stato: passi 1–2 completati; passo 3 consegnato, da discutere; passo 4 non avviato.
 
 ## Obiettivo
 
@@ -47,7 +47,7 @@ Raccogliere ciò che serve dalle ricerche esistenti: costi, alternative, vincoli
 
 ## 2. Definizione delle variabili, comprese le alternative tecniche
 
-**Stato: consegnato, da discutere.** Consegna: [02_variabili.md](./02_variabili.md).
+**Stato: completato.** Consegna: [02_variabili.md](./02_variabili.md) (integrazioni del passo 3 nel §8).
 
 Nota: circa 30 variabili principali e parametri di dettaglio per area, ciascuno con identificativo, unità, base o «da stimare», natura e fonte; selettori tecnici con conseguenze collegate, scenari separati dalle configurazioni, controlli e definizioni delle metriche. Precisata la regola referral di `01` L-08: il cliente si conta una volta, ma conserva i costi commerciali residui. Rev. 1 (3/12): LTV come somma mensile dei margini di una coorte con sopravvivenza su rinnovi, cessazioni e rimborsi, entro un orizzonte esplicito; convenzione unica per il premio referral in LTV/CAC/payback, con esempio di riconciliazione; contratto, fatturazione e incasso separati (la perdita di clienti dipende dal contratto); attività necessarie distinte dalla spesa esterna, con coperture per quote e controllo sulle attività non coperte. Questioni residue (§6): spese prima della raccolta, mix 1/2/3 e poltrona fatturabile, applicazione del referral con canone annuale, migrazione assistita inclusa o a pagamento, pagamento mensile e prezzo dei piloti.
 
@@ -57,7 +57,9 @@ Definire gli input modificabili: prezzo, poltrone per studio, vendite, rinnovi, 
 
 ## 3. Tabelle dei costi collegate alle variabili
 
-**Stato: non avviato; dipende dal passo 2.** Elenco delle tabelle richieste e dei collegamenti: [02_variabili.md §7](./02_variabili.md#7-passaggio-di-consegne-al-passo-3).
+**Stato: consegnato, da discutere.** Consegna: [03_costi.md](./03_costi.md) con i valori in [03_costi_dati.csv](./03_costi_dati.csv) (fonte autorevole).
+
+Nota: tabelle T1–T12 con natura, fonte e data per ogni valore; carichi separati dai costi e coperture interne/esterne senza duplicare il personale; costi AI ricalcolati per studi da 1/2/3 poltrone (target 26/59/15: B1 13,4 €, A2 12,5 €/studio/mese; soglia B2 sale a circa 960 studi); interpolazione esplicita delle curve a scaglioni e pavimento a 10 studi; selettore provider con infrastruttura, SRE, effort, egress e cambio in corsa; un'unica fonte di costo per ogni servizio accessorio. Formule verificate su sette casi (§4.2). Lacune materiali: componenti commerciali (CAC), compensi dei founder, G&A ricorrenti senza preventivo, manutenzione dopo M2; applicabilità DV (DPO, RC, IVA/IRAP). Da discutere: volumi d'uso per dimensione, stack AI iniziale, valorizzazione dei costi commerciali, servizi inclusi.
 
 Tradurre le ricerche in costi iniziali, fissi, per utilizzo e a scaglioni: infrastruttura, AI, integrazioni, sviluppo, migrazione, assistenza, vendita, costituzione, consulenti e gestione aziendale. Includere tempi di pagamento, capacità e assunzioni necessarie alla crescita, evitando doppi conteggi.
 
@@ -65,7 +67,7 @@ Tradurre le ricerche in costi iniziali, fissi, per utilizzo e a scaglioni: infra
 
 ## 4. Calcoli di clienti, vendite, ricavi e incassi
 
-**Stato: da avviare; dipende dal passo 3.**
+**Stato: non avviato; dipende dal passo 3.**
 
 Costruire una crescita mensile spiegabile con contatti, demo, conversioni e capacità commerciale/onboarding. Calcolare nuovi studi, studi attivi, poltrone, rinnovi e abbandoni; applicare referral e sconti senza contare due volte le acquisizioni. Distinguere ricavi maturati e incassi annuali.
 

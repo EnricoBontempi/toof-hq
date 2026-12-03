@@ -1,6 +1,6 @@
 # Passo 2 — Variabili del business plan e alternative
 
-Data: 3 dicembre 2026 (rev. 1) · Stato: **consegnato, da discutere** · Roadmap: [business_plan_roadmap.md](./business_plan_roadmap.md) · Passo precedente: [01_inventario.md](./01_inventario.md)
+Data: 3 dicembre 2026 (rev. 1) · Stato: **completato** (integrazioni del passo 3 nel §8) · Roadmap: [business_plan_roadmap.md](./business_plan_roadmap.md) · Passo precedente: [01_inventario.md](./01_inventario.md)
 
 Questo documento è il **dizionario degli input** del modello: cosa si può modificare, con quale valore di partenza, con quale stato dell'evidenza e con quali effetti. Non contiene calcoli: le tabelle di costo sono del passo 3, il motore dei passi 4–5.
 
@@ -685,3 +685,16 @@ Il passo 3 deve produrre le tabelle seguenti, ciascuna con unità, driver, fonte
 - Ogni tabella di attività (T5, T6, T7, T9, T11) indica il carico e il costo esterno separatamente, così che le coperture interne non duplichino i costi del personale (T8).
 - Le voci compliance di `07` §2 sono aggregate: vanno separate (DPO, pentest, legale privacy, manutenzione fiscale, RC) per poterle attivare singolarmente.
 - Tutte le voci senza fonte (G&A, vendita, assistenza, formazione) richiedono una stima con fonte o un range dichiarato come ipotesi. Se manca, restano **DS** e non diventano zero.
+
+## 8. Integrazioni del passo 3
+
+Input aggiunti dal passo 3 perché indispensabili per calcolare i costi. Valori, natura e fonte sono in [03_costi.md](./03_costi.md) e [03_costi_dati.csv](./03_costi_dati.csv); nessuna variabile esistente cambia significato.
+
+| Area | Nuovi ID | Scopo |
+|---|---|---|
+| Infrastruttura | `TEC_INFRA_PRE`, `TEC_INFRA_PRE_MESI`, `TEC_DATI_STUDIO`, `TEC_CAMBIO_SOVRAPP` | Ambiente di collaudo prima del primo studio; GB per l'egress di uscita; doppia infrastruttura al cambio provider |
+| AI | `TEC_AI_VOL`, `TEC_AI_PICCO`, `TEC_AI_MLOPS`, `FX_USD_EUR` | Volumi d'uso per 1/2/3 poltrone; picco per le GPU di B2; lavoro MLOps separato dal costo del provider; cambio USD/EUR (1,11) |
+| Connettori e servizi | `TEC_CONN_DOC`, `TEC_CONN_WS_MANUT`, `SRV_WA_COSTO`, `SRV_FEA_COSTO`, `SRV_FEA_VOLUME`, `SRV_CONSERV_COSTO`, `SRV_MARKUP` | Prezzo per documento; manutenzione del WS TS come lavoro; un'unica fonte di costo per servizio; ricarico sulle rifatturazioni |
+| Attivazione e assistenza | `ONB_SETUP`, `ONB_ORA_INT`, `ONB_ORA_EXT`, `AST_UTILIZZO`, `AST_STRUMENTI` | Configurazione assistita; costo orario interno (solo allocazione) ed esterno; capacità di assistenza |
+| Risorse e vendita | `RIS_COEFF_GS`, `CAN_DEMO_ORE`, `CAN_CHIUSURA_ORE`, `CAN_PROVV_AGENTE`, `CAN_ENASARCO` | Compenso amministratore; carico per demo e chiusura; provvigione e contributo Enasarco |
+| Compliance, G&A, fisco | `CMP_LEG_01A`–`CMP_LEG_03B`, `CMP_PRIVACY_MANUT`, `CMP_TEST_INIZ`, `GEA_TASSA_LIBRI`, `GEA_CCIAA`, `INC_COMM_CARTA`, `INC_COMM_SDD`, `INC_COMM_BILLING`, `INC_COMM_BONIFICO`, `INC_SDI_TOOF`, `IVA_ACQUISTI` | Componenti del legale iniziale attivabili singolarmente; manutenzione privacy; pentest iniziale; imposte fisse societarie; commissioni per strumento; IVA sugli acquisti |
