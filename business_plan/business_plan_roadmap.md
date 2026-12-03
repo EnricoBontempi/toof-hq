@@ -1,6 +1,6 @@
 # Roadmap business plan Toof
 
-Aggiornata: 3 dicembre 2026. Stato: roadmap creata; passo 1 da avviare.
+Aggiornata: 3 dicembre 2026. Stato: passo 1 consegnato, da discutere; passo 2 non avviato.
 
 ## Obiettivo
 
@@ -33,7 +33,15 @@ Prima il modello e l'Excel; poi il simulatore interattivo. Pitch deck e backup s
 
 ## 1. Inventario delle informazioni esistenti e delle lacune
 
-**Stato: da avviare.**
+**Stato: consegnato, da discutere.** Consegna: [01_inventario.md](./01_inventario.md).
+
+Questioni aperte principali (dettaglio nel §4–5 della consegna):
+- ruoli, tempo e compensi dei tre founder: i modelli esistenti assumono un solo founder ed è il fattore che sposta di più il fabbisogno;
+- vendita, onboarding, assistenza e costi generali sono assenti da tutte le ricerche; nessun cliente pagante documentato;
+- tutti i vecchi modelli usano 100 €/studio/mese incassati mensilmente e un mix con studi da 5+ poltrone: vanno ricalcolati su 89 €/poltrona annuale, target 1–3 poltrone, IVA separata (non detraibile per lo studio);
+- regole del referral e condizioni di incasso da chiarire; perimetro di lancio ed esito MDR aperti.
+
+Prima del passo 2 servono le risposte su: organizzazione dei founder, modello di vendita, referral, condizioni di incasso, data di avvio e orizzonte.
 
 Raccogliere ciò che serve dalle ricerche esistenti: costi, alternative, vincoli, lavoro ancora necessario e decisioni aperte. Partire anche da [MODELLO-COSTI](../research/07-costi-decisione/MODELLO-COSTI.md) e [BACKLOG](../research/06-gap-stima/BACKLOG.md), controllando date e assunzioni.
 
@@ -41,7 +49,7 @@ Raccogliere ciò che serve dalle ricerche esistenti: costi, alternative, vincoli
 
 ## 2. Definizione delle variabili, comprese le alternative tecniche
 
-**Stato: da avviare; dipende dal passo 1.**
+**Stato: da avviare dopo la discussione del passo 1; dipende dal passo 1.**
 
 Definire gli input modificabili: prezzo, poltrone per studio, vendite, rinnovi, referral, utilizzo AI, provider, personale, compensi e date di avvio. Per ogni input indicare valore base, intervallo sensato, fonte e dipendenze. Definire orizzonte e granularità mensile del piano.
 
