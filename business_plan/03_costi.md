@@ -1,6 +1,6 @@
 # Passo 3 — Tabelle dei costi collegate alle variabili
 
-Data: 3 dicembre 2026 · Stato: **consegnato, da discutere** · Roadmap: [business_plan_roadmap.md](./business_plan_roadmap.md) · Passi precedenti: [01_inventario.md](./01_inventario.md), [02_variabili.md](./02_variabili.md) · File dati: [03_costi_dati.csv](./03_costi_dati.csv)
+Data: 3 dicembre 2026 (rev. 1) · Stato: **consegnato, da discutere** · Roadmap: [business_plan_roadmap.md](./business_plan_roadmap.md) · Passi precedenti: [01_inventario.md](./01_inventario.md), [02_variabili.md](./02_variabili.md) · File dati: [03_costi_dati.csv](./03_costi_dati.csv)
 
 Questo documento traduce le ricerche in **tabelle di costo** utilizzabili dal modello. Non calcola ricavi, cassa, fabbisogno né metriche: quelli sono dei passi 4–5. I valori proposti sono ipotesi modificabili, non decisioni commerciali.
 
@@ -26,6 +26,13 @@ I risultati finanziari di `07` non sono stati usati.
 
 Nessun fornitore o professionista è stato contattato.
 
+**Revisione 1** (3/12/2026). Tre correzioni:
+1. La soglia B1 → B2 distingue ora il primo incrocio dagli intervalli successivi, e il confronto dei costi mensili dalla decisione di migrazione (§2.3 f, §4.2 caso 2a).
+2. Prima e dopo il primo studio ci sono consumi di sviluppo e collaudo separati da quelli dei clienti (§2.3 h, §2.4 c, §3.1).
+3. Per il WS TS si separano risparmio operativo, investimento, recupero e convenienza su orizzonte; 250 studi resta un caso illustrativo (§2.4 a, §4.2 caso 2b).
+
+I casi rivisti sono ricalcolati da [03_verifiche.py](./03_verifiche.py), che legge solo il CSV.
+
 ---
 
 ## 1. Guida alle tabelle e convenzioni
@@ -34,6 +41,7 @@ Nessun fornitore o professionista è stato contattato.
 
 - **[03_costi_dati.csv](./03_costi_dati.csv) è la fonte autorevole di ogni valore.** È separato da `;`, usa il punto decimale e contiene una riga per voce, opzione e punto di scala. Ogni riga riporta: id, tabella, voce, opzione, punto, unità, min/base/max, natura, fonte, URL, data, valuta, IVA, ricorrenza, decorrenza, driver, input collegati e regola.
 - Le tabelle numeriche dei §2.1–2.3 e dei §2.4 (prezzi per documento e conservazione) e §2.11 (scaglioni di compliance) sono **generate dal CSV**. Le altre riportano gli stessi valori in forma leggibile. **In caso di differenza prevale il CSV**: si corregge il CSV e si rigenera, non il contrario.
+- **[03_verifiche.py](./03_verifiche.py)** ricalcola dal CSV i casi delle soglie (AI e WS) e dei consumi di collaudo: `python3 business_plan/03_verifiche.py [--mix 26,59,15]`. Non contiene valori economici; il mix è un input di `02` (`CLI_MIX`). Non è un motore finanziario.
 - Gli ID seguono [02_variabili.md](./02_variabili.md). Gli input nuovi, indispensabili per calcolare i costi, sono registrati nel §8 di `02`.
 
 ### 1.2 Natura del valore
@@ -188,10 +196,12 @@ Il calcolo usa le formule di `04/plot_curves.py`. Come controllo, sul Mix 74/20/
 
 | ID | Voce | Unità | Valore | Natura | Regola |
 |---|---|---|---|---|---|
-| `TEC_AI_GPU_STT` | GPU L40S riservata per 12 mesi (STT `faster-whisper`) | €/GPU/mese | 766 | V (Scaleway 1,50 €/h −30%, `04` §2.3) | Numero di GPU = ceil(N × picco audio / 120 RTFx) + 1 (ridondanza N+1). Impegno contrattuale di **12 mesi**. Prezzo valido su OVH e Scaleway; con AWS o Hetzner è **DS** (Hetzner GEX45 214 €/mese, non HDS) |
-| `TEC_AI_PICCO` (nuovo) | Quota di upload Scribe nell'ora di punta, quota di turni, fattore di burst | % · % · × | 20 · 15 · 1,5 | S (`ASSUNZIONI` §4) | Picco audio per studio: 0,439 s/s sul target, contro 0,639 sul Mix |
-| `TEC_AI_MLOPS` (nuovo) | **Lavoro** MLOps per la pipeline STT | €/mese equivalenti | 1.000 (≤200) · 1.800 (≤1.000) · 3.500 (≤5.000) · 5.500 | S (`04`) | È lavoro, non un costo del provider: circa 0,15 · 0,28 · 0,54 · 0,85 FTE. Va coperto come in T8 e **non si somma** se il ruolo SRE già lo copre |
+| `TEC_AI_GPU_STT` | GPU L40S riservata (STT `faster-whisper`) | €/GPU/mese | 766 | V (Scaleway 1,50 €/h −30%, `04` §2.3) | GPU = max(1, ceil(N × picco audio ÷ 120 RTFx)) + 1 (ridondanza N+1). Sul mix target si aggiunge una GPU **ogni ≈ 274 studi**. Prezzo valido su OVH e Scaleway; con AWS o Hetzner è **DS** (Hetzner GEX45 214 €/mese, non HDS) |
+| `TEC_AI_GPU_IMPEGNO` (nuovo) | Durata dell'impegno di ogni GPU riservata | mesi | 12 | S (`04` §2.3) | L'impegno residuo si paga anche se N scende. On-demand (≈ 1.095 €/mese) evita l'impegno a prezzo pieno |
+| `TEC_AI_PICCO` (nuovo) | Quota dell'audio caricato nell'ora di punta, quota di turni, fattore di burst, capacità L40S, giorni operativi, GPU di ridondanza | quota · quota · × · RTFx · gg · GPU | 0,20 · 0,15 · 1,5 · 120 · 20 · 1 | S (`ASSUNZIONI` §4, `04`) | Picco audio per studio = audio/mese ÷ giorni × quota ÷ 60 × burst: 0,439 s/s sul target, contro 0,639 sul Mix |
+| `TEC_AI_MLOPS` (nuovo) | **Lavoro** MLOps per la pipeline STT, a gradini | €/mese equivalenti | 1.000 (≤200) · 1.800 (≤1.000) · 3.500 (≤5.000) · 5.500 (oltre) | S (`04`) | Gradino, non interpolato. È lavoro, non un costo del provider: circa 0,15 · 0,28 · 0,54 · 0,85 FTE. Va coperto come in T8 e **non si somma** se il ruolo SRE già lo copre |
 | `TEC_AI_VARIE` | Rete e storage della pipeline | €/mese | 150 + 0,05 × N | S | — |
+| `TEC_AI_B2_TRANSIZIONE` (nuovo) | Mesi con GPU accese e STT via API ancora attivo | mesi | 0,5 · **1** · 2 | P | Costo = mesi × costi fissi B2 (GPU, varie, MLOps se a carico): doppio costo STT durante il passaggio |
 
 **f) Soglie e curve complete** (target 26/59/15; ricalcolo del 3/12)
 
@@ -202,9 +212,55 @@ Il calcolo usa le formule di `04/plot_curves.py`. Come controllo, sul Mix 74/20/
 | C2 | 1.516,05 | 303,33 | 75,94 | 27,06 | 15,54 | 13,62 | 12,45 |
 | D2 | 5.423,10 | 1.084,70 | 271,25 | 60,51 | 20,22 | 15,70 | 13,67 |
 
-- **Soglie.** `TEC_AI_SOGLIA` (B2 più conveniente di B1) sale a **circa 960 studi** sul target, contro 660 sul Mix. B2 batte A2 solo da circa 1.915 studi. Se il lavoro MLOps è già coperto da un SRE interno contabilizzato, B2 conviene prima (11.034 € contro 12.846 € a 960 studi).
-- **Sono soglie di convenienza, non vincoli tecnici.** Usare B2 sotto soglia è ammesso ma costa di più (avviso K-09).
-- **Le curve B2_TOT, C e D includono già GPU, MLOps e varie.** Servono al confronto: non vanno sommate a `TEC_AI_MLOPS` né a T2. C e D non battono B2 entro 20.000 studi, come in `04`.
+- **Le curve B2_TOT, C e D includono già GPU, MLOps e varie.** Servono al confronto: non vanno sommate a `TEC_AI_MLOPS` né a T2. C e D non battono B2 entro 20.000 studi, come in `04`. Sono valori ai soli punti indicati: fra un punto e l'altro B2 ha gradini (GPU, MLOps) e **non si interpola**.
+
+**Confronto B1 → B2: non esiste una soglia unica.** Il costo di B2 è a gradini:
+- una GPU in più ogni ≈ 274 studi (+766 €/mese);
+- un salto dello scaglione MLOps a 200, 1.000 e 5.000 studi (+800, +1.700, +2.000 €/mese).
+
+Il costo di B1 invece cresce in modo lineare. Le due curve si incrociano più volte. Sul mix target, con il lavoro MLOps a carico di B2 (ricalcolo di [03_verifiche.py](./03_verifiche.py)):
+
+| N studi | B1 €/mese | B2 €/mese | GPU | MLOps | B2 − B1 |
+|---:|---:|---:|---:|---:|---:|
+| 957 | 12.806 | 12.811 | 5 | 1.800 | +5 |
+| 958 | 12.820 | 12.819 | 5 | 1.800 | −1 |
+| 1.000 | 13.382 | 13.127 | 5 | 1.800 | −254 |
+| 1.001 | 13.395 | 14.835 | 5 | 3.500 | +1.440 |
+| 1.094 | 14.640 | 15.518 | 5 | 3.500 | +878 |
+| 1.095 | 14.653 | 16.291 | 6 | 3.500 | +1.638 |
+| 1.367 | 18.293 | 18.290 | 6 | 3.500 | −3 |
+| 1.368 | 18.306 | 19.063 | 7 | 3.500 | +757 |
+| 2.000 | 26.763 | 25.239 | 9 | 3.500 | −1.525 |
+
+- **Primo incrocio e convenienza successiva.** Il primo incrocio è a 958 studi, ma B2 costa meno solo fra 958 e 1.000 studi e a 1.367. Lo è stabilmente (entro 20.000) **da 1.494 studi**, e fino a circa 2.000 il margine resta sottile (39 €/mese a 1.500).
+- **`TEC_AI_SOGLIA` è un output da ricalcolare, non un trigger.** Gli intervalli cambiano con mix, volumi, picco e copertura MLOps:
+
+  | Variante | Primo incrocio | B2 < B1 negli intervalli |
+  |---|---:|---|
+  | Base | 958 | 958–1.000, 1.367, ≥ 1.494 |
+  | MLOps già coperto da personale esistente | 406 | ≥ 406 |
+  | Mix 40/50/10 | 1.740 | ≥ 1.740 |
+  | Mix 10/60/30 | 764 | 764–1.000, 1.089–1.091, ≥ 1.190 |
+  | Volumi × 0,8 · × 1,2 | 1.871 · 798 | ≥ 1.871 · 798–1.000, 1.138–1.139, ≥ 1.243 |
+  | Burst 1,0 · 2,0 | 704 · 2.002 | 704–820, 831–1.000, 1.113–1.231, ≥ 1.240 · 2.002–2.051, ≥ 2.129 |
+
+  Contro A2 il primo incrocio è a 2.066 studi con MLOps a carico e a 480 con MLOps coperto. La stima precedente di 1.915 era errata.
+- **Il confronto mensile non decide la migrazione.** Passare a B2 richiede anche:
+  - lo sviluppo E-20 (9 gg, 4.500 € se esterno);
+  - la transizione (`TEC_AI_B2_TRANSIZIONE`, 1 mese di costi fissi B2 in più);
+  - l'impegno GPU di 12 mesi (46.000 € a 1.000 studi), che resta dovuto se N scende.
+
+  A N costante, con MLOps ed E-20 esterni:
+  - a 1.000 studi il risparmio di 254 €/mese recupera 10.330 € in 41 mesi;
+  - a 1.001 studi non c'è recupero;
+  - a 2.000 studi il recupero è in circa 10 mesi;
+  - se il lavoro MLOps è già coperto, a 1.000 studi bastano circa 4 mesi.
+
+  Il dettaglio è nel §4.2, caso 2a.
+- **Regola per il motore (passo 4–5).**
+  - B2 è una scelta di configurazione (`TEC_AI_STACK`, `TEC_AI_SWITCH_MESE`) o un confronto fra configurazioni, mai un passaggio automatico al superamento di un N.
+  - Per proporre il passaggio, il motore calcola mese per mese i costi di B1 e B2 sul percorso di N del piano, compresi i gradini. Somma la differenza su un orizzonte di almeno 12 mesi (l'impegno GPU) e la confronta con E-20, la transizione e il rischio di impegno residuo.
+  - Usare B2 dove costa di più resta ammesso, con avviso (K-09).
 
 **g) Moltiplicatori e compatibilità**
 - `TEC_AI_VOL_MOLT` (1,0; 0,5–1,5) agisce sui volumi; `TEC_AI_PREZZO_MOLT` (1,0; 0,5–1,3) sui listini; `FX_USD_EUR` sul cambio.
@@ -215,14 +271,33 @@ Il calcolo usa le formule di `04/plot_curves.py`. Come controllo, sul Mix 74/20/
   - E-20 STT self-hosted, 7,5–10,5 gg, al passaggio a B2;
   - con A2 o A3 fissi, E-19 ed E-20 si tolgono.
 
+**h) Consumi AI di sviluppo e collaudo** (`TEC_AI_TEST`, nuovo; classe R&D)
+
+I dati sintetici evitano i dati personali ma non rendono gratuite le chiamate API. Questi consumi sono separati da quelli dei clienti (`TEC_AI_STUDIO` × studi attivi) e non si sommano ai loro volumi.
+
+| ID | Voce | Unità | Min · Base · Max | Natura | Regola |
+|---|---|---|---|---|---|
+| `TEC_TEST_INIZIO` | Decorrenza | mese | `CAL_SVI_INIZIO` (modificabile) | P | Fase «sviluppo» fino al primo studio, poi fase «esercizio» senza termine |
+| `TEC_AI_TEST_MODO` | Modalità | selettore | **volumi** · budget · zero | P | «Zero» solo come scelta dichiarata, per esempio con crediti gratuiti documentati. Non si deduce dall'assenza di clienti |
+| `TEC_AI_TEST` sviluppo | Test end-to-end, valutazioni e regressione su dati sintetici | studi-equivalenti da 2 poltrone | 2 · **5** · 15 | **P**: ipotesi proposta, nessuna misura | Costo = studi-eq × `TEC_AI_STUDIO`(stack, 2 poltrone). Con B1: **69 €/mese** (range 28–207); A2: 64; A1: 113; A3: 187 |
+| `TEC_AI_TEST` esercizio | Collaudo dei rilasci in staging | studi-equivalenti | 1 · **2** · 5 | P | Con B1: 28 €/mese |
+| `TEC_AI_TEST_BUDGET` | Budget mensile, alternativa ai volumi | €/mese | DS | DS | Solo con modo = budget |
+
+**Sovrapposizioni escluse.**
+- `RIS_STRUMENTI` copre gli abbonamenti agli assistenti di sviluppo, non le chiamate API del prodotto.
+- `TEC_INFRA_PRE` copre l'hosting, non le API.
+- Le GPU di B2 non esistono prima del passaggio a B2.
+- Con A1 o B1 i listini UE presuppongono l'approvazione di OpenAI UE. Prima dell'approvazione lo stack di test è una scelta, non un costo diverso.
+
 ### 2.4 T4 — Connettori e servizi accessori (`TEC_FISCALE`, `TEC_CONSERV`, `SRV_*`, `CMP_CASA`)
 
 **a) Connettori core: costo di Toof** (COGS, S salvo dove indicato)
 
 | ID | Voce | Unità | Valore | Natura e fonte | Regola e sovrapposizioni |
 |---|---|---|---|---|---|
-| `TEC_CONN_DOC` (nuovo) | Intermediario SDI/STS, prezzo per documento | €/doc | curva sotto | S, derivato da `05b` §3 (fiscale ÷ documenti); benchmark A-Cube 0,04→0,013 | Documenti/mese = fatture = 0,5 × visite (S). Media target: **106,9 fatture/studio/mese**, contro 130 sul Mix. Setup e canone 0 € (V, `05b`) |
-| `TEC_CONN_QUOTE` | STS (B2C) / SDI | % | 90 / 10 | S, `05b` §3.3 | Con WS TS diretto si paga all'intermediario solo il 10% SDI |
+| `TEC_CONN_DOC` (nuovo) | Intermediario SDI/STS, prezzo per documento | €/doc | curva sotto | S, derivato da `05b` §3 (fiscale ÷ documenti); benchmark A-Cube 0,04→0,013 | Setup e canone 0 € (V, `05b`) |
+| `TEC_CONN_DOC_VISITA` (nuovo) | Documenti fiscali per visita | doc/visita | 0,4 · **0,5** · 0,6 | S, `05b` §3 (130 su 260 visite) | Media target: **106,9 fatture/studio/mese**, contro 130 sul Mix |
+| `TEC_CONN_QUOTE` | STS (B2C) / SDI | quota | 0,90 / 0,10 | S, `05b` §3.3 | Con WS TS diretto si paga all'intermediario solo il 10% SDI |
 | `TEC_CONN_WS_MANUT` (nuovo) | Manutenzione del WS TS diretto | gg-persona/anno | 3 · 4 · 8 (8 da 5.000 studi) | S, `05b` §3.3 | **Lavoro**: in `05b` era valorizzato a 250–400 €/mese **dentro** i connettori. Qui va in T7/T8 e solo dopo E-31 |
 | `TEC_CONN_CASA` = `CMP_CASA` | Google CASA AL1 (solo con `gmail.readonly`) | €/anno | 610 · 770 · 770 | V/S, `05b` §1 (499–855 $) | A, dal lancio M2; 0 in pilota; AL2 circa 4.500 €/anno da 5.000 studi. **Unica fonte** del costo CASA: in `05b` era una colonna della curva dei connettori, in T11 è solo richiamato. Copertura solo esterna (laboratorio autorizzato) |
 | `TEC_CONN_PEC_MS_META` | PEC, Microsoft Graph (MCPP), Meta Tech Provider, sandbox | € | 0 | V, `05b` | Pesano solo i tempi di approvazione (1–4 settimane) |
@@ -233,9 +308,26 @@ Il calcolo usa le formule di `04/plot_curves.py`. Come controllo, sul Mix 74/20/
 
 **Formula.**
 - `TEC_FISCALE` = intermediario: costo connettori = N × documenti × `TEC_CONN_DOC(N)` + CASA/12.
-- WS diretto attivo: N × documenti × 10% × `TEC_CONN_DOC(N)` + CASA/12.
+- WS diretto attivo: N × documenti × 10% × `TEC_CONN_DOC(N)` + CASA/12, più la manutenzione `TEC_CONN_WS_MANUT` come lavoro (T7/T8).
 
-Il 4° esempio del §4.2 mostra che il WS conviene da circa 250 studi.
+**WS TS diretto: quattro grandezze distinte.** Il selettore `TEC_FISCALE` resta libero (intermediario o WS diretto). Le grandezze sono:
+
+| Grandezza | Definizione | Valori base (target 26/59/15, lavoro esterno a 500 €/gg) |
+|---|---|---|
+| Risparmio operativo mensile | 90% × documenti × N × `TEC_CONN_DOC(N)` − manutenzione (4 gg/anno = 167 €/mese se esterna, 0 € di esborso se coperta da personale esistente) | negativo sotto 59 studi; 96 € a 100; 362 € a 250; 891 € a 500; 1.949 € a 1.000 |
+| Investimento iniziale | E-31 × tariffa della copertura | 16,5 gg = **8.250 €** esterni; 0 € di esborso se interno (allocazione 5.858 €). E-31 include anche la FEA wholesale: attribuirlo tutto al WS è prudente |
+| Recupero a N costante | investimento ÷ risparmio operativo | 86 mesi a 100 studi; 44 a 150; **23 a 250**; 9 a 500; 4 a 1.000 |
+| Convenienza su orizzonte | Σ risparmio(N_t) sull'orizzonte `TEC_WS_ORIZZONTE` (P: 12 · **24** · 36 mesi) − investimento ≥ 0, con N_t dal piano clienti | a N costante, recupero entro 12 / 24 / 36 mesi da 404 / 242 / 178 studi |
+
+**Esempi con orizzonte di 24 mesi** (WS attivo dal mese 1):
+
+| Percorso di N | Saldo |
+|---|---:|
+| 100 → 300 studi | −1.675 € |
+| 250 costanti | +444 € |
+| 250 → 1.000 studi | +19.485 € |
+
+I **250 studi** di `05b` restano un **riferimento storico** (`TEC_WS_RIF_STORICO`): non sono un passaggio automatico né una soglia universale. Il motore valuta il WS sul percorso di crescita e sull'orizzonte dichiarati.
 
 **b) Servizi accessori: un'unica fonte di costo per servizio**
 
@@ -263,6 +355,21 @@ Ogni servizio ha **una sola** riga di costo (`SRV_*_COSTO`), richiamata dalle qu
 | **Diretto**: lo studio paga il fornitore | 0 | 0 | — |
 
 Base di `02`: WhatsApp diretto; FEA a consumo rifatturato; conservazione non inclusa; migrazione inclusa.
+
+**c) Connettori in sviluppo e collaudo** (`TEC_CONN_TEST`, nuovo; classe R&D; decorrenza `TEC_TEST_INIZIO`)
+
+La sandbox gratuita è ammessa solo dove è documentata. Le operazioni reali di collaudo restano a pagamento.
+
+| Opzione | Voce | Unità | Min · Base · Max | Natura e fonte | Costo base |
+|---|---|---|---|---|---|
+| `sandbox_acube` | Sandbox A-Cube (SDI, STS, conservazione) e attivazione | € | 0 | **V**, `05b` fonte F29 e tabella M1–M2 («€0 attivazione, Sandbox gratuite», 30/11/2026) | 0 (gratuità documentata) |
+| `sandbox_fea` | Sandbox Openapi FEA | € | 0 | **V**, `05b` tabella M1–M2 | 0 (gratuità documentata) |
+| `graph_google_pec` | Microsoft Graph, Google, PEC in sviluppo | € | 0 | S, `05b` §1 | 0; le caselle di test sono già in `GEA_SOFTWARE` |
+| `whatsapp` | Messaggi template di test | msg/mese | 0 · **200** · 500 | **P**: gratuità dei test non verificata | × tariffa utility = **5 €/mese**, dall'approvazione Meta (M2) |
+| `doc_produzione` | Documenti di collaudo SDI/STS in produzione | doc/mese | 0 · **50** · 200 | P | × `TEC_CONN_DOC(10)` = **2 €/mese**, negli ultimi `TEC_INFRA_PRE_MESI` |
+| `fea_produzione` | Firme FEA di collaudo in produzione | firme/mese | 0 · **10** · 30 | P | × 1,10 € = **11 €/mese**, se la FEA è attiva |
+
+Gli importi sono piccoli. Restano voci esplicite perché lo zero sia una scelta e non una deduzione.
 
 ### 2.5 T5 — Migrazione, formazione e attivazione (`ONB_*`, `SRV_MIG`, `CAC_TOT`)
 
@@ -319,8 +426,8 @@ COGS ricorrente per studio attivo. **Nessuna fonte in repo.** I valori sono ipot
 | — E-14 pseudonimizzazione | opzionale | 5 · 6 · 7 | 7 · 8,5 · 10 | |
 | — E-25 FEA ed export CBCT | CBCT entro il 31/12/2027 | 7 · 8,5 · 10 | 10 · 12 · 14 | |
 | `SVI_M3` E-04 | Valkey e replica (~400 studi), celle (~1.500), CNPG (≥5.000) | 15 · 19 · 23 | 20 · 25 · 30 | trigger |
-| `SVI_M3` E-20 | STT self-hosted (passaggio a B2) | 7,5 · 9 · 10,5 | 10 · 12 · 14 | `TEC_AI_SOGLIA` |
-| `SVI_M3` E-31 | WS TS diretto e FEA wholesale | 14 · 16,5 · 19 | 18 · 21,5 · 25 | circa 250 studi; fuori se `TEC_FISCALE` = solo intermediario |
+| `SVI_M3` E-20 | STT self-hosted (passaggio a B2) | 7,5 · 9 · 10,5 | 10 · 12 · 14 | alla scelta di B2 (configurazione o decisione su orizzonte, §2.3 f): non automatico |
+| `SVI_M3` E-31 | WS TS diretto e FEA wholesale | 14 · 16,5 · 19 | 18 · 21,5 · 25 | alla scelta del WS diretto (valutazione su `TEC_WS_ORIZZONTE`, §2.4 a; 250 studi solo come caso illustrativo); fuori se `TEC_FISCALE` = solo intermediario |
 | `SVI_M3` E-34 | Adapter on-premise (8–12 gg ciascuno) | 21 · 26 · 31 | 31 · 38,5 · 46 | al primo cliente di ogni gestionale |
 | `SVI_V2` | Moduli v2 | 33 · 40,5 · 48 | 45 · 55 · 65 | off |
 | `SVI_OPZ` | Funzioni dei concorrenti | DS | DS | off |
@@ -514,12 +621,18 @@ La periodicità di fatturazione cambia il costo dell'incasso, non la perdita di 
 | **Fissi** | Indipendenti da N, con decorrenza | Supporto HDS, CASA, G&A, RC, effort delle milestone |
 
 **Fase 0–10 studi**
-- **Prima del primo studio:** solo `TEC_INFRA_PRE` negli ultimi 3 mesi di M1, più gli strumenti di sviluppo. AI e connettori sono 0, perché i test usano dati sintetici (`P-15`).
+- **Prima del primo studio:** non ci sono costi per studio, ma ci sono costi di sviluppo e collaudo:
+  - `TEC_INFRA_PRE` negli ultimi `TEC_INFRA_PRE_MESI` (3) di M1;
+  - `RIS_STRUMENTI`;
+  - consumi AI di sviluppo (`TEC_AI_TEST`, fase «sviluppo», da `TEC_TEST_INIZIO`);
+  - collaudo dei connettori (`TEC_CONN_TEST`).
+
+  I dati sintetici (`P-15`) evitano i dati personali, non i costi delle API. Lo zero è ammesso solo come scelta esplicita o per gratuità documentata (sandbox).
 - **Da 1 a 10 studi:**
   - `TEC_INFRA` = valore a 10 (pavimento fisso: con 3 studi OVH costa 643 €, cioè 214 €/studio);
   - `TEC_SRE` = valore a 10;
   - connettori = documenti × 0,040 €, senza CASA in pilota;
-  - AI a consumo per studio.
+  - AI a consumo per studio, più `TEC_AI_TEST` in fase «esercizio».
 
   **Nessuna estrapolazione sotto 10.**
 - **Oltre 20.000 studi:** estrapolazione con l'ultima pendenza e avviso K-17.
@@ -586,6 +699,8 @@ Un cambio di provider aggiorna **insieme**:
 | D-12 | Effort di coordinamento legale (E-35/E-36) e onorari | Il primo è carico interno in T7, i secondi sono esborsi in T11 |
 | D-13 | Egress ordinario contato due volte | Già in `TEC_INFRA`; `TEC_EGRESS` solo per l'uscita |
 | D-14 | Benefici fiscali e contributi | 0 nella base (K-18) |
+| D-15 | Consumi di test contati due volte o confusi con i clienti | `TEC_AI_TEST` e `TEC_CONN_TEST` sono R&D, separati da `TEC_AI_STUDIO` e dai connettori per studio. Non comprendono `RIS_STRUMENTI` (abbonamenti di sviluppo) né `TEC_INFRA_PRE` (hosting) |
+| D-16 | Curve complete di B2 interpolate fra i punti | B2 ha gradini di GPU e MLOps: si calcola con la formula a gradini, mai interpolando `TEC_AI_CURVA` |
 
 **Costi mancanti.** Ogni voce senza valore resta **DS** e il controllo K-11 marca il risultato come incompleto. Le voci DS sono elencate nel §5.2.
 
@@ -606,26 +721,54 @@ L'AI per studio resta costante; l'infrastruttura per studio si divide per N (pav
 
 **2. Passaggio di scaglione**
 
-a) **B1 → B2** (`TEC_AI_SOGLIA`), €/mese
+a) **B1 → B2** (`TEC_AI_SOGLIA`), €/mese; ricalcolo di `03_verifiche.py`
 
-| Studi | B1 | B2 con MLOps | B2 se MLOps già coperto | A2 | GPU |
-|---:|---:|---:|---:|---:|---:|
-| 500 | 6.691 | 7.922 | 6.122 | 6.226 | 3 |
-| 960 | 12.846 | 12.834 | 11.034 | 11.953 | 5 |
-| 1.000 | 13.382 | 13.127 | 11.327 | 12.452 | 5 |
-| 2.000 | 26.763 | 25.239 | 21.739 | 24.903 | 9 |
+| Studi | B1 | B2 con MLOps | B2 se MLOps già coperto | A2 | GPU | MLOps |
+|---:|---:|---:|---:|---:|---:|---:|
+| 200 · 201 | 2.676 · 2.690 | 4.151 · 4.959 | 3.151 · 3.159 | — | 2 | 1.000 → 1.800 |
+| 273 · 274 | 3.653 · 3.667 | 5.488 · 6.261 | 3.688 · 4.461 | — | 2 → 3 | 1.800 |
+| 820 · 821 | 10.973 · 10.986 | 11.039 · 11.812 | 9.239 · 10.012 | — | 4 → 5 | 1.800 |
+| 958 | 12.820 | 12.819 | 11.019 | — | 5 | 1.800 |
+| 1.000 · 1.001 | 13.382 · 13.395 | 13.127 · 14.835 | 11.327 · 11.335 | 12.452 · — | 5 | 1.800 → 3.500 |
+| 1.094 · 1.095 | 14.640 · 14.653 | 15.518 · 16.291 | 12.018 · 12.791 | — | 5 → 6 | 3.500 |
+| 2.000 | 26.763 | 25.239 | 21.739 | 24.903 | 9 | 3.500 |
 
-La soglia si sposta con la copertura del lavoro MLOps: è economica, non tecnica.
+Il confronto mensile cambia segno più volte. Gli intervalli per mix, volumi, picco e MLOps sono nel §2.3 f.
+
+**Decisione di migrazione a N costante.**
+- Una tantum = E-20 (9 gg × tariffa) + 1 mese di transizione con i costi fissi di B2.
+- Impegno = GPU × 766 € × 12 mesi.
+
+| N | MLOps | E-20 | Risparmio €/mese | Una tantum | Recupero | Impegno GPU | Saldo a 12 mesi | Saldo a 24 mesi |
+|---:|---|---|---:|---:|---:|---:|---:|---:|
+| 1.000 | a carico | esterno | 254 | 10.330 | 41 mesi | 45.960 | −7.278 | −4.227 |
+| 1.000 | a carico | interno | 254 | 5.830 | 23 mesi | 45.960 | −2.778 | +273 |
+| 1.000 | coperto | esterno | 2.054 | 8.530 | 4 mesi | 45.960 | +16.122 | +40.773 |
+| 1.001 | a carico | esterno | −1.440 | 12.030 | mai | 45.960 | −29.306 | −46.582 |
+| 1.500 | a carico | esterno | 39 | 13.587 | 344 mesi | 64.344 | −13.114 | −12.640 |
+| 2.000 | a carico | esterno | 1.525 | 15.144 | 10 mesi | 82.728 | +3.151 | +21.446 |
+| 3.000 | a carico | esterno | 5.261 | 17.492 | 3 mesi | 110.304 | +45.639 | +108.770 |
+
+- **Copertura interna di E-20.** Con E-20 interno l'esborso è 0 €; l'allocazione vale 3.195 €.
+- **Ruolo dell'impegno GPU.** Non è un costo aggiuntivo a N stabile, perché è già nel costo mensile di B2. Diventa rilevante se N scende o se si torna a B1 prima di 12 mesi.
+- **Lettura.** Con il lavoro MLOps a carico di B2, la migrazione si ripaga in tempi ragionevoli solo intorno ai 2.000 studi. Se l'MLOps è già coperto da personale esistente si ripaga in pochi mesi già intorno ai 1.000.
 
 b) **Web Service TS diretto** (`TEC_FISCALE`), €/mese
 
-| Studi | Solo intermediario | WS: SDI | WS: manutenzione (lavoro) | Risparmio |
-|---:|---:|---:|---:|---:|
-| 100 | 292 | 29 | 167 | 96 |
-| 250 | 588 | 59 | 167 | 362 |
-| 1.000 | 2.351 | 235 | 167 | 1.949 |
+| Studi | Solo intermediario | WS: SDI | WS: manutenzione (lavoro esterno) | Risparmio operativo | Recupero di 8.250 € a N costante |
+|---:|---:|---:|---:|---:|---:|
+| 50 | 160 | 16 | 167 | −22 | mai |
+| 100 | 292 | 29 | 167 | 96 | 86 mesi |
+| 150 | 395 | 40 | 167 | 189 | 44 mesi |
+| 250 | 588 | 59 | 167 | 362 | 23 mesi |
+| 500 | 1.175 | 118 | 167 | 891 | 9 mesi |
+| 1.000 | 2.351 | 235 | 167 | 1.949 | 4 mesi |
 
-Lo sviluppo del WS (16,5 gg × 500 €) costa 8.250 € e a 250 studi si ripaga in circa 23 mesi. Il risultato conferma la soglia di `05b` di circa 250 studi.
+- **Risparmio operativo.** È positivo da 59 studi.
+- **Recupero dell'investimento a N costante.** Entro 12, 24 o 36 mesi servono rispettivamente 404, 242 o 178 studi.
+- **Convenienza su 24 mesi.** Dipende dalla crescita (§2.4 a): da 100 a 300 studi il saldo è −1.675 €; da 250 a 1.000 studi è +19.485 €.
+- **Il caso dei 250 studi.** Dimostra un recupero di circa 23 mesi **sotto queste ipotesi**, non una soglia universale.
+- **Copertura interna.** Con sviluppo e manutenzione interni l'esborso è 0 €, ma il carico (16,5 gg + 4 gg/anno) resta da coprire.
 
 c) **SRE: esterno contro dipendente** (OVH)
 
@@ -667,13 +810,16 @@ Il pareggio è a circa 0,54 FTE.
 
 FEA dello stesso studio: circa 43 firme × 1,10 € = 46,82 €/mese, che pesa più di WhatsApp se inclusa.
 
-**6. Fase 0–10**
-- Collaudo pre-pilota: 3 × 393 = 1.179 €.
+**6. Fase 0–10** (OVH, B1; durata illustrativa di M1: 4 mesi)
+- AI di sviluppo: 4 × 69 = 276 €.
+- Ambiente pre-pilota: 3 × 393 = 1.179 €.
+- Collaudo connettori: 3 × 13 = 39 €. WhatsApp parte solo da M2.
+- **Totale prima del primo studio: 1.494 €** (prima di questa revisione: 1.179 €), oltre a `RIS_STRUMENTI`.
 - Con 3 studi pilota l'infrastruttura costa 131 €/studio senza supporto HDS e 214 € con supporto.
 
 **7. Legale iniziale**
 - La somma dei componenti T11 riproduce il netto di `07`: 16.917 · **28.542** (centro) · 40.167 €.
-- **Esito.** Tutti i casi sono coerenti con le regole del §3 e con le fonti originarie. Sul Mix 74/20/6 il ricalcolo AI riproduce `04` al centesimo.
+- **Esito.** I casi 2a, 2b e 6 sono ricalcolati da `03_verifiche.py` sul CSV corrente. Gli altri casi non dipendono dalle voci modificate. Tutti i casi sono coerenti con le regole del §3 e con le fonti originarie. Sul Mix 74/20/6 il ricalcolo AI riproduce `04` al centesimo.
 
 ---
 
@@ -700,7 +846,8 @@ FEA dello stesso studio: circa 43 firme × 1,10 € = 46,82 €/mese, che pesa p
 3. **Costi G&A ricorrenti**: commercialista, paghe, banca, assicurazioni non di prodotto, legale della raccolta. Range ipotetici senza preventivo; peso modesto ma certo.
 4. **Manutenzione e evoluzione dopo M2** (`SVI_MANUT`): 20% annuo è un'ipotesi non verificata e incide sul costo fisso di R&D.
 5. **Applicabilità** (DV): soglia del DPO, necessità della RC, forma del pentest, coefficiente della Gestione Separata, regime IVA e IRAP.
-6. **GPU STT con AWS o Hetzner** (`TEC_AI_GPU_STT`): DS, rilevante solo con B2 oltre circa 960 studi.
+6. **GPU STT con AWS o Hetzner** (`TEC_AI_GPU_STT`): DS. È rilevante solo se si sceglie B2 su questi provider.
+7. **Consumi di sviluppo e collaudo** (`TEC_AI_TEST`, `TEC_CONN_TEST`): ipotesi P senza misura. Pesano poco (circa 70–210 €/mese con B1), ma vanno sostituiti con i dati di consumo reali dei primi mesi.
 
 Valori minori lasciati DS: strumenti di helpdesk, assistenza esternalizzata, effort di `SVI_OPZ`, premio RC oltre 200 studi, compliance oltre 1.000 studi.
 
@@ -711,7 +858,9 @@ Valori minori lasciati DS: strumenti di helpdesk, assistenza esternalizzata, eff
 **Cosa usare**
 - Il **CSV** come unica fonte dei costi. Le funzioni da implementare sono quelle dei §2–3:
   - `TEC_INFRA(prov, N)` e `TEC_SRE(prov, N)` con interpolazione e pavimento a 10;
-  - `TEC_AI` per dimensione di studio, con GPU a gradini per B2;
+  - `TEC_AI` per dimensione di studio, con GPU e MLOps a gradini per B2: si calcola la formula, non si interpola la curva;
+  - consumi di sviluppo e collaudo (`TEC_AI_TEST`, `TEC_CONN_TEST`) da `TEC_TEST_INIZIO`, separati dai consumi dei clienti;
+  - B2 e WS diretto come configurazioni o come confronti su un orizzonte dichiarato, con una tantum e impegni (§2.3 f, §2.4 a), mai come passaggi automatici a una soglia di N;
   - connettori = documenti × prezzo(N);
   - attivazione per nuovo studio e fase;
   - assistenza per anzianità;
@@ -733,6 +882,6 @@ Valori minori lasciati DS: strumenti di helpdesk, assistenza esternalizzata, eff
 
 **Punti da discutere prima del passo 4**
 1. Volumi d'uso per 1/2/3 poltrone (§2.3 c): accettarli come base prudente o ridurli con `TEC_AI_VOL_MOLT`.
-2. Configurazione AI di partenza: A2 (approvazione non necessaria) o B1 (richiede OpenAI UE ed E-19). Sul target la differenza è di circa 0,9 €/studio/mese.
+2. Configurazioni AI da confrontare come variabili del modello: A2 (approvazione non necessaria) e B1 (richiede OpenAI UE ed E-19). Sul target la differenza è di circa 0,9 €/studio/mese. B2 si confronta solo con la regola su orizzonte del §2.3 f.
 3. Componenti commerciali da valorizzare, o un `ACQ_CAC_VAR` dichiarato per la modalità semplice.
-4. Base dei servizi accessori: la FEA inclusa costerebbe circa 47 €/mese per uno studio da 2 poltrone.
+4. Servizi accessori, da confrontare come configurazioni: la FEA inclusa costerebbe circa 47 €/mese per uno studio da 2 poltrone.

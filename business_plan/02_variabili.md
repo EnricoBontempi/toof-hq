@@ -147,8 +147,8 @@ Risorse e costi (sviluppo, vendita, servizio, G&A) ──┴──────�
 | ID | Variabile | Alternative | Base | Natura | Fonte | Conseguenze aggiornate |
 |---|---|---|---|---|---|---|
 | TEC_CLOUD | Provider infrastruttura | OVH HDS Milano · Scaleway HDS · AWS Milano · AWS Sovereign · Hetzner + CNPG · Render/Supabase (solo senza dati reali) | **D** (base di calcolo: OVH HDS) | A | `05a` SINTESI §2–3 | Infra €/mese per scaglione, FTE di operations, effort M1, egress, costo di un cambio futuro |
-| TEC_AI | Stack AI | A1 OpenAI UE · A2 Mistral UE · A3 Bedrock UE · B1 ibrida API · B2 ibrida + STT in casa · C1/C2 GPU in affitto · D1/D2 colocation | **D** (base di calcolo: A2 fino al router, poi B1, B2 oltre la soglia) | A | `04` SINTESI | Costo per poltrona, costi fissi GPU, effort del router, approvazioni |
-| TEC_FISCALE | Connettore SDI/TS | intermediario · Web Service TS diretto (con soglia) | **intermediario** | A | `05b` §1.3, `06` E-31 | Costo per studio, +14–19 gg di sviluppo |
+| TEC_AI | Stack AI | A1 OpenAI UE · A2 Mistral UE · A3 Bedrock UE · B1 ibrida API · B2 ibrida + STT in casa · C1/C2 GPU in affitto · D1/D2 colocation | **D** (base di calcolo: A2 fino al router, poi B1; B2 come configurazione o confronto su orizzonte, non a soglia fissa: `03` §2.3 f) | A | `04` SINTESI | Costo per poltrona, costi fissi GPU, effort del router, approvazioni |
+| TEC_FISCALE | Connettore SDI/TS | intermediario · Web Service TS diretto (valutato su orizzonte, `03` §2.4 a) | **intermediario** | A | `05b` §1.3, `06` E-31 | Costo per studio, +14–19 gg di sviluppo |
 | TEC_CONSERV | Conservazione a norma | AdE gratuita · gestita | **AdE gratuita** | A | `05b` §1 | +0,25–1 €/studio/mese se gestita |
 | TEC_MDR | Scenario dispositivo medico (classe IIa) | no · sì | **no** | DV | `01` SINTESI §2 | +47–125 k€, +23–55 k€/anno, ritardo 12–24 mesi sulle funzioni interessate |
 
@@ -429,13 +429,13 @@ Driver ammessi: una tantum (U), mensile (M), annuale (A), per nuovo studio (NS),
 | TEC_AI | TEC_AI_POLT: costo AI per poltrona | B1: 6,1 €/poltrona (studio piccolo, 9,21 € su 1,5 poltrone) – 8,6 € (studio medio, 30,25 € su 3,5) | S (derivato) | `07` §4 su profili `04` |
 | | TEC_AI_RAPPORTO: rapporto con B1 sul Mix | A1 1,59 · A2 0,93 · A3 2,51 · B2 da 0,91 (1.000 studi) a 0,75 (20.000) | S | `04` tabella |
 | | TEC_AI_FISSO: componente fissa GPU (B2, C, D) | B2 circa 2,6 k€/mese di base; C/D 15–54 k€/mese | S | `04` tabella |
-| | TEC_AI_SOGLIA: passaggio automatico B1 → B2 | **660 studi** (Mix) · 365 (profilo medio) | S | `04` break-even |
+| | TEC_AI_SOGLIA: confronto mensile B1 → B2 (output, non trigger) | primo incrocio 958 studi sul target 26/59/15 (660 sul Mix in `04`), poi intervalli alterni per gradini GPU/MLOps; stabile da 1.494. Decisione di migrazione su orizzonte con E-20, transizione e impegno GPU (`03` §2.3 f) | S | `03_verifiche.py` |
 | | TEC_AI_ROUTER: B1/B2 richiedono il router (E-19, M2) | effort compreso in SVI_M2 (opzionale) | S | `06`; `01` C-07 |
 | | TEC_AI_VOL_MOLT: moltiplicatore dei volumi d'uso | **1,0** (0,5–1,5); volumi mai misurati | P | `01` L-16 |
 | | TEC_AI_PREZZO_MOLT: variazione dei listini AI | **1,0** (0,5–1,3) | P | — |
 | | TEC_AI_APPROV: data di approvazione OpenAI UE | **DS** (lead time 2–6 settimane) | S | `06` SINTESI §4 |
 | TEC_FISCALE | TEC_CONN(N): €/studio/mese | 11,63 (10 studi) → 3,19 (200) → 0,60 (1.000, dopo il WS diretto) | S (listini V) | `05b` §3 |
-| | Soglia del WS TS diretto | circa 250 studi; +14–19 gg di sviluppo | S | `05b` §1.3 |
+| | WS TS diretto: risparmio operativo, investimento, recupero | 250 studi = caso illustrativo di `05b` (recupero ≈ 23 mesi a N costante), non soglia; convenienza su TEC_WS_ORIZZONTE (`03` §2.4 a) | S | `05b` §1.3; `03_verifiche.py` |
 | TEC_CONSERV | Costo per studio | 0 (AdE) · +0,25–1 €/studio/mese | S | `05b` |
 | Migrazione | ONB_MIG_* (§3.3); adapter costruiti al primo studio reale per gestionale | effort compreso in M1/M2 | S | `05c` §2 |
 
@@ -698,3 +698,11 @@ Input aggiunti dal passo 3 perché indispensabili per calcolare i costi. Valori,
 | Attivazione e assistenza | `ONB_SETUP`, `ONB_ORA_INT`, `ONB_ORA_EXT`, `AST_UTILIZZO`, `AST_STRUMENTI` | Configurazione assistita; costo orario interno (solo allocazione) ed esterno; capacità di assistenza |
 | Risorse e vendita | `RIS_COEFF_GS`, `CAN_DEMO_ORE`, `CAN_CHIUSURA_ORE`, `CAN_PROVV_AGENTE`, `CAN_ENASARCO` | Compenso amministratore; carico per demo e chiusura; provvigione e contributo Enasarco |
 | Compliance, G&A, fisco | `CMP_LEG_01A`–`CMP_LEG_03B`, `CMP_PRIVACY_MANUT`, `CMP_TEST_INIZ`, `GEA_TASSA_LIBRI`, `GEA_CCIAA`, `INC_COMM_CARTA`, `INC_COMM_SDD`, `INC_COMM_BILLING`, `INC_COMM_BONIFICO`, `INC_SDI_TOOF`, `IVA_ACQUISTI` | Componenti del legale iniziale attivabili singolarmente; manutenzione privacy; pentest iniziale; imposte fisse societarie; commissioni per strumento; IVA sugli acquisti |
+
+**Revisione 1 del passo 3** (3/12/2026): input aggiunti per soglie e collaudo.
+
+| Area | Nuovi ID | Scopo |
+|---|---|---|
+| AI, B2 | `TEC_AI_GPU_IMPEGNO`, `TEC_AI_B2_TRANSIZIONE`, `TEC_AI_SWITCH_MESE` | Impegno di 12 mesi per GPU; mesi di doppio costo STT; mese di passaggio a B2 scelto in configurazione (nessun passaggio automatico) |
+| Sviluppo e collaudo | `TEC_TEST_INIZIO`, `TEC_AI_TEST_MODO`, `TEC_AI_TEST`, `TEC_AI_TEST_BUDGET`, `TEC_CONN_TEST` | Consumi AI e connettori prima e dopo il primo studio, separati dai consumi dei clienti; zero solo come scelta esplicita o gratuità documentata |
+| WS TS | `TEC_CONN_DOC_VISITA`, `TEC_WS_ORIZZONTE`, `TEC_WS_RIF_STORICO` | Documenti per visita; orizzonte di valutazione; 250 studi come riferimento storico, non trigger |
