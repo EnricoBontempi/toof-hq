@@ -1,0 +1,88 @@
+# Roadmap business plan Toof
+
+Aggiornata: 3 dicembre 2026. Stato: roadmap creata; passo 1 da avviare.
+
+## Obiettivo
+
+Costruire da zero un modello semplice da usare e documentato che risponda a:
+- Quanti soldi chiediamo agli investitori, quando servono e come li spendiamo?
+- Quali risultati e traguardi raggiungiamo con quei soldi?
+- Quando raggiungiamo il pareggio economico e quello di cassa? Quanto possiamo guadagnare?
+- Come cambiano le risposte variando prezzi, clienti, utilizzo AI, infrastruttura e organizzazione?
+
+Prima il modello e l'Excel; poi il simulatore interattivo. Pitch deck e backup slides saranno costruiti sui risultati verificati.
+
+## Regole di lavoro
+
+- Tutto in questa cartella di `toof-hq`, direttamente su `main`.
+- Un agente alla volta, un passo alla volta, nell'ordine 1–7. Ogni agente legge questa roadmap e le consegne precedenti, esegue solo il passo assegnato e si ferma per la discussione prima del successivo.
+- Riutilizzare le ricerche in [research](../research/) e [pivano_usa_dati](../pivano_usa_dati/). Verificare in modo mirato solo dati mancanti, contraddittori o superati che cambiano il risultato; non rifare sette ricerche indipendenti.
+- Le alternative sono variabili selezionabili: per esempio AWS/altro provider, API/self-hosting, configurazioni infrastrutturali. Il modello deve aggiornare costi, tempi e risorse conseguenti, segnalando combinazioni incompatibili.
+- Distinguere dati verificati, stime e ipotesi. Ogni input deve avere fonte, data, unità e spiegazione; ogni risultato deve essere riconducibile agli input e alle formule.
+- Ricostruire il modello da zero. I vecchi Excel servono solo come confronto storico. Mantenere pochi fogli chiari e documentazione proporzionata.
+- A fine passo aggiornare qui lo stato e i link alle consegne, indicando ipotesi, dubbi e ciò che serve al passo seguente. Nessuna decisione commerciale o tecnica aperta va presentata come già approvata.
+
+## Base di partenza
+
+- Prodotto: gestionale completo con AI agents; primo target studi indipendenti da 1–3 poltrone.
+- Prezzo base: **89 €/poltrona/mese con fatturazione annuale**. Prezzo e modalità/tempi di incasso devono essere espliciti e modificabili; separare sempre IVA e ricavi.
+- Referral: ogni nuovo studio presentato che diventa cliente dà un terzo di sconto per 12 mesi; tre studi danno un anno gratis. Decorrenza, applicazione con pagamento annuale, requisiti e rinnovi vanno chiariti e parametrizzati prima dei calcoli.
+- Tre founder: nessuno stipendio prima della raccolta; compensi possibili dopo, con importi e decorrenza variabili.
+- L'obiettivo è finanziare le spese iniziali e la crescita senza apporti personali: il modello deve verificare il fabbisogno, senza dare per acquisiti margini o pareggio.
+- Traction, conversioni e rinnovi devono distinguere risultati reali e ipotesi: demo e interesse non equivalgono a clienti paganti.
+
+## 1. Inventario delle informazioni esistenti e delle lacune
+
+**Stato: da avviare.**
+
+Raccogliere ciò che serve dalle ricerche esistenti: costi, alternative, vincoli, lavoro ancora necessario e decisioni aperte. Partire anche da [MODELLO-COSTI](../research/07-costi-decisione/MODELLO-COSTI.md) e [BACKLOG](../research/06-gap-stima/BACKLOG.md), controllando date e assunzioni.
+
+**Consegna:** mappa sintetica delle fonti utilizzabili, delle contraddizioni e dei soli dati mancanti che richiedono verifica o confronto con i founder.
+
+## 2. Definizione delle variabili, comprese le alternative tecniche
+
+**Stato: da avviare; dipende dal passo 1.**
+
+Definire gli input modificabili: prezzo, poltrone per studio, vendite, rinnovi, referral, utilizzo AI, provider, personale, compensi e date di avvio. Per ogni input indicare valore base, intervallo sensato, fonte e dipendenze. Definire orizzonte e granularità mensile del piano.
+
+**Consegna:** dizionario unico degli input e configurazioni confrontabili. I range esplorativi (es. 70–150 €/poltrona e 20–20.000 studi) sono sensibilità, non previsioni di vendita.
+
+## 3. Tabelle dei costi collegate alle variabili
+
+**Stato: da avviare; dipende dal passo 2.**
+
+Tradurre le ricerche in costi iniziali, fissi, per utilizzo e a scaglioni: infrastruttura, AI, integrazioni, sviluppo, migrazione, assistenza, vendita, costituzione, consulenti e gestione aziendale. Includere tempi di pagamento, capacità e assunzioni necessarie alla crescita, evitando doppi conteggi.
+
+**Consegna:** tabelle documentate che ricalcolano i costi al cambiare di clienti, utilizzo, provider e organizzazione.
+
+## 4. Calcoli di clienti, vendite, ricavi e incassi
+
+**Stato: da avviare; dipende dal passo 3.**
+
+Costruire una crescita mensile spiegabile con contatti, demo, conversioni e capacità commerciale/onboarding. Calcolare nuovi studi, studi attivi, poltrone, rinnovi e abbandoni; applicare referral e sconti senza contare due volte le acquisizioni. Distinguere ricavi maturati e incassi annuali.
+
+**Consegna:** andamento mensile di clienti, ricavi, incassi e metriche commerciali, con scenari coerenti con le risorse disponibili.
+
+## 5. Calcoli di cassa, finanziamento e risultati
+
+**Stato: da avviare; dipende dal passo 4.**
+
+Unire ricavi e costi per stimare risultato economico, flussi di cassa, massimo fabbisogno, margine di sicurezza e raccolta necessaria. Collegare l'uso dei fondi a tempi e traguardi; mostrare anche quanto si riesce a fare dato un investimento. Gli anticipi annuali devono coprire il servizio futuro, non apparire come utile immediato.
+
+**Consegna:** scenari prudente/base/espansivo con pareggio, burn, runway e principali metriche SaaS (MRR/ARR, ricavo medio per studio, margine lordo, CAC, payback). LTV e altre metriche senza storico vanno mostrate come stime dipendenti dalle ipotesi.
+
+## 6. Excel completo e verificato
+
+**Stato: da avviare; dipende dal passo 5.**
+
+Realizzare l'Excel con input riconoscibili, formule collegate, dashboard e pochi grafici utili: cassa, clienti, ricavi/costi, uso dei fondi e sensibilità. Aggiungere definizioni e fonti per spiegare ogni numero agli investitori.
+
+**Consegna:** file utilizzabile e ricalcolabile, con controlli su scenari, cambio provider, referral fino alla gratuità, rinnovi e differenza fra cassa e ricavi. Registrare gli esiti delle verifiche.
+
+## 7. Simulatore interattivo coerente con l'Excel
+
+**Stato: da avviare; dipende dal passo 6. Ultimo passo.**
+
+Costruire il sito per esplorare le variabili e vedere l'effetto su fabbisogno, margini, pareggio e crescita. Riutilizzare le stesse definizioni, ipotesi e regole di calcolo dell'Excel, mostrando le fonti e distinguendo simulazioni e previsioni.
+
+**Consegna:** simulatore con scenari salvabili/condivisibili e risultati riconciliati con l'Excel su casi di prova comuni. Da qui estrarre numeri e grafici per deck e backup slides.
