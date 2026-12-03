@@ -1,6 +1,6 @@
 # Passo 2 — Variabili del business plan e alternative
 
-Data: 3 dicembre 2026 (rev. 1) · Stato: **completato** (integrazioni del passo 3 nel §8) · Roadmap: [business_plan_roadmap.md](./business_plan_roadmap.md) · Passo precedente: [01_inventario.md](./01_inventario.md)
+Data: 3 dicembre 2026 (rev. 1) · Stato: **completato** (integrazioni del passo 3 nel §8, del passo 4 nel §9) · Roadmap: [business_plan_roadmap.md](./business_plan_roadmap.md) · Passo precedente: [01_inventario.md](./01_inventario.md)
 
 Questo documento è il **dizionario degli input** del modello: cosa si può modificare, con quale valore di partenza, con quale stato dell'evidenza e con quali effetti. Non contiene calcoli: le tabelle di costo sono del passo 3, il motore dei passi 4–5.
 
@@ -190,7 +190,7 @@ I valori per scenario sono in §3.10.
 | PRZ_FATTURAZIONE | Periodicità di fatturazione (§2.2) | selettore | annuale anticipata | annuale · trimestrale · mensile | R / D | Fatture e risconti |
 | INC_SCADENZA | Scadenza della fattura | selettore | **anticipata, a inizio periodo** | anticipata · posticipata (fine periodo) | D | Mese di incasso |
 | INC_METODO | Strumento d'incasso | selettore | **DS** | bonifico · SDD · carta | D | Commissioni, insoluti |
-| RIMB_REGOLA | Rimborso alla cessazione per importi già incassati e non ancora goduti | selettore | **D** (base di calcolo: nessun rimborso oltre il periodo di prova) | nessuno · pro quota · solo entro RIMB_PROVA | D | Cassa alla cessazione; i ricavi non ancora maturati non vengono mai rilevati |
+| RIMB_REGOLA | Rimborso alla cessazione per importi già incassati e non ancora goduti | selettore | **D** (base di calcolo: nessun rimborso oltre il periodo di prova) | nessuno · pro quota · solo entro RIMB_PROVA | D | Cassa alla cessazione. I ricavi dei mesi non serviti non sono mai rilevati come canone del mese; con «nessuno» il risconto trattenuto diventa ricavo alla cessazione, in una riga separata (§9) |
 | RIMB_PROVA | Periodo iniziale di recesso con rimborso integrale | giorni | **DS** | 0–60 | D | Clienti che escono subito; decorrenza referral |
 | RIMB_PROVA_QUOTA | Nuovi studi che recedono nel periodo di prova | % nuovi | **DS** | 0–15 | P | Ricavi stornati, costi di attivazione senza ricavo |
 
@@ -706,3 +706,30 @@ Input aggiunti dal passo 3 perché indispensabili per calcolare i costi. Valori,
 | AI, B2 | `TEC_AI_GPU_IMPEGNO`, `TEC_AI_B2_TRANSIZIONE`, `TEC_AI_SWITCH_MESE` | Impegno di 12 mesi per GPU; mesi di doppio costo STT; mese di passaggio a B2 scelto in configurazione (nessun passaggio automatico) |
 | Sviluppo e collaudo | `TEC_TEST_INIZIO`, `TEC_AI_TEST_MODO`, `TEC_AI_TEST`, `TEC_AI_TEST_BUDGET`, `TEC_CONN_TEST` | Consumi AI e connettori prima e dopo il primo studio, separati dai consumi dei clienti; zero solo come scelta esplicita o gratuità documentata |
 | WS TS | `TEC_CONN_DOC_VISITA`, `TEC_WS_ORIZZONTE`, `TEC_WS_RIF_STORICO` | Documenti per visita; orizzonte di valutazione; 250 studi come riferimento storico, non trigger |
+
+## 9. Integrazioni del passo 4
+
+Modifiche introdotte dal passo 4 ([04_clienti_ricavi.md](./04_clienti_ricavi.md)); valori e natura in [04_input.toml](./04_input.toml). Nessuna variabile esistente cambia significato, salvo la precisazione su RIMB_REGOLA.
+
+**Input aggiunti**, indispensabili al calcolo:
+
+| ID | Scopo | Base | Natura |
+|---|---|---|---|
+| `ACQ_SIGNIFICATO` | Dichiara se i numeri della rampa sono contratti firmati o attivazioni desiderate | contratti firmati | D |
+| `PIL_INIZIO`, `PIL_DURATA` | Mese di avvio e durata dei piloti (il calendario completo è del passo 5; `PIL_DURATA` è `CAL_PIL_DURATA`) | DS | S/D |
+| `INC_PERDITA_MESI` | Mesi da credito scaduto a perdita definitiva | 6 | P (deducibilità DV) |
+| `IVA_INSOLUTI_RECUPERO` | Recupero dell'IVA sulle perdite con nota di variazione (art. 26 DPR 633/1972) | no | DV |
+| `CON_RESIDUO_INSOLUTI` | Quota non incassata dei canoni residui fatturati (alternativa «dovuti con insoluto») | DS | P |
+| `REF_PERMANENZA_MESI` | Mesi di permanenza del presentato con `REF_DECORRENZA` = permanenza | DS | D |
+| `SRV_WA_PREZZO`, `SRV_FEA_PREZZO`, `SRV_CONSERV_PREZZO`, `SRV_MIG_PREZZO` | Prezzi dei servizi in modalità add-on o a pagamento | DS | D |
+| `CAN_IMBUTO` (ritardo demo e chiusura per canale), `CAN_CAPACITA_DEMO` | Forma operativa di `CAN_CICLO` e `CAN_CAPACITA` × `CAN_FTE` | DS | P |
+| `STUDI_NOTI` | Studi reali con contratto (righe distinte dalle ipotesi, K-16) | nessuno | V |
+| `SEME` | Riproducibilità della scelta di chi esce e di chi presenta; non cambia i conteggi | 1 | — |
+
+**Precisazioni** emerse nell'implementazione:
+1. **RIMB_REGOLA = nessuno.** La frase «i ricavi non ancora maturati non vengono mai rilevati» lasciava indefinito l'anticipo trattenuto dopo una cessazione. Il passo 4 lo rileva come ricavo alla cessazione, in una riga separata (`ricavi_residui_cessazione`), perché non resta servizio da rendere. Va confermato con il commercialista (DV).
+2. **ONB_GO_LIVE** in settimane diventa un ritardo in mesi: firma + ⌈7 × settimane / 30,4⌉. Il primo mese di servizio e di fatturazione è il primo mese intero dopo il go-live: 2–4 settimane → 1 mese; 6 settimane → 2.
+3. **ONB_CAPACITA «calcolata».** Nel passo 4 è un input a gradini (studi/mese per periodo) oppure «illimitata» come scelta esplicita. Il collegamento a FTE e costi è del passo 5.
+4. **PRZ_FATTURAZIONE.** Il periodo di fatturazione deve anche dividere la durata dell'impegno (es. trimestrale su 12 mesi), oltre a non superarla (K-05).
+5. **INC_DECORRENZA = firma** resta un'alternativa, ma non è implementata: richiede una regola sugli anticipi degli studi in coda di attivazione. Il modello la rifiuta in modo esplicito.
+6. **REF_REQ_PRESENTATO = pagamento del 1° anno.** Con fatturazione annuale anticipata coincide con «presentato attivo alla fine della prova» (base `REF_DECORRENZA` = fine_prova). Per presentati fatturati mensilmente si usa `REF_DECORRENZA` = permanenza con 12 mesi.

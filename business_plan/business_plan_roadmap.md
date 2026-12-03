@@ -1,6 +1,6 @@
 # Roadmap business plan Toof
 
-Aggiornata: 3 dicembre 2026. Stato: passi 1–2 completati; passo 3 consegnato, da discutere; passo 4 non avviato.
+Aggiornata: 3 dicembre 2026. Stato: passi 1–3 completati; passo 4 consegnato, da discutere; passo 5 non avviato.
 
 ## Obiettivo
 
@@ -47,7 +47,7 @@ Raccogliere ciò che serve dalle ricerche esistenti: costi, alternative, vincoli
 
 ## 2. Definizione delle variabili, comprese le alternative tecniche
 
-**Stato: completato.** Consegna: [02_variabili.md](./02_variabili.md) (integrazioni del passo 3 nel §8).
+**Stato: completato.** Consegna: [02_variabili.md](./02_variabili.md) (integrazioni del passo 3 nel §8, del passo 4 nel §9).
 
 Nota: circa 30 variabili principali e parametri di dettaglio per area, ciascuno con identificativo, unità, base o «da stimare», natura e fonte; selettori tecnici con conseguenze collegate, scenari separati dalle configurazioni, controlli e definizioni delle metriche. Precisata la regola referral di `01` L-08: il cliente si conta una volta, ma conserva i costi commerciali residui. Rev. 1 (3/12): LTV come somma mensile dei margini di una coorte con sopravvivenza su rinnovi, cessazioni e rimborsi, entro un orizzonte esplicito; convenzione unica per il premio referral in LTV/CAC/payback, con esempio di riconciliazione; contratto, fatturazione e incasso separati (la perdita di clienti dipende dal contratto); attività necessarie distinte dalla spesa esterna, con coperture per quote e controllo sulle attività non coperte. Questioni residue (§6): spese prima della raccolta, mix 1/2/3 e poltrona fatturabile, applicazione del referral con canone annuale, migrazione assistita inclusa o a pagamento, pagamento mensile e prezzo dei piloti.
 
@@ -57,7 +57,7 @@ Definire gli input modificabili: prezzo, poltrone per studio, vendite, rinnovi, 
 
 ## 3. Tabelle dei costi collegate alle variabili
 
-**Stato: consegnato, da discutere.** Consegna: [03_costi.md](./03_costi.md) con i valori in [03_costi_dati.csv](./03_costi_dati.csv) (fonte autorevole).
+**Stato: completato.** Consegna: [03_costi.md](./03_costi.md) con i valori in [03_costi_dati.csv](./03_costi_dati.csv) (fonte autorevole).
 
 Nota: tabelle T1–T12 con natura, fonte e data per ogni valore; carichi separati dai costi e coperture interne/esterne senza duplicare il personale; costi AI ricalcolati per studi da 1/2/3 poltrone (target 26/59/15: B1 13,4 €, A2 12,5 €/studio/mese; B2 confrontato con regola su orizzonte, non a soglia fissa); interpolazione esplicita delle curve a scaglioni e pavimento a 10 studi; selettore provider con infrastruttura, SRE, effort, egress e cambio in corsa; un'unica fonte di costo per ogni servizio accessorio. Formule verificate su sette casi (§4.2). Lacune materiali: componenti commerciali (CAC), compensi dei founder, G&A ricorrenti senza preventivo, manutenzione dopo M2; applicabilità DV (DPO, RC, IVA/IRAP). Da discutere: volumi d'uso per dimensione, stack AI iniziale, valorizzazione dei costi commerciali, servizi inclusi.
 
@@ -69,7 +69,17 @@ Tradurre le ricerche in costi iniziali, fissi, per utilizzo e a scaglioni: infra
 
 ## 4. Calcoli di clienti, vendite, ricavi e incassi
 
-**Stato: non avviato; dipende dal passo 3.**
+**Stato: consegnato, da discutere.** Consegna: [04_clienti_ricavi.md](./04_clienti_ricavi.md), con motore [04_modello.py](./04_modello.py), input [04_input.toml](./04_input.toml), verifiche [04_verifiche.py](./04_verifiche.py) e risultati in [04_output/](./04_output/) (`python3 business_plan/04_modello.py`).
+
+Nota: simulazione mensile per studio, con:
+- firme, coda di onboarding a capacità parametrica, piloti gratuiti/scontati/paganti con conversione, prova, cessazioni e rinnovi in sequenza;
+- contratti separati da fatturazione e incasso (anche annuale pagato mensilmente);
+- referral con presentatore esplicito e regole selezionabili (credito al rinnovo, rimborso, proroga, banca/finestre, tetto, decadenza);
+- ricavi, fatture, note di credito, IVA vendite, incassi, insoluti e perdite, risconti; volumi d'uso per i costi del passo 3.
+
+Acquisizioni inserite o da imbuto, mai sommate. Input DS segnalati e risultati dipendenti bloccati: il dizionario da solo non produce serie. Scenari prudente/base/espansivo (e base con imbuto) solo illustrativi, con ipotesi ILL dichiarate. Verifiche: 110/110 su casi calcolati a mano, più 17 riconciliazioni per scenario.
+
+Da discutere: risconto trattenuto alla cessazione come ricavo (DV), valori ILL di piloti/prova/referral/capacità, servizi rifatturati durante i piloti. Non supportati in modo esplicito: fatturazione alla firma, passaggio al mensile al rinnovo, tetto referral in euro.
 
 Costruire una crescita mensile spiegabile con contatti, demo, conversioni e capacità commerciale/onboarding. Calcolare nuovi studi, studi attivi, poltrone, rinnovi e abbandoni; applicare referral e sconti senza contare due volte le acquisizioni. Distinguere ricavi maturati e incassi annuali.
 
@@ -77,7 +87,7 @@ Costruire una crescita mensile spiegabile con contatti, demo, conversioni e capa
 
 ## 5. Calcoli di cassa, finanziamento e risultati
 
-**Stato: da avviare; dipende dal passo 4.**
+**Stato: non avviato; dipende dal passo 4.**
 
 Unire ricavi e costi per stimare risultato economico, flussi di cassa, massimo fabbisogno, margine di sicurezza e raccolta necessaria. Collegare l'uso dei fondi a tempi e traguardi; mostrare anche quanto si riesce a fare dato un investimento. Gli anticipi annuali devono coprire il servizio futuro, non apparire come utile immediato.
 

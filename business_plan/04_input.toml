@@ -1,0 +1,147 @@
+# Passo 4 — Input del modello clienti, ricavi e incassi
+#
+# Ogni input è una tabella con:
+#   v    = valore (assente se n = "DS")
+#   n    = natura: V verificato · S stima delle ricerche · P ipotesi proposta in 02 · D decisione aperta
+#          (base di calcolo) · R base della roadmap · DV da validare · 0S zero scelto ·
+#          DS da stimare (manca: il modello NON lo tratta come zero) · ILL valore illustrativo
+#          dichiarato solo per gli esempi (non validato, non previsione)
+#   nota = motivazione o fonte
+#
+# Livelli, applicati in quest'ordine:
+#   [dizionario]          valori di 02_variabili.md (DS dove 02 dice DS). Eseguito da solo, il modello
+#                         segnala gli input mancanti e non esporta risultati incompleti.
+#   [illustrativo]        riempie i DS per gli esempi, con valori dichiarati ILL.
+#   [scenari.<nome>]      variazioni dello scenario (prudente / base / espansivo / base_imbuto).
+# Gli importi sono IVA esclusa. Mesi del piano numerati da 1. I costi stanno solo in 03_costi_dati.csv.
+
+# ============================================================================ DIZIONARIO (02)
+[dizionario]
+CAL_INIZIO      = { v = "2027-01", n = "P", nota = "02 §2.1" }
+CAL_ORIZZONTE   = { v = 60, n = "P", nota = "02 §2.1, mesi" }
+SEME            = { v = 1, n = "P", nota = "seme della scelta riproducibile di chi esce e di chi presenta; non cambia i conteggi" }
+
+# --- prezzo e contratto (02 §2.2, §3.2)
+PRZ_POLTRONA    = { v = 89, n = "R", nota = "€/poltrona/mese, roadmap 3/12/2026" }
+PRZ_POLT_FATT   = { v = 1.0, n = "D", nota = "poltrone fatturate / poltrone (riunito fisico, minimo 1)" }
+PRZ_RINNOVO     = { v = 0.0, n = "0S", nota = "variazione di prezzo a ogni rinnovo" }
+EXP_POLT        = { v = 0.0, n = "0S", nota = "variazione di poltrone al rinnovo; diversa da 0 non supportata" }
+# CON_MIX: combinazioni durata × fatturazione × scadenza. quota = parte dei nuovi contratti.
+# maggiorazione = PRZ_MENSILE_MAGG della combinazione (frazione); "DS" se non decisa.
+CON_MIX = { n = "R", nota = "base: impegno 12 mesi, fatturazione annuale anticipata", v = [
+  { id = "12m_annuale", durata = 12, fatturazione = 12, scadenza = "anticipata", maggiorazione = 0.0, quota = 1.0 },
+] }
+CON_RINNOVO     = { v = "tacito", n = "D", nota = "tacito · espresso (stessa aritmetica: REN_TASSO è l'esito) · passaggio_mensile (non supportato)" }
+CON_RESIDUO     = { v = "non_fatturati", n = "D", nota = "canoni residui dell'impegno alla cessazione: non_fatturati (base prudente) · fatturati" }
+CON_RESIDUO_INSOLUTI = { n = "DS", nota = "quota non incassata dei canoni residui fatturati; serve solo con CON_RESIDUO = fatturati" }
+INC_DECORRENZA  = { v = "attivazione", n = "D", nota = "attivazione (base) · firma (non supportata: v. 04 §7)" }
+INC_GIORNI      = { v = 30, n = "P", nota = "giorni dalla scadenza della fattura all'incasso; ritardo in mesi = arrotondamento di giorni/30" }
+INC_INSOLUTI    = { n = "DS", nota = "02: DS · P 1%" }
+INC_PERDITA_MESI = { v = 6, n = "P", nota = "nuovo (passo 4): mesi da scaduto a perdita definitiva; prassi di recupero, deducibilità DV" }
+IVA_INSOLUTI_RECUPERO = { v = "no", n = "DV", nota = "nuovo: recupero IVA sulle perdite con nota di variazione (art. 26 DPR 633/1972) · no (base prudente) · si" }
+RIMB_PROVA      = { n = "DS", nota = "giorni di recesso con rimborso integrale; mesi di prova = ⌈giorni/30⌉" }
+RIMB_PROVA_QUOTA = { n = "DS", nota = "quota dei nuovi studi che recede nella prova" }
+RIMB_REGOLA     = { v = "nessuno", n = "D", nota = "nessuno (oltre la prova) · pro_quota" }
+SCO_LANCIO      = { v = { pct = 0.0, mesi = 0, da = 1, a = 0 }, n = "0S", nota = "sconto ai contratti iniziati fra i mesi da–a, per i primi `mesi` mesi" }
+
+# --- clienti e piloti
+CLI_MIX         = { v = { "1" = 0.26, "2" = 0.59, "3" = 0.15 }, n = "P", nota = "quota «esattamente 3» senza fonte; mai il 26% «3+» di Key-Stone (K-03)" }
+PIL_N           = { v = 10, n = "S", nota = "06 M1: pilota controllato 10 studi" }
+PIL_INIZIO      = { n = "DS", nota = "nuovo: mese del piano di avvio dei piloti (fine M1; calendario del passo 5)" }
+PIL_DURATA      = { n = "DS", nota = "CAL_PIL_DURATA: mesi di pilota prima della conversione" }
+PIL_PREZZO      = { n = "DS", nota = "quota del listino pagata in pilota: 0 · 0,5 · 1" }
+PIL_CONV        = { n = "DS", nota = "quota dei piloti che diventa cliente" }
+STUDI_NOTI      = { v = [], n = "V", nota = "studi reali con contratto: nessun cliente pagante documentato al 3/12/2026 (01 §1)" }
+
+# --- acquisizione (02 §2.3, §3.3)
+ACQ_MODO        = { v = "inserite", n = "D", nota = "inserite · imbuto (mai insieme, K-06)" }
+ACQ_SIGNIFICATO = { v = "contratti_firmati", n = "D", nota = "nuovo: i numeri inseriti sono contratti_firmati · attivazioni_desiderate" }
+ACQ_RAMPA       = { n = "DS", nota = "modo inserite: { inizio, iniziale, crescita (frazione/mese), tetto } in studi/mese" }
+ACQ_CANALI      = { v = { diretto = 1.0 }, n = "D", nota = "modo inserite: ripartizione dei nuovi non da referral" }
+CAN_IMBUTO      = { n = "DS", nota = "modo imbuto: canali con contatti, conversioni e ritardi" }
+CAN_CAPACITA_DEMO = { n = "DS", nota = "demo gestibili al mese (CAN_CAPACITA × CAN_FTE) oppure \"illimitata\"" }
+ONB_GO_LIVE     = { n = "DS", nota = "settimane fra firma e go-live; 02: P 2–4" }
+ONB_CAPACITA    = { n = "DS", nota = "attivazioni possibili al mese: [[dal_mese, studi], ...] oppure \"illimitata\" (scelta visibile)" }
+
+# --- mantenimento
+REN_TASSO       = { n = "DS", nota = "02: DS; scenari P 75/85/92%" }
+CES_ANNUA       = { n = "DS", nota = "02: DS · P 2%" }
+CHURN_MENS      = { n = "DS", nota = "solo contratti con impegno di 1 mese" }
+
+# --- referral (02 §2.4, §3.4)
+REF_ATTIVO      = { v = true, n = "R" }
+REF_SCONTO      = { v = { pct = 0.3333333333333333, mesi = 12 }, n = "R", nota = "un terzo per 12 mesi = 4 mensilità del presentatore" }
+REF_APPLICAZIONE = { v = "credito_rinnovo", n = "D", nota = "credito_rinnovo · fatture_successive · rimborso · proroga" }
+REF_SOVRAPPOSIZIONE = { v = "banca", n = "D", nota = "banca (mesi interi in sequenza) · finestre (1/3 × 12 mesi sommati, max 100%)" }
+REF_TETTO       = { v = 3, n = "D", nota = "premi concessi per presentatore in 12 mesi mobili; \"illimitato\"" }
+REF_DECORRENZA  = { v = "fine_prova", n = "D", nota = "firma · attivazione · fine_prova · permanenza" }
+REF_PERMANENZA_MESI = { n = "DS", nota = "solo con REF_DECORRENZA = permanenza" }
+REF_DECADENZA   = { v = "perso", n = "D", nota = "credito non usato se il presentatore cessa: perso · rimborsato" }
+REF_PREMIO_PRESENTATO = { v = { pct = 0.0, mesi = 0 }, n = "0S" }
+REF_QUOTA       = { n = "DS", nota = "modo inserite: quota dei nuovi contratti da referral" }
+
+# --- servizi accessori (02 §3.2; costi unitari letti da 03_costi_dati.csv)
+SRV_WA          = { v = "diretto", n = "D", nota = "incluso · addon · consumo (rifatturato) · diretto (lo studio paga Meta)" }
+SRV_FEA         = { v = "consumo", n = "D", nota = "base 02: a consumo, pass-through" }
+SRV_CONSERV     = { v = "non_attivo", n = "D", nota = "base 02: non inclusa (AdE gratuita)" }
+SRV_MIG         = { v = "incluso", n = "D", nota = "incluso · pagamento" }
+SRV_WA_PREZZO   = { n = "DS", nota = "€/studio/mese, solo addon" }
+SRV_FEA_PREZZO  = { n = "DS", nota = "€/studio/mese, solo addon" }
+SRV_CONSERV_PREZZO = { n = "DS", nota = "€/studio/mese, solo addon" }
+SRV_MIG_PREZZO  = { n = "DS", nota = "€/nuovo studio, solo pagamento" }
+TEC_AI_VOL_MOLT = { v = 1.0, n = "P", nota = "moltiplicatore dei volumi d'uso (03 §3.2)" }
+
+# ============================================================================ ILLUSTRATIVO
+# Valori dichiarati per far girare gli esempi. Nessuno è un dato o una decisione.
+[illustrativo]
+PIL_INIZIO      = { v = 6, n = "ILL", nota = "raccolta in m1 + M1 di 4–5 mesi con 2,5 FTE (06 SINTESI §2)" }
+PIL_DURATA      = { v = 3, n = "ILL", nota = "M2 in 2–2,5 mesi (06): lancio commerciale dal mese 9" }
+PIL_PREZZO      = { v = 0.0, n = "ILL", nota = "pilota gratuito: una delle tre alternative di 02" }
+PIL_CONV        = { v = 0.8, n = "ILL", nota = "nel range 50–100% di 02" }
+ACQ_RAMPA       = { v = { inizio = 9, iniziale = 4, crescita = 0.06, tetto = 50 }, n = "ILL", nota = "contratti firmati/mese; nessuna evidenza di mercato" }
+ONB_GO_LIVE     = { v = 3, n = "P", nota = "02 §3.10 base" }
+ONB_CAPACITA    = { v = [[1, 15], [24, 30], [36, 60]], n = "ILL", nota = "risorsa parametrica, senza attribuzione a persone; i costi al passo 5" }
+REN_TASSO       = { v = 0.85, n = "P", nota = "02 §3.10 base" }
+CES_ANNUA       = { v = 0.02, n = "P", nota = "02 §3.10 base" }
+CHURN_MENS      = { v = 0.02, n = "ILL", nota = "range 0,5–3% di 02; usato solo se CON_MIX ha impegni di 1 mese" }
+RIMB_PROVA      = { v = 30, n = "ILL", nota = "range 0–60 giorni" }
+RIMB_PROVA_QUOTA = { v = 0.05, n = "ILL", nota = "range 0–15%" }
+INC_INSOLUTI    = { v = 0.01, n = "P", nota = "02 §3.2" }
+REF_QUOTA       = { v = 0.10, n = "ILL", nota = "range 0–50%; nessun dato" }
+
+# ============================================================================ SCENARI
+# Cambiano solo ipotesi di mercato ed esecuzione (02 §3.10). Prezzo, mix, referral e contratti restano invariati.
+[scenari.prudente]
+REN_TASSO       = { v = 0.75, n = "P", nota = "02 §3.10" }
+CES_ANNUA       = { v = 0.04, n = "P", nota = "02 §3.10" }
+ONB_GO_LIVE     = { v = 6, n = "P", nota = "02 §3.10" }
+TEC_AI_VOL_MOLT = { v = 1.3, n = "P", nota = "02 §3.10" }
+PIL_CONV        = { v = 0.6, n = "ILL" }
+ACQ_RAMPA       = { v = { inizio = 9, iniziale = 2, crescita = 0.05, tetto = 25 }, n = "ILL" }
+ONB_CAPACITA    = { v = [[1, 8], [30, 12], [48, 16]], n = "ILL", nota = "più stretta: genera coda negli ultimi mesi" }
+REF_QUOTA       = { v = 0.05, n = "ILL" }
+
+[scenari.base]
+
+[scenari.espansivo]
+REN_TASSO       = { v = 0.92, n = "P", nota = "02 §3.10" }
+CES_ANNUA       = { v = 0.01, n = "P", nota = "02 §3.10" }
+ONB_GO_LIVE     = { v = 2, n = "P", nota = "02 §3.10" }
+TEC_AI_VOL_MOLT = { v = 0.8, n = "P", nota = "02 §3.10" }
+PIL_CONV        = { v = 0.9, n = "ILL" }
+ACQ_RAMPA       = { v = { inizio = 9, iniziale = 6, crescita = 0.08, tetto = 120 }, n = "ILL" }
+ONB_CAPACITA    = { v = [[1, 25], [18, 60], [30, 120]], n = "ILL" }
+REF_QUOTA       = { v = 0.15, n = "ILL" }
+
+# Stesso scenario base, acquisizioni calcolate con l'imbuto per canale (ACQ_MODO = imbuto).
+# Dimostra la modalità B; non va sommato alla modalità A.
+[scenari.base_imbuto]
+ACQ_MODO        = { v = "imbuto", n = "D" }
+ACQ_RAMPA       = { n = "DS", nota = "non usato in modalità imbuto" }
+REF_QUOTA       = { n = "DS", nota = "non usato in modalità imbuto" }
+CAN_CAPACITA_DEMO = { v = [[1, 30], [24, 60]], n = "ILL", nota = "demo/mese; 03 T9: ≈45 demo per FTE commerciale" }
+CAN_IMBUTO = { n = "ILL", nota = "contatti/mese con rampa; conversioni e ritardi in mesi; nessuna evidenza", v = [
+  { canale = "diretto",  contatti = { inizio = 8, iniziale = 15, crescita = 0.05, tetto = 120 }, conv_demo = 0.35, conv_cliente = 0.30, ritardo_demo = 0, ritardo_chiusura = 1 },
+  { canale = "partner",  contatti = { inizio = 12, iniziale = 5, crescita = 0.04, tetto = 40 },  conv_demo = 0.50, conv_cliente = 0.35, ritardo_demo = 0, ritardo_chiusura = 1 },
+  { canale = "referral", contatti_per_studio_anno = 0.25, conv_demo = 0.70, conv_cliente = 0.50, ritardo_demo = 0, ritardo_chiusura = 1 },
+] }
