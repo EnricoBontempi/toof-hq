@@ -1,0 +1,570 @@
+# Passo 2 — Variabili del business plan e alternative
+
+Data: 3 dicembre 2026 · Stato: **consegnato, da discutere** · Roadmap: [business_plan_roadmap.md](./business_plan_roadmap.md) · Passo precedente: [01_inventario.md](./01_inventario.md)
+
+Questo documento è il **dizionario degli input** del modello: cosa si può modificare, con quale valore di partenza, con quale stato dell'evidenza e con quali effetti. Non contiene calcoli: le tabelle di costo sono del passo 3, il motore dei passi 4–5.
+
+Fonti riprese dall'inventario (§2 di `01`) e riaperte in modo mirato:
+- [04 SINTESI](../research/04-ai-openweight-vs-api/SINTESI.md) (AI, 30/11/2026);
+- [05a](../research/05-architettura-connettori/05a-ARCHITETTURA-SINTESI.md), [05b](../research/05-architettura-connettori/05b-CONNETTORI-SINTESI.md), [05c](../research/05-architettura-connettori/05c-IMPORTATORI-SINTESI.md) (infrastruttura, connettori, migrazione, 30/11/2026);
+- [06 SINTESI](../research/06-gap-stima/SINTESI.md) (effort, 1/12/2026);
+- [07 MODELLO-COSTI](../research/07-costi-decisione/MODELLO-COSTI.md) (solo controllo incrociato, 2/12/2026).
+
+Nessuna nuova ricerca esterna in questo passo.
+
+---
+
+## 0. Legende
+
+**Natura dell'input**
+
+| Sigla | Significato |
+|---|---|
+| **V** | Dato verificato su fonte primaria (norma, listino, documento ufficiale) |
+| **S** | Stima delle ricerche in repo (formula o range di mercato), non misurata su Toof |
+| **P** | **Ipotesi proposta** in questo documento, motivata; non è un dato né una decisione dei founder |
+| **D** | Decisione aperta: si rappresenta come alternativa selezionabile |
+| **R** | Base fissata dalla roadmap (3/12/2026) |
+| **DV** | Interpretazione o applicabilità da validare con un professionista |
+
+**Stato del valore**
+- **DS = da stimare.** Il valore manca. Il modello non lo tratta come zero: segnala l'input mancante e marca i risultati come «incompleti».
+- **0 (scelto).** Zero è una scelta esplicita dello scenario, ammessa e visibile nei controlli.
+- Un numero senza altra indicazione è il valore base, con la natura indicata nella tabella.
+
+Importi sempre **IVA esclusa**, salvo dove indicato. Mesi del piano numerati da 1 (`m1`).
+
+> **Nota sul passo 1.** In `01` §4 (L-08) la regola anti-doppio conteggio dice che il cliente da referral entra «senza CAC di altri canali». Qui la regola è precisata: il cliente si conta **una volta**, ma può generare sia costi commerciali (demo, chiusura, onboarding) sia il premio referral (§3.4, controllo K-07). `01` non è stato modificato.
+
+---
+
+## 1. Struttura del modello
+
+Sette blocchi in sequenza, tutti a granularità **mensile**:
+
+```
+Calendario e finanziamento ─┐
+Prezzi e clienti ───────────┼─► Clienti attivi e poltrone ─► Ricavi maturati / Fatture / Incassi / IVA ─┐
+Acquisizione e mantenimento ┤                                                                          ├─► Conto economico ─► Cassa ─► Fabbisogno e metriche
+Referral ───────────────────┘                                                                          │
+Selettori tecnici ─► Costi d'uso, capacità, effort ──┐                                                 │
+Risorse e costi (sviluppo, vendita, servizio, G&A) ──┴─────────────────────────────────────────────────┘
+```
+
+**Principi**
+
+1. **Due modalità di finanziamento.**
+   - *Fabbisogno*: il modello calcola il **capitale necessario** (minimo della cassa senza raccolta, più la riserva).
+   - *Vincolo*: l'utente inserisce il **capitale disponibile** e il modello mostra fin dove arriva: mese di esaurimento, clienti e traguardi raggiunti, runway.
+2. **Quattro classi di costo**, per margini interpretabili:
+   - **costo del servizio** (COGS): infrastruttura, AI, connettori, servizi inclusi, commissioni d'incasso, assistenza, operations;
+   - **costi di attivazione** per nuovo studio: migrazione, formazione, setup. Sono fuori dal margine lordo e dentro il CAC pieno;
+   - **spese operative**: sviluppo, vendita e marketing, generali e amministrative, compliance;
+   - **imposte**.
+3. **Risorse come spese.** Ogni attività (sviluppo, vendita, onboarding, assistenza, operations) ha un **carico** (giorni-persona, ore o FTE) e una **copertura**: personale retribuito, fornitore esterno o «non retribuita». Una copertura non retribuita costa 0 € ma il carico resta visibile negli output.
+4. **Selettori tecnici con conseguenze complete.** Provider, stack AI, connettori e migrazione cambiano insieme costi, capacità, effort di sviluppo, FTE di operations e, se si cambia in corsa, il costo del cambio.
+5. **Scenari e configurazioni separati.**
+   - *Scenario* (prudente, base, espansivo, personalizzato): ipotesi di mercato ed esecuzione.
+   - *Configurazione*: insieme di scelte tecniche e commerciali.
+   - Un risultato = scenario × configurazione.
+6. **Gli indicatori sono output.** CAC, LTV, payback, pareggio, burn, runway e fabbisogno si calcolano; non si inseriscono (§5).
+7. **Clienti reali e ipotetici in righe distinte.** Al 3/12/2026 non risultano clienti paganti documentati (`01` §1).
+
+---
+
+## 2. Variabili principali e selettori
+
+È il pannello dell'utente: circa 30 manopole. Il resto (§3) sono parametri di dettaglio con valori di default.
+
+### 2.1 Calendario e finanziamento
+
+| ID | Variabile | Unità | Base | Range / alternative | Natura | Fonte | Effetti |
+|---|---|---|---|---|---|---|---|
+| CAL_INIZIO | Mese 1 del piano | mese | **gen 2027** | qualsiasi | P | `07` usava gen 2027 (`01` §2.7) | Allinea date normative (Data Act 12/1/2027, TS) |
+| CAL_ORIZZONTE | Orizzonte | mesi | **60** | 36–84 | P | Con contratti annuali e pareggio incerto, 36 mesi possono non mostrare il rinnovo della seconda e terza coorte | Lunghezza delle serie; LTV troncato |
+| CAL_LANCIO_MODO | Come si fissa il lancio commerciale | selettore | **calcolato** | calcolato (fine sviluppo M2) · data inserita | D | `06` SINTESI §2 | Inizio delle vendite oltre i piloti |
+| FIN_MODO | Modalità di finanziamento | selettore | **fabbisogno** | fabbisogno · vincolo | — | Roadmap | Capitale calcolato oppure capitale come limite |
+| FIN_RACC_MESE | Mese di chiusura della raccolta | mese | **DS** | `m1`–`m18` | D | — | Avvio delle spese retribuite; controllo K-01 |
+| FIN_RACC_IMPORTO | Capitale disponibile (solo modalità vincolo) | € | **DS** | 0–5 M€ (esplorativo) | D | — | Cassa iniziale, runway |
+| FIN_RISERVA | Riserva di cassa minima | mesi di uscite | **6** | 3–12 · oppure importo in € | P | Prassi prudenziale: copre il tempo per una raccolta successiva. Non verificato | Si somma al fabbisogno; soglia di allarme |
+| FIN_APPORTI | Apporti personali dei founder | € | **0 (scelto)** | 0 | R | Roadmap | Esclusi dalla base |
+
+### 2.2 Prezzo e clienti
+
+| ID | Variabile | Unità | Base | Range / alternative | Natura | Fonte | Effetti |
+|---|---|---|---|---|---|---|---|
+| PRZ_POLTRONA | Prezzo di listino | €/poltrona/mese | **89** | 70–150 (sensibilità, non previsione) | R | Roadmap 3/12 | Ricavi, ARPA, margine, LTV |
+| PRZ_FATTURAZIONE | Periodicità di fatturazione | selettore | **annuale anticipata** | annuale anticipata · mensile · mix (% clienti mensili) | R / D | Roadmap; opzione mensile da `01` L-06 | Incassi, risconti, regola di churn (K-05) |
+| CLI_MIX | Quote di studi con 1 / 2 / 3 poltrone | % | **26 / 59 / 15** | quota «3» 0–30% | P | Rapporto 1:2 da Key-Stone ≈2015 (23:51, `ASSUNZIONI` §1); quota «esattamente 3» **senza fonte** | Poltrone medie (1,89 in base), ricavo e costo AI per studio |
+| PIL_N | Studi pilota | studi | **10** | 0–20 | S / D | `06` M1 «pilota controllato 10 studi» | Primi ricavi, costi di migrazione |
+| PIL_PREZZO | Prezzo dei piloti | % del listino | **DS** | 0 · 50 · 100 | D | `01` L-10 | Ricavi dei piloti |
+| PIL_CONV | Piloti che diventano paganti a pieno prezzo | % | **DS** | 50–100 | D | — | Clienti all'avvio commerciale |
+| SRV_INCLUSI | Servizi accessori (WhatsApp, FEA, conservazione gestita, migrazione assistita) | selettore per servizio | v. §3.2 | incluso · add-on · a consumo · a carico diretto dello studio | D | `05b`, `05c`; `01` L-09 | Ricavi accessori, COGS, CAC |
+
+### 2.3 Acquisizione e mantenimento
+
+| ID | Variabile | Unità | Base | Range / alternative | Natura | Fonte | Effetti |
+|---|---|---|---|---|---|---|---|
+| ACQ_MODO | Modo di calcolo delle acquisizioni | selettore | **inserite** | inserite · imbuto | D | `01` L-03 | Uno solo attivo (K-06) |
+| ACQ_NUOVI | Nuovi studi/mese dopo il lancio (modo «inserite») | studi/mese | **DS** | rampa: valore iniziale, crescita mensile, tetto. Esplorativo 1–500/mese | D | `07` usava 10/20/40 solo come sensibilità | Crescita, costi variabili, capacità |
+| ACQ_BUDGET | Budget di vendita e marketing | €/mese o €/nuovo studio | **DS** | 0 (scelto) – … | D | Nessuna fonte (`01` §2.6) | CAC, cassa |
+| REN_TASSO | Rinnovo alla scadenza annuale | % studi | **DS** · per scenario P 75 / 85 / 92 | 60–98 | P | Nessuno storico Toof; valori solo come scenari | Clienti, LTV, ricavi anni 2+ |
+| CES_ANNUA | Cessazioni durante il contratto (chiusura dello studio, risoluzione) | % annua | **DS** · P 2 | 0–5 | P | Nessuna fonte | Fine del servizio; rimborso secondo RIMB_REGOLA |
+| ONB_CAPACITA | Attivazioni possibili al mese | studi/mese | **calcolata** | da FTE di onboarding × produttività; oppure illimitata | — | `05c` (tempi per livello) | Coda di attivazione, ritardo dei ricavi |
+
+### 2.4 Referral
+
+| ID | Variabile | Unità | Base | Range / alternative | Natura | Fonte | Effetti |
+|---|---|---|---|---|---|---|---|
+| REF_ATTIVO | Programma referral | sì/no | **sì** | sì · no | R | Roadmap | Sconti, acquisizioni da referral |
+| REF_SCONTO | Sconto per presentato diventato cliente | % del canone del presentatore × mesi | **33,3% × 12** | 0–50% × 6–12 | R | Roadmap | Valore di ogni referral = **4 mensilità** del presentatore |
+| REF_APPLICAZIONE | Come si usa lo sconto con un canone annuale già pagato | selettore | **D: credito al rinnovo** (base di calcolo) | credito al rinnovo · rimborso pro quota · proroga della scadenza · sconto sul canone mensile | D | `01` L-08 | Tempi di cassa e di riduzione dei ricavi |
+| REF_QUOTA | Quota dei nuovi studi da referral | % nuovi | **DS** | 0–50 | P | Nessun dato | Ripartizione fra canali, costo dei premi |
+
+### 2.5 Risorse e costi
+
+| ID | Variabile | Unità | Base | Range / alternative | Natura | Fonte | Effetti |
+|---|---|---|---|---|---|---|---|
+| SVI_COPERTURA | Copertura dello sviluppo | selettore | **D** (base di calcolo: interna retribuita) | interna retribuita · esterna · mista (% esterna) · non retribuita | D | `01` L-01, C-03 | Costo, durata, fabbisogno |
+| SVI_EFFORT_BASE | Effort di riferimento | selettore | **AI-assistito** | classico · AI-assistito | S | `06` BACKLOG §5 (compressione −28,7% non misurata) | Giorni-persona M1/M2/M3 |
+| SVI_EFFORT_MOLT | Moltiplicatore dell'effort | × | **1,0** | 0,8–1,5 | P | `01` L-17 | Costo e durata |
+| SVI_FTE | Capacità di sviluppo finanziata | FTE | **2,5** | 0,5–6 | S | `06` SINTESI §2 (M1 con 2,5 FTE) | Durata = effort ÷ capacità |
+| FON_COMP | Compenso per founder retribuito | €/mese costo azienda | **DS** | 0 (scelto) – … | D | Roadmap: nessun compenso prima della raccolta | Spese fisse, fabbisogno |
+| FON_N / FON_DEC | Founder retribuiti e decorrenza | n · mese o evento | **DS** · dalla raccolta | 0–3 · raccolta, lancio, soglia di MRR | D | Roadmap | Come sopra |
+| GEA_LIVELLO | Costi generali e amministrativi | €/mese + una tantum | **DS** | voci in §3.6 | — | Assenti in repo (`01` L-05) | Spese fisse |
+| TAX_MODO | Imposte sul reddito | selettore | **calcolate** | calcolate · 0 (scelto) · DS | DV | IRES/IRAP, §3.9 | Risultato netto, cassa |
+
+### 2.6 Selettori tecnici
+
+| ID | Variabile | Alternative | Base | Natura | Fonte | Conseguenze aggiornate |
+|---|---|---|---|---|---|---|
+| TEC_CLOUD | Provider infrastruttura | OVH HDS Milano · Scaleway HDS · AWS Milano · AWS Sovereign · Hetzner + CNPG · Render/Supabase (solo senza dati reali) | **D** (base di calcolo: OVH HDS) | A | `05a` SINTESI §2–3 | Infra €/mese per scaglione, FTE di operations, effort M1, egress, costo di un cambio futuro |
+| TEC_AI | Stack AI | A1 OpenAI UE · A2 Mistral UE · A3 Bedrock UE · B1 ibrida API · B2 ibrida + STT in casa · C1/C2 GPU in affitto · D1/D2 colocation | **D** (base di calcolo: A2 fino al router, poi B1, B2 oltre la soglia) | A | `04` SINTESI | Costo per poltrona, costi fissi GPU, effort del router, approvazioni |
+| TEC_FISCALE | Connettore SDI/TS | intermediario · Web Service TS diretto (con soglia) | **intermediario** | A | `05b` §1.3, `06` E-31 | Costo per studio, +14–19 gg di sviluppo |
+| TEC_CONSERV | Conservazione a norma | AdE gratuita · gestita | **AdE gratuita** | A | `05b` §1 | +0,25–1 €/studio/mese se gestita |
+| TEC_MDR | Scenario dispositivo medico (classe IIa) | no · sì | **no** | DV | `01` SINTESI §2 | +47–125 k€, +23–55 k€/anno, ritardo 12–24 mesi sulle funzioni interessate |
+
+### 2.7 Scenario
+
+| ID | Variabile | Alternative | Base |
+|---|---|---|---|
+| SCN_ATTIVO | Scenario di mercato ed esecuzione | prudente · base · espansivo · personalizzato | base |
+
+I valori per scenario sono in §3.10.
+
+---
+
+## 3. Parametri di dettaglio per area
+
+### 3.1 Calendario, fasi e finanziamento
+
+| ID | Parametro | Unità | Base | Range / alternative | Natura | Fonte | Effetti |
+|---|---|---|---|---|---|---|---|
+| CAL_SVI_INIZIO | Inizio dello sviluppo retribuito | mese | = FIN_RACC_MESE | ≥ raccolta se FIN_PRE = vietate | D | Roadmap | Durata del periodo senza ricavi |
+| CAL_M1_DURATA | Durata di M1 (pilota) | mesi | **calcolata** | calcolata (effort ÷ capacità) · inserita | S | `06`: 4–5 mesi con 2,5 FTE | Data dei piloti |
+| CAL_PIL_DURATA | Durata del pilota prima del lancio | mesi | **calcolata** (= durata M2) | 1–6 · inserita | S | `06`: M2 in 2–2,5 mesi | Data di lancio |
+| FIN_PRE | Spese prima della raccolta | selettore | **vietate** | vietate (controllo K-01) · differite e pagate alla chiusura | D | Roadmap: nessun apporto personale | Costi legali/costituzione anticipati |
+| FIN_T2 | Seconda tranche | sì/no · mese o traguardo · € | **no** | traguardo (es. N studi, MRR) | D | — | Fabbisogno in due fasi |
+| FIN_ALTRE | Fonti non equity (bandi, crediti d'imposta, finanziamenti) | €, mese, probabilità | **0 (scelto)**, «non acquisite» | voci separate, scenario dedicato | D / DV | `01` L-18 | Mai incluse nel capitale necessario base; mostrate in riga separata |
+| FIN_CASSA_MIN | Soglia di allarme | € | = riserva | — | — | — | Controllo K-02 |
+
+### 3.2 Prezzi, sconti, servizi e incasso
+
+| ID | Parametro | Unità | Base | Range / alternative | Natura | Fonte | Effetti |
+|---|---|---|---|---|---|---|---|
+| PRZ_POLT_FATT | Definizione di poltrona fatturabile | selettore + rapporto | **riunito fisico, minimo 1 per studio**; rapporto 1,0 | riunito · postazione con agenda · utenti clinici | D | `01` §5 q.4 | Poltrone fatturate per studio |
+| PRZ_MENSILE_MAGG | Maggiorazione per pagamento mensile | % | **DS** | 0–25 | D | — | Solo se PRZ_FATTURAZIONE include il mensile |
+| PRZ_RINNOVO | Variazione di prezzo al rinnovo | %/anno | **0 (scelto)** | 0–5 | P | — | ARPA negli anni 2+ |
+| PRZ_NUOVO_SU_ESISTENTI | Un nuovo listino si applica ai clienti esistenti | selettore | **al rinnovo** | al rinnovo · mai | D | — | Ricavi in sensibilità |
+| SCO_LANCIO | Sconto di lancio | % × mesi × finestra | **0 (scelto)** | es. 20–50% × 12 mesi | D | `07` simulava −50% anno 1: non è in roadmap | Ricavi anno 1, payback |
+| SRV_WA | WhatsApp Business | selettore | **a carico diretto dello studio** | incluso (8,72–10,32 €/studio/mese) · add-on | S / D | `05b` §3 nota 1 | COGS o ricavo accessorio |
+| SRV_FEA | Firma elettronica avanzata (OTP) | selettore | **a consumo, pass-through** | incluso · a consumo | S / D | `05b` §1.4: 0,85→0,55 €/firma | COGS 0 se pass-through |
+| SRV_CONSERV | Conservazione gestita | selettore | **non inclusa** (AdE gratuita) | inclusa · add-on | S / D | `05b` | +0,25–1 €/studio/mese |
+| SRV_MIG | Migrazione assistita (livello 2) | selettore + € | **inclusa** (base prudente sulla cassa) | inclusa · a pagamento (prezzo DS) · inclusa solo con impegno pluriennale | D | `05c` §3; `01` L-09 | Costo di attivazione, ricavo una tantum |
+| INC_DECORRENZA | Inizio di fatturazione e servizio | selettore | **all'attivazione** (go-live) | firma · attivazione | D | — | Ritardo tra vendita e ricavi |
+| INC_GIORNI | Tempo d'incasso della fattura | giorni | **30** | 0–60 | P | Prassi B2B; da decidere nelle condizioni contrattuali | Spostamento della cassa (0 o 1 mese) |
+| INC_INSOLUTI | Fatture non incassate | % del fatturato | **DS** · P 1 | 0–5 | P | Nessuna fonte | Perdite su crediti (spese generali) |
+| INC_COMMISSIONI | Commissioni d'incasso | % + €/transazione | **DS** | SDD/bonifico/carta | — | Preventivi al passo 3 | COGS |
+| IVA_ALIQUOTA | IVA sul canone | % | **22** | — | V | Aliquota ordinaria, art. 16 DPR 633/1972 | Incassi lordi; ricavi invariati |
+| IVA_LIQ | Liquidazione IVA | selettore | **DS** | mensile · trimestrale | DV | Regime da confermare con il commercialista | Tempi di versamento; credito IVA nella fase di avvio |
+| IVA_INDETR_STUDIO | IVA indetraibile per lo studio (prestazioni esenti) | informativo | 108,58 €/poltrona lordo | — | DV | `01` C-05 | Solo posizionamento: non incide sui ricavi di Toof |
+
+### 3.3 Acquisizione, onboarding, assistenza, rinnovi
+
+**Modo «inserite»**
+
+| ID | Parametro | Unità | Base | Natura | Effetti |
+|---|---|---|---|---|---|
+| ACQ_RAMPA | Nuovi/mese: iniziale, crescita %/mese, tetto | studi | DS | D | Profilo di crescita |
+| ACQ_CAC_VAR | Costo commerciale per nuovo studio (provvigioni, demo) | €/studio | DS | P | Vendita e marketing, CAC |
+| ACQ_FISSO | Spesa commerciale fissa (personale, eventi, digitale) | €/mese | DS | D | Vendita e marketing |
+| ACQ_LAG | Ritardo tra spesa e cliente attivo | mesi | **DS** · P 2 | P | La spesa precede i ricavi; payback reale |
+
+**Modo «imbuto»**: un set per canale; i nuovi studi sono un output.
+
+| ID | Parametro | Unità | Base | Natura | Effetti |
+|---|---|---|---|---|---|
+| CAN_LISTA | Canali attivi | elenco | diretto · agenti a provvigione · partner/associazioni · digitale · eventi · referral | D | — |
+| CAN_LEAD | Contatti generati per canale | n/mese, oppure € per contatto × budget | DS | P | Ingresso dell'imbuto |
+| CAN_CONV_DEMO / CAN_CONV_CLI | Conversione contatto→demo e demo→cliente | % | DS | P | Nuovi studi |
+| CAN_CICLO | Durata del ciclo di vendita | mesi | DS | P | Ritardo |
+| CAN_COSTO | Struttura di costo per canale | fisso €/mese · €/contatto · €/demo · provvigione (% del 1° anno o €) · quota ricorrente ai partner (% dei ricavi) | DS | D | Vendita e marketing; la quota ricorrente ai partner va in COGS |
+| CAN_CAPACITA | Demo gestibili per FTE commerciale al mese | demo/FTE | DS | P | Limita la conversione |
+| CAN_FTE | FTE commerciali per canale | FTE | DS | D | Costo (§3.5) e capacità |
+
+**Onboarding e assistenza**
+
+| ID | Parametro | Unità | Base | Range / alternative | Natura | Fonte | Effetti |
+|---|---|---|---|---|---|---|---|
+| ONB_MIG_MIX | Quote dei livelli di migrazione: L1 self-service / L2A / L2B / L2C | % | **DS** (in `05c` le quote sono ipotesi) | — | P | `05c` §3.2 | Costo di attivazione |
+| ONB_MIG_ORE | Ore per livello | h/studio | 0,25–0,5 · 2–4 · 4–8 · 10–18 | — | S | `05c` tab. §3 | Carico di onboarding |
+| ONB_MIG_COSTO | Costo per livello | €/studio | interno 9–22 · 70–180 · 140–360 · 350–810; esterno 14–35 · 110–280 · 220–560 · 550–1.260 | — | S | `05c` tab. §3 | Costo di attivazione |
+| ONB_FORMAZIONE | Formazione per nuovo studio | h/studio | **DS** | — | — | Assente in repo | Carico e costo di attivazione |
+| ONB_COPERTURA | Copertura dell'onboarding | selettore | interna | interna · esterna · non retribuita | D | — | Costo vs carico |
+| ONB_GO_LIVE | Tempo tra firma e attivazione | settimane | **DS** · P 2–4 | 1–8 | P | `05c`: L2 in 2–5 gg lavorativi; approvazioni esterne 1–4 sett. (`05b`) | Inizio dei ricavi |
+| AST_CARICO | Assistenza per studio attivo | h/studio/mese | **DS** | decrescente con l'anzianità (anno 1 vs anni 2+) | P | Assente | COGS, FTE di assistenza |
+| AST_CAPACITA | Studi seguiti per FTE di assistenza | studi/FTE | **DS** | — | P | Assente | Scaglioni di personale |
+
+**Mantenimento**
+
+| ID | Parametro | Unità | Base | Range / alternative | Natura | Effetti |
+|---|---|---|---|---|---|---|
+| RIMB_REGOLA | Rimborso in caso di cessazione | selettore | **D** (base di calcolo: nessun rimborso oltre il periodo di prova) | nessuno · pro quota · solo entro RIMB_PROVA | D | Cassa e ricavi alla cessazione |
+| RIMB_PROVA | Periodo di recesso con rimborso integrale | giorni | **DS** | 0–60 | D | Clienti che escono subito; decorrenza referral |
+| CHURN_MENS | Abbandono mensile (solo clienti a fatturazione mensile) | %/mese | **DS** | 0,5–3 | P | Clienti mensili |
+| EXP_POLT | Variazione netta di poltrone al rinnovo | % | **0 (scelto)** | −5 / +10 | P | ARPA, espansione |
+
+### 3.4 Referral: regole di dettaglio
+
+Il valore economico di base è fisso: ogni referral valido vale **un terzo di 12 mensilità = 4 mensilità** del canone del presentatore; tre referral valgono un anno. Le alternative cambiano **quando** e **in che forma** il valore si materializza, e chi ne ha diritto. Nessuna è approvata.
+
+| ID | Parametro | Alternative | Base di calcolo | Natura | Effetti |
+|---|---|---|---|---|---|
+| REF_DECORRENZA | Quando il referral diventa valido | firma · primo pagamento · fine di RIMB_PROVA · dopo N mesi di permanenza del presentato | fine di RIMB_PROVA | D | Ritardo e numero di premi |
+| REF_REQ_PRESENTATO | Requisiti del presentato | pagamento annuale · permanenza minima (mesi) · poltrone minime | pagamento del 1° anno | D | Premi annullati se il presentato esce prima |
+| REF_REQ_PRESENTATORE | Requisiti del presentatore | cliente attivo e in regola | cliente attivo | D | Credito perso se il presentatore cessa (REF_DECADENZA) |
+| REF_SOVRAPPOSIZIONE | Come si combinano più sconti | finestre sovrapposte sommate (max 100%/mese) · «banca di mesi» consumata in sequenza | banca di mesi (4 mesi per referral) | D | Stesso valore totale, profilo temporale diverso |
+| REF_TETTO | Tetto | 3 referral/anno (= anno gratis) · illimitato con accumulo negli anni successivi · tetto in € | 3/anno | D | Costo massimo per presentatore |
+| REF_BASE | Su cosa si calcola lo sconto | canone del presentatore (base: dipende dalle sue poltrone) · importo fisso per referral | canone del presentatore | R / D | Un presentatore da 3 poltrone vale il triplo di uno da 1 |
+| REF_PREMIO_PRESENTATO | Sconto anche al nuovo studio | 0 · %×mesi | **0 (scelto)** | D | Ricavi del nuovo studio |
+| REF_DECADENZA | Credito non usato se il presentatore cessa | perso · rimborsato | perso | D | Costo effettivo dei premi |
+| REF_GENERAZIONE | Come nascono i referral | quota dei nuovi (REF_QUOTA, modo «inserite») · referral per studio attivo/anno × conversione (modo «imbuto») | secondo ACQ_MODO | P | Evita doppi conteggi (K-07) |
+| REF_COSTI_RESIDUI | Costi commerciali che restano per un cliente da referral | % del costo variabile del canale diretto, escluso il costo di generazione del contatto | **DS** | P | Il referral non azzera demo, chiusura e onboarding |
+
+**Contabilizzazione** (da applicare al passo 4):
+- nel conto economico lo sconto è una **riduzione dei ricavi del presentatore**, rilevata nei mesi in cui si applica;
+- in cassa segue REF_APPLICAZIONE: credito al rinnovo (minore incasso al rinnovo), rimborso (uscita alla maturazione), proroga (nessun incasso per i mesi aggiunti);
+- nelle metriche unitarie il premio entra **una sola volta**, come costo di acquisizione del presentato (CAC con referral); l'LTV del presentatore si calcola sui ricavi lordi del premio.
+
+### 3.5 Risorse, personale e compensi
+
+**Regola anti-sovrapposizione.** Ogni attività ha **un'unica copertura per periodo**:
+- *ruolo interno*: personale retribuito o founder retribuito;
+- *esterna*: costo per unità di lavoro;
+- *non retribuita*: 0 €, carico visibile.
+
+Un founder retribuito è una riga di FON_COMP con imputazione per area; non può comparire anche come ruolo in RIS_RUOLI. Il costo delle attività (§3.3) si applica solo se la copertura è esterna.
+
+| ID | Parametro | Unità | Base | Range / alternative | Natura | Fonte | Effetti |
+|---|---|---|---|---|---|---|---|
+| RIS_RUOLI | Catalogo ruoli: sviluppo full-stack, DevOps/SRE, data ops/onboarding, assistenza, commerciale, amministrazione | FTE × costo azienda/mese | v. righe seguenti | — | — | — | Personale per area |
+| RIS_COSTO_GG_INT | Costo interno per giornata | €/gg | full-stack 310–400 · DevOps 355–420 · data ops 280–360 | — | S | `06` REPORT §7.2 | Costo dello sviluppo interno |
+| RIS_COSTO_GG_EXT | Tariffa esterna per giornata | €/gg | full-stack 400–600 · DevOps 500–700 · data ops 440–560 | — | S | `06` REPORT §7.2 | Costo dello sviluppo esterno |
+| RIS_COSTO_AZIENDA | Coefficiente da RAL a costo azienda | × | **DS** | — | DV | Da confermare (`01` §2.3) | Costo del personale |
+| RIS_GG_MESE | Giornate produttive per FTE | gg/mese | **20** | 18–21 | P | Convenzione di calcolo | Durata = effort ÷ capacità |
+| RIS_ASSUNZIONE | Regola di crescita del personale | selettore | **a scaglioni sul carico** | scaglioni (FTE ogni N studi) · date fisse | D | — | Personale di servizio e vendita |
+| RIS_LAG_ASSUNZIONE | Anticipo dell'assunzione sul bisogno | mesi | **1** | 0–3 | P | — | Costi anticipati |
+| RIS_STRUMENTI | Strumenti AI di sviluppo | €/posto/mese | 90–180 | — | V (listino) | `07` REPORT §1.3 | R&D |
+| FON_IMPUTAZIONE | Ripartizione del compenso dei founder fra R&D, vendita e G&A | % | **DS** | — | D | — | Classificazione dei costi e dei margini |
+
+**Sviluppo per milestone** (effort da `06` BACKLOG, giorni-persona AI-assistiti / classici):
+
+| ID | Blocco | Effort | Avvio | Natura |
+|---|---|---|---|---|
+| SVI_M1 | Pilota controllato, 10 studi | 145,5–197 / 211–283 | CAL_SVI_INIZIO | S |
+| SVI_M2 | Lancio commerciale, 50–200 studi | 57–79,5 / 77–108 | dopo M1 | S |
+| SVI_M3 | Scala: si attiva su soglie di carico | 57,5–83,5 / 79–115 | studi ≥ soglia (DS; `05a`: 400–660) | S |
+| SVI_V2 | Moduli post-lancio | 33–48 / 45–65 | **off** | D |
+| SVI_OPZ | Funzioni dei concorrenti (segreteria vocale, booking…) | **DS** | **off** | D (`01` C-09) |
+| SVI_MANUT | Manutenzione ed evoluzione dopo M2 | FTE continuativi, **DS** | dopo M2 | P |
+| SVI_RANGE | Punto del range usato | min · centro · max | **centro** | P |
+
+### 3.6 Costi generali, amministrativi, compliance e legale
+
+Driver ammessi: una tantum (U), mensile (M), annuale (A), per nuovo studio (NS), per studio attivo (SA), per poltrona (PO), per utilizzo (UT), a scaglioni (SC).
+
+**Generali e amministrativi.** Tutte le voci sono senza fonte in repo: **DS**, stima al passo 3.
+
+| ID | Voce | Driver |
+|---|---|---|
+| GEA_COSTITUZIONE | Costituzione e modifiche statutarie | U |
+| GEA_COMMERCIALISTA | Contabilità, bilancio, dichiarazioni | M / A |
+| GEA_PAGHE | Elaborazione paghe | M per dipendente |
+| GEA_BANCA | Conto e servizi bancari | M |
+| GEA_ASSICURAZIONI | Assicurazioni non di prodotto | A |
+| GEA_SOFTWARE | Software interni | M per persona |
+| GEA_LEGALE_RACCOLTA | Legale della raccolta (patti, aumento di capitale) | U per round |
+| GEA_SEDE | Sede | M · **0 (scelto)** ammesso |
+| GEA_VARIE | Contingenza | % delle spese |
+
+**Compliance e legale di prodotto**
+
+| ID | Voce | Driver | Base | Natura e stato | Fonte |
+|---|---|---|---|---|---|
+| CMP_LEGALE_INIZ | Pareri e documenti legali, privacy, fiscali, al netto dei doppioni | U | selettore: redazione completa 16,9–40,2 k€ · bozza AI + revisione 14,0–23,6 k€ | S. DPA e informative sono **obblighi verificati** (GDPR artt. 13, 28): le voci non possono andare a zero, se ne può solo scegliere il costo | `07` §1.1 |
+| CMP_MANUT_FISC | Manutenzione fiscale e normativa | A, SC | 1–6 k€/anno | S | `07` §2 |
+| CMP_RC | RC prodotto / Tech E&O | A, data o soglia | 1,5–5 k€/anno; **attiva da M1** (base prudente) | S (costo); **DV** (necessità): misura prudenziale o richiesta contrattuale. Il D.Lgs. 211/2026 non impone assicurazioni | `01`; verifica del 3/12 |
+| CMP_DPO | DPO | A, data o soglia studi | 3–6 k€ (50 studi) → 8–15 k€ (1.000); soglia **DS** | DV: GDPR art. 37 non fissa soglie numeriche; «da 50 studi» è un'interpretazione di `02` | `02` §4.3 |
+| CMP_TEST_SICUREZZA | Verifica periodica delle misure di sicurezza | U + A | pentest 4–9 k€ iniziale, 4–18 k€/anno | L'obbligo di verifica regolare è **V** (GDPR art. 32.1.d); la forma «pentest esterno» e la soglia sono **DV**. Spegnere il pentest richiede una misura alternativa con costo, altrimenti si attiva il controllo K-10 | `02` P-20 |
+| CMP_CASA | Google CASA AL1 | A | circa 770 €/anno | S; necessaria solo con `gmail.readonly` (funzione opzionale) | `05b` §1.1 |
+| CMP_ISO | ISO 27001 | U + A | 12–25 k€ + 3–6 k€/anno; **off** | Opzione commerciale | `02` SINTESI |
+| CMP_MDR_PARERE | Parere MDR / AI Act | U | già incluso in CMP_LEGALE_INIZ (bundle 01-A) | Non contare due volte | `07` §1.1 |
+| CMP_MDR | Costi dello scenario MDR | U + A + ritardo | 47–125 k€ + 23–55 k€/anno, 12–24 mesi | S; attivo solo con TEC_MDR = sì | `01` SINTESI §2 |
+
+### 3.7 Alternative tecniche: conseguenze da collegare
+
+**Vincoli verificati e interpretazioni.** Classificazione dei vincoli che limitano le combinazioni:
+
+| Vincolo | Tipo | Effetto nel modello |
+|---|---|---|
+| OpenAI UE (A1, parte di B1) e Azure UE richiedono un'approvazione commerciale per residenza UE e zero data retention | **V** (condizioni dei fornitori, `02` P-03) | Avviso finché TEC_AI_APPROV non ha una data; fallback su A2 |
+| Nessun dato reale di pazienti prima della chiusura di M1 | S (requisiti tecnico-legali di `06`) | Piloti con dati reali non prima della fine di M1 (K-04) |
+| Render/Supabase e proxy Vercel non adatti ai dati sanitari reali | **DV** (interpretazione GDPR di `02`, P-02) | Avviso bloccante se ci sono dati reali; ammessi per demo e sviluppo |
+| Certificazione HDS | **DV**: è una certificazione francese, criterio di preferenza di `05a`, non un requisito normativo italiano verificato | Nessuna esclusione automatica (Hetzner resta selezionabile) |
+| Esposizione al CLOUD Act (AWS) | **DV** (valutazione di rischio) | Nessuna esclusione; nota nei risultati |
+| Raccomandazioni di `04`/`05a`/`06` (OVH, Mistral, A-Cube) | Opinioni dei report (`01` C-10) | Nessun effetto sulle opzioni ammesse |
+
+**Effetti dei selettori.** Le curve sono tabelle del passo 3.
+
+| Selettore | Parametri collegati | Valori di riferimento | Natura | Fonte |
+|---|---|---|---|---|
+| TEC_CLOUD | TEC_INFRA(N): €/mese per scaglione di studi | OVH HDS 643 (393 senza supporto HDS) · 838 · 1.309 · 3.238 €/mese a 10/50/200/1.000 studi; tabelle per le altre opzioni fino a 20.000 | S (listini V) | `05a` §3 |
+| | TEC_SRE(N): FTE di operations | OVH/Scaleway 0,20 / 0,75 / 2,50 · AWS 0,15 / 0,50 / 2,00 · Hetzner 0,50 / 1,25 / 4,00 a 50 / 1.000 / 20.000 studi | S | `05a` §2 |
+| | TEC_EFFORT_DELTA: effort M1 | AWS −3/−3,5 gg AI; altri 0 | S | `06` SINTESI §2 |
+| | TEC_EGRESS: costo dell'export dati | OVH 0 €/GB; AWS 0,09 $/GB; Scaleway 0,01 €/GB | V (listini) | `05a` §2 |
+| | TEC_SUPPORTO_HDS: supporto business | 250 €/mese, attivabile con data | S | `05a` §3 nota 1 |
+| | TEC_CAMBIO: cambio di provider (mese, destinazione) | +12–16 gg-persona; doppio costo infra per il mese di transizione (P); preavviso DPA 30 gg | S / P | `06` SINTESI §2 |
+| TEC_AI | TEC_AI_POLT: costo AI per poltrona | B1: 6,1 €/poltrona (studio piccolo, 9,21 € su 1,5 poltrone) – 8,6 € (studio medio, 30,25 € su 3,5) | S (derivato) | `07` §4 su profili `04` |
+| | TEC_AI_RAPPORTO: rapporto con B1 sul Mix | A1 1,59 · A2 0,93 · A3 2,51 · B2 da 0,91 (1.000 studi) a 0,75 (20.000) | S | `04` tabella |
+| | TEC_AI_FISSO: componente fissa GPU (B2, C, D) | B2 circa 2,6 k€/mese di base; C/D 15–54 k€/mese | S | `04` tabella |
+| | TEC_AI_SOGLIA: passaggio automatico B1 → B2 | **660 studi** (Mix) · 365 (profilo medio) | S | `04` break-even |
+| | TEC_AI_ROUTER: B1/B2 richiedono il router (E-19, M2) | effort compreso in SVI_M2 (opzionale) | S | `06`; `01` C-07 |
+| | TEC_AI_VOL_MOLT: moltiplicatore dei volumi d'uso | **1,0** (0,5–1,5); volumi mai misurati | P | `01` L-16 |
+| | TEC_AI_PREZZO_MOLT: variazione dei listini AI | **1,0** (0,5–1,3) | P | — |
+| | TEC_AI_APPROV: data di approvazione OpenAI UE | **DS** (lead time 2–6 settimane) | S | `06` SINTESI §4 |
+| TEC_FISCALE | TEC_CONN(N): €/studio/mese | 11,63 (10 studi) → 3,19 (200) → 0,60 (1.000, dopo il WS diretto) | S (listini V) | `05b` §3 |
+| | Soglia del WS TS diretto | circa 250 studi; +14–19 gg di sviluppo | S | `05b` §1.3 |
+| TEC_CONSERV | Costo per studio | 0 (AdE) · +0,25–1 €/studio/mese | S | `05b` |
+| Migrazione | ONB_MIG_* (§3.3); adapter costruiti al primo studio reale per gestionale | effort compreso in M1/M2 | S | `05c` §2 |
+
+**Configurazioni di confronto** (non scenari aggiuntivi):
+
+| CFG | Cloud | AI | Fiscale | Scopo |
+|---|---|---|---|---|
+| CFG-A | OVH HDS | A2 → B1 → B2 sulle soglie | intermediario → WS diretto | Riferimento delle ricerche |
+| CFG-B | AWS Milano | A3 Bedrock | intermediario | Senza approvazioni e con operations minime |
+| CFG-C | Scaleway HDS | A2 fisso | intermediario | Costo infrastruttura minimo fra gli UE gestiti |
+
+L'utente può comporre combinazioni libere; il modello applica i controlli del §4.
+
+### 3.8 Classi di costo e imputazione
+
+| Classe | Contenuto | Driver principali | In margine lordo? |
+|---|---|---|---|
+| **COGS** | Infra, AI, connettori, servizi inclusi, commissioni d'incasso, quote ricorrenti ai partner, assistenza, operations (SRE), supporto HDS | SA, PO, UT, SC | Sì |
+| **Attivazione** | Migrazione, formazione, setup del nuovo studio | NS | No (dentro CAC pieno) |
+| **Vendita e marketing** | Personale commerciale, provvigioni, canali, eventi | M, NS, SC | No |
+| **Sviluppo (R&D)** | M1–M3, moduli, manutenzione, strumenti | U per milestone, M | No |
+| **Generali e amministrative** | §3.6 GEA_*, compensi dei founder per la quota G&A, insoluti | M, A, U | No |
+| **Compliance** | §3.6 CMP_* | U, A, SC | No (CMP_CASA e TEC_SUPPORTO_HDS sono in COGS) |
+| **Imposte** | IRES, IRAP | calcolo | No |
+
+| ID | Parametro | Base | Alternative | Natura |
+|---|---|---|---|---|
+| SVI_CAPITALIZZA | Capitalizzazione dei costi di sviluppo | **no** | sì (vita utile in anni) | D / DV: incide sul risultato, non sulla cassa |
+
+### 3.9 Imposte e fiscalità
+
+| ID | Parametro | Base | Range / alternative | Natura | Note |
+|---|---|---|---|---|---|
+| TAX_IRES | Aliquota IRES | 24% | — | DV | Art. 77 TUIR; non riverificata in questo passo |
+| TAX_IRAP | Aliquota IRAP | 3,9% | variazioni regionali | DV | Art. 16 D.Lgs. 446/1997; base imponibile e deduzioni per il personale da confermare |
+| TAX_PERDITE | Riporto delle perdite | riporto integrale per i primi tre periodi, poi limite dell'80% | — | DV | Art. 84 TUIR, da confermare |
+| TAX_ACCONTI | Acconti e saldi | calendario ordinario | — | DV | Spostamento della cassa |
+| TAX_AGEVOLAZIONI | Startup innovativa, crediti R&S | **0 (scelto)** | voci separate | DV | Come FIN_ALTRE: mai incluse nella base |
+
+TAX_MODO = «DS» lascia le imposte non calcolate e marca il risultato netto come incompleto; «0 (scelto)» le azzera in modo visibile.
+
+### 3.10 Scenari
+
+Gli scenari cambiano **solo** le ipotesi di mercato ed esecuzione. Le scelte tecniche stanno nelle configurazioni.
+
+| Input | Prudente | Base | Espansivo | Natura |
+|---|---|---|---|---|
+| ACQ_NUOVI (rampa) o CAN_CONV_* | DS | DS | DS | P al passo 4 |
+| REN_TASSO | 75% | 85% | 92% | P |
+| CES_ANNUA | 4% | 2% | 1% | P |
+| PIL_CONV | DS | DS | DS | D |
+| SVI_EFFORT_MOLT | 1,3 | 1,0 | 0,9 | P |
+| SVI_RANGE | max | centro | min | P |
+| TEC_AI_VOL_MOLT | 1,3 | 1,0 | 0,8 | P |
+| ONB_GO_LIVE | 6 sett. | 3 sett. | 2 sett. | P |
+| ACQ_LAG | 3 mesi | 2 mesi | 1 mese | P |
+| Prezzo, mix, referral, risorse | invariati | invariati | invariati | — |
+
+Sensibilità a una variabile (tabelle, non scenari):
+- PRZ_POLTRONA 70–150;
+- quota «3 poltrone» 0–30%;
+- REN_TASSO;
+- REF_QUOTA;
+- ACQ_CAC_VAR;
+- SVI_COPERTURA;
+- scala 20–20.000 studi attivi come prova di tenuta dei costi (non previsione).
+
+---
+
+## 4. Dipendenze, incompatibilità e controlli
+
+**Dipendenze principali**
+
+| Da | A | Relazione |
+|---|---|---|
+| SVI_EFFORT × SVI_EFFORT_MOLT ÷ (SVI_FTE × RIS_GG_MESE) | CAL_M1_DURATA, data di lancio | Durata calcolata, se non inserita |
+| SVI_COPERTURA × RIS_COSTO_GG_* | Spesa di sviluppo | La copertura «non retribuita» dà 0 € e carico visibile |
+| FIN_RACC_MESE, FIN_PRE | CAL_SVI_INIZIO | Niente spese retribuite prima della raccolta, salvo differimento |
+| Studi attivi (N) | TEC_INFRA, TEC_SRE, TEC_CONN, TEC_AI (soglie), CMP_DPO, SVI_M3 | Scaglioni e trigger |
+| Poltrone attive | Ricavi, TEC_AI_POLT | Driver per poltrona |
+| Nuovi studi | ONB_*, ACQ_CAC_VAR, REF premi | Driver per nuovo studio |
+| ONB_CAPACITA | Data di attivazione | Coda se i nuovi superano la capacità |
+| PRZ_FATTURAZIONE | Regola di perdita, risconti, REF_APPLICAZIONE | Annuale: rinnovo + cessazioni; mensile: churn mensile |
+| TEC_CLOUD | TEC_EFFORT_DELTA, TEC_SRE, TEC_EGRESS | Il cambio provider aggiorna tutte le voci collegate |
+| TEC_MDR | CMP_MDR, ritardo delle funzioni AI interessate | Solo se «sì» |
+
+**Controlli.** Livello **B** = blocco: il risultato non è valido. Livello **A** = avviso: il risultato è valido ma va segnalato.
+
+| # | Controllo | Livello |
+|---|---|---|
+| K-01 | Uscite di cassa prima della raccolta con FIN_PRE = vietate | B |
+| K-02 | Cassa sotto zero in qualsiasi mese (in modalità vincolo: mese di esaurimento) · sotto la riserva | B · A |
+| K-03 | CLI_MIX ≠ 100%; quota «3 poltrone» presa dal dato «3+» | B |
+| K-04 | Clienti con dati reali prima della chiusura di M1; Render/Supabase con dati reali | A forte (DV) |
+| K-05 | Churn mensile applicato a clienti con contratto annuale, o rinnovo annuale a clienti mensili | B |
+| K-06 | Modi «inserite» e «imbuto» attivi insieme; somma dei nuovi per canale ≠ totale dei nuovi | B |
+| K-07 | Cliente da referral contato anche in un altro canale. Costi commerciali residui del referral azzerati senza scelta esplicita | B · A |
+| K-08 | Sconto referral cumulato > 100% del canone mensile; credito oltre REF_TETTO | B |
+| K-09 | A1/B1 in uso prima di TEC_AI_APPROV; B1/B2 prima della fine del router; B2 sotto la soglia | A |
+| K-10 | Obbligo verificato (DPA, informative, verifica della sicurezza) senza costo né alternativa | B |
+| K-11 | Input in stato DS (inclusa TAX_MODO = DS) | A: «risultato incompleto» |
+| K-12 | Stessa persona in FON_COMP e in RIS_RUOLI; attività con due coperture nello stesso periodo | B |
+| K-13 | Carico non retribuito > 0 (sviluppo, onboarding, vendita, assistenza) | A informativo, con FTE equivalenti |
+| K-14 | Nuovi studi oltre ONB_CAPACITA o CAN_CAPACITA | A, coda |
+| K-15 | Riconciliazioni: incassi = fatture × (1 + IVA) − insoluti ± tempi; ricavi = fatture rilasciate dai risconti; nessun ricavo con IVA | B |
+| K-16 | PIL_CONV × PIL_N > PIL_N; clienti reali e ipotetici sommati senza etichetta | B |
+| K-17 | N oltre le tabelle delle fonti (> 20.000) o sotto 10: estrapolazione | A |
+| K-18 | FIN_ALTRE o TAX_AGEVOLAZIONI incluse nel capitale necessario base | B |
+
+---
+
+## 5. Output e definizioni
+
+Tutti gli output sono mensili, con totali annuali, e si riferiscono alla combinazione scenario × configurazione. **Nessuno è un input.**
+
+**Clienti**
+
+| Output | Definizione |
+|---|---|
+| Nuovi studi | Contratti attivati nel mese, per canale (totale = somma dei canali) |
+| Studi persi | Mancati rinnovi (alla scadenza) + cessazioni (in corso di contratto) + churn mensile (solo clienti mensili) |
+| Studi attivi, poltrone attive | Stock di fine mese; studi reali e ipotetici separati |
+| Poltrone medie | Poltrone attive / studi attivi |
+
+**Ricavi e incassi**
+
+| Output | Definizione |
+|---|---|
+| MRR | Somma dei canoni mensili contrattuali netti (sconti di lancio e referral applicati nel mese) degli studi attivi. I canoni annuali contano per 1/12. Non è cassa |
+| ARR | MRR × 12 |
+| ARPA | MRR / studi attivi paganti. Anche per poltrona (ARPP) |
+| Ricavi maturati | Quota del mese dei canoni fatturati (rilascio dei risconti) + ricavi accessori; IVA esclusa |
+| Fatturato | Fatture emesse nel mese, IVA esclusa e IVA separata |
+| Incassi | Fatture incassate (IVA inclusa) secondo INC_GIORNI, al netto di insoluti e rimborsi |
+| Risconti passivi | Canoni incassati o fatturati per servizi futuri: sono un debito verso i clienti, non utile |
+| Saldo IVA | IVA a debito − IVA a credito, con versamenti secondo IVA_LIQ |
+
+**Margini e risultato**
+
+| Output | Definizione |
+|---|---|
+| Margine lordo | Ricavi maturati − COGS; in % dei ricavi |
+| Margine dopo attivazione | Margine lordo − costi di attivazione |
+| EBITDA | Margine lordo − attivazione − vendita − R&D − G&A − compliance (compensi inclusi nelle aree) |
+| Risultato netto | EBITDA − ammortamenti (se SVI_CAPITALIZZA) − imposte |
+
+**Unit economics**
+
+| Output | Definizione |
+|---|---|
+| CAC | (Vendita e marketing del periodo, con lo sfasamento ACQ_LAG) / nuovi studi paganti; anche per canale |
+| CAC pieno | CAC + attivazione per studio + premio referral attribuito al presentato |
+| LTV | ARPA × margine lordo % × vita attesa. Vita attesa = 1 / tasso annuo di perdita (1 − REN_TASSO + CES_ANNUA), troncata a CAL_ORIZZONTE. È una **stima che dipende dalle ipotesi**, non uno storico |
+| LTV / CAC | LTV / CAC pieno |
+| Payback | CAC pieno / (ARPA × margine lordo %), in mesi. In cassa: mesi fino al recupero, considerando l'anticipo annuale |
+
+**Cassa e finanziamento**
+
+| Output | Definizione |
+|---|---|
+| Cassa | Cassa iniziale + incassi + finanziamenti − pagamenti (fornitori, personale, IVA, imposte) |
+| Burn netto | −(variazione di cassa operativa del mese), se negativa; anche come media mobile su 3 mesi |
+| Runway | Cassa / burn netto medio degli ultimi 3 mesi |
+| Pareggio economico | Primo mese da cui l'EBITDA (e, a parte, il risultato netto) resta ≥ 0 per almeno 3 mesi consecutivi |
+| Pareggio di cassa | Primo mese da cui il flusso operativo cumulato su 12 mesi resta ≥ 0. La finestra annuale serve a neutralizzare i picchi dell'incasso anticipato; si indica anche il **minimo della cassa** |
+| Capitale necessario | max(0, −minimo della cassa senza raccolta) + riserva, con il mese in cui serve. Esclude FIN_ALTRE |
+| Capitale disponibile (vincolo) | Mese di esaurimento, studi/MRR/traguardi raggiunti a quella data, cassa a fine orizzonte |
+| Uso dei fondi | Uscite dalla raccolta al pareggio di cassa (o all'esaurimento) per classe di costo |
+
+**Traguardi e risorse**
+
+| Output | Definizione |
+|---|---|
+| Traguardi | Date di: fine M1, piloti, lancio, 50/200/1.000 studi, attivazione delle soglie tecniche |
+| Fabbisogno di risorse | FTE per area per mese, retribuiti e non retribuiti |
+| Stato di completezza | Elenco degli input DS e dei controlli attivi |
+
+---
+
+## 6. Questioni residue da discutere
+
+Nessuna blocca i passi successivi: ognuna resta un'alternativa selezionabile.
+
+1. **Spese prima della raccolta** (FIN_PRE). Senza apporti personali, costituzione e primi pareri vanno differiti alla chiusura oppure la raccolta deve precedere ogni spesa. Va scelta la regola di base.
+2. **Mix 1/2/3 e definizione di poltrona fatturabile.** La quota «3 poltrone» (15%) è un'ipotesi senza fonte. Le prime demo possono fornire un dato migliore: conviene raccoglierlo con il questionario Van Westendorp di `pivano/05`.
+3. **Referral con canone annuale** (REF_APPLICAZIONE, REF_SOVRAPPOSIZIONE, REF_TETTO). La base di calcolo («credito al rinnovo, banca di mesi, max 3 l'anno») è solo un punto di partenza per i calcoli, non una regola approvata.
+4. **Migrazione assistita inclusa o a pagamento.** È la voce di attivazione più variabile (70–1.260 € per studio).
+5. **Opzione di pagamento mensile e prezzo dei piloti.** Cambiano la cassa del primo anno più del prezzo di listino.
+
+---
+
+## 7. Passaggio di consegne al passo 3
+
+Il passo 3 deve produrre le tabelle seguenti, ciascuna con unità, driver, fonte, stato e range min/centro/max. Ogni tabella si collega agli ID indicati, senza introdurre input nuovi non registrati qui.
+
+| # | Tabella | Contenuto | Si collega a |
+|---|---|---|---|
+| T1 | Infrastruttura per provider | €/mese per scaglione di studi (10 → 20.000), supporto HDS, egress per export, costo del cambio | TEC_CLOUD, TEC_INFRA, TEC_SUPPORTO_HDS, TEC_EGRESS, TEC_CAMBIO |
+| T2 | Operations per provider | FTE SRE per scaglione × costo del ruolo | TEC_SRE, RIS_RUOLI |
+| T3 | AI per stack | €/poltrona/mese per dimensione di studio (1/2/3 poltrone), componente fissa, soglie, moltiplicatori | TEC_AI, TEC_AI_POLT, TEC_AI_FISSO, TEC_AI_SOGLIA, TEC_AI_VOL_MOLT |
+| T4 | Connettori e servizi accessori | €/studio/mese per scaglione, conservazione, WhatsApp/FEA in caso di inclusione, CASA | TEC_FISCALE, TEC_CONSERV, SRV_*, CMP_CASA |
+| T5 | Attivazione | Migrazione per livello (interna/esterna), formazione, go-live | ONB_MIG_*, ONB_FORMAZIONE, ONB_COPERTURA, SRV_MIG |
+| T6 | Assistenza | Ore per studio (anno 1 / anni 2+), studi per FTE, scaglioni | AST_CARICO, AST_CAPACITA |
+| T7 | Sviluppo | gg-persona per milestone (min/centro/max, classico/AI), costo per copertura, durata | SVI_*, RIS_COSTO_GG_*, RIS_GG_MESE, TEC_EFFORT_DELTA |
+| T8 | Catalogo ruoli | Costo azienda mensile per ruolo e modalità (dipendente, collaboratore, esterno), coefficiente da RAL | RIS_RUOLI, RIS_COSTO_AZIENDA, FON_COMP |
+| T9 | Vendita per canale | Strutture di costo, provvigioni, budget di riferimento | CAN_*, ACQ_CAC_VAR, ACQ_FISSO, REF_COSTI_RESIDUI |
+| T10 | Generali e amministrative | Voci GEA_* con preventivi o range e driver | GEA_* |
+| T11 | Compliance e legale | Voci CMP_* con trigger, natura (obbligo verificato / prudenziale / opzione) e de-duplicazione | CMP_*, TEC_MDR |
+| T12 | Incasso, IVA e imposte | Commissioni d'incasso, regime IVA, parametri IRES/IRAP da confermare | INC_COMMISSIONI, IVA_*, TAX_* |
+
+**Indicazioni per il passo 3**
+- Le curve di `05a`/`05b` sono costruite sul Mix 74/20/6, che comprende studi da 5+ poltrone. Per il target 1–3 sono **prudenti** sul carico: vanno segnalate come tali, oppure riscalate con le equazioni per profilo di `07` §4.
+- Le voci compliance di `07` §2 sono aggregate: vanno separate (DPO, pentest, legale privacy, manutenzione fiscale, RC) per poterle attivare singolarmente.
+- Tutte le voci senza fonte (G&A, vendita, assistenza, formazione) richiedono una stima con fonte o un range dichiarato come ipotesi. Se manca, restano **DS** e non diventano zero.

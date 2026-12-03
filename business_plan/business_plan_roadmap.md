@@ -1,6 +1,6 @@
 # Roadmap business plan Toof
 
-Aggiornata: 3 dicembre 2026. Stato: passo 1 consegnato, da discutere; passo 2 non avviato.
+Aggiornata: 3 dicembre 2026. Stato: passo 1 completato; passo 2 consegnato, da discutere; passo 3 non avviato.
 
 ## Obiettivo
 
@@ -33,7 +33,7 @@ Prima il modello e l'Excel; poi il simulatore interattivo. Pitch deck e backup s
 
 ## 1. Inventario delle informazioni esistenti e delle lacune
 
-**Stato: consegnato, da discutere.** Consegna: [01_inventario.md](./01_inventario.md).
+**Stato: completato.** Consegna: [01_inventario.md](./01_inventario.md).
 
 Questioni aperte principali (dettaglio nei §4–5 della consegna; nessuna blocca il passo 2, si rappresentano come alternative o parametri):
 - vendita, onboarding, assistenza, costi aziendali generali e compensi non hanno fonti nella repo: vanno modellati come spese esplicite e modificabili, anche pari a zero;
@@ -47,7 +47,9 @@ Raccogliere ciò che serve dalle ricerche esistenti: costi, alternative, vincoli
 
 ## 2. Definizione delle variabili, comprese le alternative tecniche
 
-**Stato: da avviare dopo la discussione del passo 1.**
+**Stato: consegnato, da discutere.** Consegna: [02_variabili.md](./02_variabili.md).
+
+Nota: circa 30 variabili principali e parametri di dettaglio per area, ciascuno con identificativo, unità, base o «da stimare», natura e fonte; selettori tecnici con conseguenze collegate, scenari separati dalle configurazioni, controlli e definizioni delle metriche. Precisata la regola referral di `01` L-08: il cliente si conta una volta, ma conserva i costi commerciali residui. Questioni residue (§6): spese prima della raccolta, mix 1/2/3 e poltrona fatturabile, applicazione del referral con canone annuale, migrazione assistita inclusa o a pagamento, pagamento mensile e prezzo dei piloti.
 
 Definire gli input modificabili: prezzo, poltrone per studio, vendite, rinnovi, referral, utilizzo AI, provider, personale, compensi e date di avvio. Per ogni input indicare valore base, intervallo sensato, fonte e dipendenze. Definire orizzonte e granularità mensile del piano.
 
@@ -55,7 +57,7 @@ Definire gli input modificabili: prezzo, poltrone per studio, vendite, rinnovi, 
 
 ## 3. Tabelle dei costi collegate alle variabili
 
-**Stato: da avviare; dipende dal passo 2.**
+**Stato: non avviato; dipende dal passo 2.** Elenco delle tabelle richieste e dei collegamenti: [02_variabili.md §7](./02_variabili.md#7-passaggio-di-consegne-al-passo-3).
 
 Tradurre le ricerche in costi iniziali, fissi, per utilizzo e a scaglioni: infrastruttura, AI, integrazioni, sviluppo, migrazione, assistenza, vendita, costituzione, consulenti e gestione aziendale. Includere tempi di pagamento, capacità e assunzioni necessarie alla crescita, evitando doppi conteggi.
 
