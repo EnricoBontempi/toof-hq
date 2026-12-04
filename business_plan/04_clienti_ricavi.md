@@ -241,8 +241,8 @@ Note:
 | Volumi (× `TEC_AI_VOL_MOLT`) | `visite`, `visite_registrate`, `audio_min`, `turni_ai`, `documenti_fiscali`, `msg_wa_toof/studio`, `firme_fea_toof/studio`, `studi_conserv_toof/studio` |
 | Referral | `ref_firmati`, `ref_maturati_n/mesi`, `ref_esclusi_tetto_n`, `ref_annullati_n`, `ref_utilizzati_mesi/eur`, `ref_rimborsati_eur`, `ref_decaduti_mesi/eur`, `ref_residui_mesi/eur` (stock) |
 | Ricavi | `canone_listino`, `sconto_pilota/lancio/presentato/referral`, `canone_netto`, `storni_prova`, `nc_referral`, `ricavi_residui_cessazione`, `canoni_residui`, `rimborso_decadenza_referral`, `ricavi_canoni`, `ricavi_wa/fea/conserv/migrazione`, `ricavi_accessori`, `ricavi_totali` |
-| Fatture e IVA | `fatture_n` (per le commissioni d'incasso), `fatturato_netto`, `iva_fatture`, `fatturato_lordo`, `note_credito_netto`, `iva_note_credito`, `iva_vendite_netta`, `periodi_gratuiti` |
-| Incassi e saldi | `incassi`, `rimborsi`, `incassi_netti`, `nuovi_scaduti`, `perdite_crediti`, `iva_recuperabile_perdite`, `crediti_non_scaduti`, `crediti_scaduti`, `risconti_passivi`, `fatture_da_emettere` |
+| Fatture e IVA | `fatture_n` (per lo SDI), `fatturato_netto`, `iva_fatture`, `fatturato_lordo`, `note_credito_netto`, `iva_note_credito`, `iva_vendite_netta`, `periodi_gratuiti` |
+| Incassi e saldi | `incassi`, `incassi_n` (transazioni d'incasso effettive: base delle commissioni del passo 5), `rimborsi`, `incassi_netti`, `nuovi_scaduti`, `perdite_crediti`, `iva_recuperabile_perdite`, `crediti_non_scaduti`, `crediti_scaduti`, `risconti_passivi`, `fatture_da_emettere` |
 | Metriche | `clienti_commerciali`, `mrr`, `mrr_lordo_referral`, `mrr_commerciale`, `mrr_commerciale_lordo_referral`, `mrr_listino`, `arr`, `arpa_commerciale`, `arpa_lordo`, `arpa_paganti`, `arpp_paganti` |
 
 **Definizioni delle metriche**
@@ -258,7 +258,7 @@ Revisione del passo 5: la vecchia `arpa_lordo` divideva un MRR lordo di tutti i 
 
 **Studi serviti e paganti.** `studi_serviti` comprende piloti gratuiti, studi in prova e studi con canone azzerato dal referral: tutti generano volumi e costi. `studi_paganti` ha canone netto > 0.
 
-`<scenario>_coorti.csv` dà, per coorte (mese di attivazione × dimensione × canale × contratto × pilota) ed età in mesi: studi attivi, canone netto, premio referral come sconto (`premio_sconto_referral`) e come nota di credito pagata (`premio_nc_referral`), rettifiche di ricavo (storni di prova, risconti trattenuti, canoni residui), fatturato netto, incassi e rimborsi IVA inclusa. È la base di sopravvivenza, LTV e payback del passo 5; quattro riconciliazioni in più verificano che le coorti sommino ai totali mensili (ricavi di canone, premi, incassi, studi serviti).
+`<scenario>_coorti.csv` dà, per coorte (mese di attivazione × dimensione × canale × contratto × pilota) ed età in mesi: studi attivi, canone netto, premio referral come sconto (`premio_sconto_referral`) e come nota di credito pagata (`premio_nc_referral`), rettifiche di ricavo (storni di prova, risconti trattenuti, canoni residui), fatturato netto, incassi e rimborsi IVA inclusa, fatture emesse (`fatture_n`), transazioni d'incasso (`incassi_n`), perdite su crediti nel mese di perdita (`perdite_lorde`) e note di credito sulle fatture (`note_credito_netto`). È la base di sopravvivenza, LTV e payback del passo 5; sei riconciliazioni in più verificano che le coorti sommino ai totali (ricavi di canone, premi, incassi, perdite, saldi per studio fatturato − note − ricavi, studi serviti).
 
 ## 8. Input: natura, mancanti, scenari
 
@@ -311,7 +311,7 @@ Gli incassi superano i ricavi per due ragioni: l'IVA incassata va versata, e i c
 
 ## 9. Verifiche
 
-`04_verifiche.py`: **121 verifiche superate su 121** (3/12/2026, dopo i raccordi del passo 5). In più, ogni esecuzione controlla **21 riconciliazioni** interne per scenario: 84 su 84 sui quattro esempi.
+`04_verifiche.py`: **121 verifiche superate su 121** (3/12/2026, dopo i raccordi del passo 5). In più, ogni esecuzione controlla **23 riconciliazioni** interne per scenario: 92 su 92 sui quattro esempi (4/12/2026, dopo la revisione del passo 5).
 
 | # | Caso | Risultato atteso (a mano) |
 |---|---|---|

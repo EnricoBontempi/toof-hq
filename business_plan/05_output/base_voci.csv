@@ -19,7 +19,7 @@ CMP_PRIVACY_MANUT;T11;Legale e compliance;manutenzione privacy;annuale per N, me
 CMP_RC;T11;Legale e compliance;polizza RC prodotto / E&O;annuale anticipato;anticipato annuale (risconto);fuori;3250.00;3250.00;3250.00;5000.00;5000.00;19750.00
 CMP_TEST_INIZ;T11;Legale e compliance;penetration test iniziale prima del lancio;una tantum;fornitore +1 mese;it22;6500.00;0.00;0.00;0.00;0.00;6500.00
 CMP_TEST_SICUREZZA;T11;Legale e compliance;pentest annuale dal 2° anno;annuale per scaglioni di N;fornitore +1 mese;it22;0.00;6036.67;8766.67;10350.00;13000.00;38153.33
-INC_COMMISSIONI;T12;Costo del servizio (COGS);"commissioni di incasso (SDD per incasso; billing se attivo)";per incasso;nel mese (trattenuta);fuori;37.10;275.10;766.85;1709.75;3464.30;6253.10
+INC_COMMISSIONI;T12;Costo del servizio (COGS);commissioni di incasso del metodo scelto (INC_METODO: % sull'incassato + fisso per transazione, tariffe del CSV) + Stripe Billing sul fatturato se attivo;per incasso effettivo;nel mese (trattenuta);fuori;37.10;273.70;764.05;1703.80;3454.50;6233.15
 INC_SDI_TOOF;T12;Costo del servizio (COGS);fatture elettroniche emesse ai clienti;per fattura;fornitore +1 mese;it22;5.23;25.49;55.14;114.44;228.65;428.95
 EST_SRE;T2;Costo del servizio (COGS);operations/SRE esterno;ore × tariffa;fornitore +1 mese;it22;14895.00;30618.00;46152.00;63894.00;6414.00;161973.00
 TEC_AI_STUDIO;T3;Costo del servizio (COGS);AI a consumo per studio servito (piloti compresi);variabile per studio e dimensione;fornitore +1 mese;rc;1430.28;10129.67;28071.58;62079.31;125102.76;226813.60

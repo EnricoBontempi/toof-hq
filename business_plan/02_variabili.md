@@ -86,7 +86,7 @@ Risorse e costi (sviluppo, vendita, servizio, G&A) ──┴──────�
 
 | ID | Variabile | Unità | Base | Range / alternative | Natura | Fonte | Effetti |
 |---|---|---|---|---|---|---|---|
-| CAL_INIZIO | Mese 1 del piano | mese | **gen 2027** | qualsiasi | P | `07` usava gen 2027 (`01` §2.7) | Allinea date normative (Data Act 12/1/2027, TS) |
+| CAL_INIZIO | Mese 1 del piano | mese | **gen 2027** | solo gennaio (il passo 5 respinge altri mesi: §10) | P | `07` usava gen 2027 (`01` §2.7) | Allinea date normative (Data Act 12/1/2027, TS) |
 | CAL_ORIZZONTE | Orizzonte | mesi | **60** | 36–84 | P | Con contratti annuali e pareggio incerto, 36 mesi possono non mostrare il rinnovo della seconda e terza coorte | Lunghezza delle serie; LTV troncato |
 | CAL_LANCIO_MODO | Come si fissa il lancio commerciale | selettore | **calcolato** | calcolato (fine sviluppo M2) · data inserita | D | `06` SINTESI §2 | Inizio delle vendite oltre i piloti |
 | FIN_MODO | Modalità di finanziamento | selettore | **fabbisogno** | fabbisogno · vincolo | — | Roadmap | Capitale calcolato oppure capitale come limite |
@@ -736,7 +736,7 @@ Modifiche introdotte dal passo 4 ([04_clienti_ricavi.md](./04_clienti_ricavi.md)
 
 ## 10. Integrazioni del passo 5
 
-Modifiche introdotte dal passo 5 ([05_finanza.md](./05_finanza.md)); valori, natura e proposte in [05_input.toml](./05_input.toml). Nessuna variabile esistente cambia significato, salvo le tre precisazioni in fondo.
+Modifiche introdotte dal passo 5 ([05_finanza.md](./05_finanza.md)); valori, natura e proposte in [05_input.toml](./05_input.toml). Nessuna variabile esistente cambia significato, salvo le precisazioni in fondo.
 
 **Input aggiunti**, indispensabili al calcolo:
 
@@ -765,3 +765,6 @@ Modifiche introdotte dal passo 5 ([05_finanza.md](./05_finanza.md)); valori, nat
 1. **FEA wholesale** (`SRV_FEA_COSTO`): la tariffa 0,70 € non dipende più da N > 200, ma dalla scelta esplicita del fornitore, con E-31 completato e contratto da verificare. Il CSV di `03` è stato corretto (unica fonte); vale per costo e rifatturazione.
 2. **ARPA**: `arpa_commerciale` e `arpa_lordo` usano la stessa popolazione (clienti commerciali, compresi quelli azzerati dal referral); `arpa_paganti` è un indicatore distinto. Sostituiscono `ARPA` e `ARPA_LORDO` di §5 nelle uscite.
 3. **FIN_RISERVA** «mesi di uscite»: media delle uscite lorde di cassa (fornitori, personale, IVA, imposte, rimborsi) dei 12 mesi che terminano al minimo di cassa senza raccolta.
+4. **CAL_INIZIO** (revisione del passo 5): solo gennaio di qualsiasi anno. Anni fiscali, IVA trimestrale, mensilità aggiuntive e scadenze annuali sono legati al numero del mese; un altro mese è respinto con errore esplicito.
+5. **INC_COMMISSIONI** (revisione del passo 5): una sola regola per conto economico e metriche, `% × importo incassato + fisso × transazioni d'incasso effettive` (+ Billing sul fatturato), con le tariffe di `INC_COMM_SDD`, `INC_COMM_CARTA`, `INC_COMM_BONIFICO`, `INC_COMM_BILLING` del CSV.
+6. **CAC, LTV e payback** (revisione del passo 5): metriche per coorte sulla stessa popolazione (studi attivati, ex piloti, firmati in coda), con CAC attribuito per studio e premio referral nel CAC del presentato in convenzione A (`05_finanza.md` §8). I rapporti annuali sono «indicatori annuali», non CAC di coorte.

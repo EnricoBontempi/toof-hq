@@ -3,7 +3,7 @@
 
 Input:  05_input.toml (scelte, coperture, parametri nuovi e proposte PROP) · 03_costi_dati.csv (unica fonte dei
         costi unitari) · 04_input.toml e 04_modello.py (unica fonte di clienti, ricavi, fatture e incassi).
-Output: 05_output/<scenario>_mensile.csv, <scenario>_annuale.csv, <scenario>_coorti_metriche.csv,
+Output: 05_output/<scenario>_mensile.csv, <scenario>_annuale.csv, <scenario>_coorti_metriche.csv, <scenario>_coorti_perimetro.csv,
         voci.csv, confronti.csv, riepilogo.md
 
 Uso:    python3 business_plan/05_modello.py                 # scenari, caso incompleto, configurazioni, sensibilità
@@ -40,6 +40,9 @@ T_ATT = {"sviluppo": "T7", "sre": "T2", "mlops": "T3", "onboarding": "T5", "assi
 # ruoli: prefisso dell'opzione RIS_RUOLI, classe «di casa» per la capacità non usata
 RUOLI = {"full-stack senior": "rnd", "DevOps/SRE senior": "cogs", "data ops / onboarding": "attivazione",
          "assistenza clienti": "cogs", "commerciale SDR": "vendita"}
+# attività del ruolo dedicato: la sua capacità non usata è un costo pieno di quella copertura (metriche di coorte)
+RUOLO_ATT = {"full-stack senior": "sviluppo", "DevOps/SRE senior": "sre", "data ops / onboarding": "onboarding",
+             "assistenza clienti": "assistenza", "commerciale SDR": "vendita"}
 
 
 class NonRealizzabile(Exception):
@@ -254,8 +257,20 @@ def pareggio(serie, H, mesi=1, da=1):
     return primo, stabile
 
 
+def tariffa_incasso(testo):
+    """Tariffa di incasso dal CSV: «1,5% + 0,25» → (0,015, 0,25); «0.35» → (0, 0,35) (€/transazione)."""
+    pct, fisso = 0.0, 0.0
+    for parte in str(testo).replace(",", ".").split("+"):
+        parte = parte.strip()
+        if parte.endswith("%"):
+            pct += float(parte[:-1]) / 100
+        elif parte:
+            fisso += float(parte)
+    return pct, fisso
+
+
 def dividi(a, b):
-    return None if abs(b) < EPS else a / b
+    return None if b is None or abs(b) < EPS else a / b
 
 
 # =========================================================================== input
@@ -327,6 +342,8 @@ class Modello5:
         self._calendario()
         self.m4 = self._passo4(onb_capacita="illimitata")
         self.H = self.m4.H
+        if self.H % 12:
+            raise M4.InputErrato(f"orizzonte di {self.H} mesi: il passo 5 richiede anni interi (multiplo di 12)")
         self._carichi()
         cap = self._capacita_onboarding()
         if cap is not None:
@@ -378,6 +395,46 @@ class Modello5:
         self.iva = self.C.val("IVA_ALIQUOTA") / 100
         self.iva_forn = P("IVA_FORNITORI")
         self.lag_pag = int(P("PAG_FORNITORI_MESI"))
+        self.metodo_inc = P("INC_METODO", "SDD")
+        voce_inc = {"SDD": "INC_COMM_SDD", "carta": "INC_COMM_CARTA", "bonifico": "INC_COMM_BONIFICO"}.get(self.metodo_inc)
+        if voce_inc is None:
+            raise M4.InputErrato("INC_METODO: bonifico · SDD · carta")
+        self.tar_inc = tariffa_incasso(self.C._r(voce_inc)[0]["base"])
+        self.billing = P("INC_BILLING") == "si"
+        self.tar_billing = self.cv("INC_COMM_BILLING") / 100 if self.billing else 0.0
+
+    # ------------------------------------------------------------------ regole unitarie condivise (CE e metriche)
+    def commissioni(self, n, importo, fatturato):
+        """Commissioni di incasso (unica regola, tariffe da 03_costi_dati.csv): n transazioni d'incasso,
+        importo incassato (IVA inclusa), fatturato netto (base di Stripe Billing). Lineare: la somma per coorte
+        più gli accessori coincide con il conto economico. Rimborsi: nessuna commissione restituita né aggiunta."""
+        pct, fisso = self.tar_inc
+        return importo * pct + n * fisso + fatturato * self.tar_billing
+
+    def prezzo_doc(self, t):
+        """€/documento all'intermediario (SDI/TS) nel mese t: curva di 03 sui totali, minimo 10 studi."""
+        return interp_lin(self._doc_curve, max(self.N[t], 10), estrapola=False)
+
+    def q_intermediario(self, t):
+        """Quota dei documenti fiscali via intermediario (con il WS TS diretto passa solo la quota STS)."""
+        return 1 - self.cv("TEC_CONN_QUOTE", opzione="STS") if (self.ws_dal != "mai" and t >= self.ws_dal) else 1.0
+
+    def ai_unit(self, d, t):
+        """Costo AI a consumo per studio da d poltrone nel mese t (stack in vigore, transizione B2, volumi, prezzi, cambio)."""
+        s = self.stack(t)
+        if s == "B2" and self.b2_dal is not None and self.b2_dal <= t < self.b2_dal + self._b2_trans:
+            s = next((x for i, x in reversed(self.ai_piano) if self._mese(i) < self.b2_dal), "B1")
+        base = self.cv("TEC_AI_STUDIO", opzione=("B2_VAR" if s == "B2" else s), punto=f"{d} poltrone")
+        return base * self.m4.vol_molt * self._prz_ai
+
+    def doc_unit(self, d, t):
+        """Documenti fiscali via intermediario per studio da d poltrone nel mese t (€)."""
+        vis = self.m4.vol[d]["visite"] * self.m4.vol_molt
+        return vis * self.m4.doc_visita * self.q_intermediario(t) * self.prezzo_doc(t)
+
+    def ore_ast(self, eta):
+        """Ore di assistenza per studio attivo all'età eta (AST_CARICO del CSV: primo anno, poi anni 2+)."""
+        return self.ast_carico[0] if eta <= 12 else self.ast_carico[1]
 
     def eff(self, i, opzione=None):
         o = opzione or self.eff_base
@@ -387,6 +444,20 @@ class Modello5:
         P = self.P
         raw4 = M4.carica_input(self.passo4, path=self.raw4_path, sovrascrivi=self.sov4)
         self.raw4_orig = raw4
+        # Calendario: il passo 5 lega anni fiscali, IVA trimestrale, tredicesima/quattordicesima, CCIAA e diritto
+        # annuale al numero del mese (m1 = gennaio). Un inizio diverso darebbe scadenze sbagliate senza errori:
+        # è respinto in modo esplicito (opzione B della revisione; vedi 05_finanza.md §1).
+        ci = raw4.get("CAL_INIZIO", {})
+        ci = ci.get("v") if isinstance(ci, dict) else ci
+        try:
+            anno_ci, mese_ci = (int(x) for x in str(ci).split("-"))
+        except ValueError:
+            raise M4.InputErrato(f"CAL_INIZIO non valido: {ci!r} (atteso «AAAA-01»)")
+        if mese_ci != 1:
+            raise M4.InputErrato(f"CAL_INIZIO = {ci}: il passo 5 ammette solo un inizio a gennaio (m1 = gennaio, "
+                                 "anni del piano = anni solari); con un altro mese IVA, imposte, mensilità aggiuntive "
+                                 "e scadenze annuali cadrebbero nei mesi sbagliati")
+        self.cal_inizio = ci
         fte = float(P("SVI_FTE"))
         if fte <= 0:
             raise M4.InputErrato("SVI_FTE deve essere > 0")
@@ -568,11 +639,11 @@ class Modello5:
             for _ in range(int(n)):
                 L["onboarding"][t] += self.h_att[0] if cum < 50 else self.h_att[1]
                 cum += 1
-        # assistenza: 1,0 h/studio nei primi 12 mesi, 0,5 dopo
-        ac = [float(r["base"]) for r in self.C.rows if r["id"] == "AST_CARICO"]
+        # assistenza: ore per studio da AST_CARICO (primo anno, poi anni 2+), stessa regola delle metriche (ore_ast)
+        self.ast_carico = [float(r["base"]) for r in self.C.rows if r["id"] == "AST_CARICO"]
         for t in range(1, H + 1):
             r = R[t - 1]
-            L["assistenza"][t] = r["anz_0_12"] * ac[0] + (r["studi_serviti"] - r["anz_0_12"]) * ac[1]
+            L["assistenza"][t] = r["anz_0_12"] * self.ore_ast(1) + (r["studi_serviti"] - r["anz_0_12"]) * self.ore_ast(13)
         # vendita: demo e chiusure (modo inserite: demo = firme × CAN_DEMO_PER_FIRMA; i referral consumano
         # demo e chiusura come gli altri, REF_COSTI_RESIDUI)
         dpf = float(P("CAN_DEMO_PER_FIRMA", 0)) if self.m4.modo == "inserite" else None
@@ -785,11 +856,13 @@ class Modello5:
         IV = self.iva_forn
         fx = 1.11 / float(P("FX_USD_EUR"))
         prz_ai = float(P("TEC_AI_PREZZO_MOLT")) * fx
-        vm = self.m4.vol_molt
+        self._prz_ai = prz_ai
         N = self.N
-        doc_curve = self.curva("TEC_CONN_DOC")
-        prezzo_doc = lambda t: interp_lin(doc_curve, max(N[t], 10), estrapola=False)
+        self._doc_curve = self.curva("TEC_CONN_DOC")
+        prezzo_doc = self.prezzo_doc
         ai = lambda s, d: self.cv("TEC_AI_STUDIO", opzione=("B2_VAR" if s == "B2" else s), punto=f"{d} poltrone")
+        # costo per attività (metriche di coorte): esterno, interno usato, interno non usato del ruolo dedicato
+        self.ca = {k: {a: Z(H) for a in ATTIVITA} for k in ("est", "uso", "idle")}
         # ---------------- T1 infrastruttura
         pre_m = int(self.cv("TEC_INFRA_PRE_MESI"))
         for t in range(1, H + 1):
@@ -820,6 +893,7 @@ class Modello5:
         q_up, _, burst, rtfx, ggop, rid = (float(x) for x in picco)
         fabb = [0] * (H + 2)
         trans = self.cv("TEC_AI_B2_TRANSIZIONE")
+        self._b2_trans = trans
         for t in range(1, H + 1):
             if self.stack(t) == "B2" and N[t] > 0:
                 p = R[t - 1]["audio_min"] / ggop * q_up / 60 * burst
@@ -832,18 +906,8 @@ class Modello5:
         self.gpu_impegno_residuo = 0.0
         for t in range(1, H + 1):
             s = self.stack(t)
-            in_trans = self.b2_dal is not None and self.b2_dal <= t < self.b2_dal + trans
-            cons = 0.0
-            for d in (1, 2, 3):
-                n = R[t - 1][f"studi_{d}p"]
-                if not n:
-                    continue
-                if s == "B2" and in_trans:
-                    prev = next((x for i, x in reversed(self.ai_piano) if self._mese(i) < self.b2_dal), "B1")
-                    cons += n * ai(prev, d)
-                else:
-                    cons += n * ai(s, d)
-            self._registra("TEC_AI_STUDIO", "T3", "cogs", t, cons * vm * prz_ai, IV["ai"])
+            cons = sum(R[t - 1][f"studi_{d}p"] * self.ai_unit(d, t) for d in (1, 2, 3) if R[t - 1][f"studi_{d}p"])
+            self._registra("TEC_AI_STUDIO", "T3", "cogs", t, cons, IV["ai"])
             if gpu[t]:
                 self._registra("TEC_AI_GPU_STT", "T3", "cogs", t, gpu[t] * gpu_prezzo, IV["gpu"])
                 self._registra("TEC_AI_VARIE", "T3", "cogs", t, self.cv("TEC_AI_VARIE", opzione="fisso")
@@ -862,11 +926,9 @@ class Modello5:
         if gpu[H]:
             self.gpu_impegno_residuo = gpu[H] * gpu_prezzo * 6  # stima prudente: in media metà impegno residuo
         # ---------------- T4 connettori e servizi
-        sts = self.cv("TEC_CONN_QUOTE", opzione="STS")
         for t in range(1, H + 1):
             r = R[t - 1]
-            q_acube = 1 - sts if (self.ws_dal != "mai" and t >= self.ws_dal) else 1.0
-            self._registra("TEC_CONN_DOC", "T4", "cogs", t, r["documenti_fiscali"] * q_acube * prezzo_doc(t), IV["connettori"])
+            self._registra("TEC_CONN_DOC", "T4", "cogs", t, r["documenti_fiscali"] * self.q_intermediario(t) * prezzo_doc(t), IV["connettori"])
             self._registra("SRV_FEA_COSTO", "T4", "cogs", t, r["firme_fea_toof"] * self.m4.fea_unit(t), IV["fea"])
             if self.m4.srv["WA"] not in ("diretto", "non_attivo"):
                 self._registra("SRV_WA_COSTO", "T4", "cogs", t, sum(r[f"studi_{d}p"] * self.m4.wa_costo[d] for d in (1, 2, 3)), IV["wa"])
@@ -876,25 +938,14 @@ class Modello5:
             self._registra("INC_SDI_TOOF", "T12", "cogs", t, r["fatture_n"] * prezzo_doc(t), IV["connettori"])
         if P("TEC_GMAIL_READONLY") == "si":
             self._annuale("TEC_CONN_CASA", "T4", "cogs", self.lancio, lambda t: self.cv("TEC_CONN_CASA"), IV["casa"])
-        # ---------------- T12 commissioni di incasso
-        metodo = P("INC_METODO", "SDD")
-        rit = self.m4.rit_incasso
+        # ---------------- T12 commissioni di incasso: transazioni e importi effettivamente incassati nel mese
         for t in range(1, H + 1):
-            n_inc = R[t - 1 - rit]["fatture_n"] if t - 1 - rit >= 0 else 0
-            inc = R[t - 1]["incassi"]
-            if metodo == "SDD":
-                x = n_inc * self.cv("INC_COMM_SDD")
-            elif metodo == "carta":
-                x = inc * 0.015 + n_inc * 0.25
-            elif metodo == "bonifico":
-                x = n_inc * self.cv("INC_COMM_BONIFICO")
-            else:
-                raise M4.InputErrato("INC_METODO: bonifico · SDD · carta")
-            if P("INC_BILLING") == "si":
-                x += R[t - 1]["fatturato_netto"] * self.cv("INC_COMM_BILLING") / 100
-            self._registra("INC_COMMISSIONI", "T12", "cogs", t, x, IV["commissioni"], pag="0")
+            r = R[t - 1]
+            self._registra("INC_COMMISSIONI", "T12", "cogs", t, self.commissioni(r["incassi_n"], r["incassi"], r["fatturato_netto"]),
+                           IV["commissioni"], pag="0")
         # ---------------- T9 vendita (non personale)
         lag_acq = int(P("ACQ_LAG"))
+        self.cac_var_firma = Z(H)       # ACQ_CAC_VAR per mese di firma dei contratti a cui si riferisce
         for t in range(1, H + 1):
             if t >= max(self.racc, self.lancio - lag_acq):
                 self._registra("ACQ_FISSO", "T9", "vendita", t, float(P("ACQ_FISSO")), IV["marketing"])
@@ -903,6 +954,7 @@ class Modello5:
                 r = R[u - 1]
                 nr = r["contratti_firmati"] - r["firmati_referral"]
                 self._registra("ACQ_CAC_VAR", "T9", "vendita", max(t, self.racc), nr * float(P("ACQ_CAC_VAR")), IV["marketing"])
+                self.cac_var_firma[u] += nr * float(P("ACQ_CAC_VAR"))
         if self.m4.modo == "imbuto":
             quota = float(P("CAN_PARTNER_QUOTA"))
             self.P.mancanti.add("CAN_LEAD_COSTO")
@@ -922,6 +974,7 @@ class Modello5:
                 h = self.esterne[a][t]
                 if h > 0:
                     self._registra(f"EST_{a.upper()}", T_ATT[a], CLASSE_ATT[a], t, h * tariffa[a], IV["esterni"])
+                    self.ca["est"][a][t] += h * tariffa[a]
         # ---------------- T8 personale (ruoli) con imputazione per carico
         coeff = self.cv("RIS_COSTO_AZIENDA")
         mens = int(P("RIS_MENSILITA", 13))
@@ -944,6 +997,8 @@ class Modello5:
                 quote = {CLASSE_ATT[a]: 0.0 for a in ATTIVITA}
                 for a, h in usi.items():
                     quote[CLASSE_ATT[a]] += h / den
+                    self.ca["uso"][a][t] += c * h / den
+                self.ca["idle"][RUOLO_ATT[ruolo]][t] += c * max(0.0, 1 - sum(quote.values()))
                 quote[casa] = quote.get(casa, 0) + max(0.0, 1 - sum(quote.values()))
                 b = busta_paga(c, coeff, mens, rit_q, t, (t - 1) % 12 + 1)
                 for cls, qq in quote.items():
@@ -971,6 +1026,7 @@ class Modello5:
             for a, h in usi.items():
                 if h > 0:
                     quote[CLASSE_ATT[a]] = quote.get(CLASSE_ATT[a], 0) + h / max(cap, EPS)
+                    self.ca["uso"][a][t] += c * h / max(cap, EPS)
             resto = max(0.0, 1 - sum(quote.values()))
             for k, v in imput.items():
                 quote[k] = quote.get(k, 0) + resto * v
@@ -985,6 +1041,7 @@ class Modello5:
             posti = dev_int / self.ore_fte
             self._registra("RIS_STRUMENTI", "T7", "rnd", t, posti * self.cv("RIS_STRUMENTI"), IV["strumenti"])
             self._registra("AST_STRUMENTI", "T6", "cogs", t, self.fte["assistenza clienti"][t] * float(P("AST_STRUMENTI", 0)), IV["strumenti"])
+            self.ca["est"]["assistenza"][t] += self.fte["assistenza clienti"][t] * float(P("AST_STRUMENTI", 0))
         # ---------------- T10 generali e amministrative (dalla raccolta: FIN_PRE = vietate)
         g0 = self.racc
         cost = self.cv("GEA_COSTITUZIONE")
@@ -1290,7 +1347,8 @@ class Modello5:
         pcm, pcm_st = pareggio(cf["flusso_operativo"], H, n_be)
         m["pareggio"] = {"ebitda_primo": pe, "ebitda_stabile": pe_st, "netto_primo": pn, "netto_stabile": pn_st,
                          "cassa_12m": pc_st, "cassa_operativa_mensile_primo": pcm, "cassa_operativa_mensile_stabile": pcm_st}
-        # costi per anno e per nuovo cliente
+        # Indicatori annuali (anno di calendario, aggregati): rapporti fra totali dell'anno, NON metriche di coorte.
+        # Il CAC per coorte, coerente con LTV e payback, è in _coorti (attribuzione per studio).
         def somma(serie, y, sfas=0):
             a, b = 12 * (y - 1) + 1 - sfas, 12 * y - sfas
             return sum(serie[max(1, a):max(0, min(H, b)) + 1]) if b >= 1 else 0.0
@@ -1300,7 +1358,7 @@ class Modello5:
             nuovi = sum(r["attivazioni"] + r["conversioni_pilota"] - r["uscite_recesso_prova"] for r in rs)
             vend_sfas = sum(ce["vendita"][t] for t in range(max(1, 12 * (y - 1) + 1 - lag), min(H, 12 * y - lag) + 1))
             att = somma(ce["attivazione"], y)
-            premi = sum(r["ref_utilizzati_eur"] + r["ref_rimborsati_eur"] for r in rs)
+            premi = sum(r["ref_utilizzati_eur"] + r["ref_rimborsati_eur"] for r in rs)   # informativo: non entra in un CAC
             ric = somma(ce["ricavi"], y)
             cogs = somma(ce["cogs"], y)
             ml = ric - cogs
@@ -1308,8 +1366,8 @@ class Modello5:
                 "ricavi": ric, "margine_lordo_pct": dividi(ml, ric), "margine_dopo_attivazione_pct": dividi(ml - att, ric),
                 "contratti_firmati": firm, "nuovi_clienti_commerciali": nuovi,
                 "cac_commerciale": dividi(vend_sfas, firm), "costo_attivazione_per_nuovo": dividi(att, nuovi),
-                "cac_totale_B": dividi(vend_sfas + att, nuovi), "cac_totale_A": dividi(vend_sfas + att + premi, nuovi),
-                "premi_referral": premi, "vendita_sfasata": vend_sfas, "attivazione": att,
+                "costo_acq_att_per_nuovo": dividi(vend_sfas + att, nuovi),
+                "premi_referral_usati_anno": premi, "vendita_sfasata": vend_sfas, "attivazione": att,
                 "mrr_fine": rs[-1]["mrr"], "arr_fine": rs[-1]["arr"], "clienti_commerciali_fine": rs[-1]["clienti_commerciali"],
                 "arpa_commerciale_fine": rs[-1]["arpa_commerciale"], "arpa_lordo_fine": rs[-1]["arpa_lordo"],
                 "arpa_paganti_fine": rs[-1]["arpa_paganti"],
@@ -1320,89 +1378,291 @@ class Modello5:
         self.metr = m
         self._coorti()
 
-    def costo_var_studio(self, d, t, eta):
-        """Costo variabile per studio-mese (per LTV e payback): AI, documenti, assistenza al costo pieno della copertura
-        del mese, commissioni di incasso (una all'anno), insoluti attesi. Esclusi infra e SRE (semi-fissi)."""
-        N, R = self.N, self.m4.righe
-        s = self.stack(t)
-        fx = 1.11 / float(self.P("FX_USD_EUR"))
-        ai = self.cv("TEC_AI_STUDIO", opzione=("B2_VAR" if s == "B2" else s), punto=f"{d} poltrone") * self.m4.vol_molt * fx \
-            * float(self.P("TEC_AI_PREZZO_MOLT"))
-        if self.gpu[t] and N[t]:
-            ai += self.gpu[t] * self.cv("TEC_AI_GPU_STT") / N[t]
-        vis = self.m4.vol[d]["visite"] * self.m4.vol_molt
-        q_acube = 1 - self.cv("TEC_CONN_QUOTE", opzione="STS") if (self.ws_dal != "mai" and t >= self.ws_dal) else 1.0
-        doc = vis * self.m4.doc_visita * q_acube * interp_lin(self.curva("TEC_CONN_DOC"), max(N[t], 10), estrapola=False)
-        h_ast = 1.0 if eta <= 12 else 0.5
-        ore = self.L["assistenza"][t]
-        costo_ast = sum(v["serie"][t] for k, v in self.voci.items() if k in ("EST_ASSISTENZA", "AST_STRUMENTI")) \
-            + sum(self.costo_ruolo["assistenza clienti"][t] for _ in [0])
-        ast = h_ast * (costo_ast / ore if ore > EPS else self.tariffa_ext["assistenza"])
-        return ai + doc + ast + self.cv("INC_COMM_SDD") / 12
+    # ------------------------------------------------------------------ attribuzione per studio (CAC e premi)
+    def _attribuzione(self):
+        """Costi di acquisizione e di attivazione attribuiti ai singoli studi firmati (stessa popolazione delle coorti).
+
+        Vendita (classe «vendita» del conto economico):
+          1. ACQ_CAC_VAR → ai contratti non referral firmati nel mese a cui si riferisce (registrato ACQ_LAG mesi prima);
+          2. personale usato per demo e chiusure nel mese t → firme del mese t (contratti e accordi pilota), in
+             proporzione alle ore (accordo pilota: una demo + una chiusura; contratti: il resto delle ore del mese);
+          3. tutto il resto (ACQ_FISSO, capacità commerciale non usata, imputazioni dei founder) → firme del mese
+             t + ACQ_LAG, in parti uguali; se in quel mese non ci sono firme si riporta alla prima firma successiva.
+          I tentativi senza vendita (demo non chiuse) sono quindi a carico delle firme dello stesso mese.
+        Attivazione (classe «attivazione»): costo del mese → attivazioni del mese (piloti compresi), in parti uguali;
+          riportato alla prima attivazione successiva se nel mese non ce ne sono.
+        Ciò che resta dopo l'ultima firma o attivazione del piano è «non attribuito» (riconciliato).
+        Premi referral (convenzione A): il premio usato o rimborsato al presentatore è un costo di acquisizione del
+          presentato, qualunque sia l'anno in cui è usato; i premi ancora da usare a fine piano sono «futuri»."""
+        H, P, m4 = self.H, self.P, self.m4
+        studi = m4.studi
+        firme, attiv = {}, {}
+        for s in studi:
+            if s.firma <= H:
+                firme.setdefault(s.firma, []).append(s)
+            if s.attivazione is not None:
+                attiv.setdefault(s.attivazione, []).append(s)
+        acq, att = {s.id: 0.0 for s in studi}, {s.id: 0.0 for s in studi}
+        do, co = self.cv("CAN_DEMO_ORE"), self.cv("CAN_CHIUSURA_ORE")
+        lag = int(P("ACQ_LAG"))
+        cvar_reg = self.voci.get("ACQ_CAC_VAR", {"serie": Z(H)})["serie"]
+        non_attr = {"vendita": 0.0, "attivazione": 0.0}
+        for u in range(1, H + 1):
+            x = self.cac_var_firma[u]
+            nr = [s for s in firme.get(u, []) if not s.era_pilota and s.canale != "referral"]
+            if x > EPS and nr:
+                for s in nr:
+                    acq[s.id] += x / len(nr)
+            else:
+                non_attr["vendita"] += x
+        # ACQ_CAC_VAR registrato nel piano per firme oltre l'orizzonte (nessuna: u ≤ H per costruzione)
+        non_attr["vendita"] += sum(cvar_reg) - sum(self.cac_var_firma)
+        verso = Z(H + lag + 1)
+        for t in range(1, H + 1):
+            uso = self.ca["uso"]["vendita"][t] + self.ca["est"]["vendita"][t]
+            resto = self.comp["vendita"][t] - cvar_reg[t] - uso
+            f = firme.get(t, [])
+            if f and uso > EPS:
+                pil = [s for s in f if s.era_pilota]
+                con = [s for s in f if not s.era_pilota]
+                h_pil = min(len(pil) * (do + co), self.L["vendita"][t])
+                h_con = max(self.L["vendita"][t] - h_pil, 0.0)
+                pesi = {s.id: (do + co) for s in pil}
+                for s in con:
+                    pesi[s.id] = h_con / len(con)
+                tot = sum(pesi.values())
+                for s in f:
+                    acq[s.id] += uso * (pesi[s.id] / tot if tot > EPS else 1 / len(f))
+            else:
+                verso[t] += uso
+            verso[t + lag] += resto
+        riporto = 0.0
+        for u in range(1, H + 1):
+            riporto += verso[u]
+            f = firme.get(u, [])
+            if f and riporto:
+                for s in f:
+                    acq[s.id] += riporto / len(f)
+                riporto = 0.0
+        non_attr["vendita"] += riporto + sum(verso[H + 1:])
+        riporto = 0.0
+        for t in range(1, H + 1):
+            riporto += self.comp["attivazione"][t]
+            a = attiv.get(t, [])
+            if a and riporto:
+                for s in a:
+                    att[s.id] += riporto / len(a)
+                riporto = 0.0
+        non_attr["attivazione"] += riporto
+        # premi referral: usati (nel piano) e futuri (a fine piano)
+        usati, futuri = {s.id: 0.0 for s in studi}, {s.id: 0.0 for s in studi}
+        unita = getattr(m4, "ref_unita", 0.0)
+        for l in m4.lotti:
+            usati[l.presentato] += l.usate_eur + l.rimborsate_eur
+            p = studi[l.presentatore] if l.presentatore is not None else None
+            if p is None or p.stato != "attivo" or p.pilota:
+                continue
+            fee = m4.canone(p, H)["prima_referral"]
+            if l.stato == "maturato" and l.residue > EPS:
+                futuri[l.presentato] += l.residue * fee
+            elif l.stato == "in_attesa":
+                futuri[l.presentato] += unita * fee      # massimo: se il premio maturerà
+        self.attr = {"acq": acq, "att": att, "premi_usati": usati, "premi_futuri": futuri, "non_attribuito": non_attr}
+
+    @staticmethod
+    def gruppo(s):
+        """Popolazione di coorte di uno studio firmato (stessa regola delle celle del passo 4)."""
+        if s.attivazione is None:
+            return "in coda a fine piano"
+        return "ex piloti" if s.era_pilota else f"A{anno(s.attivazione)}"
 
     def _coorti(self):
-        H, P = self.H, self.P
-        q_ins = self.m4.q_ins
+        """Metriche di coorte. Perimetro del contributo per studio (dichiarato e riconciliato con il conto economico):
+          ricavi di canone (convenzione B: canone netto + rettifiche − premi in nota di credito); servizi accessori
+          (WA, FEA, conservazione, migrazione) esclusi da ricavi e costi;
+          costi marginali: AI a consumo, documenti all'intermediario, SDI per fattura, commissioni d'incasso, quota
+          partner (canale partner);
+          costi allocati: assistenza al costo pieno della copertura del mese (personale usato e non usato del ruolo,
+          esterni, strumenti) per ora, × ore dello studio (AST_CARICO); GPU STT e varie (B2) per studio servito;
+          commissioni, SDI e perdite delle fatture degli accessori, per studio servito nel mese;
+          perdite su crediti effettive delle fatture dello studio (al netto dell'IVA recuperabile), nel mese di perdita;
+          esclusi: infrastruttura, SRE, MLOps, consumi di collaudo, compliance, G&A (costi di piattaforma).
+        Vista di cassa: incassi − rimborsi (IVA scorporata) − pagamenti dei costi del perimetro ai loro tempi
+          (fornitori + PAG_FORNITORI_MESI, commissioni nel mese, personale nel mese); nessuna perdita attesa sottratta:
+          gli incassi mancanti sono già assenti. Pagamenti oltre la fine del piano non osservati."""
+        H, P, m4, R = self.H, self.P, self.m4, self.m4.righe
+        self._attribuzione()
         orizz = int(P("LTV_ORIZZ"))
+        lag = self.lag_pag
+        iva = self.iva
+        q_perdita = 1 / (1 + iva) if m4.iva_rec else 1.0
+        L_ast = self.L["assistenza"]
+        gpu_v = [a + b for a, b in zip(self.voci.get("TEC_AI_GPU_STT", {"serie": Z(H)})["serie"],
+                                        self.voci.get("TEC_AI_VARIE", {"serie": Z(H)})["serie"])]
+        partner = self.voci.get("CAN_PARTNER_QUOTA", {"serie": Z(H)})["serie"]
+        r_int = [((self.ca["uso"]["assistenza"][t] + self.ca["idle"]["assistenza"][t]) / L_ast[t] if 1 <= t <= H and L_ast[t] > EPS else 0.0)
+                 for t in range(H + 1)]
+        r_ext = [(self.ca["est"]["assistenza"][t] / L_ast[t] if 1 <= t <= H and L_ast[t] > EPS else 0.0) for t in range(H + 1)]
+        COMP = ("ai", "doc", "sdi", "comm", "partner", "ast", "gpu", "acc")
+        MARG = ("ai", "doc", "sdi", "comm", "partner")
+        SERVIZIO = ("ai", "doc", "ast", "gpu", "partner")       # servizio da rendere: base dell'accantonamento
+        tot = dict.fromkeys(COMP + ("perdite", "inc_n", "inc", "fatt", "fatture_n", "acc_non_attribuito"), 0.0)
         gruppi = {}
-        cache = {}
-        for (att, d, can, con, ep, eta), c in self.m4.coorti.items():
+        unit = {}
+        diretti = {k: Z(H) for k in ("comm", "sdi", "perdite")}     # per mese: quota delle fatture di canone
+        for (att, d, can, con, ep, eta), c in m4.coorti.items():
             t = att + eta - 1
             if t > H:
                 continue
-            g = ("ex piloti" if ep else f"A{anno(att)}")
-            G = gruppi.setdefault(g, {"iniziali": 0, "eta": {}, "att": set()})
+            g = "ex piloti" if ep else f"A{anno(att)}"
+            G = gruppi.setdefault(g, {"iniziali": 0, "att": set(), "eta": {}, "pag": {}})
             G["att"].add(att)
             if eta == 1:
                 G["iniziali"] += c["studi"]
-            k = (d, t, eta)
-            if k not in cache:
-                cache[k] = self.costo_var_studio(d, t, eta)
-            e = G["eta"].setdefault(eta, dict.fromkeys(("ricavi_B", "premi", "costi_var", "incassi_netti", "fatturato", "studi"), 0.0))
-            ric = c["canone_netto"] + c["rettifiche"] - c["premio_nc"]
-            e["ricavi_B"] += ric
+            if (d, t) not in unit:
+                unit[(d, t)] = (self.ai_unit(d, t), self.doc_unit(d, t))
+            u_ai, u_doc = unit[(d, t)]
+            n = c["studi"]
+            x = {"ai": n * u_ai, "doc": n * u_doc, "sdi": c["fatture_n"] * self.prezzo_doc(t),
+                 "comm": self.commissioni(c["incassi_n"], c["incassi"], c["fatturato"]),
+                 "partner": (n * partner[t] / R[t - 1]["studi_canale_partner"]) if can == "partner" and R[t - 1]["studi_canale_partner"] else 0.0,
+                 "gpu": n * gpu_v[t] / self.N[t] if self.N[t] else 0.0}
+            h = n * self.ore_ast(eta)
+            x["ast"] = h * (r_int[t] + r_ext[t])
+            perd = c["perdite"] * q_perdita
+            x["acc"] = 0.0
+            for k in COMP:
+                tot[k] += x[k]
+            tot["perdite"] += perd
+            for k in ("comm", "sdi"):
+                diretti[k][t] += x[k]
+            diretti["perdite"][t] += perd
+            tot["inc_n"] += c["incassi_n"]
+            tot["inc"] += c["incassi"]
+            tot["fatt"] += c["fatturato"]
+            tot["fatture_n"] += c["fatture_n"]
+            e = G["eta"].setdefault(eta, dict.fromkeys(COMP + ("ric_B", "ric_ricon", "premi", "perdite", "fatt", "nc",
+                                                               "cassa_in", "studi"), 0.0))
+            for k in COMP:
+                e[k] += x[k]
+            e["ric_B"] += c["canone_netto"] + c["rettifiche"] - c["premio_nc"]
+            e["ric_ricon"] += c["canone_netto"] + c["rettifiche"]
             e["premi"] += c["premio_sconto"] + c["premio_nc"]
-            e["costi_var"] += c["studi"] * cache[k] + c["fatturato"] * (1 + self.iva) * q_ins
-            e["incassi_netti"] += (c["incassi"] - c["rimborsi"]) / (1 + self.iva)
-            e["fatturato"] += c["fatturato"]
-            e["studi"] += c["studi"]
+            e["perdite"] += perd
+            e["fatt"] += c["fatturato"]
+            e["nc"] += c["note_credito"]
+            e["cassa_in"] += (c["incassi"] - c["rimborsi"]) / (1 + iva)
+            e["studi"] += n
+            # pagamenti (età di pagamento): fornitori dopo PAG_FORNITORI_MESI, commissioni e personale nel mese
+            pg = G["pag"]
+            fornitori = x["ai"] + x["doc"] + x["sdi"] + x["partner"] + x["gpu"] + h * r_ext[t]
+            if t + lag <= H:
+                pg[eta + lag] = pg.get(eta + lag, 0.0) + fornitori
+            pg[eta] = pg.get(eta, 0.0) + x["comm"] + h * r_int[t]
+        # Fatture aggregate degli accessori (FEA, WA, conservazione, migrazione): ricavi e costi del fornitore restano
+        # fuori perimetro (rifatturazione), ma commissioni, SDI e perdite su quelle fatture sono costi dei clienti:
+        # la parte del mese non spiegata dalle fatture di canone è allocata agli studi serviti nel mese (per studio).
+        # In cassa: commissione nel mese, SDI a +PAG_FORNITORI_MESI, incasso mancato (IVA scorporata) nel mese d'incasso.
+        sv = lambda v: self.voci.get(v, {"serie": Z(H)})["serie"]
+        manca = Z(H)
+        for f in m4.tutte:
+            if f.sid is None and f.mese_incasso <= H:
+                manca[f.mese_incasso] += max(0.0, f.lordo - f.nc_lordo - f.incassato) / (1 + iva)
+        acc = {t: (sv("INC_COMMISSIONI")[t] - diretti["comm"][t], sv("INC_SDI_TOOF")[t] - diretti["sdi"][t],
+                   self.ce["perdite_crediti"][t] - diretti["perdite"][t], manca[t]) for t in range(1, H + 1)}
+        self.acc_mese = acc
+        for t in range(1, H + 1):
+            if self.N[t] <= 0:
+                tot["acc_non_attribuito"] += acc[t][0] + acc[t][1] + acc[t][2]
+        for (att, d, can, con, ep, eta), c in m4.coorti.items():
+            t = att + eta - 1
+            if t > H or not c["studi"] or self.N[t] <= 0:
+                continue
+            q = c["studi"] / self.N[t]
+            a_comm, a_sdi, a_perd, a_manca = (v * q for v in acc[t])
+            G = gruppi["ex piloti" if ep else f"A{anno(att)}"]
+            G["eta"][eta]["acc"] += a_comm + a_sdi + a_perd
+            tot["acc"] += a_comm + a_sdi + a_perd
+            G["pag"][eta] = G["pag"].get(eta, 0.0) + a_comm + a_manca
+            if t + lag <= H:
+                G["pag"][eta + lag] = G["pag"].get(eta + lag, 0.0) + a_sdi
+        self.coorti_tot = tot
+        self.coorti_eta = gruppi          # dettaglio per età (contributi, incassi, pagamenti): verifiche e analisi
+        # popolazione: studi firmati per gruppo, CAC e premi
+        pop = {}
+        for s in m4.studi:
+            g = self.gruppo(s)
+            q = pop.setdefault(g, dict.fromkeys(("studi", "recesso_prova", "referral", "convertiti", "acq", "att",
+                                                 "premi_usati", "premi_futuri"), 0.0))
+            q["studi"] += 1
+            q["recesso_prova"] += s.motivo == "recesso_prova"
+            q["referral"] += s.canale == "referral"
+            q["convertiti"] += bool(s.era_pilota and not s.pilota)
+            q["acq"] += self.attr["acq"][s.id]
+            q["att"] += self.attr["att"][s.id]
+            q["premi_usati"] += self.attr["premi_usati"][s.id]
+            q["premi_futuri"] += self.attr["premi_futuri"][s.id]
         out = []
-        for g, G in sorted(gruppi.items()):
+        for g in sorted(set(gruppi) | set(pop), key=lambda g: (g == "in coda a fine piano", g == "ex piloti", g)):
+            G = gruppi.get(g, {"iniziali": 0, "att": set(), "eta": {}, "pag": {}})
+            q = pop.get(g, dict.fromkeys(("studi", "recesso_prova", "referral", "convertiti", "acq", "att", "premi_usati", "premi_futuri"), 0.0))
             n0 = G["iniziali"]
-            completo = max(G["att"]) + orizz - 1 <= H
-            y = int(g[1:]) if g.startswith("A") else None
-            ma = self.metr["anni"].get(y, {}) if y else {}
-            cacA, cacB = ma.get("cac_totale_A"), ma.get("cac_totale_B")
-            cumB = cumA = cumC = cum_ric = cum_fatt = cum_var = 0.0
-            pb_e = pb_c = None
-            ltv = {}
-            for eta in range(1, H + 1):
+            nden = n0 if n0 else None
+            cacB = dividi(q["acq"] + q["att"], nden)
+            cacA = dividi(q["acq"] + q["att"] + q["premi_usati"], nden)
+            completo = bool(G["att"]) and max(G["att"]) + orizz - 1 <= H
+            cum = dict.fromkeys(("M", "B", "A", "C", "CA", "fatt", "nc", "ricon", "serv"), 0.0)
+            pb = {"e": None, "c": None, "ca": None}
+            ltv = None
+            obbl = 0.0
+            ultimo = max(list(G["eta"]) + list(G["pag"]) + [0])
+            fine_ltv = orizz if completo else ultimo
+            for eta in range(1, ultimo + 1):
                 e = G["eta"].get(eta)
-                if e is None:
-                    continue
-                cumB += e["ricavi_B"] - e["costi_var"]
-                cumA += e["ricavi_B"] + e["premi"] - e["costi_var"]
-                cum_ric += e["ricavi_B"]
-                cum_fatt += e["fatturato"]
-                cum_var += e["costi_var"]
-                cumC += e["incassi_netti"] - e["costi_var"]
-                obblig = max(0.0, cum_fatt - cum_ric) * (cum_var / cum_ric if cum_ric > EPS else 0)
-                if eta == orizz:
-                    ltv = {"B": cumB / n0 if n0 else None, "A": cumA / n0 if n0 else None}
-                if cacB is not None and n0 and pb_e is None and cumB / n0 >= cacB:
-                    pb_e = eta
-                if cacB is not None and n0 and pb_c is None and (cumC - obblig) / n0 >= cacB:
-                    pb_c = eta
-            if not ltv:
-                ltv = {"B": cumB / n0 if n0 else None, "A": cumA / n0 if n0 else None}
-            out.append({"coorte": g, "studi_iniziali": n0, "mesi_osservati": H - min(G["att"]) + 1,
-                        "ltv_tipo": f"LTV_{orizz}" if completo else "LTV_PIANO (coorte non completa: fino alla fine del piano)",
-                        "ltv_B": ltv["B"], "ltv_A": ltv["A"], "cac_totale_B": cacB, "cac_totale_A": cacA,
-                        "ltv_cac_B": dividi(ltv["B"], cacB) if ltv["B"] is not None and cacB else None,
-                        "ltv_cac_A": dividi(ltv["A"], cacA) if ltv["A"] is not None and cacA else None,
-                        "payback_economico_mesi": pb_e, "payback_cassa_mesi": pb_c,
-                        "premi_referral": sum(e["premi"] for e in G["eta"].values()),
-                        "contributo_B_tot": cumB, "contributo_A_tot": cumA})
+                if e is not None:
+                    costi = sum(e[k] for k in COMP)
+                    cum["M"] += e["ric_B"] - sum(e[k] for k in MARG) - e["perdite"]
+                    cum["B"] += e["ric_B"] - costi - e["perdite"]
+                    cum["A"] += e["ric_B"] + e["premi"] - costi - e["perdite"]
+                    cum["C"] += e["cassa_in"]
+                    cum["fatt"] += e["fatt"]
+                    cum["nc"] += e["nc"]
+                    cum["ricon"] += e["ric_ricon"]
+                    cum["serv"] += sum(e[k] for k in SERVIZIO)
+                cum["C"] -= G["pag"].get(eta, 0.0)
+                risc = max(0.0, cum["fatt"] - cum["nc"] - cum["ricon"])
+                obbl = risc * (cum["serv"] / cum["ricon"] if cum["ricon"] > EPS else 0.0)
+                if eta == fine_ltv:
+                    ltv = {"M": cum["M"], "B": cum["B"], "A": cum["A"]}
+                if nden and cacB is not None:
+                    if pb["e"] is None and cum["B"] / nden >= cacB:
+                        pb["e"] = eta
+                    if pb["c"] is None and cum["C"] / nden >= cacB:
+                        pb["c"] = eta
+                    if pb["ca"] is None and (cum["C"] - obbl) / nden >= cacB:
+                        pb["ca"] = eta
+            per = (lambda x: x / nden if nden and x is not None else None)
+            ltv = ltv or {"M": None, "B": None, "A": None}
+            fut = dividi(q["premi_futuri"], nden)
+            out.append({
+                "coorte": g, "popolazione": ("studi commerciali attivati nell'anno (compresi i recessi in prova)" if g.startswith("A")
+                                             else "piloti attivati, convertiti o no" if g == "ex piloti"
+                                             else "firmati e non ancora attivati a fine piano: solo costi"),
+                "studi_firmati": q["studi"], "studi_iniziali": n0, "di_cui_recesso_prova": q["recesso_prova"],
+                "di_cui_referral": q["referral"], "di_cui_piloti_convertiti": q["convertiti"],
+                "mesi_osservati": H - min(G["att"]) + 1 if G["att"] else 0,
+                "acquisizione_tot": q["acq"], "attivazione_tot": q["att"],
+                "cac_acquisizione": dividi(q["acq"], nden), "cac_attivazione": dividi(q["att"], nden),
+                "cac_totale_B": cacB, "premi_usati_tot": q["premi_usati"], "cac_totale_A": cacA,
+                "premi_futuri_tot": q["premi_futuri"], "premi_futuri_per_studio": fut,
+                "avviso_premi_futuri": ("CAC A senza premi futuri attesi" if q["premi_futuri"] > EPS else ""),
+                "ltv_tipo": (f"LTV_{orizz}" if completo else "LTV_PIANO (coorte non completa: fino alla fine del piano)") if n0 else "non definito",
+                "ltv_marginale": per(ltv["M"]), "ltv_B": per(ltv["B"]), "ltv_A": per(ltv["A"]),
+                "ltv_cac_B": dividi(per(ltv["B"]), cacB) if cacB and per(ltv["B"]) is not None else None,
+                "ltv_cac_A": dividi(per(ltv["A"]), cacA) if cacA and per(ltv["A"]) is not None else None,
+                "payback_economico_mesi": pb["e"], "payback_cassa_mesi": pb["c"], "payback_cassa_accantonamento_mesi": pb["ca"],
+                "accantonamento_fine": obbl, "presentatori_premi_tot": sum(e["premi"] for e in G["eta"].values()),
+                "contributo_B_tot": cum["B"], "contributo_A_tot": cum["A"], "contributo_cassa_tot": cum["C"]})
         self.coorti_metr = out
 
     # ------------------------------------------------------------------ uso dei fondi e traguardi
@@ -1479,13 +1739,49 @@ def riconcilia5(m):
     u = m.uso["fino al minimo di cassa"]
     ok("uso dei fondi = assorbimento di cassa al minimo",
        abs(u["assorbimento_netto"] - (float(m.P("FIN_CASSA_INIZIALE")) - cf["cassa_senza_capitale"][m.fin["mese_minimo"]])) < 1e-3)
-    # 9. referral: convenzioni A e B danno lo stesso contributo netto (K-19)
-    tA = sum(c["contributo_A_tot"] - c["premi_referral"] for c in m.coorti_metr)
+    # 9. metriche di coorte: perimetro riconciliato con il conto economico, popolazioni, CAC e referral (K-19)
+    tc, tutte = m.coorti_tot, m.m4.tutte
+    serie = lambda v: sum(m.voci.get(v, {"serie": [0.0]})["serie"])
+    acc = [f for f in tutte if f.sid is None]                   # fatture aggregate degli accessori (fuori perimetro)
+    acc_comm = m.commissioni(sum(f.n for f in acc if f.incassato > EPS), sum(f.incassato for f in acc), sum(f.netto for f in acc))
+    ok("coorti: AI a consumo = conto economico", abs(tc["ai"] - serie("TEC_AI_STUDIO")) < 1e-3, f"{tc['ai']} vs {serie('TEC_AI_STUDIO')}")
+    ok("coorti: documenti all'intermediario = conto economico", abs(tc["doc"] - serie("TEC_CONN_DOC")) < 1e-3)
+    ok("coorti: commissioni delle coorti + accessori = conto economico", abs(tc["comm"] + acc_comm - serie("INC_COMMISSIONI")) < 1e-3,
+       f"{tc['comm']} + {acc_comm} vs {serie('INC_COMMISSIONI')}")
+    ok("coorti: transazioni d'incasso delle coorti + accessori = passo 4",
+       abs(tc["inc_n"] + sum(f.n for f in acc if f.incassato > EPS) - sum(r["incassi_n"] for r in R)) < 1e-6)
+    ok("coorti: fatture delle coorti + accessori = passo 4", abs(tc["fatture_n"] + sum(f.n for f in acc) - sum(r["fatture_n"] for r in R)) < 1e-6)
+    ok("coorti: SDI delle coorti ≤ conto economico (resto: fatture degli accessori)", tc["sdi"] <= serie("INC_SDI_TOOF") + 1e-3)
+    acc_ce = serie("INC_COMMISSIONI") + serie("INC_SDI_TOOF") + sum(ce["perdite_crediti"]) - tc["comm"] - tc["sdi"] - tc["perdite"]
+    ok("coorti: costi d'incasso e perdite degli accessori allocati + mesi senza studi = resto del conto economico",
+       abs(tc["acc"] + tc["acc_non_attribuito"] - acc_ce) < 1e-3, f"{tc['acc']} + {tc['acc_non_attribuito']} vs {acc_ce}")
+    ok("coorti: GPU e varie B2 = conto economico", abs(tc["gpu"] - serie("TEC_AI_GPU_STT") - serie("TEC_AI_VARIE")) < 1e-3)
+    ok("coorti: quota partner = conto economico", abs(tc["partner"] - serie("CAN_PARTNER_QUOTA")) < 1e-3)
+    ast_tot = sum(m.ca[k]["assistenza"][t] for k in ("uso", "idle", "est") for t in range(1, H + 1))
+    ast_scop = sum(m.ca[k]["assistenza"][t] for k in ("uso", "idle", "est") for t in range(1, H + 1) if m.L["assistenza"][t] <= EPS)
+    ok("coorti: assistenza delle coorti + mesi senza studi = costo della copertura", abs(tc["ast"] + ast_scop - ast_tot) < 1e-3,
+       f"{tc['ast']} + {ast_scop} vs {ast_tot}")
+    per_ce = sum(ce["perdite_crediti"])
+    per_acc = sum(f.perso for f in acc) * (1 / (1 + m.iva) if m.m4.iva_rec else 1.0)
+    ok("coorti: perdite delle coorti + accessori = perdite del conto economico", abs(tc["perdite"] + per_acc - per_ce) < 1e-3)
+    gruppi = {c["coorte"]: c for c in m.coorti_metr}
+    attivati = sum(1 for s in m.m4.studi if s.attivazione is not None)
+    ok("popolazioni: studi iniziali delle coorti = studi attivati = studi con CAC attribuito",
+       sum(c["studi_iniziali"] for c in m.coorti_metr) == attivati
+       and all(c["studi_iniziali"] == c["studi_firmati"] for g, c in gruppi.items() if g != "in coda a fine piano"))
+    va = sum(c["acquisizione_tot"] for c in m.coorti_metr) + m.attr["non_attribuito"]["vendita"]
+    ok("CAC: acquisizione attribuita + non attribuita = costi di vendita", abs(va - sum(m.comp["vendita"])) < 1e-3, f"{va} vs {sum(m.comp['vendita'])}")
+    at = sum(c["attivazione_tot"] for c in m.coorti_metr) + m.attr["non_attribuito"]["attivazione"]
+    ok("CAC: attivazione attribuita + non attribuita = costi di attivazione", abs(at - sum(m.comp["attivazione"])) < 1e-3)
+    # K-19: lo stesso premio una sola volta in ciascuna lettura, anche fra anni e coorti diverse
+    pr_lotti = sum(l.usate_eur + l.rimborsate_eur for l in m.m4.lotti)
+    pr_celle = sum(c["premio_sconto"] + c["premio_nc"] for c in m.m4.coorti.values())
+    ok("K-19: premi dei lotti (usati + rimborsati) = premi nelle celle dei presentatori", abs(pr_lotti - pr_celle) < 1e-3, f"{pr_lotti} vs {pr_celle}")
+    ok("K-19: premi nel CAC A dei presentati = premi restituiti ai presentatori",
+       abs(sum(c["premi_usati_tot"] for c in m.coorti_metr) - sum(c["presentatori_premi_tot"] for c in m.coorti_metr)) < 1e-3)
+    tA = sum(c["contributo_A_tot"] for c in m.coorti_metr) - sum(c["premi_usati_tot"] for c in m.coorti_metr)
     tB = sum(c["contributo_B_tot"] for c in m.coorti_metr)
-    ok("K-19: contributo A − premi = contributo B", abs(tA - tB) < 1e-3)
-    prem_coorti = sum(c["premi_referral"] for c in m.coorti_metr)
-    prem_4 = sum(sum(c["premio_sconto"] + c["premio_nc"] for c in m.m4.coorti.values()) for _ in [0])
-    ok("premi referral nelle coorti = passo 4", abs(prem_coorti - prem_4) < 1e-3)
+    ok("K-19: Σ contributo A − Σ premi nel CAC A = Σ contributo B", abs(tA - tB) < 1e-3)
     # 10. carichi: ore coperte + esterne + eccedenza = domanda
     for a in ATTIVITA:
         dom = sum(sum(m.dom.get((s, a), Z(H))) for s in set(s for s, aa in m.dom if aa == a))
@@ -1553,16 +1849,33 @@ def esporta(m, d=D_OUT):
     for k in stock:
         righe.append([k + " (fine anno)"] + [cols[k][12 * y - 1] for y in range(1, H // 12 + 1)] + [cols[k][-1]])
     for k in ("margine_lordo_pct", "margine_dopo_attivazione_pct", "cac_commerciale", "costo_attivazione_per_nuovo",
-              "cac_totale_B", "cac_totale_A", "premi_referral", "burn_medio", "arpa_commerciale_fine", "arpa_lordo_fine",
+              "costo_acq_att_per_nuovo", "premi_referral_usati_anno", "burn_medio", "arpa_commerciale_fine", "arpa_lordo_fine",
               "arpa_paganti_fine"):
-        righe.append([k] + [m.metr["anni"][y][k] for y in range(1, H // 12 + 1)] + [None])
+        righe.append([f"indicatore annuale (anno di calendario): {k}"] + [m.metr["anni"][y][k] for y in range(1, H // 12 + 1)] + [None])
     scrivi_csv(os.path.join(d, f"{m.nome}_annuale.csv"), ["grandezza"] + [f"A{y}" for y in range(1, H // 12 + 1)] + ["totale/fine"],
                [[r[0]] + ["non definito" if x is None and i < H // 12 else x for i, x in enumerate(r[1:])] for r in righe])
     # coorti
     ck = list(m.coorti_metr[0]) if m.coorti_metr else []
     scrivi_csv(os.path.join(d, f"{m.nome}_coorti_metriche.csv"), ck,
-               [[("non raggiunto" if c[k] is None and k.startswith("payback") else "non definito" if c[k] is None else c[k]) for k in ck]
+               [[("non raggiunto" if c[k] is None and k.startswith("payback") and c["cac_totale_B"] is not None
+                  else "non definito" if c[k] is None else c[k]) for k in ck]
                 for c in m.coorti_metr])
+    # perimetro delle metriche di coorte riconciliato con il conto economico
+    tc = m.coorti_tot
+    serie = lambda v: sum(m.voci.get(v, {"serie": [0.0]})["serie"])
+    righe = [("AI a consumo (marginale)", tc["ai"], serie("TEC_AI_STUDIO")),
+             ("documenti all'intermediario (marginale)", tc["doc"], serie("TEC_CONN_DOC")),
+             ("SDI per fattura di canone (marginale; resto: accessori)", tc["sdi"], serie("INC_SDI_TOOF")),
+             ("commissioni d'incasso sulle fatture di canone (marginale; resto: accessori)", tc["comm"], serie("INC_COMMISSIONI")),
+             ("quota partner (marginale)", tc["partner"], serie("CAN_PARTNER_QUOTA")),
+             ("assistenza al costo pieno (allocato)", tc["ast"], sum(m.ca[k]["assistenza"][t] for k in ("uso", "idle", "est") for t in range(1, H + 1))),
+             ("GPU STT e varie B2 (allocato)", tc["gpu"], serie("TEC_AI_GPU_STT") + serie("TEC_AI_VARIE")),
+             ("perdite su crediti delle fatture di canone (resto: accessori)", tc["perdite"], sum(m.ce["perdite_crediti"])),
+             ("commissioni, SDI e perdite degli accessori (allocato)", tc["acc"], tc["acc"] + tc["acc_non_attribuito"]),
+             ("acquisizione (CAC)", sum(c["acquisizione_tot"] for c in m.coorti_metr), sum(m.comp["vendita"])),
+             ("attivazione (CAC)", sum(c["attivazione_tot"] for c in m.coorti_metr), sum(m.comp["attivazione"]))]
+    scrivi_csv(os.path.join(d, f"{m.nome}_coorti_perimetro.csv"), ["componente", "nelle_coorti", "conto_economico", "fuori_coorti"],
+               [[n, a, b, b - a] for n, a, b in righe])
 
 
 DESCR_VOCI = {
@@ -1582,7 +1895,7 @@ DESCR_VOCI = {
     "SRV_CONSERV_COSTO": ("T4", "conservazione a carico di Toof", "variabile", "fornitore +1 mese"),
     "TEC_CONN_CASA": ("T4", "Google CASA annuale", "fisso annuale anticipato", "anticipato annuale (risconto)"),
     "INC_SDI_TOOF": ("T12", "fatture elettroniche emesse ai clienti", "per fattura", "fornitore +1 mese"),
-    "INC_COMMISSIONI": ("T12", "commissioni di incasso (SDD per incasso; billing se attivo)", "per incasso", "nel mese (trattenuta)"),
+    "INC_COMMISSIONI": ("T12", "commissioni di incasso del metodo scelto (INC_METODO: % sull'incassato + fisso per transazione, tariffe del CSV) + Stripe Billing sul fatturato se attivo", "per incasso effettivo", "nel mese (trattenuta)"),
     "ACQ_FISSO": ("T9", "marketing fisso da ACQ_LAG mesi prima del lancio", "fisso", "fornitore +1 mese"),
     "ACQ_CAC_VAR": ("T9", "costo esterno per contratto non da referral, ACQ_LAG mesi prima della firma", "per firma", "fornitore +1 mese"),
     "CAN_PARTNER_QUOTA": ("T9", "quota ricorrente ai partner (solo imbuto)", "% ricavi", "fornitore +1 mese"),
@@ -1730,7 +2043,7 @@ def aree_ds(k):
 
 def pb(c, k):
     if c["cac_totale_B"] is None:
-        return "non definito (nessun CAC attribuibile)"
+        return "non definito"
     return "non raggiunto" if c[k] is None else f"{c[k]} mesi"
 
 
@@ -1771,15 +2084,27 @@ def riepilogo(modelli, inc, inc_err, conf, sens, capB, raw):
         L.append("| MRR a fine anno | " + " | ".join(E(ma[y]["mrr_fine"]) for y in ma) + " |")
         L.append("| Margine lordo % | " + " | ".join(pct(ma[y]["margine_lordo_pct"]) for y in ma) + " |")
         L.append("| Margine dopo attivazione % | " + " | ".join(pct(ma[y]["margine_dopo_attivazione_pct"]) for y in ma) + " |")
-        L.append("| CAC commerciale per firma | " + " | ".join(E(ma[y]["cac_commerciale"]) if ma[y]["cac_commerciale"] is not None else "non definito" for y in ma) + " |")
-        L.append("| Acquisizione + attivazione per nuovo cliente (B) | " + " | ".join(E(ma[y]["cac_totale_B"]) if ma[y]["cac_totale_B"] is not None else "non definito" for y in ma) + " |")
+        L.append("| Indicatore annuale: vendita (sfasata) per firma | " + " | ".join(E(ma[y]["cac_commerciale"]) if ma[y]["cac_commerciale"] is not None else "non definito" for y in ma) + " |")
+        L.append("| Indicatore annuale: vendita + attivazione per nuovo cliente | " + " | ".join(E(ma[y]["costo_acq_att_per_nuovo"]) if ma[y]["costo_acq_att_per_nuovo"] is not None else "non definito" for y in ma) + " |")
         L.append("| Cassa a fine anno (con capitale K) | " + " | ".join(E(m.cf["cassa"][12 * y]) for y in range(1, H // 12 + 1)) + " |")
-        L += ["", "Coorti commerciali (anno di attivazione; convenzione B = premio referral come minor ricavo; A = come costo di acquisizione):", "",
-              "| Coorte | Studi iniziali | LTV | LTV B | LTV/CAC B | LTV/CAC A | Payback economico | Payback di cassa |", "|---|---:|---|---:|---:|---:|---|---|"]
+        L += ["", "Indicatori annuali: rapporti fra totali dell'anno di calendario, non metriche di coorte. "
+              "Metriche di coorte (per studio attivato; CAC attribuito per studio; convenzione B = premio referral come minor "
+              "ricavo del presentatore, A = come costo di acquisizione del presentato):", "",
+              "| Coorte | Studi iniziali | CAC B | CAC A | Premi futuri/studio | LTV | LTV marginale | LTV B | LTV A | LTV/CAC B | LTV/CAC A | Payback economico | Payback di cassa | Payback di cassa con accantonamento |",
+              "|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---|---|---|"]
         for c in m.coorti_metr:
+            if c["coorte"] == "in coda a fine piano":
+                continue
             r = lambda x: "non definito" if x is None else f"{x:.1f}"
-            L.append(f"| {c['coorte']} | {E(c['studi_iniziali'])} | {c['ltv_tipo'].split(' ')[0]} | {E(c['ltv_B'])} | {r(c['ltv_cac_B'])} | {r(c['ltv_cac_A'])} | "
-                     f"{pb(c, 'payback_economico_mesi')} | {pb(c, 'payback_cassa_mesi')} |")
+            e_ = lambda x: "non definito" if x is None else E(x)
+            L.append(f"| {c['coorte']} | {E(c['studi_iniziali'])} | {e_(c['cac_totale_B'])} | {e_(c['cac_totale_A'])} | {e_(c['premi_futuri_per_studio'])} | "
+                     f"{c['ltv_tipo'].split(' ')[0]} | {e_(c['ltv_marginale'])} | {e_(c['ltv_B'])} | {e_(c['ltv_A'])} | {r(c['ltv_cac_B'])} | {r(c['ltv_cac_A'])} | "
+                     f"{pb(c, 'payback_economico_mesi')} | {pb(c, 'payback_cassa_mesi')} | {pb(c, 'payback_cassa_accantonamento_mesi')} |")
+        na = m.attr["non_attribuito"]
+        coda = next((c for c in m.coorti_metr if c["coorte"] == "in coda a fine piano"), None)
+        L += ["", f"Costi di vendita non attribuiti (dopo l'ultima firma del piano): {E(na['vendita'])} €; attivazione non attribuita: "
+              f"{E(na['attivazione'])} €. Studi firmati in coda a fine piano: {E(coda['studi_firmati']) if coda else 0}, con "
+              f"{E(coda['acquisizione_tot']) if coda else 0} € di acquisizione già sostenuta (nessun LTV)."]
         L += ["", "Saldi e impegni a fine piano (m%d):" % H, ""]
         L += [f"- {k}: {E(v)}" for k, v in m.saldi_fine.items()]
         L += ["", "Uso dei fondi (uscite di cassa per area, IVA inclusa):", "",

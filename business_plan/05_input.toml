@@ -15,7 +15,7 @@
 #   [scenari.<nome>]          ipotesi di mercato ed esecuzione; `passo4` indica lo scenario del passo 4 da usare.
 #   [configurazioni.<nome>]   scelte tecniche e commerciali da confrontare (provider, stack AI, WS TS, FEA, B2).
 #   [[sensibilita]]           variazioni di una sola variabile sul caso base (p4 = input del passo 4, p5 = di questo file).
-# Mesi del piano numerati da 1 (m1 = CAL_INIZIO del passo 4, gennaio 2027). Importi IVA esclusa.
+# Mesi del piano numerati da 1 (m1 = CAL_INIZIO del passo 4, gennaio 2027; il passo 5 ammette solo inizi a gennaio). Importi IVA esclusa.
 # "lancio" e "svi_inizio" nelle date sono riferimenti al calendario calcolato (§3 di 05_finanza.md).
 
 # ============================================================================ DIZIONARIO (02, 03)

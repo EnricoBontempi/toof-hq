@@ -225,7 +225,7 @@ class Studio:
 
 class Fattura:
     __slots__ = ("netto", "iva", "lordo", "aperto", "scaduto", "incassato", "rimborsato", "perso",
-                 "nc_lordo", "mese_incasso", "mese_perdita", "q_ins", "tipo", "sid")
+                 "nc_lordo", "mese_incasso", "mese_perdita", "q_ins", "tipo", "sid", "n")
 
     def __init__(self, netto, iva_al, mese_incasso, q_ins, tipo):
         self.netto, self.tipo = netto, tipo
@@ -234,6 +234,7 @@ class Fattura:
         self.scaduto = self.incassato = self.rimborsato = self.perso = self.nc_lordo = 0.0
         self.mese_incasso, self.mese_perdita, self.q_ins = mese_incasso, None, q_ins
         self.sid = None
+        self.n = 1                   # documenti raggruppati (fattura aggregata degli accessori: uno per studio)
 
 
 class Lotto:
@@ -476,6 +477,7 @@ class Modello:
     # ------------------------------------------------------------------ fatture
     def fattura(self, netto, t, tipo, q_ins=None, studio=None, n=1):
         f = Fattura(netto, self.iva, t + self.rit_incasso, self.q_ins if q_ins is None else q_ins, tipo)
+        f.n = n
         self.inc_da.setdefault(f.mese_incasso, []).append(f)
         self.tutte.append(f)
         self.o["fatture_n"] += n
@@ -487,9 +489,11 @@ class Modello:
             c = self._cella(studio, t)
             if c is not None:
                 c["fatturato"] += netto
+                c["fatture_n"] += 1
         return f
 
-    CAMPI_COORTE = ("studi", "canone_netto", "premio_sconto", "premio_nc", "rettifiche", "fatturato", "incassi", "rimborsi")
+    CAMPI_COORTE = ("studi", "canone_netto", "premio_sconto", "premio_nc", "rettifiche", "fatturato", "incassi", "rimborsi",
+                    "fatture_n", "incassi_n", "perdite", "note_credito")
 
     def _cella(self, s, t):
         """Cella di coorte (mese di attivazione × dimensione × canale × contratto × pilota) all'età t − attivazione + 1.
@@ -508,6 +512,10 @@ class Modello:
         self.o["note_credito_netto"] += netto
         self.o["iva_note_credito"] += lordo - netto
         f.nc_lordo += lordo
+        if f.sid is not None:
+            c = self._cella(self.studi[f.sid], t)
+            if c is not None:
+                c["note_credito"] += netto
         x = lordo
         for campo in ("aperto", "scaduto"):
             d = min(x, getattr(f, campo))
@@ -525,6 +533,10 @@ class Modello:
         if x > 1e-6:  # su crediti già persi: rettifica della perdita
             f.perso -= x
             self.o["perdite_crediti"] -= x
+            if f.sid is not None:
+                c = self._cella(self.studi[f.sid], t)
+                if c is not None:
+                    c["perdite"] -= x
 
     def nota_credito_libera(self, netto, t, studio=None):
         """Nota di credito non collegata a una fattura aperta (premio referral pagato in denaro):
@@ -1006,10 +1018,13 @@ class Modello:
             if f.aperto <= EPS:
                 continue
             k = f.aperto * (1 - f.q_ins)
+            if k > EPS:
+                o["incassi_n"] += f.n            # transazioni d'incasso (base delle commissioni del passo 5)
             if f.sid is not None:
                 c = self._cella(self.studi[f.sid], t)
                 if c is not None:
                     c["incassi"] += k
+                    c["incassi_n"] += 1 if k > EPS else 0
             f.incassato += k
             f.scaduto += f.aperto - k
             o["incassi"] += k
@@ -1021,6 +1036,10 @@ class Modello:
         for f in self.perdite_da.pop(t, []):
             if f.scaduto > EPS:
                 o["perdite_crediti"] += f.scaduto
+                if f.sid is not None:
+                    c = self._cella(self.studi[f.sid], t)
+                    if c is not None:
+                        c["perdite"] += f.scaduto
                 if self.iva_rec:
                     o["iva_recuperabile_perdite"] += f.scaduto * self.iva / (1 + self.iva)
                 f.perso += f.scaduto
@@ -1181,6 +1200,11 @@ def riconcilia(m):
                                                                           - tot("sconto_referral")) < 1e-4)
         inc_st = sum(f.incassato for f in m.tutte if f.sid is not None)
         ok("coorti: Σ incassi delle coorti = incassi delle fatture di canone", abs(sum(c["incassi"] for c in m.coorti.values()) - inc_st) < 1e-4)
+        per_st = sum(f.perso for f in m.tutte if f.sid is not None)
+        ok("coorti: Σ perdite delle coorti = perdite sulle fatture di canone", abs(sum(c["perdite"] for c in m.coorti.values()) - per_st) < 1e-4)
+        rl = sum(c["fatturato"] - c["note_credito"] - c["canone_netto"] - c["rettifiche"] for c in m.coorti.values())
+        ok("coorti: Σ (fatturato − note − ricavi) delle coorti = Σ saldi L degli studi (risconti per studio)",
+           abs(rl - sum(s.L for s in m.studi)) < 1e-4, f"{rl:.2f} vs {sum(s.L for s in m.studi):.2f}")
         ok("coorti: studi attivi delle coorti = studi serviti", all(
             sum(c["studi"] for k, c in m.coorti.items() if k[0] + k[5] - 1 == r["mese"]) == r["studi_serviti"] for r in R))
     for nome, esito, det in esiti:
@@ -1209,7 +1233,7 @@ ref_rimborsati_eur ref_decaduti_mesi ref_decaduti_eur ref_residui_mesi ref_resid
 canone_listino sconto_pilota sconto_lancio sconto_presentato sconto_referral canone_netto storni_prova nc_referral
 ricavi_residui_cessazione canoni_residui rimborso_decadenza_referral ricavi_canoni ricavi_wa ricavi_fea ricavi_conserv
 ricavi_migrazione ricavi_accessori ricavi_totali periodi_gratuiti fatture_n fatturato_netto iva_fatture fatturato_lordo
-note_credito_netto iva_note_credito iva_vendite_netta incassi rimborsi incassi_netti nuovi_scaduti perdite_crediti
+note_credito_netto iva_note_credito iva_vendite_netta incassi incassi_n rimborsi incassi_netti nuovi_scaduti perdite_crediti
 iva_recuperabile_perdite crediti_non_scaduti crediti_scaduti risconti_passivi fatture_da_emettere
 clienti_commerciali mrr mrr_lordo_referral mrr_commerciale mrr_commerciale_lordo_referral mrr_listino arr
 arpa_commerciale arpa_lordo arpa_paganti arpp_paganti""".split()
@@ -1255,7 +1279,8 @@ def esporta(m, d=D_OUT):
             w = csv.writer(f, delimiter=";")
             w.writerow(["mese_attivazione", "dimensione", "canale", "contratto", "era_pilota", "eta_mesi",
                         "studi_attivi", "canone_netto", "premio_sconto_referral", "premio_nc_referral", "rettifiche_ricavi",
-                        "fatturato_netto", "incassi_lordi", "rimborsi_lordi"])
+                        "fatturato_netto", "incassi_lordi", "rimborsi_lordi", "fatture_n", "incassi_n", "perdite_lorde",
+                        "note_credito_netto"])
             for k in sorted(m.coorti):
                 c = m.coorti[k]
                 w.writerow(list(k) + [int(c["studi"])] + [f"{c[x]:.2f}" for x in Modello.CAMPI_COORTE[1:]])

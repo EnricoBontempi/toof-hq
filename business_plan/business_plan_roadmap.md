@@ -1,6 +1,6 @@
 # Roadmap business plan Toof
 
-Aggiornata: 3 dicembre 2026. Stato: passi 1–4 completati; passo 5 consegnato, da discutere; passo 6 non avviato.
+Aggiornata: 4 dicembre 2026. Stato: passi 1–4 completati; passo 5 consegnato, da discutere (rivisto il 4/12); passo 6 non avviato.
 
 ## Obiettivo
 
@@ -77,7 +77,7 @@ Nota: simulazione mensile per studio, con:
 - referral con presentatore esplicito e regole selezionabili (credito al rinnovo, rimborso, proroga, banca/finestre, tetto, decadenza);
 - ricavi, fatture, note di credito, IVA vendite, incassi, insoluti e perdite, risconti; volumi d'uso per i costi del passo 3.
 
-Acquisizioni inserite o da imbuto, mai sommate. Input DS segnalati e risultati dipendenti bloccati: il dizionario da solo non produce serie. Scenari prudente/base/espansivo (e base con imbuto) solo illustrativi, con ipotesi ILL dichiarate. Verifiche: 121/121 su casi calcolati a mano, più 21 riconciliazioni per scenario (dopo i raccordi del passo 5: ARPA con popolazioni coerenti e FEA per fornitore scelto, non per soglia di studi).
+Acquisizioni inserite o da imbuto, mai sommate. Input DS segnalati e risultati dipendenti bloccati: il dizionario da solo non produce serie. Scenari prudente/base/espansivo (e base con imbuto) solo illustrativi, con ipotesi ILL dichiarate. Verifiche: 121/121 su casi calcolati a mano, più 23 riconciliazioni per scenario (dopo i raccordi e la revisione del passo 5: ARPA con popolazioni coerenti e FEA per fornitore scelto, non per soglia di studi).
 
 Da discutere: risconto trattenuto alla cessazione come ricavo (DV), valori ILL di piloti/prova/referral/capacità, servizi rifatturati durante i piloti. Non supportati in modo esplicito: fatturazione alla firma, passaggio al mensile al rinnovo, tetto referral in euro.
 
@@ -96,7 +96,7 @@ Nota: conto economico, cassa, IVA, imposte e stato patrimoniale mensili, in equi
 
 Configurazioni tecniche confrontate sullo stesso percorso (provider, stack AI, B2 con GPU impegnate, WS TS e FEA wholesale, cambio provider). Fabbisogno = deficit massimo + riserva di 6 mesi di uscite; modalità «capitale disponibile» con data di esaurimento. Metriche per coorte (LTV, LTV/CAC, payback economico e di cassa) nelle due convenzioni referral, riconciliate.
 
-Capitale illustrativo:
+Capitale illustrativo (risultato condizionato a configurazioni e ipotesi proposte, non una cifra approvata dai founder):
 
 | Scenario | Capitale | Composizione | Pareggio EBITDA |
 |---|---:|---|---|
@@ -104,7 +104,9 @@ Capitale illustrativo:
 | Espansivo | 1,18 M€ | — | m45 |
 | Prudente | 2,05 M€, solo fino a m60 | — | non raggiunto |
 
-32 valori PROP dichiarati per i DS; senza di essi il modello elenca i mancanti e non esporta numeri. Verifiche: 93/93 su casi calcolati a mano, più 24 riconciliazioni per esecuzione.
+32 valori PROP dichiarati per i DS; senza di essi il modello elenca i mancanti e non esporta numeri. Verifiche: 120/120 su casi calcolati a mano, più 39 riconciliazioni per esecuzione.
+
+Revisione del 4/12 (§13 di `05_finanza.md`): commissioni d'incasso con una sola regola per metodo, importi e transazioni effettive (capitale −8 €); LTV e payback con i costi della configurazione effettiva (stesse regole del conto economico, perimetro marginale/allocato riconciliato); cassa senza perdite attese sottratte due volte e accantonamento per il servizio futuro distinto; CAC attribuito per studio sulla stessa popolazione dell'LTV, premio referral nel CAC del presentato e premi futuri separati; inizio del piano solo a gennaio, con errore esplicito.
 
 Da discutere:
 - rampa di vendita, costi commerciali e piloti, che sono illustrativi e muovono il capitale più di ogni scelta tecnica;

@@ -80,4 +80,4 @@ Gruppi di risultati non calcolabili: tutti (nessuna serie esportata).
 - **espansivo**: nessuno
 - **base_imbuto**: nessuno
 
-Riconciliazioni superate: 84 su 84.
+Riconciliazioni superate: 92 su 92.

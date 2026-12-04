@@ -34,12 +34,21 @@ def vero(nome, cond, det=""):
     ESITI.append((nome, bool(cond), "" if cond else det))
 
 
-def mini(noti=(), p4=None, p5=None, cfg="cfg_a", contratti=(ANN, MEN)):
+def mini(noti=(), p4=None, p5=None, cfg="cfg_a", contratti=(ANN, MEN), costi=None):
+    """noti: tuple (id, poltrone, mese di firma, contratto) oppure dict completi di STUDI_NOTI (canale, uscita, ...)."""
     b4 = dict(PIL_N=0, ACQ_RAMPA=NESSUNA, ONB_GO_LIVE=0, REN_TASSO=1.0, CES_ANNUA=0.0, RIMB_PROVA=0, RIMB_PROVA_QUOTA=0.0,
               INC_INSOLUTI=0.0, REF_QUOTA=0.0, SRV_FEA="diretto", CON_MIX=[dict(c) for c in contratti],
-              STUDI_NOTI=[dict(id=i, dimensione=d, firma=f, contratto=c) for i, d, f, c in noti])
+              STUDI_NOTI=[k if isinstance(k, dict) else dict(id=k[0], dimensione=k[1], firma=k[2], contratto=k[3]) for k in noti])
     b4.update(p4 or {})
-    return M.esegui("base", cfg=cfg, p4=b4, p5=p5, nome="verifica", costi=COSTI)
+    return M.esegui("base", cfg=cfg, p4=b4, p5=p5, nome="verifica", costi=costi or COSTI)
+
+
+def studio(i, firma, contratto="12m_annuale", dim=2, **k):
+    return dict(id=i, dimensione=dim, firma=firma, contratto=contratto, **k)
+
+
+def coorte(m, g):
+    return next(c for c in m.coorti_metr if c["coorte"] == g)
 
 
 def voce(m, v, t=None):
@@ -138,12 +147,17 @@ mp = mini(p4={"PIL_N": 10, "PIL_PREZZO": 0.0})
 vero("5a piloti gratuiti: costi AI e assistenza senza ricavi nei mesi di pilota",
      voce(mp, "TEC_AI_STUDIO", 6) > 0 and mp.ce["ricavi"][6] == 0 and mp.L["assistenza"][6] > 0)
 mb = M.esegui("base", costi=COSTI)
+# 5b/5c riscritte nella revisione: il premio non è più sottratto nella coorte del presentatore e aggiunto al CAC
+# dell'anno in cui è usato (popolazioni diverse), ma attribuito al presentato (lotti del passo 4). L'identità K-19
+# vale quindi sul totale (5b) e, per coorte, fra contributo A e premi restituiti ai presentatori della coorte.
 for c in mb.coorti_metr:
-    vero(f"5b K-19 coorte {c['coorte']}: contributo A − premi = contributo B (premio sottratto una sola volta)",
-         abs(c["contributo_A_tot"] - c["premi_referral"] - c["contributo_B_tot"]) < 1e-6)
+    vero(f"5b K-19 coorte {c['coorte']}: contributo A − premi restituiti ai suoi presentatori = contributo B",
+         abs(c["contributo_A_tot"] - c["presentatori_premi_tot"] - c["contributo_B_tot"]) < 1e-6)
+check("5b' K-19 totale: Σ contributo A − Σ premi nel CAC A dei presentati = Σ contributo B",
+      sum(c["contributo_A_tot"] - c["premi_usati_tot"] for c in mb.coorti_metr), sum(c["contributo_B_tot"] for c in mb.coorti_metr), tol=1e-3)
 y = mb.metr["anni"][3]
-check("5c CAC A − CAC B = premi referral / nuovi clienti (anno 3)", y["cac_totale_A"] - y["cac_totale_B"],
-      y["premi_referral"] / y["nuovi_clienti_commerciali"])
+check("5c indicatore annuale (anno 3): vendita sfasata + attivazione / nuovi, senza premi referral dell'anno",
+      y["costo_acq_att_per_nuovo"], (y["vendita_sfasata"] + y["attivazione"]) / y["nuovi_clienti_commerciali"])
 vero("5d metriche con denominatore zero: «non definito», mai 0", M.dividi(5, 0) is None)
 p = mb.metr["pareggio"]
 vero("5e pareggio EBITDA: almeno 3 mesi consecutivi ≥ 0 dal mese indicato",
@@ -254,9 +268,97 @@ except Exception:
     pass
 vero("11e dizionario senza PROP: input DS registrati (es. FIN_RACC_MESE, COP_ONBOARDING, FON_COMP), mai zero silenziosi",
      {"FIN_RACC_MESE", "COP_ONBOARDING", "FON_COMP", "ACQ_CAC_VAR"} <= inc.P.mancanti, sorted(inc.P.mancanti))
-for c in mb.coorti_metr:
-    if c["coorte"] == "ex piloti":
-        vero("11f ex piloti: nessun CAC attribuibile → LTV/CAC non definito", c["ltv_cac_B"] is None)
+# 11f cambiata nella revisione: prima i piloti non avevano CAC perché il CAC era un rapporto annuale fra nuovi
+# commerciali; ora demo, chiusure e onboarding dei piloti sono attribuiti ai piloti (stessa popolazione dell'LTV).
+c = coorte(mb, "ex piloti")
+vero("11f ex piloti: 10 piloti attivati (convertiti o no) con CAC attribuito, LTV/CAC definito sulla stessa popolazione",
+     c["studi_iniziali"] == 10 and c["cac_totale_B"] > 0 and c["ltv_cac_B"] is not None, c)
+
+# ============================================================================ 13. revisione: metriche coerenti con la configurazione
+# Un solo studio da 2 poltrone firmato a m8 (178 €/mese, IVA 22%), go-live nel mese, incasso a 1 mese, rinnovo certo.
+# LTV_36 = età 1–36 = m8–m43. Billing spento.
+SDD = {"INC_METODO": "SDD", "INC_BILLING": "no"}
+CAR = {"INC_METODO": "carta", "INC_BILLING": "no"}
+sa, sm = mini([studio(1, 8)], p5=SDD), mini([studio(1, 8, "12m_mensile")], p5=SDD)
+ca, cm = mini([studio(1, 8)], p5=CAR), mini([studio(1, 8, "12m_mensile")], p5=CAR)
+check("13a SEPA, annuale: 5 incassi nel piano (m9, m21, m33, m45, m57) × 0,35 = 1,75 €", sa.coorti_tot["comm"], 1.75, tol=1e-6)
+check("13b carta, annuale: 5 × (2.605,92 × 1,5% + 0,25) = 196,694 €", ca.coorti_tot["comm"], 5 * (2605.92 * 0.015 + 0.25), tol=1e-6)
+check("13c ... il conto economico usa la stessa regola (coorti = CE, nessun accessorio)", sum(ca.voci["INC_COMMISSIONI"]["serie"]),
+      ca.coorti_tot["comm"], tol=1e-6)
+check("13d LTV_36: SEPA − carta = 3 incassi (m9, m21, m33) × (39,3388 − 0,35) = 116,97 €",
+      coorte(sa, "A1")["ltv_B"] - coorte(ca, "A1")["ltv_B"], 3 * (2605.92 * 0.015 + 0.25 - 0.35), tol=1e-6)
+check("13e SEPA, mensile: 52 incassi (m9–m60) × 0,35 = 18,20 €", sm.coorti_tot["comm"], 18.20, tol=1e-6)
+check("13f carta, mensile: 52 × (217,16 × 1,5% + 0,25) = 182,38 €", cm.coorti_tot["comm"], 52 * (217.16 * 0.015 + 0.25), tol=1e-6)
+pdoc = M.interp_lin(M.Modello5.curva(sa, "TEC_CONN_DOC"), 10, False)
+check("13g LTV_36 annuale − mensile (SEPA) = 32 incassi in più × 0,35 + 33 fatture in più × SDI; ricavi uguali",
+      coorte(sa, "A1")["ltv_B"] - coorte(sm, "A1")["ltv_B"], (35 - 3) * 0.35 + (36 - 3) * pdoc, tol=1e-6)
+# carico di assistenza dal CSV: primo anno 1,0 → 2,0 h; assistenza esterna 35 €/h
+EXT = {"COP_ASSISTENZA": [{"quote": {"esterna": 1.0}}], "AST_ORA_EXT": 35}
+C2 = M.M4.Costi()
+r_ast = [r for r in C2.rows if r["id"] == "AST_CARICO"]
+r_ast[0]["base"] = "2.0"
+a1, a2 = mini([studio(1, 8)], p5=EXT), mini([studio(1, 8)], p5=EXT, costi=C2)
+check("13h AST_CARICO 2,0 h nel CSV: conto economico +12 mesi × 1 h × 35 € = +420 € di assistenza esterna",
+      voce(a2, "EST_ASSISTENZA") - voce(a1, "EST_ASSISTENZA"), 420, tol=1e-6)
+check("13i ... e LTV_36 −420 € (12 × 2,0 h + 24 × 0,5 h a 35 €/h = 1.260 € contro 840 €)",
+      coorte(a1, "A1")["ltv_B"] - coorte(a2, "A1")["ltv_B"], 420, tol=1e-6)
+# insoluto noto: annuale, 50% di ogni fattura non incassato, perdita dopo 6 mesi, IVA recuperata
+i0 = mini([studio(1, 8)], p4={"IVA_INSOLUTI_RECUPERO": "si"}, p5=SDD)
+i5 = mini([studio(1, 8)], p4={"INC_INSOLUTI": 0.5, "IVA_INSOLUTI_RECUPERO": "si"}, p5=SDD)
+e5 = i5.coorti_eta["A1"]["eta"]
+check("13j cassa: incasso netto a m9 (età 2) = 2.605,92 × 50% / 1,22 = 1.068 €, nessuna perdita attesa sottratta",
+      e5[2]["cassa_in"], 1068.0, tol=1e-6)
+check("13k cassa sul piano: differenza = solo 5 incassi mancati × 1.068 € = 5.340 € (niente doppia penalità)",
+      coorte(i0, "A1")["contributo_cassa_tot"] - coorte(i5, "A1")["contributo_cassa_tot"], 5340, tol=1e-6)
+check("13l economico: 4 perdite nel piano (m15, m27, m39, m51) × 1.068 € (IVA recuperata) = 4.272 €",
+      coorte(i0, "A1")["contributo_B_tot"] - coorte(i5, "A1")["contributo_B_tot"], 4272, tol=1e-6)
+# costi di un cliente cessato: mensile, cessa a inizio m14 (attivo m8–m13), assistenza esterna, fornitori +1 mese
+ce_ = mini([studio(1, 8, "12m_mensile", uscita={"mese": 14, "motivo": "cessazione"})], p5=dict(EXT, **SDD))
+G = ce_.coorti_eta["A1"]
+check("13m commissioni: 6 incassi m9–m14, l'ultimo dopo l'uscita = 2,10 €", ce_.coorti_tot["comm"], 2.10, tol=1e-6)
+check("13n pagamento a m14 (età 7, studio già uscito): fornitori di m13 (AI 13,79 + documenti + SDI + 1 h × 35) + commissione 0,35",
+      G["pag"][7], 13.79 + voce(ce_, "TEC_CONN_DOC", 13) + pdoc + 35 + 0.35, tol=0.01)
+vero("13o ... e lo studio cessato resta nel denominatore dell'LTV (1 studio iniziale, LTV su 36 mesi di età)",
+     coorte(ce_, "A1")["studi_iniziali"] == 1 and coorte(ce_, "A1")["ltv_tipo"] == "LTV_36")
+# referral: presentatore attivato a m8, presentato firmato e attivato a m10 (A1), premio 4 × 178 = 712 € usato al
+# rinnovo del presentatore (m20–m23, anno 2); un terzo studio diretto attivato a m15 (A2)
+mr = mini([studio(1, 8), studio(2, 10, canale="referral", presentatore=1), studio(3, 15)])
+check("13p premio usato in A2 (712 €) attribuito alla coorte del presentato (A1): CAC A − CAC B = 712 / 2 studi",
+      coorte(mr, "A1")["cac_totale_A"] - coorte(mr, "A1")["cac_totale_B"], 356, tol=1e-6)
+vero("13q ... nessun premio nel CAC della coorte A2 (anno d'uso), indicatore annuale solo informativo",
+     coorte(mr, "A2")["premi_usati_tot"] == 0 and coorte(mr, "A2")["cac_totale_A"] == coorte(mr, "A2")["cac_totale_B"]
+     and abs(mr.metr["anni"][2]["premi_referral_usati_anno"] - 712) < 1e-6)
+check("13r ... e il premio restituito al presentatore in convenzione A una sola volta (contributo A − B della coorte A1)",
+      coorte(mr, "A1")["contributo_A_tot"] - coorte(mr, "A1")["contributo_B_tot"], 712, tol=1e-6)
+# premio ancora da usare a fine piano: presentato a m58, credito al rinnovo del presentatore (m68 > H)
+mf = mini([studio(1, 8), studio(2, 58, canale="referral", presentatore=1)])
+c5 = coorte(mf, "A5")
+vero("13s premio maturato e non usato: premi futuri 712 € segnalati, fuori dal CAC A",
+     abs(c5["premi_futuri_tot"] - 712) < 1e-6 and c5["premi_usati_tot"] == 0 and c5["cac_totale_A"] == c5["cac_totale_B"]
+     and c5["avviso_premi_futuri"] != "", c5)
+# popolazioni: recesso in prova e firmati in coda
+ONB = {"COP_ONBOARDING": [{"quote": {"esterna": 1.0}}]}
+mq = mini([studio(1, 8), studio(2, 8, recede=True), studio(3, 59)], p4={"RIMB_PROVA": 30, "ONB_GO_LIVE": 8}, p5=ONB)
+c1 = coorte(mq, "A1")
+vero("13t popolazione A1: 2 studi attivati, di cui 1 receduto in prova, entrambi nel CAC e nell'LTV",
+     c1["studi_iniziali"] == 2 and c1["studi_firmati"] == 2 and c1["di_cui_recesso_prova"] == 1, c1)
+check("13u attivazione esterna attribuita per studio: 9,675 h × 62,50 € = 604,69 € (anche al receduto)",
+      c1["cac_attivazione"], 9.675 * 62.5, tol=0.01)
+cq = coorte(mq, "in coda a fine piano")
+vero("13v firmato a m59 con go-live di 8 settimane: in coda a fine piano, costo di acquisizione senza LTV né CAC per studio",
+     cq["studi_firmati"] == 1 and cq["acquisizione_tot"] > 0 and cq["ltv_B"] is None and cq["cac_totale_B"] is None, cq)
+vero("13w base: studi iniziali = studi firmati per coorte; Σ attribuito + non attribuito = costi di vendita e attivazione",
+     all(c["studi_iniziali"] == c["studi_firmati"] for c in mb.coorti_metr if c["coorte"] != "in coda a fine piano")
+     and abs(sum(c["acquisizione_tot"] for c in mb.coorti_metr) + mb.attr["non_attribuito"]["vendita"] - sum(mb.comp["vendita"])) < 1e-3)
+# calendario: solo gennaio
+try:
+    mini(p4={"CAL_INIZIO": "2027-03"})
+    esito = None
+except M.M4.InputErrato as e:
+    esito = str(e)
+vero("13x inizio a marzo: errore esplicito (nessuna scadenza fiscale spostata in silenzio)",
+     esito is not None and "gennaio" in esito, esito)
+vero("13y inizio a gennaio di un altro anno: accettato", mini(p4={"CAL_INIZIO": "2028-01"}).cal_inizio == "2028-01")
 
 # ============================================================================ 12. riconciliazioni su tutti gli scenari
 for n in ("prudente", "base", "espansivo"):
