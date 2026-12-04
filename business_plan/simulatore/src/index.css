@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --toof-gesso: #f4f3ef;
+  --toof-inchiostro: #041a20;
+  --toof-bianco: #ffffff;
+  --toof-fondale: #0b3038;
+  --toof-ardesia: #4a5f64;
+  --toof-ardesia-chiaro: #63757a;
+  --toof-acqua: #14c9a8;
+  --toof-acqua-elettrica: #2de6c4;
+  --toof-arcata-1: #09544d;
+  --toof-arcata-2: #0f8f7b;
+  --toof-lampada: #ffd23f;
+  --toof-lampada-hover: #ffe56b;
+  --toof-foschia: #a8bcbf;
+  --toof-bordo: #dedbd2;
+  --toof-punto-spento: #cfcbc0;
+}
+
+html,
+body {
+  background-color: var(--toof-gesso);
+  color: var(--toof-inchiostro);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Range input styled in Toof brand colors */
+input[type="range"] {
+  accent-color: var(--toof-arcata-1);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--toof-punto-spento);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--toof-ardesia-chiaro);
+}

@@ -1,6 +1,6 @@
 # Roadmap business plan Toof
 
-Aggiornata: 4 dicembre 2026. Stato: passi 1–5 completati; passo 6 consegnato, da discutere; passo 7 non avviato.
+Aggiornata: 4 dicembre 2026. Stato: passi 1–5 completati; passo 6 consegnato con limiti documentati; passo 7 consegnato, da discutere.
 
 ## Obiettivo
 
@@ -120,7 +120,7 @@ Unire ricavi e costi per stimare risultato economico, flussi di cassa, massimo f
 
 ## 6. Excel completo e verificato
 
-**Stato: consegnato, da discutere.** Consegna: [Toof_Business_Plan.xlsx](./Toof_Business_Plan.xlsx) con guida [06_excel.md](./06_excel.md), generatore [06_excel.py](./06_excel.py) e confronto con Python [06_verifica.py](./06_verifica.py) (esiti in [06_output/confronto.md](./06_output/confronto.md)).
+**Stato: consegnato con limiti documentati.** Consegna: [Toof_Business_Plan.xlsx](./Toof_Business_Plan.xlsx) con guida [06_excel.md](./06_excel.md), generatore [06_excel.py](./06_excel.py) e confronto con Python [06_verifica.py](./06_verifica.py) (esiti in [06_output/confronto.md](./06_output/confronto.md)).
 
 Nota: workbook autonomo (Excel 2010 o successivo, nessuna macro né collegamento esterno) con Dashboard, Input a scenari più colonna personalizzabile, Piano mensile, Metriche, Costi e fonti, Controlli (35) e due fogli di supporto. Stesse regole del passo 5; clienti e premi referral per coorte a valore atteso invece che per estrazione. Confronto su 16 casi: il caso deterministico coincide al centesimo; base, prudente, espansivo e le varianti di prezzo, fatturazione, provider, B2, WS TS/FEA, AI, compensi, coperture, referral spento e capitale insufficiente sono entro tolleranze dichiarate (capitale base 1.503.076 € contro 1.501.552 €). Limite: con premi referral molto intensi (gratuità di 12 mesi e 30% di referral) il workbook anticipa i premi (deficit +2%), segnalato dai controlli; lì fa fede Python. Da discutere: lettura del capitale sensibile al mese del minimo di cassa.
 
@@ -128,10 +128,12 @@ Realizzare l'Excel con input riconoscibili, formule collegate, dashboard e pochi
 
 **Consegna:** file utilizzabile e ricalcolabile, con controlli su scenari, cambio provider, referral fino alla gratuità, rinnovi e differenza fra cassa e ricavi. Registrare gli esiti delle verifiche.
 
-## 7. Simulatore interattivo coerente con l'Excel
+## 7. Simulatore interattivo coerente con il modello approvato
 
-**Stato: non avviato; dipende dal passo 6. Ultimo passo.**
+**Stato: consegnato, da discutere. Ultimo passo.** Consegna: app statica in [simulatore/](./simulatore/) (guida [simulatore/README.md](./simulatore/README.md)) e rapporto [07_simulatore.md](./07_simulatore.md).
 
-Costruire il sito per esplorare le variabili e vedere l'effetto su fabbisogno, margini, pareggio e crescita. Riutilizzare le stesse definizioni, ipotesi e regole di calcolo dell'Excel, mostrando le fonti e distinguendo simulazioni e previsioni.
+Nota: sito statico React/TypeScript/Vite calcolato interamente nel browser (senza Python o backend), con port esatto del motore Python dei passi 4–5 (incluso MT19937 riproducibile e referral per singolo presentatore con tetto, senza l'approssimazione a valore atteso dell'Excel) e dati generati da `03_costi_dati.csv`, `04_input.toml` e `05_input.toml` (`npm run sync-data`). Tre aree principali in italiano: **Round e Traguardi** (orizzonte modificabile 12–60m, deficit e riserva separati, etichettatura esplicita senza confondere orizzonte e pareggio, capitale disponibile con esaurimento e traguardi solo fino al mese finanziato), **Economia del Progetto** (ricavi/incassi/IVA/risconti, clienti serviti/commerciali/paganti, conto economico, coorti K-19, pareggi e sensibilità live) e **Ipotesi** (pannello semplice + sezioni avanzate, stato dell'evidenza, blocco DS/errori), oltre a confronto affiancato di due scenari, salvataggio locale, JSON, link condivisibile e CSV. Verifiche: 30/30 casi di parità TS vs Python (30.984 punti mensili entro `1e-06 €`, incluso il caso intenso di referral fino alla gratuità), 9/9 test unitari indipendenti sull'orizzonte del round e verifiche end-to-end nel browser (desktop/mobile, zero errori in console). Pronto per deploy statico su Vercel (`business_plan/simulatore`); URL pubblico da attivare collegando la repo su Vercel.
 
-**Consegna:** simulatore con scenari salvabili/condivisibili e risultati riconciliati con l'Excel su casi di prova comuni. Da qui estrarre numeri e grafici per deck e backup slides.
+Costruire il sito per esplorare le variabili e vedere l'effetto su fabbisogno, margini, pareggio e crescita. Riutilizzare le stesse definizioni, ipotesi e regole di calcolo del modello approvato, mostrando le fonti e distinguendo simulazioni e previsioni.
+
+**Consegna:** simulatore con scenari salvabili/condivisibili e risultati riconciliati con il modello Python approvato su casi di prova comuni. Da qui estrarre numeri e grafici per deck e backup slides.
