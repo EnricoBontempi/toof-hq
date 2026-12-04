@@ -1,6 +1,6 @@
 # Roadmap business plan Toof
 
-Aggiornata: 4 dicembre 2026. Stato: passi 1–5 completati; passo 6 consegnato con limiti documentati; passo 7 consegnato, da discutere.
+Aggiornata: 4 dicembre 2026. Stato: passi 1–6 in archivio storico (assunzioni organizzative superate); **passo 7 riprogettato e consegnato come modello operativo aggiornato**.
 
 ## Obiettivo
 
@@ -128,11 +128,17 @@ Realizzare l'Excel con input riconoscibili, formule collegate, dashboard e pochi
 
 **Consegna:** file utilizzabile e ricalcolabile, con controlli su scenari, cambio provider, referral fino alla gratuità, rinnovi e differenza fra cassa e ricavi. Registrare gli esiti delle verifiche.
 
-## 7. Simulatore interattivo coerente con il modello approvato
+## 7. Simulatore interattivo operativo (modello aggiornato)
 
-**Stato: consegnato, da discutere. Ultimo passo.** Consegna: app statica in [simulatore/](./simulatore/) (guida [simulatore/README.md](./simulatore/README.md)) e rapporto [07_simulatore.md](./07_simulatore.md).
+**Stato: riprogettato e consegnato.** Consegna: app statica in [simulatore/](./simulatore/) (guida [simulatore/README.md](./simulatore/README.md)) e rapporto [07_simulatore.md](./07_simulatore.md).
 
-Nota: sito statico React/TypeScript/Vite calcolato interamente nel browser (senza Python o backend), con port esatto del motore Python dei passi 4–5 (incluso MT19937 riproducibile e referral per singolo presentatore con tetto, senza l'approssimazione a valore atteso dell'Excel) e dati generati da `03_costi_dati.csv`, `04_input.toml` e `05_input.toml` (`npm run sync-data`). Tre aree principali in italiano: **Round e Traguardi** (orizzonte modificabile 12–60m, deficit e riserva separati, etichettatura esplicita senza confondere orizzonte e pareggio, capitale disponibile con esaurimento e traguardi solo fino al mese finanziato), **Economia del Progetto** (ricavi/incassi/IVA/risconti, clienti serviti/commerciali/paganti, conto economico, coorti K-19, pareggi e sensibilità live) e **Ipotesi** (pannello semplice + sezioni avanzate, stato dell'evidenza, blocco DS/errori), oltre a confronto affiancato di due scenari, salvataggio locale, JSON, link condivisibile e CSV. Verifiche: 30/30 casi di parità TS vs Python (30.984 punti mensili entro `1e-06 €`, incluso il caso intenso di referral fino alla gratuità), 9/9 test unitari indipendenti sull'orizzonte del round e verifiche end-to-end nel browser (desktop/mobile, zero errori in console). Pronto per deploy statico su Vercel (`business_plan/simulatore`); URL pubblico da attivare collegando la repo su Vercel.
+Nota (rev. 2, 4/12): il simulatore è ora il **modello operativo aggiornato** di Toof per il mercato italiano (studi indipendenti 1–3 poltrone), mentre i file dei passi 4–6 (`04_modello.py`, `05_modello.py`, `Toof_Business_Plan.xlsx`) restano in archivio storico e **non sono equivalenti** (le loro assunzioni di lancio derivato da effort al mese 9, sviluppatori/assunzioni automatiche per carichi e budget commerciale fisso sono superate; elenco completo in [07_simulatore.md](./07_simulatore.md)). Novità principali:
+- lancio commerciale come input diretto (ipotesi iniziale mese 4), sviluppo svolto dai 3 founder con AI, compensi founder separati e modificabili, nessuna assunzione automatica;
+- tabelle libere **Persone e collaboratori** (vuota = 0 €) e **Fornitori e altre spese** (una tantum o ricorrenti, senza duplicazioni);
+- due modalità esclusive di acquisizione (diretta con editor mese per mese oppure per canale con outreach email a contatti unici vs messaggi ripetuti, visite dirette, pagati e referral; budget commerciale anche 0 €);
+- alternative tecniche (cloud, stack AI, connettori) da `03_costi_dati.csv` senza personale o ritardi nascosti; distinzione tra obblighi normativi verificati e misure prudenziali opzionali;
+- interfaccia a due colonne in italiano comprensibile (input a sinistra, risultati a destra, grafico cassa sincronizzato con capitale e orizzonte scelti);
+- motore deterministico per coorti mensili aggregate $O(T^2)$ sul solo orizzonte richiesto (12/18/24/36/60m): ~1,8 ms su 24m, ~5 ms anche con 25.000–100.000 studi su 60m; sensibilità (14 varianti) avviata solo su richiesta (~26 ms). Verifiche: 11/11 test Vitest + 7/7 riconciliazioni interne + verifiche E2E nel browser reale (desktop/mobile, 0 errori).
 
 Costruire il sito per esplorare le variabili e vedere l'effetto su fabbisogno, margini, pareggio e crescita. Riutilizzare le stesse definizioni, ipotesi e regole di calcolo del modello approvato, mostrando le fonti e distinguendo simulazioni e previsioni.
 

@@ -1,3 +1,5 @@
+import type { EvidenzaStato, RiservaCriterio } from "../engine/types";
+
 function formatNumberIT(abs: number, decimals = 0): string {
   const fixed = abs.toFixed(decimals);
   const [intPart, decPart] = fixed.split(".");
@@ -26,12 +28,11 @@ export function fmtEur(val: number | null | undefined, compact = false): string 
 export function fmtEurExact(val: number | null | undefined): string {
   if (val === null || val === undefined || Number.isNaN(val)) return "—";
   const sign = val < 0 ? "−" : "";
-  const abs = Math.abs(val);
-  return `${sign}${formatNumberIT(abs, 2)} €`;
+  return `${sign}${formatNumberIT(Math.abs(val), 2)} €`;
 }
 
 export function fmtPct(val: number | null | undefined, decimals = 1): string {
-  if (val === null || val === undefined || Number.isNaN(val)) return "non definito";
+  if (val === null || val === undefined || Number.isNaN(val)) return "—";
   return `${formatNumberIT(val * 100, decimals)}%`;
 }
 
@@ -41,77 +42,59 @@ export function fmtNum(val: number | null | undefined, decimals = 0): string {
   return `${sign}${formatNumberIT(Math.abs(val), decimals)}`;
 }
 
-export function fmtMeseLabel(m: number | null | undefined, calInizio = "2027-01"): string {
+const MESI_IT = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
+
+export function fmtMeseLabel(m: number | null | undefined, startYm = "2027-01"): string {
   if (m === null || m === undefined) return "non raggiunto";
-  const [yStr, moStr] = calInizio.split("-");
+  const [yStr, moStr] = startYm.split("-");
   const y0 = parseInt(yStr, 10) || 2027;
   const m0 = (parseInt(moStr, 10) || 1) - 1;
   const total = y0 * 12 + m0 + (m - 1);
   const yr = Math.floor(total / 12);
   const mo = total % 12;
-  const mesi = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
-  return `m${m} (${mesi[mo]} ${yr})`;
+  return `Mese ${m} (${MESI_IT[mo]} ${yr})`;
 }
 
-export function fmtRiservaCriterio(spec: { criterio: string; mesi?: number; eur?: number; pct?: number }): string {
+export function fmtMeseShort(m: number | null | undefined, startYm = "2027-01"): string {
+  if (m === null || m === undefined) return "non raggiunto";
+  const [yStr, moStr] = startYm.split("-");
+  const y0 = parseInt(yStr, 10) || 2027;
+  const m0 = (parseInt(moStr, 10) || 1) - 1;
+  const total = y0 * 12 + m0 + (m - 1);
+  const yr = Math.floor(total / 12);
+  const mo = total % 12;
+  return `m${m} · ${MESI_IT[mo]} ${String(yr).slice(2)}`;
+}
+
+export function fmtRiservaCriterio(spec: RiservaCriterio): string {
   if (spec.criterio === "importo") {
-    return `Importo fisso (${fmtEur(spec.eur ?? 0)})`;
+    return `Importo fisso (${fmtEur(spec.eur)})`;
   }
   if (spec.criterio === "margine_pct") {
-    return `Margine % sul deficit (${fmtPct(spec.pct ?? 0, 0)} del deficit)`;
+    return `${fmtPct(spec.pct, 0)} del deficit massimo`;
   }
-  return `${spec.mesi ?? 6} mesi di uscite lorde medie (12 mesi fino al minimo)`;
+  return `${spec.mesi} mesi di uscite medie`;
 }
 
-export const NATURA_INFO: Record<string, { label: string; desc: string; tone: string }> = {
-  V: {
-    label: "V",
-    desc: "Dato verificato su fonte primaria (norma, listino ufficiale)",
-    tone: "bg-emerald-50 text-emerald-900 border-emerald-200",
+export const EVIDENZA_BADGE: Record<EvidenzaStato, { label: string; desc: string; cls: string }> = {
+  verificato: {
+    label: "Dato verificato",
+    desc: "Valore verificato su listino ufficiale o norma di legge.",
+    cls: "bg-emerald-50 text-emerald-900 border-emerald-200",
   },
-  S: {
-    label: "S",
-    desc: "Stima delle ricerche interne (formula o range di mercato)",
-    tone: "bg-teal-50 text-teal-900 border-teal-200",
+  stima: {
+    label: "Stima",
+    desc: "Stima tecnica o range di mercato delle ricerche interne, modificabile.",
+    cls: "bg-teal-50 text-teal-900 border-teal-200",
   },
-  R: {
-    label: "R",
-    desc: "Base fissata nella roadmap del business plan",
-    tone: "bg-cyan-50 text-cyan-900 border-cyan-200",
+  scelta: {
+    label: "Scelta utente",
+    desc: "Ipotesi operativa o decisione dei founder: non è una previsione validata.",
+    cls: "bg-slate-100 text-slate-800 border-slate-300",
   },
-  P: {
-    label: "P",
-    desc: "Ipotesi proposta nel dizionario delle variabili (non validata)",
-    tone: "bg-slate-100 text-slate-800 border-slate-300",
-  },
-  PROP: {
-    label: "PROP",
-    desc: "Proposta del modello finanziario per voce senza dato (modificabile)",
-    tone: "bg-amber-50 text-amber-900 border-amber-300",
-  },
-  ILL: {
-    label: "ILL",
-    desc: "Valore illustrativo per simulazione — non è una previsione di vendita",
-    tone: "bg-orange-50 text-orange-900 border-orange-300",
-  },
-  D: {
-    label: "D",
-    desc: "Decisione aperta: alternativa selezionabile",
-    tone: "bg-indigo-50 text-indigo-900 border-indigo-200",
-  },
-  DV: {
-    label: "DV",
-    desc: "Interpretazione o applicabilità da validare con professionista",
-    tone: "bg-purple-50 text-purple-900 border-purple-200",
-  },
-  "0S": {
-    label: "0S",
-    desc: "Zero esplicitamente scelto (distinto da dato mancante)",
-    tone: "bg-stone-100 text-stone-800 border-stone-300",
-  },
-  DS: {
-    label: "DS",
-    desc: "Dato mancante (da stimare): mai trasformato silenziosamente in zero",
-    tone: "bg-rose-50 text-rose-900 border-rose-300",
+  da_verificare: {
+    label: "Da verificare",
+    desc: "Interpretazione normativa o misura prudenziale da confermare con un professionista.",
+    cls: "bg-amber-50 text-amber-900 border-amber-300",
   },
 };

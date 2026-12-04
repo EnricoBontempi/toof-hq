@@ -1,92 +1,98 @@
 import React, { useMemo, useState } from "react";
-import type { AnnualRow, MonthlyPoint, SensitivityItem } from "../engine/simulatorApi";
-import { fmtEur, fmtNum } from "../utils/format";
+import {
+  type CategoriaSpesa,
+  NOMI_CATEGORIE_SPESA,
+  type SimMonthlyPoint,
+  type SimSensitivityItem,
+} from "../engine/types";
+import { fmtEur, fmtNum, fmtPct } from "../utils/format";
 
-// ============================================================================ 1. Grafico Cassa, Zero e Riserva
-interface CashChartProps {
-  mensile: MonthlyPoint[];
+// ============================================================================ 1. Grafico Saldo di Cassa
+interface CashBalanceChartProps {
+  mensile: SimMonthlyPoint[];
   riserva: number;
-  roundHorizon: number;
+  meseLancio: number;
   meseEsaurimento: number | null;
-  showSenzaCapitale?: boolean;
-  compareMensile?: MonthlyPoint[] | null;
+  capitaleApplicato: number;
+  compareMensile?: SimMonthlyPoint[] | null;
   compareLabel?: string;
   primaryLabel?: string;
 }
 
-export const CashChart: React.FC<CashChartProps> = ({
+export const CashBalanceChart: React.FC<CashBalanceChartProps> = ({
   mensile,
   riserva,
-  roundHorizon,
+  meseLancio,
   meseEsaurimento,
-  showSenzaCapitale = true,
+  capitaleApplicato,
   compareMensile = null,
   compareLabel = "Scenario B",
-  primaryLabel = "Cassa con capitale",
+  primaryLabel = "Saldo di cassa",
 }) => {
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const W = 760;
-  const H = 290;
-  const pad = { top: 20, right: 20, bottom: 34, left: 72 };
+  const H = 285;
+  const pad = { top: 20, right: 24, bottom: 34, left: 72 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
 
   const { minY, maxY, ticks } = useMemo(() => {
     const vals: number[] = [0, riserva];
     for (const p of mensile) {
-      vals.push(p.cf_cassa);
-      if (showSenzaCapitale) vals.push(p.cf_cassa_senza_capitale);
+      vals.push(p.cassaConCapitale, p.cassaSenzaCapitale);
     }
     if (compareMensile) {
-      for (const p of compareMensile) vals.push(p.cf_cassa);
+      for (const p of compareMensile) vals.push(p.cassaConCapitale);
     }
     const rawMin = Math.min(...vals);
     const rawMax = Math.max(...vals);
-    const span = Math.max(rawMax - rawMin, 100_000);
+    const span = Math.max(rawMax - rawMin, 25_000);
     const lo = rawMin - span * 0.08;
-    const hi = rawMax + span * 0.08;
+    const hi = rawMax + span * 0.1;
     const nTicks = 5;
     const step = (hi - lo) / (nTicks - 1);
-    const tk: number[] = [];
-    for (let i = 0; i < nTicks; i++) tk.push(lo + step * i);
-    return { minY: lo, maxY: hi, ticks: tk };
-  }, [mensile, riserva, showSenzaCapitale, compareMensile]);
+    return {
+      minY: lo,
+      maxY: hi,
+      ticks: Array.from({ length: nTicks }, (_, i) => lo + step * i),
+    };
+  }, [mensile, riserva, compareMensile]);
 
   const xPos = (i: number) => pad.left + (i / Math.max(1, mensile.length - 1)) * plotW;
   const yPos = (v: number) => pad.top + ((maxY - v) / Math.max(1, maxY - minY)) * plotH;
 
-  const pathOf = (arr: MonthlyPoint[], fn: (p: MonthlyPoint) => number) =>
+  const pathOf = (arr: SimMonthlyPoint[], fn: (p: SimMonthlyPoint) => number) =>
     arr.map((p, i) => `${i === 0 ? "M" : "L"}${xPos(i).toFixed(1)},${yPos(fn(p)).toFixed(1)}`).join(" ");
 
   const yZero = yPos(0);
   const yRiserva = yPos(riserva);
-  const xHorizon = xPos(Math.min(roundHorizon - 1, mensile.length - 1));
-  const xEsaur = meseEsaurimento !== null ? xPos(Math.min(meseEsaurimento - 1, mensile.length - 1)) : null;
+  const xLancio = xPos(Math.max(0, Math.min(mensile.length - 1, meseLancio - 1)));
+  const xEsaur =
+    meseEsaurimento !== null ? xPos(Math.max(0, Math.min(mensile.length - 1, meseEsaurimento - 1))) : null;
 
   const hoverPt = hoverIdx !== null ? mensile[hoverIdx] : null;
   const hoverCmp = hoverIdx !== null && compareMensile ? compareMensile[hoverIdx] : null;
 
+  const xStepLabel = mensile.length <= 18 ? 3 : mensile.length <= 36 ? 6 : 12;
+
   return (
     <div className="relative select-none">
-      <div className="flex flex-wrap items-center gap-4 text-xs text-[#4a5f64] mb-2">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#4a5f64] mb-2">
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-0.5 bg-[#09544d] inline-block" /> {primaryLabel}
+          <span className="w-3 h-0.5 bg-[#09544d] inline-block" /> {primaryLabel} (con {fmtEur(capitaleApplicato, true)})
         </span>
-        {showSenzaCapitale && (
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-3 h-0.5 bg-[#63757a] border-t border-dashed border-[#63757a] inline-block" /> Cassa senza
-            raccolta
-          </span>
-        )}
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-3 h-0.5 border-t border-dashed border-[#63757a] inline-block" /> Cassa senza raccolta
+        </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="w-3 h-0.5 bg-[#14c9a8] inline-block" /> Riserva ({fmtEur(riserva, true)})
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-0.5 bg-[#041a20] inline-block" /> Orizzonte round (m{roundHorizon})
+          <span className="w-3 h-0.5 bg-[#d97706] inline-block" /> Lancio (m{meseLancio})
         </span>
         {compareMensile && (
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-3 h-0.5 bg-[#d97706] inline-block" /> {compareLabel}
+            <span className="w-3 h-0.5 bg-indigo-600 inline-block" /> {compareLabel}
           </span>
         )}
       </div>
@@ -95,7 +101,7 @@ export const CashChart: React.FC<CashChartProps> = ({
         viewBox={`0 0 ${W} ${H}`}
         className="w-full h-auto overflow-visible"
         role="img"
-        aria-label="Andamento mensile della cassa, linea zero e riserva"
+        aria-label="Grafico del saldo di cassa mensile sull'orizzonte selezionato"
         onMouseLeave={() => setHoverIdx(null)}
         onMouseMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
@@ -104,22 +110,15 @@ export const CashChart: React.FC<CashChartProps> = ({
           setHoverIdx(Math.max(0, Math.min(mensile.length - 1, idx)));
         }}
       >
-        {/* Gridlines */}
         {ticks.map((tk, i) => (
           <g key={i}>
             <line x1={pad.left} x2={W - pad.right} y1={yPos(tk)} y2={yPos(tk)} stroke="#e7e4dc" strokeWidth={1} />
-            <text
-              x={pad.left - 8}
-              y={yPos(tk) + 4}
-              textAnchor="end"
-              className="fill-[#63757a] text-[10px] tabular-nums"
-            >
+            <text x={pad.left - 8} y={yPos(tk) + 4} textAnchor="end" className="fill-[#63757a] text-[10px] tabular-nums">
               {fmtEur(tk, true)}
             </text>
           </g>
         ))}
 
-        {/* Unfunded zone shading if exhausted */}
         {xEsaur !== null && (
           <g>
             <rect
@@ -128,67 +127,67 @@ export const CashChart: React.FC<CashChartProps> = ({
               width={Math.max(0, W - pad.right - xEsaur)}
               height={plotH}
               fill="#be123c"
-              fillOpacity={0.07}
+              fillOpacity={0.08}
             />
             <text
-              x={Math.min(xEsaur + 6, W - pad.right - 90)}
+              x={Math.min(xEsaur + 6, W - pad.right - 110)}
               y={pad.top + 14}
-              className="fill-rose-800 text-[10px] font-medium"
+              className="fill-rose-800 text-[10px] font-semibold"
             >
-              Non finanziato (da m{meseEsaurimento})
+              Esaurito dal mese {meseEsaurimento}
             </text>
           </g>
         )}
 
-        {/* Zero line */}
+        {/* Linea zero */}
         <line x1={pad.left} x2={W - pad.right} y1={yZero} y2={yZero} stroke="#be123c" strokeWidth={1.25} strokeDasharray="4 3" />
-        <text x={W - pad.right - 2} y={yZero - 4} textAnchor="end" className="fill-rose-700 text-[10px] font-medium">
+        <text x={W - pad.right - 2} y={yZero - 4} textAnchor="end" className="fill-rose-700 text-[10px] font-semibold">
           0 €
         </text>
 
-        {/* Riserva line */}
-        <line
-          x1={pad.left}
-          x2={W - pad.right}
-          y1={yRiserva}
-          y2={yRiserva}
-          stroke="#14c9a8"
-          strokeWidth={1.4}
-          strokeDasharray="6 3"
-        />
-
-        {/* Round horizon vertical marker */}
-        <line
-          x1={xHorizon}
-          x2={xHorizon}
-          y1={pad.top}
-          y2={H - pad.bottom}
-          stroke="#041a20"
-          strokeWidth={1.2}
-          strokeDasharray="3 3"
-        />
-        <text x={xHorizon + 4} y={H - pad.bottom - 6} className="fill-[#041a20] text-[10px] font-semibold">
-          m{roundHorizon}
-        </text>
-
-        {/* Curves */}
-        {showSenzaCapitale && (
-          <path
-            d={pathOf(mensile, (p) => p.cf_cassa_senza_capitale)}
-            fill="none"
-            stroke="#63757a"
-            strokeWidth={1.6}
-            strokeDasharray="4 3"
+        {/* Linea riserva */}
+        {riserva > 0 && (
+          <line
+            x1={pad.left}
+            x2={W - pad.right}
+            y1={yRiserva}
+            y2={yRiserva}
+            stroke="#14c9a8"
+            strokeWidth={1.4}
+            strokeDasharray="6 3"
           />
         )}
-        <path d={pathOf(mensile, (p) => p.cf_cassa)} fill="none" stroke="#09544d" strokeWidth={2.5} />
+
+        {/* Marcatore lancio */}
+        <line
+          x1={xLancio}
+          x2={xLancio}
+          y1={pad.top}
+          y2={H - pad.bottom}
+          stroke="#d97706"
+          strokeWidth={1.1}
+          strokeDasharray="3 3"
+        />
+        <text x={xLancio + 4} y={H - pad.bottom - 6} className="fill-amber-700 text-[10px] font-semibold">
+          Lancio m{meseLancio}
+        </text>
+
+        {/* Curve */}
+        <path
+          d={pathOf(mensile, (p) => p.cassaSenzaCapitale)}
+          fill="none"
+          stroke="#63757a"
+          strokeWidth={1.5}
+          strokeDasharray="4 3"
+        />
+        <path d={pathOf(mensile, (p) => p.cassaConCapitale)} fill="none" stroke="#09544d" strokeWidth={2.6} />
         {compareMensile && (
-          <path d={pathOf(compareMensile, (p) => p.cf_cassa)} fill="none" stroke="#d97706" strokeWidth={2.2} />
+          <path d={pathOf(compareMensile, (p) => p.cassaConCapitale)} fill="none" stroke="#4f46e5" strokeWidth={2.2} />
         )}
 
-        {/* X axis labels (every 12 months) */}
+        {/* Asse X */}
         {mensile.map((p, i) =>
-          p.mese === 1 || p.mese % 12 === 0 ? (
+          p.mese === 1 || p.mese === mensile.length || p.mese % xStepLabel === 0 ? (
             <text
               key={p.mese}
               x={xPos(i)}
@@ -201,7 +200,7 @@ export const CashChart: React.FC<CashChartProps> = ({
           ) : null,
         )}
 
-        {/* Hover crosshair */}
+        {/* Hover */}
         {hoverIdx !== null && hoverPt && (
           <g>
             <line
@@ -213,19 +212,10 @@ export const CashChart: React.FC<CashChartProps> = ({
               strokeWidth={1}
               strokeOpacity={0.35}
             />
-            <circle cx={xPos(hoverIdx)} cy={yPos(hoverPt.cf_cassa)} r={4.5} fill="#09544d" stroke="#fff" strokeWidth={1.5} />
-            {showSenzaCapitale && (
-              <circle
-                cx={xPos(hoverIdx)}
-                cy={yPos(hoverPt.cf_cassa_senza_capitale)}
-                r={3.5}
-                fill="#63757a"
-                stroke="#fff"
-                strokeWidth={1.2}
-              />
-            )}
+            <circle cx={xPos(hoverIdx)} cy={yPos(hoverPt.cassaConCapitale)} r={4.5} fill="#09544d" stroke="#fff" strokeWidth={1.5} />
+            <circle cx={xPos(hoverIdx)} cy={yPos(hoverPt.cassaSenzaCapitale)} r={3.5} fill="#63757a" stroke="#fff" strokeWidth={1.2} />
             {hoverCmp && (
-              <circle cx={xPos(hoverIdx)} cy={yPos(hoverCmp.cf_cassa)} r={4} fill="#d97706" stroke="#fff" strokeWidth={1.2} />
+              <circle cx={xPos(hoverIdx)} cy={yPos(hoverCmp.cassaConCapitale)} r={4} fill="#4f46e5" stroke="#fff" strokeWidth={1.2} />
             )}
           </g>
         )}
@@ -233,33 +223,34 @@ export const CashChart: React.FC<CashChartProps> = ({
 
       {hoverIdx !== null && hoverPt && (
         <div
-          className="pointer-events-none absolute top-7 z-20 rounded-lg border border-[#dedbd2] bg-white/95 px-3 py-2 text-xs shadow-md tabular-nums"
+          className="pointer-events-none absolute top-8 z-20 rounded-lg border border-[#dedbd2] bg-white/95 px-3 py-2 text-xs shadow-md tabular-nums"
           style={{
-            left: hoverIdx > mensile.length * 0.65 ? "auto" : `${Math.min(72, (hoverIdx / mensile.length) * 100 + 8)}%`,
-            right: hoverIdx > mensile.length * 0.65 ? "16px" : "auto",
+            left: hoverIdx > mensile.length * 0.62 ? "auto" : `${Math.min(68, (hoverIdx / Math.max(1, mensile.length)) * 100 + 8)}%`,
+            right: hoverIdx > mensile.length * 0.62 ? "16px" : "auto",
           }}
         >
-          <div className="font-semibold text-[#041a20] mb-1">
-            Mese {hoverPt.mese} ({hoverPt.data}) {!hoverPt.finanziato && <span className="text-rose-700">· Non finanziato</span>}
+          <div className="font-bold text-[#041a20] mb-1">
+            Mese {hoverPt.mese} ({hoverPt.data}){" "}
+            {!hoverPt.finanziato && <span className="text-rose-700">· Non finanziato</span>}
           </div>
           <div className="flex justify-between gap-4">
             <span className="text-[#4a5f64]">{primaryLabel}:</span>
-            <span className="font-semibold text-[#09544d]">{fmtEur(hoverPt.cf_cassa)}</span>
+            <span className="font-bold text-[#09544d]">{fmtEur(hoverPt.cassaConCapitale)}</span>
           </div>
-          {showSenzaCapitale && (
-            <div className="flex justify-between gap-4">
-              <span className="text-[#4a5f64]">Senza raccolta:</span>
-              <span>{fmtEur(hoverPt.cf_cassa_senza_capitale)}</span>
-            </div>
-          )}
           <div className="flex justify-between gap-4">
-            <span className="text-[#4a5f64]">Flusso operativo:</span>
-            <span>{fmtEur(hoverPt.cf_flusso_operativo)}</span>
+            <span className="text-[#4a5f64]">Senza raccolta:</span>
+            <span>{fmtEur(hoverPt.cassaSenzaCapitale)}</span>
+          </div>
+          <div className="flex justify-between gap-4 border-t border-[#eceae3] mt-1 pt-1">
+            <span className="text-[#4a5f64]">Incassi / Uscite mese:</span>
+            <span>
+              {fmtEur(hoverPt.incassiNetti, true)} / {fmtEur(hoverPt.usciteLordeTotali, true)}
+            </span>
           </div>
           {hoverCmp && (
-            <div className="flex justify-between gap-4 border-t border-[#ece9e2] mt-1 pt-1">
-              <span className="text-amber-700">{compareLabel}:</span>
-              <span className="font-semibold text-amber-800">{fmtEur(hoverCmp.cf_cassa)}</span>
+            <div className="flex justify-between gap-4 border-t border-[#eceae3] mt-1 pt-1">
+              <span className="text-indigo-700">{compareLabel}:</span>
+              <span className="font-semibold text-indigo-700">{fmtEur(hoverCmp.cassaConCapitale)}</span>
             </div>
           )}
         </div>
@@ -268,228 +259,54 @@ export const CashChart: React.FC<CashChartProps> = ({
   );
 };
 
-// ============================================================================ 2. Grafico Clienti e MRR
-interface ClientsMrrChartProps {
-  mensile: MonthlyPoint[];
-  roundHorizon: number;
-  compareMensile?: MonthlyPoint[] | null;
-  compareLabel?: string;
-}
-
-export const ClientsMrrChart: React.FC<ClientsMrrChartProps> = ({
-  mensile,
-  roundHorizon,
-  compareMensile = null,
-  compareLabel = "Scenario B (MRR)",
-}) => {
+// ============================================================================ 2. Grafico Incassi vs Uscite mensili
+export const InflowsOutflowsChart: React.FC<{ mensile: SimMonthlyPoint[] }> = ({ mensile }) => {
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const W = 760;
-  const H = 270;
-  const pad = { top: 20, right: 68, bottom: 34, left: 56 };
+  const H = 240;
+  const pad = { top: 18, right: 20, bottom: 32, left: 70 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
 
-  const maxClients = Math.max(
-    10,
-    ...mensile.map((p) => p.studi_serviti),
-    ...(compareMensile ? compareMensile.map((p) => p.studi_serviti) : [0]),
-  );
-  const maxMrr = Math.max(
-    1000,
-    ...mensile.map((p) => p.mrr),
-    ...(compareMensile ? compareMensile.map((p) => p.mrr) : [0]),
-  );
+  const maxY = useMemo(() => {
+    let m = 5000;
+    for (const p of mensile) {
+      m = Math.max(m, p.incassiNetti, p.usciteLordeTotali);
+    }
+    return m * 1.12;
+  }, [mensile]);
 
-  const xPos = (i: number) => pad.left + (i / Math.max(1, mensile.length - 1)) * plotW;
-  const yCli = (v: number) => pad.top + ((maxClients - v) / maxClients) * plotH;
-  const yMrr = (v: number) => pad.top + ((maxMrr - v) / maxMrr) * plotH;
-  const xHorizon = xPos(Math.min(roundHorizon - 1, mensile.length - 1));
-
-  const areaServiti =
-    `M${xPos(0)},${yCli(0)} ` +
-    mensile.map((p, i) => `L${xPos(i).toFixed(1)},${yCli(p.studi_serviti).toFixed(1)}`).join(" ") +
-    ` L${xPos(mensile.length - 1)},${yCli(0)} Z`;
-
-  const pathPaganti = mensile
-    .map((p, i) => `${i === 0 ? "M" : "L"}${xPos(i).toFixed(1)},${yCli(p.studi_paganti).toFixed(1)}`)
-    .join(" ");
-
-  const pathMrr = mensile
-    .map((p, i) => `${i === 0 ? "M" : "L"}${xPos(i).toFixed(1)},${yMrr(p.mrr).toFixed(1)}`)
-    .join(" ");
-
-  const pathMrrCmp = compareMensile
-    ? compareMensile.map((p, i) => `${i === 0 ? "M" : "L"}${xPos(i).toFixed(1)},${yMrr(p.mrr).toFixed(1)}`).join(" ")
-    : null;
-
+  const slotW = plotW / Math.max(1, mensile.length);
+  const barW = Math.max(2, Math.min(12, slotW * 0.36));
+  const yPos = (v: number) => pad.top + ((maxY - v) / Math.max(1, maxY)) * plotH;
+  const baseY = pad.top + plotH;
+  const ticks = [0, maxY * 0.33, maxY * 0.66, maxY];
+  const xStepLabel = mensile.length <= 18 ? 3 : mensile.length <= 36 ? 6 : 12;
   const hoverPt = hoverIdx !== null ? mensile[hoverIdx] : null;
-  const hoverCmp = hoverIdx !== null && compareMensile ? compareMensile[hoverIdx] : null;
 
   return (
     <div className="relative select-none">
       <div className="flex flex-wrap items-center gap-4 text-xs text-[#4a5f64] mb-2">
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-2.5 bg-[#14c9a8]/25 border border-[#14c9a8] inline-block rounded-xs" /> Studi serviti
+          <span className="w-3 h-2.5 rounded-xs bg-[#14c9a8] inline-block" /> Incassi netti (IVA incl.)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-0.5 bg-[#0f8f7b] border-t border-dashed border-[#0f8f7b] inline-block" /> Studi paganti
-          (canone &gt; 0)
+          <span className="w-3 h-2.5 rounded-xs bg-[#0b3038] inline-block" /> Uscite lorde totali
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-0.5 bg-[#041a20] inline-block" /> MRR (asse destro)
-        </span>
-        {compareMensile && (
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-3 h-0.5 bg-[#d97706] inline-block" /> {compareLabel}
-          </span>
-        )}
       </div>
 
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="w-full h-auto overflow-visible"
         role="img"
-        aria-label="Crescita mensile degli studi serviti, paganti ed MRR"
+        aria-label="Confronto mensile tra incassi e spese"
         onMouseLeave={() => setHoverIdx(null)}
         onMouseMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
           const relX = ((e.clientX - rect.left) / rect.width) * W;
-          const idx = Math.round(((relX - pad.left) / plotW) * (mensile.length - 1));
+          const idx = Math.floor((relX - pad.left) / slotW);
           setHoverIdx(Math.max(0, Math.min(mensile.length - 1, idx)));
         }}
-      >
-        {[0, 0.25, 0.5, 0.75, 1].map((frac, i) => {
-          const y = pad.top + (1 - frac) * plotH;
-          return (
-            <g key={i}>
-              <line x1={pad.left} x2={W - pad.right} y1={y} y2={y} stroke="#e7e4dc" strokeWidth={1} />
-              <text x={pad.left - 8} y={y + 4} textAnchor="end" className="fill-[#0f8f7b] text-[10px] tabular-nums">
-                {fmtNum(Math.round(maxClients * frac))}
-              </text>
-              <text x={W - pad.right + 8} y={y + 4} textAnchor="start" className="fill-[#041a20] text-[10px] tabular-nums">
-                {fmtEur(maxMrr * frac, true)}
-              </text>
-            </g>
-          );
-        })}
-
-        <line x1={xHorizon} x2={xHorizon} y1={pad.top} y2={H - pad.bottom} stroke="#041a20" strokeDasharray="3 3" strokeOpacity={0.45} />
-        <path d={areaServiti} fill="#14c9a8" fillOpacity={0.18} stroke="#14c9a8" strokeWidth={1.5} />
-        <path d={pathPaganti} fill="none" stroke="#0f8f7b" strokeWidth={1.5} strokeDasharray="4 2" />
-        <path d={pathMrr} fill="none" stroke="#041a20" strokeWidth={2.4} />
-        {pathMrrCmp && <path d={pathMrrCmp} fill="none" stroke="#d97706" strokeWidth={2} />}
-
-        {mensile.map((p, i) =>
-          p.mese === 1 || p.mese % 12 === 0 ? (
-            <text key={p.mese} x={xPos(i)} y={H - 10} textAnchor="middle" className="fill-[#63757a] text-[10px] tabular-nums">
-              m{p.mese}
-            </text>
-          ) : null,
-        )}
-
-        {hoverIdx !== null && hoverPt && (
-          <g>
-            <line x1={xPos(hoverIdx)} x2={xPos(hoverIdx)} y1={pad.top} y2={H - pad.bottom} stroke="#041a20" strokeOpacity={0.3} />
-            <circle cx={xPos(hoverIdx)} cy={yCli(hoverPt.studi_serviti)} r={3.5} fill="#14c9a8" stroke="#fff" strokeWidth={1.2} />
-            <circle cx={xPos(hoverIdx)} cy={yMrr(hoverPt.mrr)} r={4.2} fill="#041a20" stroke="#fff" strokeWidth={1.4} />
-          </g>
-        )}
-      </svg>
-
-      {hoverIdx !== null && hoverPt && (
-        <div
-          className="pointer-events-none absolute top-7 z-20 rounded-lg border border-[#dedbd2] bg-white/95 px-3 py-2 text-xs shadow-md tabular-nums"
-          style={{
-            left: hoverIdx > mensile.length * 0.65 ? "auto" : `${Math.min(70, (hoverIdx / mensile.length) * 100 + 8)}%`,
-            right: hoverIdx > mensile.length * 0.65 ? "16px" : "auto",
-          }}
-        >
-          <div className="font-semibold text-[#041a20] mb-1">
-            Mese {hoverPt.mese} ({hoverPt.data})
-          </div>
-          <div className="flex justify-between gap-4">
-            <span className="text-[#4a5f64]">Studi serviti:</span>
-            <span className="font-semibold">{fmtNum(hoverPt.studi_serviti)}</span>
-          </div>
-          <div className="flex justify-between gap-4">
-            <span className="text-[#4a5f64]">Clienti commerciali:</span>
-            <span>{fmtNum(hoverPt.clienti_commerciali)}</span>
-          </div>
-          <div className="flex justify-between gap-4">
-            <span className="text-[#4a5f64]">Con canone positivo:</span>
-            <span>{fmtNum(hoverPt.studi_paganti)}</span>
-          </div>
-          <div className="flex justify-between gap-4 border-t border-[#ece9e2] mt-1 pt-1">
-            <span className="text-[#4a5f64]">MRR:</span>
-            <span className="font-semibold text-[#041a20]">{fmtEur(hoverPt.mrr)}</span>
-          </div>
-          {hoverCmp && (
-            <div className="flex justify-between gap-4 text-amber-800">
-              <span>{compareLabel}:</span>
-              <span className="font-semibold">{fmtEur(hoverCmp.mrr)}</span>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  );
-};
-
-// ============================================================================ 3. Grafico Ricavi, Costi e Risultato (Annuale)
-interface PnlChartProps {
-  annuale: AnnualRow[];
-}
-
-export const PnlChart: React.FC<PnlChartProps> = ({ annuale }) => {
-  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
-  const W = 760;
-  const H = 270;
-  const pad = { top: 20, right: 20, bottom: 34, left: 72 };
-  const plotW = W - pad.left - pad.right;
-  const plotH = H - pad.top - pad.bottom;
-
-  const { minY, maxY, ticks } = useMemo(() => {
-    const vals: number[] = [0];
-    for (const a of annuale) {
-      const costiTot = a.cogs + a.attivazione + a.vendita + a.rnd + a.gea + a.compliance + a.perdite_crediti;
-      vals.push(a.ricavi, costiTot, a.ebitda, a.risultato_netto);
-    }
-    const lo = Math.min(...vals) * 1.1;
-    const hi = Math.max(...vals) * 1.1 || 100_000;
-    const tk = [0, 0.25, 0.5, 0.75, 1].map((f) => lo + (hi - lo) * f);
-    return { minY: lo, maxY: hi, ticks: tk };
-  }, [annuale]);
-
-  const yPos = (v: number) => pad.top + ((maxY - v) / Math.max(1, maxY - minY)) * plotH;
-  const yZero = yPos(0);
-  const groupW = plotW / Math.max(1, annuale.length);
-  const barW = Math.min(26, groupW * 0.22);
-
-  const hoverRow = hoverIdx !== null ? annuale[hoverIdx] : null;
-
-  return (
-    <div className="relative select-none">
-      <div className="flex flex-wrap items-center gap-4 text-xs text-[#4a5f64] mb-2">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-2.5 bg-[#09544d] inline-block rounded-xs" /> Ricavi maturati
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-2.5 bg-[#a8bcbf] inline-block rounded-xs" /> Costi operativi totali
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-2.5 bg-[#14c9a8] inline-block rounded-xs" /> EBITDA
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-0.5 bg-[#041a20] inline-block" /> Risultato netto
-        </span>
-      </div>
-
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        className="w-full h-auto overflow-visible"
-        role="img"
-        aria-label="Ricavi, costi, EBITDA e risultato netto per anno"
-        onMouseLeave={() => setHoverIdx(null)}
       >
         {ticks.map((tk, i) => (
           <g key={i}>
@@ -500,206 +317,245 @@ export const PnlChart: React.FC<PnlChartProps> = ({ annuale }) => {
           </g>
         ))}
 
-        <line x1={pad.left} x2={W - pad.right} y1={yZero} y2={yZero} stroke="#041a20" strokeWidth={1} strokeOpacity={0.4} />
-
-        {annuale.map((a, i) => {
-          const cx = pad.left + groupW * (i + 0.5);
-          const costiTot = a.cogs + a.attivazione + a.vendita + a.rnd + a.gea + a.compliance + a.perdite_crediti;
-          const barRect = (x: number, val: number, fill: string) => {
-            const top = Math.min(yZero, yPos(val));
-            const h = Math.max(1, Math.abs(yPos(val) - yZero));
-            return <rect x={x} y={top} width={barW} height={h} fill={fill} rx={2} />;
-          };
+        {mensile.map((p, i) => {
+          const cx = pad.left + (i + 0.5) * slotW;
+          const hInc = Math.max(0, baseY - yPos(p.incassiNetti));
+          const hUsc = Math.max(0, baseY - yPos(p.usciteLordeTotali));
           return (
-            <g key={a.anno} onMouseEnter={() => setHoverIdx(i)} className="cursor-pointer">
-              <rect
-                x={pad.left + groupW * i}
-                y={pad.top}
-                width={groupW}
-                height={plotH}
-                fill={hoverIdx === i ? "#041a20" : "transparent"}
-                fillOpacity={0.03}
-              />
-              {barRect(cx - barW * 1.6, a.ricavi, "#09544d")}
-              {barRect(cx - barW * 0.5, costiTot, "#a8bcbf")}
-              {barRect(cx + barW * 0.6, a.ebitda, a.ebitda >= 0 ? "#14c9a8" : "#e11d48")}
-              <text x={cx} y={H - 10} textAnchor="middle" className="fill-[#4a5f64] text-[11px] font-medium">
-                {a.etichetta}
-              </text>
+            <g key={p.mese} opacity={hoverIdx === null || hoverIdx === i ? 1 : 0.45}>
+              <rect x={cx - barW - 0.5} y={baseY - hInc} width={barW} height={hInc} fill="#14c9a8" rx={1.5} />
+              <rect x={cx + 0.5} y={baseY - hUsc} width={barW} height={hUsc} fill="#0b3038" rx={1.5} />
+              {(p.mese === 1 || p.mese === mensile.length || p.mese % xStepLabel === 0) && (
+                <text x={cx} y={H - 10} textAnchor="middle" className="fill-[#63757a] text-[10px] tabular-nums">
+                  m{p.mese}
+                </text>
+              )}
             </g>
           );
         })}
-
-        {/* Net income line */}
-        <path
-          d={annuale
-            .map((a, i) => `${i === 0 ? "M" : "L"}${(pad.left + groupW * (i + 0.5)).toFixed(1)},${yPos(a.risultato_netto).toFixed(1)}`)
-            .join(" ")}
-          fill="none"
-          stroke="#041a20"
-          strokeWidth={2}
-        />
-        {annuale.map((a, i) => (
-          <circle
-            key={`dot-${a.anno}`}
-            cx={pad.left + groupW * (i + 0.5)}
-            cy={yPos(a.risultato_netto)}
-            r={3.5}
-            fill="#041a20"
-            stroke="#fff"
-            strokeWidth={1.3}
-          />
-        ))}
       </svg>
 
-      {hoverRow && hoverIdx !== null && (
-        <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 rounded-lg border border-[#dedbd2] bg-[#f9f8f5] px-3 py-2 text-xs tabular-nums">
-          <span className="font-semibold text-[#041a20]">{hoverRow.etichetta}</span>
-          <span>Ricavi: <strong>{fmtEur(hoverRow.ricavi)}</strong></span>
-          <span>COGS: <strong>{fmtEur(hoverRow.cogs)}</strong></span>
-          <span>EBITDA: <strong className={hoverRow.ebitda >= 0 ? "text-emerald-800" : "text-rose-700"}>{fmtEur(hoverRow.ebitda)}</strong></span>
-          <span>Netto: <strong className={hoverRow.risultato_netto >= 0 ? "text-emerald-800" : "text-rose-700"}>{fmtEur(hoverRow.risultato_netto)}</strong></span>
+      {hoverPt && (
+        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#f4f3ef] px-3 py-1.5 text-xs tabular-nums">
+          <span className="font-bold text-[#041a20]">
+            Mese {hoverPt.mese} ({hoverPt.data})
+          </span>
+          <span className="text-emerald-800">Incassi: {fmtEur(hoverPt.incassiNetti)}</span>
+          <span className="text-[#041a20]">Uscite: {fmtEur(hoverPt.usciteLordeTotali)}</span>
+          <span className={hoverPt.flussoOperativo >= 0 ? "font-bold text-emerald-700" : "font-bold text-rose-700"}>
+            Flusso operativo: {hoverPt.flussoOperativo >= 0 ? "+" : ""}
+            {fmtEur(hoverPt.flussoOperativo)}
+          </span>
         </div>
       )}
     </div>
   );
 };
 
-// ============================================================================ 4. Grafico Uso dei Fondi
-interface UseOfFundsChartProps {
-  uso: Record<string, number>;
-}
+// ============================================================================ 3. Ricavi Maturati vs Incassi + Clienti
+export const RevenueClientsChart: React.FC<{ mensile: SimMonthlyPoint[] }> = ({ mensile }) => {
+  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
+  const W = 760;
+  const H = 250;
+  const pad = { top: 20, right: 64, bottom: 32, left: 70 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
 
-const USE_AREAS: Array<{ key: string; label: string; color: string }> = [
-  { key: "cogs", label: "COGS (infra, AI, FEA, assistenza)", color: "#09544d" },
-  { key: "rnd", label: "Sviluppo (R&D)", color: "#0f8f7b" },
-  { key: "gea", label: "G&A (inclusi compensi founder)", color: "#041a20" },
-  { key: "vendita", label: "Vendita e marketing", color: "#14c9a8" },
-  { key: "attivazione", label: "Attivazione (onboarding)", color: "#4a5f64" },
-  { key: "compliance", label: "Legale e compliance", color: "#63757a" },
-  { key: "iva_imposte", label: "Versamenti IVA e imposte", color: "#94a3b8" },
-  { key: "rimborsi_clienti", label: "Rimborsi clienti", color: "#d97706" },
-];
+  const maxEur = useMemo(() => {
+    let m = 5000;
+    for (const p of mensile) m = Math.max(m, p.ricaviTotali, p.incassiNetti, p.mrr);
+    return m * 1.12;
+  }, [mensile]);
 
-export const UseOfFundsChart: React.FC<UseOfFundsChartProps> = ({ uso }) => {
-  const usciteTot = Math.max(1, uso.uscite_totali ?? 0);
-  const incassi = uso.incassi ?? 0;
-  const assorbimento = uso.assorbimento_netto ?? 0;
+  const maxStudi = useMemo(() => {
+    let m = 10;
+    for (const p of mensile) m = Math.max(m, p.studiServiti);
+    return m * 1.15;
+  }, [mensile]);
+
+  const xPos = (i: number) => pad.left + (i / Math.max(1, mensile.length - 1)) * plotW;
+  const yEur = (v: number) => pad.top + ((maxEur - v) / Math.max(1, maxEur)) * plotH;
+  const ySt = (v: number) => pad.top + ((maxStudi - v) / Math.max(1, maxStudi)) * plotH;
+  const pathEur = (fn: (p: SimMonthlyPoint) => number) =>
+    mensile.map((p, i) => `${i === 0 ? "M" : "L"}${xPos(i).toFixed(1)},${yEur(fn(p)).toFixed(1)}`).join(" ");
+  const pathSt = (fn: (p: SimMonthlyPoint) => number) =>
+    mensile.map((p, i) => `${i === 0 ? "M" : "L"}${xPos(i).toFixed(1)},${ySt(fn(p)).toFixed(1)}`).join(" ");
+
+  const xStepLabel = mensile.length <= 18 ? 3 : mensile.length <= 36 ? 6 : 12;
+  const hoverPt = hoverIdx !== null ? mensile[hoverIdx] : null;
 
   return (
-    <div className="space-y-3">
-      {/* Stacked horizontal summary bar */}
-      <div className="h-5 w-full overflow-hidden rounded-md bg-[#ebe8e0] flex">
-        {USE_AREAS.map((a) => {
-          const v = uso[a.key] ?? 0;
-          const pct = (v / usciteTot) * 100;
-          if (pct <= 0.2) return null;
+    <div className="relative select-none">
+      <div className="flex flex-wrap items-center gap-4 text-xs text-[#4a5f64] mb-2">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-3 h-0.5 bg-[#09544d] inline-block" /> Ricavi maturati/mese
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-3 h-0.5 bg-[#14c9a8] inline-block" /> Incassi netti/mese
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-3 h-0.5 bg-[#d97706] inline-block" /> Clienti commerciali (asse dx)
+        </span>
+      </div>
+
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="w-full h-auto overflow-visible"
+        role="img"
+        aria-label="Andamento ricavi maturati, incassi e clienti commerciali"
+        onMouseLeave={() => setHoverIdx(null)}
+        onMouseMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          const relX = ((e.clientX - rect.left) / rect.width) * W;
+          const idx = Math.round(((relX - pad.left) / plotW) * (mensile.length - 1));
+          setHoverIdx(Math.max(0, Math.min(mensile.length - 1, idx)));
+        }}
+      >
+        {[0, 0.33, 0.66, 1].map((f, i) => {
+          const vE = maxEur * f;
+          const vS = maxStudi * f;
+          const y = yEur(vE);
+          return (
+            <g key={i}>
+              <line x1={pad.left} x2={W - pad.right} y1={y} y2={y} stroke="#e7e4dc" strokeWidth={1} />
+              <text x={pad.left - 8} y={y + 4} textAnchor="end" className="fill-[#63757a] text-[10px] tabular-nums">
+                {fmtEur(vE, true)}
+              </text>
+              <text x={W - pad.right + 8} y={y + 4} textAnchor="start" className="fill-amber-700 text-[10px] tabular-nums">
+                {fmtNum(vS, 0)}
+              </text>
+            </g>
+          );
+        })}
+
+        <path d={pathEur((p) => p.incassiNetti)} fill="none" stroke="#14c9a8" strokeWidth={1.8} strokeDasharray="4 2" />
+        <path d={pathEur((p) => p.ricaviTotali)} fill="none" stroke="#09544d" strokeWidth={2.4} />
+        <path d={pathSt((p) => p.clientiCommerciali)} fill="none" stroke="#d97706" strokeWidth={2.2} />
+
+        {mensile.map((p, i) =>
+          p.mese === 1 || p.mese === mensile.length || p.mese % xStepLabel === 0 ? (
+            <text key={p.mese} x={xPos(i)} y={H - 10} textAnchor="middle" className="fill-[#63757a] text-[10px] tabular-nums">
+              m{p.mese}
+            </text>
+          ) : null,
+        )}
+
+        {hoverIdx !== null && hoverPt && (
+          <g>
+            <line x1={xPos(hoverIdx)} x2={xPos(hoverIdx)} y1={pad.top} y2={H - pad.bottom} stroke="#041a20" strokeOpacity={0.3} />
+            <circle cx={xPos(hoverIdx)} cy={yEur(hoverPt.ricaviTotali)} r={4} fill="#09544d" stroke="#fff" />
+            <circle cx={xPos(hoverIdx)} cy={ySt(hoverPt.clientiCommerciali)} r={4} fill="#d97706" stroke="#fff" />
+          </g>
+        )}
+      </svg>
+
+      {hoverPt && (
+        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#f4f3ef] px-3 py-1.5 text-xs tabular-nums">
+          <span className="font-bold">
+            Mese {hoverPt.mese} ({hoverPt.data})
+          </span>
+          <span>Ricavi maturati: {fmtEur(hoverPt.ricaviTotali)}</span>
+          <span>Incassi: {fmtEur(hoverPt.incassiNetti)}</span>
+          <span>MRR: {fmtEur(hoverPt.mrr)}</span>
+          <span className="font-semibold text-amber-800">Clienti: {fmtNum(hoverPt.clientiCommerciali, 1)}</span>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// ============================================================================ 4. Uso dei Fondi per Categoria
+const CAT_COLORS: Record<CategoriaSpesa, string> = {
+  founder: "#09544d",
+  collaboratori: "#0f8f7b",
+  fornitori_marketing: "#d97706",
+  tecnologia_ai: "#14c9a8",
+  gestione_legale: "#4a5f64",
+  imposte_iva: "#94a3b8",
+};
+
+export const UseOfFundsChart: React.FC<{ usoFondi: Record<CategoriaSpesa, number>; totale: number }> = ({
+  usoFondi,
+  totale,
+}) => {
+  const entries = (Object.entries(usoFondi) as Array<[CategoriaSpesa, number]>).sort((a, b) => b[1] - a[1]);
+
+  return (
+    <div className="space-y-2.5">
+      {/* Stacked bar */}
+      <div className="h-3.5 w-full rounded-full bg-[#eceae3] overflow-hidden flex">
+        {entries.map(([k, val]) => {
+          const pct = totale > 0 ? (val / totale) * 100 : 0;
+          if (pct <= 0.1) return null;
           return (
             <div
-              key={a.key}
-              style={{ width: `${pct}%`, backgroundColor: a.color }}
-              title={`${a.label}: ${fmtEur(v)} (${pct.toFixed(1)}%)`}
+              key={k}
+              style={{ width: `${pct}%`, backgroundColor: CAT_COLORS[k] }}
+              title={`${NOMI_CATEGORIE_SPESA[k]}: ${fmtEur(val)} (${pct.toFixed(1)}%)`}
             />
           );
         })}
       </div>
 
-      {/* Detailed rows */}
-      <div className="space-y-1.5 text-xs tabular-nums">
-        {USE_AREAS.map((a) => {
-          const v = uso[a.key] ?? 0;
-          const pct = (v / usciteTot) * 100;
+      {/* Breakdown rows */}
+      <div className="space-y-1.5">
+        {entries.map(([k, val]) => {
+          const share = totale > 0 ? val / totale : 0;
           return (
-            <div key={a.key} className="grid grid-cols-[1fr_auto_52px] items-center gap-2">
+            <div key={k} className="flex items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="w-2.5 h-2.5 rounded-xs shrink-0" style={{ backgroundColor: a.color }} />
-                <span className="truncate text-[#041a20]">{a.label}</span>
+                <span className="h-2.5 w-2.5 shrink-0 rounded-xs" style={{ backgroundColor: CAT_COLORS[k] }} />
+                <span className="text-[#041a20] truncate">{NOMI_CATEGORIE_SPESA[k]}</span>
               </div>
-              <span className="font-medium text-right">{fmtEur(v)}</span>
-              <span className="text-[#63757a] text-right">{pct.toFixed(1)}%</span>
+              <div className="flex items-center gap-2.5 shrink-0 tabular-nums">
+                <span className="text-[#63757a] text-[11px] w-11 text-right">{fmtPct(share, 1)}</span>
+                <span className="font-semibold text-[#041a20] w-20 text-right">{fmtEur(val)}</span>
+              </div>
             </div>
           );
         })}
       </div>
-
-      <div className="border-t border-[#dedbd2] pt-2.5 space-y-1 text-xs tabular-nums">
-        <div className="flex justify-between">
-          <span className="text-[#4a5f64] font-medium">Uscite lorde di cassa</span>
-          <span className="font-semibold text-[#041a20]">{fmtEur(uso.uscite_totali ?? 0)}</span>
-        </div>
-        <div className="flex justify-between text-emerald-800">
-          <span>− Incassi da clienti (IVA inclusa)</span>
-          <span className="font-semibold">−{fmtEur(incassi)}</span>
-        </div>
-        <div className="flex justify-between border-t border-[#ece9e2] pt-1 text-sm">
-          <span className="font-semibold text-[#041a20]">= Assorbimento netto di cassa</span>
-          <span className={`font-bold ${assorbimento > 0 ? "text-[#041a20]" : "text-emerald-800"}`}>
-            {fmtEur(assorbimento)}
-          </span>
-        </div>
+      <div className="border-t border-[#eceae3] pt-1.5 flex items-center justify-between text-xs font-bold text-[#041a20] tabular-nums">
+        <span>Totale uscite lorde nell'orizzonte</span>
+        <span>{fmtEur(totale)}</span>
       </div>
     </div>
   );
 };
 
-// ============================================================================ 5. Grafico Sensibilità (Tornado)
-interface SensitivityChartProps {
-  items: SensitivityItem[];
-  metric?: "piano" | "round";
-  limit?: number;
-}
-
-export const SensitivityChart: React.FC<SensitivityChartProps> = ({
-  items,
-  metric = "piano",
-  limit = 12,
-}) => {
-  const visible = useMemo(() => {
-    const sorted = [...items].sort((a, b) => {
-      const da = Math.abs(metric === "piano" ? a.delta_piano : a.delta_round);
-      const db = Math.abs(metric === "piano" ? b.delta_piano : b.delta_round);
-      return db - da;
-    });
-    return sorted.slice(0, limit);
-  }, [items, metric, limit]);
-
-  const maxAbs = Math.max(
-    50_000,
-    ...visible.map((x) => Math.abs(metric === "piano" ? x.delta_piano : x.delta_round)),
-  );
+// ============================================================================ 5. Grafico Tornado Sensibilità
+export const SensitivityTornado: React.FC<{ items: SimSensitivityItem[] }> = ({ items }) => {
+  const valid = items.filter((x) => !x.errore);
+  const maxAbs = Math.max(1000, ...valid.map((x) => Math.abs(x.deltaCapitale)));
 
   return (
-    <div className="space-y-2 text-xs tabular-nums">
-      {visible.map((it) => {
-        const delta = metric === "piano" ? it.delta_piano : it.delta_round;
-        const pct = Math.min(100, (Math.abs(delta) / maxAbs) * 100);
-        const isIncrease = delta > 0;
+    <div className="space-y-2">
+      {valid.map((it) => {
+        const pct = Math.min(100, (Math.abs(it.deltaCapitale) / maxAbs) * 100);
+        const aumenta = it.deltaCapitale > 0;
         return (
-          <div key={it.nome} className="grid grid-cols-1 sm:grid-cols-[230px_1fr_92px] items-center gap-2">
-            <div className="truncate text-[#041a20]" title={it.nome}>
+          <div key={it.id} className="grid grid-cols-[1fr_140px_90px] sm:grid-cols-[240px_1fr_100px] items-center gap-2 text-xs">
+            <div className="truncate font-medium text-[#041a20]" title={it.nome}>
+              <span className="text-[10px] text-[#63757a] mr-1.5">[{it.gruppo}]</span>
               {it.nome}
             </div>
-            <div className="grid grid-cols-2 items-center h-5 bg-[#f4f3ef] rounded-xs relative">
-              <div className="flex justify-end pr-0.5">
-                {!isIncrease && (
-                  <div
-                    className="h-3.5 rounded-l-xs bg-[#14c9a8]"
-                    style={{ width: `${pct}%` }}
-                  />
+            <div className="grid grid-cols-2 items-center h-4 bg-[#f4f3ef] rounded overflow-hidden">
+              <div className="flex justify-end h-full">
+                {!aumenta && it.deltaCapitale < 0 && (
+                  <div className="h-full bg-[#14c9a8] rounded-l" style={{ width: `${pct}%` }} />
                 )}
               </div>
-              <div className="flex justify-start pl-0.5 border-l border-[#4a5f64]/40">
-                {isIncrease && (
-                  <div
-                    className="h-3.5 rounded-r-xs bg-rose-600/85"
-                    style={{ width: `${pct}%` }}
-                  />
-                )}
+              <div className="flex justify-start h-full border-l border-[#041a20]/25">
+                {aumenta && <div className="h-full bg-rose-500 rounded-r" style={{ width: `${pct}%` }} />}
               </div>
             </div>
-            <div className={`text-right font-semibold ${isIncrease ? "text-rose-700" : "text-emerald-800"}`}>
-              {delta >= 0 ? "+" : ""}
-              {fmtEur(delta, true)}
+            <div
+              className={`text-right font-semibold tabular-nums ${
+                aumenta ? "text-rose-700" : it.deltaCapitale < 0 ? "text-emerald-700" : "text-[#63757a]"
+              }`}
+            >
+              {it.deltaCapitale > 0 ? "+" : ""}
+              {fmtEur(it.deltaCapitale, true)}
             </div>
           </div>
         );

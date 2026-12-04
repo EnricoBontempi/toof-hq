@@ -14,79 +14,82 @@ import {
   RotateCcw,
   Save,
   SlidersHorizontal,
-  Target,
   Trash2,
   Upload,
+  Wallet,
   X,
 } from "lucide-react";
-import { CompareTab } from "./components/CompareTab";
-import { EconomyTab } from "./components/EconomyTab";
-import { HypothesesPanel } from "./components/HypothesesPanel";
-import { RoundTab } from "./components/RoundTab";
-import { SourcesTab } from "./components/SourcesTab";
+import { ComparePanel } from "./components/ComparePanel";
+import { EconomicsPanel } from "./components/EconomicsPanel";
+import { InputsSidebar } from "./components/InputsSidebar";
+import { OverviewPanel } from "./components/OverviewPanel";
+import { SourcesPanel } from "./components/SourcesPanel";
+import { runSensitivityOnDemand, runSim } from "./engine/model";
+import { createPreset } from "./engine/presets";
 import {
-  type ScenarioConfig,
-  type SensitivityItem,
-  type SimulationResult,
-  type SimulationSuccess,
   buildMonthlyCsv,
-  createPresetScenario,
-  decodeScenarioFromHash,
-  encodeScenarioToHash,
-  runSensitivitySuite,
-  runSimulation,
-} from "./engine/simulatorApi";
+  decodeConfigFromHash,
+  encodeConfigToHash,
+  normalizeConfig,
+} from "./engine/serialization";
+import type { SimConfig, SimResult, SimSensitivityItem, SimSuccessResult } from "./engine/types";
 import type { WorkerRequest, WorkerResponse } from "./worker/simWorker";
 
-const LS_KEY_SAVED = "toof_bp_saved_scenarios_v1";
-const LS_KEY_ACTIVE = "toof_bp_active_scenario_v1";
+const LS_KEY_ACTIVE = "toof_bp_sim_v2_active";
+const LS_KEY_SAVED = "toof_bp_sim_v2_saved";
 
-type TabId = "round" | "economia" | "confronto" | "fonti";
+type TabId = "panoramica" | "economia" | "confronto" | "fonti";
 
-function loadInitialScenario(): ScenarioConfig {
-  if (typeof window !== "undefined" && window.location.hash.startsWith("#s=")) {
-    const decoded = decodeScenarioFromHash(window.location.hash);
-    if (decoded) return decoded;
+function loadInitialConfig(): SimConfig {
+  if (typeof window !== "undefined" && window.location.hash.startsWith("#v2=")) {
+    const dec = decodeConfigFromHash(window.location.hash);
+    if (dec) return dec;
   }
   try {
     const raw = localStorage.getItem(LS_KEY_ACTIVE);
     if (raw) {
-      const parsed = JSON.parse(raw) as ScenarioConfig;
-      if (parsed && ["prudente", "base", "espansivo"].includes(parsed.baseScenario)) {
-        return parsed;
+      const parsed = JSON.parse(raw) as Partial<SimConfig>;
+      if (parsed && typeof parsed === "object" && typeof parsed.orizzonteMesi === "number") {
+        return normalizeConfig(parsed);
       }
     }
   } catch {
-    // ignore corrupted local storage
+    // ignore storage errors
   }
-  return createPresetScenario("base", 24);
+  return createPreset("base", 24);
 }
 
-function loadSavedScenarios(): ScenarioConfig[] {
+function loadSavedScenarios(): SimConfig[] {
   try {
     const raw = localStorage.getItem(LS_KEY_SAVED);
     if (!raw) return [];
-    const arr = JSON.parse(raw) as ScenarioConfig[];
-    return Array.isArray(arr) ? arr : [];
+    const arr = JSON.parse(raw) as Array<Partial<SimConfig>>;
+    return Array.isArray(arr) ? arr.map((x) => normalizeConfig(x)) : [];
   } catch {
     return [];
   }
 }
 
 export default function App() {
-  const [config, setConfig] = useState<ScenarioConfig>(() => loadInitialScenario());
-  const [compareConfig, setCompareConfig] = useState<ScenarioConfig>(() => createPresetScenario("prudente", 24));
-  const [savedScenarios, setSavedScenarios] = useState<ScenarioConfig[]>(() => loadSavedScenarios());
-  const [activeTab, setActiveTab] = useState<TabId>("round");
-  const [mobilePanelOpen, setMobilePanelOpen] = useState(false);
+  const [config, setConfig] = useState<SimConfig>(() => loadInitialConfig());
+  const [compareConfig, setCompareConfig] = useState<SimConfig>(() => createPreset("prudente", 24));
+  const [savedScenarios, setSavedScenarios] = useState<SimConfig[]>(() => loadSavedScenarios());
+  const [activeTab, setActiveTab] = useState<TabId>("panoramica");
+  const [mobileInputsOpen, setMobileInputsOpen] = useState(false);
 
-  const [simResult, setSimResult] = useState<SimulationResult>(() => runSimulation(config));
-  const [compareResult, setCompareResult] = useState<SimulationResult | null>(null);
-  const [sensitivity, setSensitivity] = useState<SensitivityItem[]>([]);
+  const [simResult, setSimResult] = useState<SimResult>(() => runSim(config));
+  const [compareResult, setCompareResult] = useState<SimResult | null>(null);
   const [isComputing, setIsComputing] = useState(false);
+
+  // Sensibilità rigorosamente su richiesta (mai lanciata ad ogni edit)
+  const [sensitivity, setSensitivity] = useState<SimSensitivityItem[] | null>(null);
+  const [sensitivityStale, setSensitivityStale] = useState(false);
+  const [sensitivityRunning, setSensitivityRunning] = useState(false);
+  const [sensitivityElapsedMs, setSensitivityElapsedMs] = useState<number | null>(null);
+
   const [toast, setToast] = useState<string | null>(null);
 
-  const primaryWorkerRef = useRef<Worker | null>(null);
+  const workerRef = useRef<Worker | null>(null);
   const sensWorkerRef = useRef<Worker | null>(null);
   const reqIdRef = useRef(0);
   const sensReqIdRef = useRef(0);
@@ -94,10 +97,10 @@ export default function App() {
 
   const showToast = (msg: string) => {
     setToast(msg);
-    setTimeout(() => setToast((cur) => (cur === msg ? null : cur)), 3200);
+    window.setTimeout(() => setToast((cur) => (cur === msg ? null : cur)), 3200);
   };
 
-  // Persist active scenario in localStorage
+  // Persist active & saved scenarios in localStorage
   useEffect(() => {
     try {
       localStorage.setItem(LS_KEY_ACTIVE, JSON.stringify(config));
@@ -114,14 +117,14 @@ export default function App() {
     }
   }, [savedScenarios]);
 
-  // Listen to hash changes (shareable link pasted/navigated)
+  // Hash navigation
   useEffect(() => {
     const onHash = () => {
-      if (window.location.hash.startsWith("#s=")) {
-        const dec = decodeScenarioFromHash(window.location.hash);
+      if (window.location.hash.startsWith("#v2=")) {
+        const dec = decodeConfigFromHash(window.location.hash);
         if (dec) {
           setConfig(dec);
-          showToast(`Ripristinato da link condiviso: ${dec.nome}`);
+          showToast(`Scenario caricato dal link: ${dec.nome}`);
         }
       }
     };
@@ -129,42 +132,43 @@ export default function App() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  // Init dedicated primary Web Worker (always instant, never blocked by 24-case sensitivity)
+  // Init dedicated primary Web Worker (cancels/ignores stale responses via reqId)
   useEffect(() => {
-    let wPrimary: Worker | null = null;
+    let w: Worker | null = null;
     try {
-      wPrimary = new Worker(new URL("./worker/simWorker.ts", import.meta.url), { type: "module" });
-      wPrimary.onmessage = (ev: MessageEvent<WorkerResponse>) => {
-        if (ev.data.reqId !== reqIdRef.current) return;
+      w = new Worker(new URL("./worker/simWorker.ts", import.meta.url), { type: "module" });
+      w.onmessage = (ev: MessageEvent<WorkerResponse>) => {
+        if (ev.data.type !== "primary") return;
+        if (ev.data.reqId !== reqIdRef.current) return; // ignora richieste superate
         if (ev.data.result) setSimResult(ev.data.result);
-        if (ev.data.compareResult !== undefined) {
-          setCompareResult(ev.data.compareResult);
-        }
+        if (ev.data.compareResult !== undefined) setCompareResult(ev.data.compareResult);
         setIsComputing(false);
       };
-      wPrimary.onerror = () => {
-        primaryWorkerRef.current = null;
+      w.onerror = () => {
+        workerRef.current = null;
         setIsComputing(false);
       };
-      primaryWorkerRef.current = wPrimary;
+      workerRef.current = w;
     } catch {
-      primaryWorkerRef.current = null;
+      workerRef.current = null;
     }
     return () => {
-      wPrimary?.terminate();
-      primaryWorkerRef.current = null;
+      w?.terminate();
+      workerRef.current = null;
       sensWorkerRef.current?.terminate();
       sensWorkerRef.current = null;
     };
   }, []);
 
-  // Trigger instant primary recalculation
+  // Recalculate primary simulation when config / compareConfig / tab changes
   useEffect(() => {
+    if (sensitivity !== null) setSensitivityStale(true);
+
     const reqId = ++reqIdRef.current;
     const needCompare = activeTab === "confronto";
-    const cmpPayload = needCompare ? { ...compareConfig, roundHorizon: config.roundHorizon } : null;
+    const cmpPayload = needCompare ? { ...compareConfig, orizzonteMesi: config.orizzonteMesi } : null;
 
-    if (primaryWorkerRef.current) {
+    if (workerRef.current) {
       setIsComputing(true);
       const req: WorkerRequest = {
         reqId,
@@ -172,79 +176,104 @@ export default function App() {
         config,
         compareConfig: cmpPayload,
       };
-      primaryWorkerRef.current.postMessage(req);
+      workerRef.current.postMessage(req);
     } else {
-      const r = runSimulation(config);
-      setSimResult(r);
-      if (cmpPayload) setCompareResult(runSimulation(cmpPayload));
+      setSimResult(runSim(config));
+      if (cmpPayload) setCompareResult(runSim(cmpPayload));
       setIsComputing(false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [config, compareConfig, activeTab]);
 
-  // Trigger debounced sensitivity recalculation on its own worker (cancels stale runs)
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      const sReqId = ++sensReqIdRef.current;
-      try {
-        sensWorkerRef.current?.terminate();
-        const wSens = new Worker(new URL("./worker/simWorker.ts", import.meta.url), { type: "module" });
-        wSens.onmessage = (ev: MessageEvent<WorkerResponse>) => {
-          if (ev.data.reqId !== sensReqIdRef.current) return;
-          if (ev.data.sensitivity) setSensitivity(ev.data.sensitivity);
-        };
-        sensWorkerRef.current = wSens;
-        const req: WorkerRequest = { reqId: sReqId, type: "sensitivity", config };
-        wSens.postMessage(req);
-      } catch {
-        const r = runSimulation(config);
-        if (r.status === "ok") setSensitivity(runSensitivitySuite(config, r));
+  // On-demand sensitivity execution
+  const handleRunSensitivity = () => {
+    const sReqId = ++sensReqIdRef.current;
+    setSensitivityRunning(true);
+    try {
+      sensWorkerRef.current?.terminate();
+      const wSens = new Worker(new URL("./worker/simWorker.ts", import.meta.url), { type: "module" });
+      wSens.onmessage = (ev: MessageEvent<WorkerResponse>) => {
+        if (ev.data.reqId !== sensReqIdRef.current) return;
+        setSensitivity(ev.data.sensitivity ?? []);
+        setSensitivityElapsedMs(ev.data.sensitivityElapsedMs ?? null);
+        setSensitivityStale(false);
+        setSensitivityRunning(false);
+      };
+      wSens.onerror = () => {
+        const t0 = performance.now();
+        const r = runSim(config);
+        if (r.status === "ok") {
+          setSensitivity(runSensitivityOnDemand(config, r));
+          setSensitivityElapsedMs(performance.now() - t0);
+          setSensitivityStale(false);
+        }
+        setSensitivityRunning(false);
+      };
+      sensWorkerRef.current = wSens;
+      const req: WorkerRequest = { reqId: sReqId, type: "sensitivity", config };
+      wSens.postMessage(req);
+    } catch {
+      const t0 = performance.now();
+      const r = runSim(config);
+      if (r.status === "ok") {
+        setSensitivity(runSensitivityOnDemand(config, r));
+        setSensitivityElapsedMs(performance.now() - t0);
+        setSensitivityStale(false);
       }
-    }, 220);
-    return () => window.clearTimeout(timer);
-  }, [config]);
+      setSensitivityRunning(false);
+    }
+  };
 
-  // Actions
-  const selectPreset = (preset: "prudente" | "base" | "espansivo") => {
-    setConfig(createPresetScenario(preset, config.roundHorizon));
-    if (window.location.hash.startsWith("#s=")) {
+  // Top-bar actions
+  const selectPreset = (kind: "prudente" | "base" | "ambizioso") => {
+    setConfig(createPreset(kind, config.orizzonteMesi));
+    if (window.location.hash.startsWith("#v2=")) {
       window.history.replaceState(null, "", window.location.pathname + window.location.search);
     }
   };
 
   const handleReset = () => {
-    setConfig(createPresetScenario(config.baseScenario, 24));
-    if (window.location.hash.startsWith("#s=")) {
+    setConfig(createPreset("base", 24));
+    if (window.location.hash.startsWith("#v2=")) {
       window.history.replaceState(null, "", window.location.pathname + window.location.search);
     }
-    showToast("Ipotesi ripristinate ai valori del preset");
+    showToast("Ipotesi ripristinate al piano base (24 mesi, lancio mese 4)");
+  };
+
+  const handleDuplicateCompare = () => {
+    const copy: SimConfig = {
+      ...structuredClone(config),
+      id: `cmp_${Date.now()}`,
+      nome: `${config.nome} (copia)`,
+    };
+    setCompareConfig(copy);
+    setActiveTab("confronto");
+    showToast(`Copiato nel confronto come «${copy.nome}»`);
   };
 
   const handleSaveLocal = () => {
-    const defaultName =
-      config.id.startsWith("preset_") ? `${config.nome} (copia)` : config.nome;
-    const name = window.prompt("Nome dello scenario da salvare in locale:", defaultName);
+    const defName = config.id.startsWith("preset_") ? `${config.nome} (salvato)` : config.nome;
+    const name = window.prompt("Nome dello scenario da salvare nel browser:", defName);
     if (!name || !name.trim()) return;
-    const entry: ScenarioConfig = {
-      ...config,
+    const entry: SimConfig = {
+      ...structuredClone(config),
       id: `saved_${Date.now()}`,
       nome: name.trim(),
     };
     setSavedScenarios((prev) => [entry, ...prev.filter((x) => x.nome !== entry.nome)].slice(0, 12));
     setConfig(entry);
-    showToast(`Scenario «${entry.nome}» salvato nel browser`);
+    showToast(`Scenario «${entry.nome}» salvato in locale`);
   };
 
-  const handleDuplicateCompare = () => {
-    const copy: ScenarioConfig = {
-      ...config,
-      id: `cmp_${Date.now()}`,
-      nome: `${config.nome} (copia)`,
-      p4: structuredClone(config.p4),
-      p5: structuredClone(config.p5),
-    };
-    setCompareConfig(copy);
-    setActiveTab("confronto");
-    showToast(`Scenario duplicato nel confronto come «${copy.nome}»`);
+  const handleCopyShareLink = async () => {
+    const encoded = encodeConfigToHash(config);
+    window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#v2=${encoded}`);
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast("Link condivisibile copiato negli appunti");
+    } catch {
+      showToast("Link aggiornato nella barra degli indirizzi");
+    }
   };
 
   const handleExportJson = () => {
@@ -252,7 +281,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `toof_scenario_${config.nome.toLowerCase().replace(/[^a-z0-9]+/g, "_")}.json`;
+    a.download = `toof_piano_${config.nome.toLowerCase().replace(/[^a-z0-9]+/g, "_")}.json`;
     a.click();
     URL.revokeObjectURL(url);
     showToast("Scenario esportato in JSON");
@@ -264,20 +293,11 @@ export default function App() {
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(String(reader.result)) as ScenarioConfig;
-        if (!parsed || !["prudente", "base", "espansivo"].includes(parsed.baseScenario)) {
-          throw new Error("Formato JSON dello scenario non valido (manca baseScenario).");
-        }
-        setConfig({
-          id: `imp_${Date.now()}`,
-          nome: parsed.nome || "Scenario importato",
-          baseScenario: parsed.baseScenario,
-          cfg: parsed.cfg || "cfg_a",
-          roundHorizon: typeof parsed.roundHorizon === "number" ? parsed.roundHorizon : 24,
-          p4: parsed.p4 && typeof parsed.p4 === "object" ? parsed.p4 : {},
-          p5: parsed.p5 && typeof parsed.p5 === "object" ? parsed.p5 : {},
-        });
-        showToast(`Scenario importato: ${parsed.nome || "Scenario importato"}`);
+        const parsed = JSON.parse(String(reader.result)) as Partial<SimConfig>;
+        if (!parsed || typeof parsed !== "object") throw new Error("JSON non valido");
+        const norm = normalizeConfig({ ...parsed, id: `imp_${Date.now()}` });
+        setConfig(norm);
+        showToast(`Scenario importato: ${norm.nome}`);
       } catch (e) {
         showToast(`Importazione fallita: ${e instanceof Error ? e.message : "file non valido"}`);
       }
@@ -286,22 +306,9 @@ export default function App() {
     ev.target.value = "";
   };
 
-  const handleCopyShareLink = async () => {
-    const encoded = encodeScenarioToHash(config);
-    const hash = `#s=${encoded}`;
-    window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${hash}`);
-    const fullUrl = window.location.href;
-    try {
-      await navigator.clipboard.writeText(fullUrl);
-      showToast("Link condivisibile copiato negli appunti");
-    } catch {
-      showToast("Link aggiornato nella barra degli indirizzi");
-    }
-  };
-
   const handleExportCsv = () => {
     if (simResult.status !== "ok") {
-      showToast("Impossibile esportare CSV: risolvi prima gli errori o i dati mancanti (DS)");
+      showToast("Risolvi prima gli errori o i dati mancanti per esportare il CSV.");
       return;
     }
     const csv = buildMonthlyCsv(simResult, config.nome);
@@ -309,78 +316,81 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `toof_piano_mensile_${config.nome.toLowerCase().replace(/[^a-z0-9]+/g, "_")}.csv`;
+    a.download = `toof_piano_mensile_${config.orizzonteMesi}m.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast("Risultati mensili esportati in CSV");
+    showToast("Tabella mensile esportata in CSV");
   };
 
-  const okRes = simResult.status === "ok" ? (simResult as SimulationSuccess) : null;
-  const isCustom = !config.id.startsWith("preset_");
+  const okRes = simResult.status === "ok" ? (simResult as SimSuccessResult) : null;
 
   return (
     <div className="min-h-screen bg-[#f4f3ef] text-[#041a20] flex flex-col">
-      {/* Top Executive Header */}
+      {/* Header */}
       <header className="sticky top-0 z-30 border-b border-[#dedbd2] bg-[#041a20] text-white">
-        <div className="mx-auto max-w-[1480px] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-          {/* Brand */}
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#14c9a8] text-[#041a20] font-black text-sm">
-                T
-              </span>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-bold tracking-tight">Toof · Simulatore Business Plan</span>
-                  <span className="hidden sm:inline-block rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-[#a8bcbf]">
-                    Calcolo locale · Scenari illustrativi
-                  </span>
-                </div>
-                <div className="text-[11px] text-[#a8bcbf]">
-                  Base 89 €/poltrona/mese · target 1–3 poltrone · 0 clienti paganti documentati (ipotesi esplicite)
-                </div>
+        <div className="mx-auto max-w-[1540px] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#14c9a8] text-[#041a20] font-black text-base">
+              T
+            </span>
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="text-sm font-bold tracking-tight">Toof · Simulatore Business Plan</h1>
+                <span className="hidden sm:inline-block rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-[#a8bcbf]">
+                  Mercato Italia 1–3 poltrone · Calcolo nel browser
+                </span>
+              </div>
+              <div className="text-[11px] text-[#a8bcbf]">
+                89 €/poltrona/mese · annuale anticipato · sviluppo svolto dai 3 founder · ipotesi modificabili
               </div>
             </div>
           </div>
 
-          {/* Preset pills + actions */}
           <div className="flex flex-wrap items-center gap-2">
+            {/* Presets */}
             <div className="inline-flex rounded-lg bg-[#0b3038] p-0.5 text-xs">
-              {(["prudente", "base", "espansivo"] as const).map((sc) => {
-                const active = !isCustom && config.baseScenario === sc;
+              {(
+                [
+                  ["prudente", "Prudente"],
+                  ["base", "Base"],
+                  ["ambizioso", "Crescita rapida"],
+                ] as const
+              ).map(([k, lbl]) => {
+                const active = config.presetOrigine === k && config.id.startsWith("preset_");
                 return (
                   <button
-                    key={sc}
+                    key={k}
                     type="button"
-                    onClick={() => selectPreset(sc)}
-                    className={`rounded-md px-2.5 py-1 font-medium capitalize transition-colors ${
+                    onClick={() => selectPreset(k)}
+                    className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
                       active ? "bg-[#ffd23f] text-[#041a20] font-semibold" : "text-[#a8bcbf] hover:text-white"
                     }`}
                   >
-                    {sc}
+                    {lbl}
                   </button>
                 );
               })}
-              {isCustom && (
+              {config.presetOrigine === "personalizzato" && (
                 <span className="rounded-md bg-[#14c9a8] px-2.5 py-1 font-semibold text-[#041a20] max-w-[130px] truncate">
                   {config.nome}
                 </span>
               )}
             </div>
 
+            {/* Utility Actions */}
             <div className="flex items-center gap-1">
               <button
                 type="button"
                 onClick={handleDuplicateCompare}
-                title="Duplica lo scenario attivo e apri il confronto affiancato"
+                title="Duplica lo scenario e apri il confronto affiancato"
                 className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs text-white hover:bg-white/15"
               >
-                <Copy className="w-3.5 h-3.5" /> <span className="hidden md:inline">Duplica</span>
+                <Copy className="w-3.5 h-3.5" /> <span className="hidden md:inline">Confronta</span>
               </button>
               <button
                 type="button"
                 onClick={handleSaveLocal}
-                title="Salva scenario in locale nel browser"
+                title="Salva nel browser"
                 className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs text-white hover:bg-white/15"
               >
                 <Save className="w-3.5 h-3.5" /> <span className="hidden md:inline">Salva</span>
@@ -388,7 +398,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleCopyShareLink}
-                title="Copia link condivisibile con gli input correnti"
+                title="Copia link condivisibile"
                 className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs text-white hover:bg-white/15"
               >
                 <Link2 className="w-3.5 h-3.5" /> <span className="hidden lg:inline">Link</span>
@@ -396,7 +406,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleExportJson}
-                title="Esporta scenario in JSON"
+                title="Esporta JSON"
                 className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs text-white hover:bg-white/15"
               >
                 <Download className="w-3.5 h-3.5" /> <span className="hidden xl:inline">JSON</span>
@@ -404,31 +414,17 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                title="Importa scenario da JSON"
+                title="Importa JSON"
                 className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs text-white hover:bg-white/15"
               >
                 <Upload className="w-3.5 h-3.5" /> <span className="hidden xl:inline">Importa</span>
               </button>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="application/json,.json"
-                onChange={handleImportJson}
-                className="hidden"
-              />
-              <button
-                type="button"
-                onClick={handleExportCsv}
-                title="Esporta risultati mensili in CSV"
-                className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs text-white hover:bg-white/15"
-              >
-                <Download className="w-3.5 h-3.5" /> <span className="hidden lg:inline">CSV</span>
-              </button>
+              <input ref={fileInputRef} type="file" accept="application/json,.json" onChange={handleImportJson} className="hidden" />
               <button
                 type="button"
                 onClick={handleReset}
-                title="Ripristina gli input del preset"
-                className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs text-[#a8bcbf] hover:text-white hover:bg-white/15"
+                title="Ripristina piano base"
+                className="inline-flex items-center rounded-md border border-white/15 bg-white/5 p-1.5 text-xs text-[#a8bcbf] hover:text-white hover:bg-white/15"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
@@ -436,23 +432,23 @@ export default function App() {
           </div>
         </div>
 
-        {/* Sub-bar: Navigation Tabs + Recalc Status */}
+        {/* Navigation sub-bar */}
         <div className="border-t border-white/10 bg-[#0b3038]">
-          <div className="mx-auto max-w-[1480px] px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
-            <nav className="flex items-center gap-1 overflow-x-auto" aria-label="Aree del simulatore">
+          <div className="mx-auto max-w-[1540px] px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+            <nav className="flex items-center gap-1 overflow-x-auto" aria-label="Sezioni risultati">
               {(
                 [
-                  ["round", "1. Round e Traguardi", Target],
-                  ["economia", "2. Economia del Progetto", BarChart3],
+                  ["panoramica", "Panoramica e Cassa", Wallet],
+                  ["economia", "Conto Economico e Sensibilità", BarChart3],
                   ["confronto", "Confronto Scenari", GitCompare],
-                  ["fonti", "Fonti e Metodologia", BookOpen],
+                  ["fonti", "Fonti, Regole e Differenze", BookOpen],
                 ] as const
               ).map(([id, label, Icon]) => (
                 <button
                   key={id}
                   type="button"
                   onClick={() => setActiveTab(id)}
-                  className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                  className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
                     activeTab === id
                       ? "border-[#14c9a8] text-white"
                       : "border-transparent text-[#a8bcbf] hover:text-white"
@@ -464,8 +460,7 @@ export default function App() {
               ))}
             </nav>
 
-            {/* Status pill + mobile hypotheses button */}
-            <div className="flex items-center gap-2 py-1.5 text-[11px]">
+            <div className="flex items-center gap-2 py-1 text-[11px]">
               {isComputing ? (
                 <span className="inline-flex items-center gap-1 text-[#2de6c4]">
                   <Loader2 className="w-3.5 h-3.5 animate-spin" /> Ricalcolo…
@@ -474,32 +469,33 @@ export default function App() {
                 <span className="inline-flex items-center gap-1.5 text-[#a8bcbf] tabular-nums">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#2de6c4]" />
                   <span>
-                    {okRes.controlli_m5.length}/{okRes.controlli_m5.length} riconciliazioni · {Math.round(okRes.elapsedMs)} ms
+                    {okRes.riconciliazioni.filter((x) => x.ok).length}/{okRes.riconciliazioni.length} controlli ·{" "}
+                    {Math.max(1, Math.round(okRes.elapsedMs))} ms
                   </span>
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1 text-rose-300 font-semibold">
-                  <AlertCircle className="w-3.5 h-3.5" /> Calcolo bloccato
+                  <AlertCircle className="w-3.5 h-3.5" /> Dati da completare
                 </span>
               )}
 
               <button
                 type="button"
-                onClick={() => setMobilePanelOpen(true)}
+                onClick={() => setMobileInputsOpen(true)}
                 className="lg:hidden inline-flex items-center gap-1 rounded-md bg-[#ffd23f] px-2.5 py-1 text-xs font-bold text-[#041a20]"
               >
-                <SlidersHorizontal className="w-3.5 h-3.5" /> Ipotesi
+                <SlidersHorizontal className="w-3.5 h-3.5" /> Modifica ipotesi
               </button>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Saved scenarios strip (if user saved any locally) */}
+      {/* Saved scenarios bar */}
       {savedScenarios.length > 0 && (
         <div className="border-b border-[#dedbd2] bg-[#eceae3]">
-          <div className="mx-auto max-w-[1480px] px-4 sm:px-6 py-1.5 flex items-center gap-2 overflow-x-auto text-xs">
-            <span className="text-[11px] font-semibold text-[#63757a] shrink-0">Salvati in locale:</span>
+          <div className="mx-auto max-w-[1540px] px-4 sm:px-6 py-1.5 flex items-center gap-2 overflow-x-auto text-xs">
+            <span className="text-[11px] font-semibold text-[#63757a] shrink-0">Scenari salvati:</span>
             {savedScenarios.map((sc) => (
               <div
                 key={sc.id}
@@ -526,103 +522,90 @@ export default function App() {
         </div>
       )}
 
-      {/* Main Workspace: Sticky Hypotheses Left Panel + Main Results Right */}
-      <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 sm:px-6 py-5">
-        <div className="grid grid-cols-1 lg:grid-cols-[350px_1fr] gap-5 items-start">
-          {/* Desktop Left Column: Area 3 IPOTESI */}
-          <div className="hidden lg:block sticky top-[112px] max-h-[calc(100vh-128px)] overflow-y-auto pr-1">
-            <HypothesesPanel config={config} onChange={setConfig} onReset={handleReset} />
-          </div>
+      {/* Main Two-Column Layout: Inputs LEFT, Results RIGHT */}
+      <main className="mx-auto w-full max-w-[1540px] flex-1 px-4 sm:px-6 py-4">
+        <div className="grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-5 items-start">
+          {/* Desktop Left Column: Input */}
+          <aside className="hidden lg:block sticky top-[104px] max-h-[calc(100vh-120px)] overflow-y-auto pr-1">
+            <InputsSidebar config={config} onChange={setConfig} onReset={handleReset} />
+          </aside>
 
-          {/* Mobile Slide-Over Drawer for IPOTESI */}
-          {mobilePanelOpen && (
+          {/* Mobile Drawer for Inputs */}
+          {mobileInputsOpen && (
             <div className="fixed inset-0 z-50 lg:hidden flex">
-              <div className="fixed inset-0 bg-black/40" onClick={() => setMobilePanelOpen(false)} />
-              <div className="relative z-10 w-[min(92vw,380px)] bg-[#f4f3ef] h-full overflow-y-auto p-4 shadow-2xl">
+              <div className="fixed inset-0 bg-black/40" onClick={() => setMobileInputsOpen(false)} />
+              <div className="relative z-10 w-[min(94vw,420px)] bg-[#f4f3ef] h-full overflow-y-auto p-4 shadow-2xl">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-sm font-bold">Ipotesi del modello</span>
+                  <span className="text-sm font-bold">Ipotesi e scelte</span>
                   <button
                     type="button"
-                    onClick={() => setMobilePanelOpen(false)}
+                    onClick={() => setMobileInputsOpen(false)}
                     className="rounded-lg border border-[#dedbd2] bg-white p-1"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
-                <HypothesesPanel config={config} onChange={setConfig} onReset={handleReset} />
+                <InputsSidebar config={config} onChange={setConfig} onReset={handleReset} />
               </div>
             </div>
           )}
 
-          {/* Right Column: Results & Alerts */}
+          {/* Right Column: Results */}
           <div className="min-w-0 space-y-4">
-            {/* Blocking Error Banner (InputErrato / NonSupportato) */}
             {simResult.status === "error" && (
               <div className="rounded-2xl border border-rose-300 bg-rose-50 p-5 text-sm text-rose-900 space-y-2" role="alert">
                 <div className="flex items-center gap-2 font-bold text-rose-800">
                   <AlertCircle className="w-5 h-5 shrink-0" />
-                  Combinazione non valida o non supportata ({simResult.errorType})
+                  Combinazione di input non valida
                 </div>
-                <p className="text-xs leading-relaxed">{simResult.message}</p>
-                <p className="text-[11px] text-rose-700">
-                  Il simulatore blocca esplicitamente le combinazioni incoerenti o non supportate invece di ignorarle
-                  silenziosamente. Correggi l’input nel pannello Ipotesi oppure ripristina il preset.
-                </p>
+                <p className="text-xs leading-relaxed">{simResult.messaggio}</p>
                 <button
                   type="button"
                   onClick={handleReset}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-rose-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-900"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" /> Ripristina scenario
+                  <RotateCcw className="w-3.5 h-3.5" /> Ripristina piano base
                 </button>
               </div>
             )}
 
-            {/* Incomplete DS Banner */}
-            {simResult.status === "incomplete_ds" && (
+            {simResult.status === "missing_data" && (
               <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-950 space-y-2" role="alert">
                 <div className="flex items-center gap-2 font-bold text-amber-900">
                   <AlertTriangle className="w-5 h-5 shrink-0" />
-                  Input mancanti (DS): risultati bloccati
+                  Valori sconosciuti da completare
                 </div>
-                <p className="text-xs leading-relaxed">{simResult.messaggio}</p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {simResult.mancanti.map((k) => (
-                    <span key={k} className="rounded bg-white border border-amber-300 px-2 py-0.5 font-mono text-[11px] font-semibold">
-                      {k}
-                    </span>
+                <p className="text-xs leading-relaxed">
+                  Un valore sconosciuto non viene mai trasformato silenziosamente in zero. Inserisci una stima esplicita
+                  nel pannello a sinistra:
+                </p>
+                <ul className="space-y-1.5 text-xs">
+                  {simResult.campiMancanti.map((m) => (
+                    <li key={m.campo} className="rounded-lg bg-white border border-amber-200 p-2.5">
+                      <div className="font-bold text-[#041a20]">{m.campo}</div>
+                      <div className="text-[11px] text-[#4a5f64]">{m.motivo}</div>
+                    </li>
                   ))}
-                </div>
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#041a20] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0b3038]"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" /> Ripristina valori completi
-                </button>
+                </ul>
               </div>
             )}
 
-            {/* Non-realizzabile warning banner (when simulation ran but triggered feasibility rules) */}
-            {okRes && okRes.non_realizzabile.length > 0 && (
-              <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-900 space-y-1" role="alert">
-                <div className="font-bold flex items-center gap-1.5 text-rose-800">
-                  <AlertTriangle className="w-4 h-4 shrink-0" />
-                  Attenzione — Scenario segnalato non realizzabile ({okRes.non_realizzabile.length})
-                </div>
-                {okRes.non_realizzabile.map((msg, idx) => (
-                  <div key={idx}>• {msg}</div>
-                ))}
-              </div>
+            {activeTab === "panoramica" && okRes && (
+              <OverviewPanel config={config} res={okRes} onExportCsv={handleExportCsv} />
             )}
-
-            {/* Active Tab Body */}
-            {activeTab === "round" && okRes && (
-              <RoundTab config={config} res={okRes} sensitivity={sensitivity} onChange={setConfig} />
+            {activeTab === "economia" && okRes && (
+              <EconomicsPanel
+                config={config}
+                res={okRes}
+                sensitivity={sensitivity}
+                sensitivityStale={sensitivityStale}
+                sensitivityRunning={sensitivityRunning}
+                sensitivityElapsedMs={sensitivityElapsedMs}
+                onRunSensitivity={handleRunSensitivity}
+              />
             )}
-            {activeTab === "economia" && okRes && <EconomyTab res={okRes} sensitivity={sensitivity} />}
             {activeTab === "confronto" && okRes && (
-              <CompareTab
+              <ComparePanel
                 configA={config}
                 resA={okRes}
                 configB={compareConfig}
@@ -632,25 +615,23 @@ export default function App() {
                 onDuplicateAToB={handleDuplicateCompare}
               />
             )}
-            {activeTab === "fonti" && <SourcesTab res={okRes} />}
+            {activeTab === "fonti" && <SourcesPanel res={okRes} />}
           </div>
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-[#dedbd2] bg-white py-3 px-4 sm:px-6 text-[11px] text-[#63757a]">
-        <div className="mx-auto max-w-[1480px] flex flex-wrap items-center justify-between gap-2">
+      <footer className="border-t border-[#dedbd2] bg-white py-2.5 px-4 sm:px-6 text-[11px] text-[#63757a]">
+        <div className="mx-auto max-w-[1540px] flex flex-wrap items-center justify-between gap-2">
           <span>
-            Toof · Simulatore Business Plan (calcoli autonomi nel browser, nessun invio di dati a servizi esterni).
+            Toof · Simulatore Business Plan (calcolo autonomo nel browser, nessun backend né invio di email o dati).
           </span>
           <span>
-            Fonti parametri: <code>03_costi_dati.csv</code>, <code>04_input.toml</code>, <code>05_input.toml</code>.
-            Scenari illustrativi, non previsioni validate.
+            Listini tecnici da <code>03_costi_dati.csv</code>. Le ipotesi di crescita sono strumenti esplorativi, non
+            previsioni validate.
           </span>
         </div>
       </footer>
 
-      {/* Toast notification */}
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-xl bg-[#041a20] text-white px-4 py-2.5 text-xs font-medium shadow-lg">
           <Check className="w-4 h-4 text-[#2de6c4]" />

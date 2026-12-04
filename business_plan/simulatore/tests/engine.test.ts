@@ -1,204 +1,323 @@
 import { describe, expect, it } from "vitest";
-import rawData from "../src/data/businessPlanData.json";
-import { Costi } from "../src/engine/costi";
-import { Modello4, caricaInput4, getNum } from "../src/engine/modello4";
-import { Modello5, carica5, esegui5 } from "../src/engine/modello5";
-import { PythonRandom } from "../src/engine/pythonRandom";
-import { calcolaOrizzonteRound } from "../src/engine/roundHorizon";
-import { InputErratoError, NonSupportatoError, type BusinessPlanData } from "../src/engine/types";
+import { runSensitivityOnDemand, runSim } from "../src/engine/model";
+import { createBaseConfig, createPreset } from "../src/engine/presets";
+import { decodeConfigFromHash, encodeConfigToHash } from "../src/engine/serialization";
+import type { SimConfig, SimSuccessResult } from "../src/engine/types";
 
-const DATA = rawData as unknown as BusinessPlanData;
-const COSTI = new Costi(DATA.costi);
+function expectOk(cfg: SimConfig): SimSuccessResult {
+  const res = runSim(cfg);
+  if (res.status !== "ok") {
+    throw new Error(`Expected ok, got ${res.status}: ${JSON.stringify(res)}`);
+  }
+  for (const r of res.riconciliazioni) {
+    expect(r.ok, `Reconciliation ${r.id} (${r.nome}) failed: ${r.dettaglio}`).toBe(true);
+  }
+  return res;
+}
 
-describe("PythonRandom (MT19937 parity)", () => {
-  it("riproduce esattamente la sequenza CPython random.Random(1)", () => {
-    const rng = new PythonRandom(1);
-    const items = Array.from({ length: 50 }, (_, i) => i);
-    const s1 = rng.sample(items, 5);
-    const s2 = rng.sample(items, 12);
-    const c1 = rng.choice(items);
-    // Riproducibilità con stesso seme
-    const rng2 = new PythonRandom(1);
-    expect(rng2.sample(items, 5)).toEqual(s1);
-    expect(rng2.sample(items, 12)).toEqual(s2);
-    expect(rng2.choice(items)).toBe(c1);
-  });
-});
-
-describe("Orizzonte del round (calcoli indipendenti dal codice)", () => {
-  it("calcola a mano deficit, riserva (mesi_uscite, importo, margine_pct) e capitale su orizzonti 12/18/24/36/60 mesi", () => {
-    const m = esegui5(DATA, { scenario: "base", costi: COSTI });
-    const c0 = m.cf.cassa_senza_capitale;
-    const u = m.cf.uscite_lorde;
-
-    // Verifica indipendente per T = 18 mesi e T = 24 mesi
-    for (const T of [12, 18, 24, 36]) {
-      let minVal = Infinity;
-      let tmin = 1;
-      for (let t = 1; t <= T; t++) {
-        if (c0[t] < minVal) {
-          minVal = c0[t];
-          tmin = t;
-        }
-      }
-      const deficitAtteso = Math.max(0, -minVal);
-      const a = Math.max(1, tmin - 11);
-      let sommaU = 0;
-      for (let t = a; t <= tmin; t++) sommaU += u[t];
-      const mediaU = sommaU / (tmin - a + 1);
-      const riservaMesiAttesa = 6 * mediaU;
-      const capMesiAtteso = Math.max(0, riservaMesiAttesa - minVal);
-
-      const resMesi = calcolaOrizzonteRound(m, T);
-      expect(resMesi.mese_minimo_orizzonte).toBe(tmin);
-      expect(resMesi.deficit_orizzonte).toBeCloseTo(deficitAtteso, 6);
-      expect(resMesi.riserva_orizzonte).toBeCloseTo(riservaMesiAttesa, 6);
-      expect(resMesi.capitale_necessario_orizzonte).toBeCloseTo(capMesiAtteso, 6);
-      // Nel base il pareggio cassa è m50 e EBITDA m54 -> entro 12/18/24/36 NON è pareggio!
-      expect(resMesi.copre_pareggio_cassa).toBe(false);
-      expect(resMesi.copre_pareggio_ebitda).toBe(false);
-      expect(resMesi.etichetta_capitale.toLowerCase()).not.toContain("fino al pareggio");
-      expect(resMesi.etichetta_capitale).toContain(`orizzonte di ${T} mesi`);
-      expect(resMesi.delta_vs_intero_piano).toBeCloseTo(m.fin.K - capMesiAtteso, 6);
-
-      // Criterio riserva alternativo: importo fisso 150.000 € (non si somma ai 6 mesi!)
-      const resFisso = calcolaOrizzonteRound(m, T, { criterio: "importo", eur: 150000 });
-      expect(resFisso.riserva_orizzonte).toBeCloseTo(150000, 6);
-      expect(resFisso.capitale_necessario_orizzonte).toBeCloseTo(deficitAtteso + 150000, 6);
-
-      // Criterio riserva alternativo: margine percentuale 20% sul deficit (sostitutivo, MAI sommato ai 6 mesi!)
-      const resPct = calcolaOrizzonteRound(m, T, { criterio: "margine_pct", pct: 0.2 });
-      expect(resPct.riserva_orizzonte).toBeCloseTo(deficitAtteso * 0.2, 6);
-      expect(resPct.capitale_necessario_orizzonte).toBeCloseTo(deficitAtteso * 1.2, 6);
-    }
-
-    // Su orizzonte 60 mesi nello scenario base (pareggio cassa m50, EBITDA m54, minimo m41)
-    const res60 = calcolaOrizzonteRound(m, 60);
-    expect(res60.capitale_necessario_orizzonte).toBeCloseTo(m.fin.K, 6);
-    expect(res60.copre_pareggio_cassa).toBe(true);
-    expect(res60.copre_pareggio_ebitda).toBe(true);
-    expect(res60.delta_vs_intero_piano).toBeCloseTo(0, 6);
-  });
-
-  it("nello scenario prudente anche a 60 mesi NON chiama il fabbisogno «fino al pareggio»", () => {
-    const mp = esegui5(DATA, { scenario: "prudente", costi: COSTI });
-    const res60 = calcolaOrizzonteRound(mp, 60);
-    expect(res60.copre_pareggio_cassa).toBe(false);
-    expect(res60.copre_pareggio_ebitda).toBe(false);
-    expect(res60.etichetta_capitale.toLowerCase()).not.toContain("fino al pareggio");
-    expect(res60.etichetta_capitale).toContain("limitato a 60 mesi");
-  });
-
-  it("in modalità capitale disponibile ferma la valutazione al mese finanziato (nessuna crescita post-esaurimento)", () => {
-    // 500k € a m1 nello scenario base: esaurisce a m16 (15 mesi finanziati)
-    const m = esegui5(DATA, {
-      scenario: "base",
-      p5: { FIN_TRANCHE: [{ mese: 1, eur: 500000 }] },
-      costi: COSTI,
-    });
-    const res24 = calcolaOrizzonteRound(m, 24);
-    expect(res24.modo).toBe("capitale_disponibile");
-    expect(res24.mese_esaurimento).toBe(16);
-    expect(res24.mesi_finanziati).toBe(15);
-    expect(res24.stato_copertura).toBe("esaurito_prima_orizzonte");
-    // I clienti e MRR valutati devono essere quelli di m15, NON di m24!
-    expect(res24.mese_valutazione).toBe(15);
-    expect(res24.studi_serviti).toBe(getNum(m.m4.righe[14], "studi_serviti"));
-    expect(res24.mrr).toBeCloseTo(getNum(m.m4.righe[14], "mrr"), 6);
-    // Traguardi oltre m15 devono risultare "non_finanziato"
-    const tr100 = res24.traguardi.find((t) => t.nome === "100 studi serviti");
-    expect(tr100?.stato).toBe("non_finanziato");
-    // Traguardi entro m15 (es. lancio m8) devono risultare "raggiunto_nel_round"
-    const trLancio = res24.traguardi.find((t) => t.nome === "lancio commerciale");
-    expect(trLancio?.stato).toBe("raggiunto_nel_round");
-  });
-
-  it("riconcilia l'uso dei fondi entro T mesi con la cassa senza capitale a T", () => {
-    const m = esegui5(DATA, { scenario: "base", costi: COSTI });
-    for (const T of [18, 24, 36]) {
-      const res = calcolaOrizzonteRound(m, T);
-      expect(res.uso_fondi_orizzonte.assorbimento_netto).toBeCloseTo(-m.cf.cassa_senza_capitale[T], 3);
+describe("Toof Simulatore Business Plan v2 — Verifiche del motore", () => {
+  it("1. Zero collaboratori → zero spesa aggiuntiva per collaboratori", () => {
+    const cfg = createBaseConfig(24);
+    cfg.collaboratori = [];
+    const res = expectOk(cfg);
+    expect(res.usoFondi.collaboratori).toBe(0);
+    for (const p of res.mensile) {
+      expect(p.costiCollaboratori).toBe(0);
+      expect(p.usciteCollaboratori).toBe(0);
     }
   });
-});
 
-describe("Regole bloccanti, limiti e input mancanti (DS)", () => {
-  it("respinge inizio diverso da gennaio con errore esplicito", () => {
-    expect(() => esegui5(DATA, { scenario: "base", p4: { CAL_INIZIO: "2027-04" }, costi: COSTI })).toThrow(
-      InputErratoError,
-    );
-  });
+  it("2. Collaboratore da 1.000 €/mese dal mese 5 → costo e uscita soltanto dal mese 5", () => {
+    const baseCfg = createBaseConfig(18);
+    baseCfg.collaboratori = [];
+    baseCfg.paghePerPersonaMese = 0;
+    baseCfg.softwareProduttivitaPerPersonaMese = 0;
+    const baseRes = expectOk(baseCfg);
 
-  it("respinge combinazioni non supportate del passo 4", () => {
-    expect(() => esegui5(DATA, { scenario: "base", p4: { INC_DECORRENZA: "firma" }, costi: COSTI })).toThrow(
-      NonSupportatoError,
-    );
-    expect(() => esegui5(DATA, { scenario: "base", p4: { EXP_POLT: 0.1 }, costi: COSTI })).toThrow(NonSupportatoError);
-    expect(() =>
-      esegui5(DATA, {
-        scenario: "base",
-        p4: { REF_APPLICAZIONE: "proroga", REF_SOVRAPPOSIZIONE: "finestre" },
-        costi: COSTI,
-      }),
-    ).toThrow(NonSupportatoError);
-    expect(() => esegui5(DATA, { scenario: "base", p4: { REF_TETTO: "1000 EUR" }, costi: COSTI })).toThrow(
-      NonSupportatoError,
-    );
-  });
+    const cfg = structuredClone(baseCfg);
+    cfg.collaboratori = [
+      {
+        id: "c1",
+        descrizione: "Assistenza telefonica",
+        numeroPersone: 1,
+        costoMensileAzienda: 1000,
+        meseIngresso: 5,
+        meseUscita: null,
+        area: "assistenza_attivazione",
+      },
+    ];
+    const res = expectOk(cfg);
 
-  it("non trasforma mai un input DS in zero silenzioso", () => {
-    const raw4 = caricaInput4(DATA, null); // solo dizionario passo 4
-    const m4 = new Modello4(raw4, COSTI, "dizionario").esegui();
-    expect(m4.P.mancanti.size).toBeGreaterThanOrEqual(10);
-    expect(m4.P.gruppi_bloccati().has("tutti")).toBe(true);
-
-    const { raw5, passo4, sov4 } = carica5(DATA, "base", "cfg_a", undefined, undefined, "dizionario");
-    const m5 = new Modello5(DATA, raw5, passo4, sov4, "diz5", COSTI);
-    try {
-      m5.esegui();
-    } catch {
-      // expected if placeholder breaks downstream
+    for (let m = 1; m <= 4; m++) {
+      expect(res.mensile[m - 1].costiCollaboratori).toBe(0);
+      expect(res.mensile[m - 1].usciteCollaboratori).toBe(0);
     }
-    expect(m5.P.mancanti.has("FIN_RACC_MESE")).toBe(true);
-    expect(m5.P.mancanti.has("FON_COMP")).toBe(true);
-    expect(m5.P.mancanti.has("ACQ_CAC_VAR")).toBe(true);
+    for (let m = 5; m <= 18; m++) {
+      expect(res.mensile[m - 1].costiCollaboratori).toBeCloseTo(1000, 6);
+      expect(res.mensile[m - 1].usciteCollaboratori).toBeCloseTo(1000, 6);
+    }
+    expect(res.usoFondi.collaboratori).toBeCloseTo(14 * 1000, 6);
+    expect(res.usoFondi.collaboratori - baseRes.usoFondi.collaboratori).toBeCloseTo(14_000, 6);
   });
 
-  it("verifica 1 referral e 3 referral + 4° escluso dal tetto con ARPA coerenti", () => {
-    const m4 = new Modello4(
-      caricaInput4(DATA, "base", {
-        CAL_ORIZZONTE: 24,
-        PIL_N: 0,
-        ACQ_RAMPA: { inizio: 1, iniziale: 0, crescita: 0, tetto: 0 },
-        ONB_GO_LIVE: 0,
-        REN_TASSO: 1.0,
-        CES_ANNUA: 0.0,
-        RIMB_PROVA: 30,
-        RIMB_PROVA_QUOTA: 0.0,
-        INC_INSOLUTI: 0.0,
-        REF_QUOTA: 0.0,
-        SRV_FEA: "diretto",
-        STUDI_NOTI: [
-          { id: "P", dimensione: 2, firma: 1 },
-          { id: "R1", dimensione: 2, firma: 2, canale: "referral", presentatore: "P" },
-          { id: "R2", dimensione: 2, firma: 3, canale: "referral", presentatore: "P" },
-          { id: "R3", dimensione: 2, firma: 4, canale: "referral", presentatore: "P" },
-          { id: "R4", dimensione: 2, firma: 5, canale: "referral", presentatore: "P" },
-        ],
-      }),
-      COSTI,
-      "ref_3_tetto",
-    ).esegui();
+  it("3. Fornitore da 10.000 € una tantum al mese 3 → una sola uscita nel mese 3", () => {
+    const baseCfg = createBaseConfig(18);
+    baseCfg.fornitori = [];
+    baseCfg.direttaCostoVariabileStudio = 0;
+    const baseRes = expectOk(baseCfg);
 
-    const mat = m4.righe.reduce((a, r) => a + getNum(r, "ref_maturati_n"), 0);
-    const esc = m4.righe.reduce((a, r) => a + getNum(r, "ref_esclusi_tetto_n"), 0);
-    expect(mat).toBe(3);
-    expect(esc).toBe(1);
-    // In m13 P ha anno gratis (canone netto 0), quindi 5 clienti commerciali, 4 paganti
-    const m13 = m4.righe[12];
-    expect(getNum(m13, "clienti_commerciali")).toBe(5);
-    expect(getNum(m13, "studi_paganti")).toBe(4);
-    expect(getNum(m13, "studi_gratuiti")).toBe(1);
-    expect(getNum(m13, "periodi_gratuiti")).toBe(1);
+    const cfg = structuredClone(baseCfg);
+    cfg.fornitori = [
+      {
+        id: "f1",
+        descrizione: "Agenzia lancio",
+        importo: 10_000,
+        tipo: "una_tantum",
+        meseInizio: 3,
+        meseFine: null,
+        categoria: "vendita_marketing",
+        regimeIva: "fuori",
+      },
+    ];
+    const res = expectOk(cfg);
+
+    for (let m = 1; m <= 18; m++) {
+      const expected = m === 3 ? 10_000 : 0;
+      expect(res.mensile[m - 1].costiFornitoriMarketing).toBeCloseTo(expected, 6);
+      expect(res.mensile[m - 1].usciteFornitoriMarketing).toBeCloseTo(expected, 6);
+    }
+    expect(res.usoFondi.fornitori_marketing - baseRes.usoFondi.fornitori_marketing).toBeCloseTo(10_000, 6);
+  });
+
+  it("4. Lancio al mese 4 accettato direttamente senza costi nascosti o slittamenti automatici", () => {
+    const cfg = createBaseConfig(24);
+    cfg.meseLancio = 4;
+    cfg.pilotiNumero = 0;
+    cfg.settimaneAttivazione = 0;
+    cfg.direttaNuoviAlLancio = 5;
+    cfg.direttaCrescitaMensilePct = 0;
+    cfg.collaboratori = [];
+    cfg.fornitori = [];
+
+    const res = expectOk(cfg);
+    expect(res.meseLancio).toBe(4);
+    expect(res.mensile[2].nuoviFirmatiTotali).toBe(0); // m3 = 0
+    expect(res.mensile[3].nuoviFirmatiTotali).toBe(5); // m4 = 5
+    expect(res.mensile[3].clientiCommerciali).toBeCloseTo(5, 6);
+    expect(res.usoFondi.collaboratori).toBe(0);
+    expect(res.usoFondi.fornitori_marketing).toBe(0);
+  });
+
+  it("5. Nessun cliente → nessun ricavo né incasso, ma restano le spese impostate", () => {
+    const cfg = createBaseConfig(12);
+    cfg.pilotiNumero = 0;
+    cfg.direttaNuoviAlLancio = 0;
+    cfg.direttaCrescitaMensilePct = 0;
+    cfg.founderNumero = 3;
+    cfg.founderCostoMensile = 2000;
+    const res = expectOk(cfg);
+
+    expect(res.totaleRicavi).toBe(0);
+    expect(res.totaleIncassiNetti).toBe(0);
+    expect(res.clientiCommercialiFine).toBe(0);
+    expect(res.mrrFine).toBe(0);
+    expect(res.usoFondi.founder).toBeCloseTo(12 * 3 * 2000, 6);
+    expect(res.totaleUsciteLorde).toBeGreaterThan(72_000);
+    expect(res.deficitMassimo).toBeGreaterThan(72_000);
+  });
+
+  it("6. Pagamento annuale anticipato vs mensile → ricavi maturati identici, incassi e risconti corretti", () => {
+    const baseSetup = (quotaAnnuale: number): SimConfig => {
+      const c = createBaseConfig(12);
+      c.pilotiNumero = 0;
+      c.meseLancio = 1;
+      c.settimaneAttivazione = 0;
+      c.giorniIncasso = 0;
+      c.giorniProva = 0;
+      c.quotaRecessoProva = 0;
+      c.quotaInsoluti = 0;
+      c.cessazioneAnnuaAnticipata = 0;
+      c.abbandonoMensile = 0;
+      c.referralAttivo = false;
+      c.feaModo = "non_attivo";
+      c.whatsappModo = "non_attivo";
+      c.conservazioneModo = "non_attivo";
+      c.mixPoltrone = { p1: 0, p2: 1, p3: 0 }; // esattamente 2 poltrone -> 178 €/mese -> 2.136 €/anno
+      c.prezzoPoltronaMese = 89;
+      c.quotaAnnuale = quotaAnnuale;
+      c.maggiorazioneMensilePct = 0;
+      c.direttaNuoviAlLancio = 0;
+      c.direttaPercorsoManuale = { 1: 10 }; // solo 10 studi al mese 1
+      return c;
+    };
+
+    const resAnn = expectOk(baseSetup(1.0));
+    const resMens = expectOk(baseSetup(0.0));
+
+    // Stessi ricavi totali sui 12 mesi: 10 * 178 * 12 = 21.360 €
+    expect(resAnn.totaleRicavi).toBeCloseTo(21_360, 4);
+    expect(resMens.totaleRicavi).toBeCloseTo(21_360, 4);
+
+    // Annuale: mese 1 fattura 21.360 € (+22% IVA = 26.059,20 € incasso), ricavo m1 = 1.780 €, risconto m1 = 19.580 €
+    expect(resAnn.mensile[0].fatturatoNetto).toBeCloseTo(21_360, 4);
+    expect(resAnn.mensile[0].incassiNetti).toBeCloseTo(21_360 * 1.22, 4);
+    expect(resAnn.mensile[0].ricaviCanoni).toBeCloseTo(1_780, 4);
+    expect(resAnn.mensile[0].riscontiPassivi).toBeCloseTo(19_580, 4);
+    expect(resAnn.mensile[1].incassiNetti).toBeCloseTo(0, 4);
+    expect(resAnn.mensile[11].riscontiPassivi).toBeCloseTo(0, 4);
+
+    // Mensile: ogni mese fattura 1.780 € (+22% IVA = 2.171,60 €), ricavo 1.780 €, risconto 0 €
+    for (let m = 0; m < 12; m++) {
+      expect(resMens.mensile[m].fatturatoNetto).toBeCloseTo(1_780, 4);
+      expect(resMens.mensile[m].incassiNetti).toBeCloseTo(1_780 * 1.22, 4);
+      expect(resMens.mensile[m].ricaviCanoni).toBeCloseTo(1_780, 4);
+      expect(resMens.mensile[m].riscontiPassivi).toBeCloseTo(0, 4);
+    }
+  });
+
+  it("7. Nessun doppio conteggio tra acquisizione diretta, canali e referral (incl. email unici vs messaggi)", () => {
+    // 7a. Modalità diretta con quota referral 20%: il totale firmati rimane esattamente quello inserito
+    const cfgDir = createBaseConfig(12);
+    cfgDir.modalitaAcquisizione = "diretta";
+    cfgDir.pilotiNumero = 0;
+    cfgDir.meseLancio = 1;
+    cfgDir.settimaneAttivazione = 0;
+    cfgDir.direttaNuoviAlLancio = 10;
+    cfgDir.direttaCrescitaMensilePct = 0;
+    cfgDir.direttaQuotaReferral = 0.2;
+    cfgDir.canaleEmail.attivo = true; // anche se configurato, non deve essere sommato in modalità diretta!
+    const resDir = expectOk(cfgDir);
+
+    // Mese 1: ancora 0 clienti attivi -> 0 referral, 10 diretti, totale 10
+    expect(resDir.mensile[0].nuoviFirmatiTotali).toBeCloseTo(10, 6);
+    expect(resDir.mensile[0].nuoviFirmatiReferral).toBeCloseTo(0, 6);
+    // Mese 2+: 20% referral = 2, 80% non-referral = 8, totale = 10 (NON 12!)
+    expect(resDir.mensile[1].nuoviFirmatiTotali).toBeCloseTo(10, 6);
+    expect(resDir.mensile[1].nuoviFirmatiReferral).toBeCloseTo(2, 6);
+    expect(resDir.mensile[1].nuoviFirmatiNonReferral).toBeCloseTo(8, 6);
+    expect(resDir.totaleContattiUniciEmail).toBe(0);
+
+    // 7b. Modalità canali: email con bacino 1.000, 400 unici/mese × 3 messaggi, zero spese pubblicitarie obbligatorie
+    const cfgCan = createBaseConfig(12);
+    cfgCan.modalitaAcquisizione = "canali";
+    cfgCan.pilotiNumero = 0;
+    cfgCan.meseLancio = 1;
+    cfgCan.direttaNuoviAlLancio = 999; // deve essere completamente ignorato!
+    cfgCan.canaleEmail = {
+      attivo: true,
+      meseInizio: 1,
+      bacinoContatti: 1000,
+      contattiUniciMese: 400,
+      messaggiPerContatto: 3,
+      tassoRispostaDemo: 0.05,
+      tassoChiusura: 0.2,
+      ritardoDemoMesi: 0,
+      ritardoChiusuraMesi: 0,
+      costoStrumentiMese: 0,
+    };
+    cfgCan.canaleVisite.attivo = false;
+    cfgCan.canalePagamento.attivo = false;
+    cfgCan.canaleReferral.attivo = false;
+
+    const resCan = expectOk(cfgCan);
+    // Mese 1: 400 unici, 1.200 messaggi; Mese 2: 400 unici; Mese 3: 200 unici (bacino esaurito!); Mese 4: 0
+    expect(resCan.mensile[0].canali.emailContattiUnici).toBe(400);
+    expect(resCan.mensile[0].canali.emailMessaggiInviati).toBe(1200);
+    expect(resCan.mensile[2].canali.emailContattiUnici).toBe(200);
+    expect(resCan.mensile[2].canali.emailBacinoResiduo).toBe(0);
+    expect(resCan.mensile[3].canali.emailContattiUnici).toBe(0);
+    expect(resCan.totaleContattiUniciEmail).toBe(1000);
+    expect(resCan.totaleMessaggiEmail).toBe(3000);
+    // 1.000 contatti × 5% demo × 20% chiusura = 10 nuovi clienti totali (mai i 999 diretti!)
+    const totFirmati = resCan.mensile.reduce((s, p) => s + p.nuoviFirmatiTotali, 0);
+    expect(totFirmati).toBeCloseTo(10, 6);
+    expect(resCan.usoFondi.fornitori_marketing).toBe(0);
+  });
+
+  it("8. Cambio provider cloud e stack AI → aggiorna i costi pertinenti senza introdurre personale o ritardi", () => {
+    const cfgOvh = createBaseConfig(24);
+    cfgOvh.providerCloud = "OVH_HDS";
+    cfgOvh.stackAi = "B1";
+    const resOvh = expectOk(cfgOvh);
+
+    const cfgAws = structuredClone(cfgOvh);
+    cfgAws.providerCloud = "AWS_MILANO";
+    cfgAws.stackAi = "A3";
+    const resAws = expectOk(cfgAws);
+
+    // Stesso mese di lancio e stessi clienti, zero collaboratori aggiunti, costi tecnologici diversi!
+    expect(resAws.meseLancio).toBe(resOvh.meseLancio);
+    expect(resAws.clientiCommercialiFine).toBeCloseTo(resOvh.clientiCommercialiFine, 6);
+    expect(resAws.usoFondi.collaboratori).toBe(0);
+    expect(resAws.usoFondi.tecnologia_ai).toBeGreaterThan(resOvh.usoFondi.tecnologia_ai);
+
+    // Valore sconosciuto (B2 su AWS senza prezzo GPU) -> bloccato come missing_data, MAI 0 silenzioso
+    const cfgB2Aws = structuredClone(cfgAws);
+    cfgB2Aws.stackAi = "B2";
+    cfgB2Aws.prezzoGpuPersonalizzato = null;
+    const resMissing = runSim(cfgB2Aws);
+    expect(resMissing.status).toBe("missing_data");
+  });
+
+  it("9. Riconciliazione capitale, saldo mensile, grafico su orizzonte 12/18/24m e capitale disponibile", () => {
+    for (const h of [12, 18, 24]) {
+      const cfg = createBaseConfig(h);
+      cfg.modalitaCapitale = "fabbisogno";
+      const res = expectOk(cfg);
+      expect(res.mensile.length).toBe(h);
+      expect(res.capitaleApplicatoNelGrafico).toBeCloseTo(res.capitaleNecessario, 4);
+      // Al mese di minimo, cassaConCapitale === riservaSicurezza
+      expect(res.mensile[res.meseMinimoCassa - 1].cassaConCapitale).toBeCloseTo(res.riservaSicurezza, 4);
+    }
+
+    // Capitale disponibile insufficiente -> esaurimento tracciato correttamente
+    const cfgCap = createBaseConfig(24);
+    cfgCap.modalitaCapitale = "capitale_disponibile";
+    cfgCap.trancheCapitale = [{ id: "t1", mese: 1, importo: 40_000 }];
+    const resCap = expectOk(cfgCap);
+    expect(resCap.meseEsaurimento).not.toBeNull();
+    expect(resCap.mesiFinanziati).toBe((resCap.meseEsaurimento as number) - 1);
+    expect(resCap.statoCopertura).toBe("esaurito_prima_orizzonte");
+    expect(resCap.mensile[(resCap.meseEsaurimento as number) - 1].cassaConCapitale).toBeLessThan(0);
+  });
+
+  it("10. Prestazioni con migliaia di studi (5.000+ studi su 60 mesi) entro ben sotto 1 secondo", () => {
+    const cfg = createPreset("ambizioso", 60);
+    cfg.direttaNuoviAlLancio = 100;
+    cfg.direttaCrescitaMensilePct = 0.05;
+    const res = expectOk(cfg);
+
+    expect(res.clientiCommercialiFine).toBeGreaterThan(5_000);
+    expect(res.elapsedMs).toBeLessThan(150);
+
+    // Sensibilità on-demand su 60 mesi con migliaia di studi
+    const t0 = performance.now();
+    const sens = runSensitivityOnDemand(cfg, res);
+    const sensMs = performance.now() - t0;
+    expect(sens.length).toBeGreaterThan(10);
+    expect(sensMs).toBeLessThan(1000);
+  });
+
+  it("11. Serializzazione URL hash round-trip", () => {
+    const cfg = createBaseConfig(18);
+    cfg.meseLancio = 5;
+    cfg.collaboratori = [
+      {
+        id: "c1",
+        descrizione: "Supporto",
+        numeroPersone: 1,
+        costoMensileAzienda: 1200,
+        meseIngresso: 6,
+        meseUscita: null,
+        area: "assistenza_attivazione",
+      },
+    ];
+    const hash = encodeConfigToHash(cfg);
+    const decoded = decodeConfigFromHash(`#v2=${hash}`);
+    expect(decoded).not.toBeNull();
+    expect(decoded!.orizzonteMesi).toBe(18);
+    expect(decoded!.meseLancio).toBe(5);
+    expect(decoded!.collaboratori.length).toBe(1);
+    expect(decoded!.collaboratori[0].costoMensileAzienda).toBe(1200);
   });
 });

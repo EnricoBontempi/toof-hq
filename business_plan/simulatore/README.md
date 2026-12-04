@@ -1,70 +1,57 @@
-# Toof — Simulatore interattivo del business plan
+# Toof — Simulatore Business Plan (v2)
 
-Applicazione web statica (React + TypeScript + Vite) per esplorare fabbisogno del round, traguardi, conto economico, flussi di cassa, unit economics e analisi di sensibilità del business plan di Toof interamente nel browser.
+Applicazione web statica (React + TypeScript + Vite) che funziona interamente nel browser, senza Python, macro, backend o invio di dati/email a servizi esterni.
 
-Nessun backend, nessun Python richiesto a runtime, nessun account e nessun invio di dati a servizi esterni.
+È il **modello operativo aggiornato** del business plan di Toof per il mercato iniziale (studi dentistici italiani indipendenti da 1–3 poltrone).
 
-## Fonti dei dati (unica sorgente)
+> **Nota sui file storici Excel e Python:** `../Toof_Business_Plan.xlsx`, `../04_modello.py` e `../05_modello.py` appartengono alla versione precedente del modello (sviluppo tramite FTE/sviluppatori esterni, lancio derivato da vecchie stime di effort al mese 9, assunzioni automatiche per carichi, budget commerciale preimpostato, 60 mesi fissi). Non sono equivalenti a questo simulatore; il dettaglio delle differenze intenzionali è documentato in `../07_simulatore.md` e nella sezione **Fonti, Regole e Differenze** dell'interfaccia.
 
-Il simulatore non duplica listini o parametri a mano. I dati sono generati automaticamente dalle fonti autorevoli del business plan:
+## Apertura in locale
 
-- `../03_costi_dati.csv` (tabelle T1–T12, curve di infrastruttura, AI, connettori, ruoli, compliance, imposte)
-- `../04_input.toml` (dizionario, ipotesi illustrative e scenari commerciali)
-- `../05_input.toml` (dizionario, proposte PROP, scenari, configurazioni tecniche, sensibilità)
+Requisiti: Node.js ≥ 20 e npm ≥ 9.
 
-Per rigenerare `src/data/businessPlanData.json` dopo una modifica ai file sorgente:
+```bash
+cd business_plan/simulatore
+npm ci          # oppure npm install
+npm run build   # type-check TypeScript + build statica in dist/
+npm run preview # avvia la preview locale (di default http://localhost:4173)
+```
+
+Per lo sviluppo interattivo con hot-reload:
+
+```bash
+npm run dev
+```
+
+## Verifiche automatiche
+
+```bash
+npm test        # 11 test Vitest (regole operative, riconciliazioni, prestazioni 5.000+ studi)
+```
+
+## Sincronizzazione listini tecnici
+
+I listini di infrastruttura cloud, AI, connettori, tariffe di incasso e aliquote provengono da `../03_costi_dati.csv` (importati in `src/data/businessPlanData.json`). Dopo eventuali aggiornamenti del CSV:
 
 ```bash
 npm run sync-data
 ```
 
-## Comandi locali
+## Pubblicazione statica (Vercel)
 
-Requisiti per lo sviluppo locale: Node.js ≥ 20 e npm ≥ 9 (Python 3.11+ solo per `sync-data` e `verify:python`).
-
-```bash
-cd business_plan/simulatore
-npm ci                # installa le dipendenze (o npm install)
-npm run dev           # avvia il server di sviluppo locale (Vite)
-npm run build         # type-check TypeScript + build statica in dist/
-npm run preview       # anteprima locale della build statica in dist/
-```
-
-## Verifiche
-
-```bash
-# 1. Test unitari TypeScript (MT19937, orizzonte round 12/18/24/36/60m, DS, errori bloccanti)
-npm test
-
-# 2. Parità completa TypeScript vs Python (30 casi, serie mensili 60m e metriche, tolleranza 1e-6 €)
-npm run verify:python
-```
-
-La suite `verify:python` confronta direttamente `src/engine/` con `../04_modello.py` e `../05_modello.py` su 30 casi (scenari base/prudente/espansivo, prezzi, fatturazione mensile, SEPA vs carta, cambio provider, utilizzo AI, compensi/coperture, B2 GPU, WS TS/FEA wholesale, referral spento/1/3/intenso fino alla gratuità, capitale insufficiente, orizzonti round 18/24m, input DS e combinazioni non supportate).
-
-## Pubblicazione su Vercel (sito statico)
-
-Il progetto è pronto per il deploy statico su Vercel senza backend (`vercel.json` già configurato):
-
-1. Accedere a [vercel.com](https://vercel.com) → **Add New… → Project**.
-2. Importare la repository GitHub `EnricoBontempi/toof-hq` (branch `main`).
-3. Impostare **Root Directory** su `business_plan/simulatore`.
-4. Verificare le impostazioni di build (rilevate automaticamente da `vercel.json`):
-   - **Framework Preset**: `Vite`
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-5. Cliccare **Deploy**. Non sono richieste variabili d’ambiente né servizi esterni.
+Il progetto è pronto per deploy statico gratuito su Vercel (`vercel.json` già configurato):
+- **Root Directory:** `business_plan/simulatore`
+- **Framework:** `Vite`
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
 
 ## Struttura del codice
 
-- `scripts/sync_data.py` — genera `src/data/businessPlanData.json` da CSV e TOML.
-- `scripts/verify_parity.py` + `scripts/run_ts_cases.ts` — verifica di parità mensile e metrica TS vs Python.
-- `src/engine/pythonRandom.ts` — port esatto di CPython MT19937 (`choice`, `sample`).
-- `src/engine/costi.ts` — lettore e interpolatori delle curve da `03_costi_dati.csv`.
-- `src/engine/modello4.ts` — port fedele del motore commerciale (`04_modello.py`, 23 riconciliazioni).
-- `src/engine/modello5.ts` — port fedele del motore economico-finanziario (`05_modello.py`, 39 riconciliazioni).
-- `src/engine/roundHorizon.ts` — calcolo dell’orizzonte del round (12–60 mesi), riserva esplicita e confronto con il piano completo.
-- `src/engine/simulatorApi.ts` — API serializzabile, sensibilità live, export CSV e link condivisibile `#s=`.
-- `src/worker/simWorker.ts` — Web Worker per ricalcolo reattivo e sensibilità non bloccante.
-- `src/components/` — interfaccia (Round e Traguardi, Economia del Progetto, Ipotesi, Confronto Scenari, Fonti e Metodologia, grafici SVG).
-- `tests/engine.test.ts` — test Vitest con risultati attesi indipendenti dal codice.
+- `src/engine/types.ts` — tipi completi di input, tabelle collaboratori/fornitori, canali e output.
+- `src/engine/presets.ts` — scenari iniziali (Base, Prudente, Crescita rapida) con lancio al mese 4, 0 collaboratori/fornitori di default e crescita senza tetti arbitrari.
+- `src/engine/costi.ts` — lettore e interpolatori delle curve verificate/stimate da `03_costi_dati.csv`.
+- `src/engine/model.ts` — motore deterministico a coorti mensili aggregate $O(T^2)$ (solo l'orizzonte richiesto, <5 ms anche con decine di migliaia di studi), 7 riconciliazioni interne e analisi di sensibilità su richiesta.
+- `src/engine/serialization.ts` — salvataggio JSON, esportazione CSV e link condivisibile `#v2=`.
+- `src/worker/simWorker.ts` — Web Worker con scarto delle richieste superate (`reqId`).
+- `src/components/` — `InputsSidebar.tsx` (6 sezioni a sinistra), `OverviewPanel.tsx`, `EconomicsPanel.tsx`, `ComparePanel.tsx`, `SourcesPanel.tsx`, `Charts.tsx`.
+- `tests/engine.test.ts` — suite Vitest di verifica funzionale, contabile e prestazionale.
