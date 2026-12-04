@@ -1,6 +1,6 @@
 # Roadmap business plan Toof
 
-Aggiornata: 4 dicembre 2026. Stato: passi 1–4 completati; passo 5 consegnato, da discutere (rivisto il 4/12); passo 6 non avviato.
+Aggiornata: 4 dicembre 2026. Stato: passi 1–5 completati; passo 6 consegnato, da discutere; passo 7 non avviato.
 
 ## Obiettivo
 
@@ -87,7 +87,7 @@ Costruire una crescita mensile spiegabile con contatti, demo, conversioni e capa
 
 ## 5. Calcoli di cassa, finanziamento e risultati
 
-**Stato: consegnato, da discutere.** Consegna: [05_finanza.md](./05_finanza.md), con motore [05_modello.py](./05_modello.py) (importa il motore del passo 4), input [05_input.toml](./05_input.toml), verifiche [05_verifiche.py](./05_verifiche.py) e risultati in [05_output/](./05_output/) (`python3 business_plan/05_modello.py`).
+**Stato: completato.** Consegna: [05_finanza.md](./05_finanza.md), con motore [05_modello.py](./05_modello.py) (importa il motore del passo 4), input [05_input.toml](./05_input.toml), verifiche [05_verifiche.py](./05_verifiche.py) e risultati in [05_output/](./05_output/) (`python3 business_plan/05_modello.py`).
 
 Nota: conto economico, cassa, IVA, imposte e stato patrimoniale mensili, in equilibrio ogni mese. Il calendario (fine M1, piloti, lancio) è calcolato prima del passo 4, senza circolarità. Personale e coperture seguono i carichi:
 - interni, esterni, misti o non retribuiti;
@@ -120,7 +120,9 @@ Unire ricavi e costi per stimare risultato economico, flussi di cassa, massimo f
 
 ## 6. Excel completo e verificato
 
-**Stato: non avviato; dipende dal passo 5.**
+**Stato: consegnato, da discutere.** Consegna: [Toof_Business_Plan.xlsx](./Toof_Business_Plan.xlsx) con guida [06_excel.md](./06_excel.md), generatore [06_excel.py](./06_excel.py) e confronto con Python [06_verifica.py](./06_verifica.py) (esiti in [06_output/confronto.md](./06_output/confronto.md)).
+
+Nota: workbook autonomo (Excel 2010 o successivo, nessuna macro né collegamento esterno) con Dashboard, Input a scenari più colonna personalizzabile, Piano mensile, Metriche, Costi e fonti, Controlli (35) e due fogli di supporto. Stesse regole del passo 5; clienti e premi referral per coorte a valore atteso invece che per estrazione. Confronto su 16 casi: il caso deterministico coincide al centesimo; base, prudente, espansivo e le varianti di prezzo, fatturazione, provider, B2, WS TS/FEA, AI, compensi, coperture, referral spento e capitale insufficiente sono entro tolleranze dichiarate (capitale base 1.503.076 € contro 1.501.552 €). Limite: con premi referral molto intensi (gratuità di 12 mesi e 30% di referral) il workbook anticipa i premi (deficit +2%), segnalato dai controlli; lì fa fede Python. Da discutere: lettura del capitale sensibile al mese del minimo di cassa.
 
 Realizzare l'Excel con input riconoscibili, formule collegate, dashboard e pochi grafici utili: cassa, clienti, ricavi/costi, uso dei fondi e sensibilità. Aggiungere definizioni e fonti per spiegare ogni numero agli investitori.
 
@@ -128,7 +130,7 @@ Realizzare l'Excel con input riconoscibili, formule collegate, dashboard e pochi
 
 ## 7. Simulatore interattivo coerente con l'Excel
 
-**Stato: da avviare; dipende dal passo 6. Ultimo passo.**
+**Stato: non avviato; dipende dal passo 6. Ultimo passo.**
 
 Costruire il sito per esplorare le variabili e vedere l'effetto su fabbisogno, margini, pareggio e crescita. Riutilizzare le stesse definizioni, ipotesi e regole di calcolo dell'Excel, mostrando le fonti e distinguendo simulazioni e previsioni.
 

@@ -10,7 +10,7 @@ Gli scenari restano costruiti su ipotesi dichiarate (fonti, proposte PROP, valor
 
 | File | Contenuto |
 |---|---|
-| `Toof_Business_Plan.xlsx` | il workbook (8 fogli, circa 111.000 formule, 1,8 MB) |
+| `Toof_Business_Plan.xlsx` | il workbook (8 fogli, circa 111.000 formule, 2,1 MB con i valori calcolati) |
 | `06_excel.py` | genera il workbook dalle stesse fonti dei passi 3–5 (nessun valore ricopiato a mano) |
 | `06_verifica.py` | ricalcola il workbook con LibreOffice su 16 casi e lo confronta con `05_modello.py` |
 | `06_output/confronto.md`, `confronto.csv` | esito del confronto, caso per caso e grandezza per grandezza |
@@ -86,9 +86,46 @@ Limiti del passo 5 che restano: imposte e IVA semplificate (DV); scenari di merc
 
 ## 6. Verifiche
 
-`06_verifica.py` modifica una copia del workbook (scenario o colonna F), la ricalcola con LibreOffice, legge i risultati e li confronta con `05_modello.py` eseguito con le stesse ipotesi. Per ogni caso: studi serviti, MRR, ricavi, COGS, EBITDA, risultato netto, incassi, cassa senza capitale (A1–A5), capitale necessario, riserva, deficit, mese di lancio e del minimo, pareggi EBITDA e di cassa e, per ogni coorte, studi iniziali, CAC B, LTV B, payback economico e di cassa (77–79 confronti per caso, 1.200 in tutto).
+`06_verifica.py` modifica una copia del workbook (scenario o colonna F), la ricalcola con LibreOffice, legge i risultati e li confronta con `05_modello.py` eseguito con le stesse ipotesi. Per ogni caso: studi serviti, MRR, ricavi, COGS, EBITDA, risultato netto, incassi, cassa senza capitale (A1–A5), capitale necessario, riserva, deficit, mese di lancio e del minimo, pareggi EBITDA e di cassa e, per ogni coorte, studi iniziali, CAC B, LTV B, payback economico e di cassa (77–79 confronti per caso).
 
-ESITI_VERIFICA
+**Esiti (16 casi, 1.234 confronti, verifica completata il 4/12/2026; dettaglio in `06_output/confronto.md`):**
+
+| Caso | OK | Spiegati | N.C. | Fuori | Capitale K Excel | K Python |
+|---|---:|---:|---:|---:|---:|---:|
+| Base | 77 | 0 | 0 | 0 | 1.503.076 | 1.501.552 |
+| Prudente | 71 | 2 | 4 | 0 | 2.043.164 | 2.046.186 |
+| Espansivo | 77 | 0 | 0 | 0 | 1.178.406 | 1.176.382 |
+| Deterministico (coincidenza al centesimo) | 77 | 0 | 0 | 0 | 1.364.943 | 1.364.943 |
+| Prezzo 70 €/poltrona | 76 | 1 | 0 | 0 | 2.112.376 | 2.111.964 |
+| Impegno annuale fatturato mensilmente | 76 | 1 | 0 | 0 | 2.300.876 | 2.334.379 |
+| AWS Milano + stack A3 (cfg B) | 77 | 0 | 0 | 0 | 1.864.902 | 1.866.656 |
+| Cambio OVH → AWS al mese 36 | 77 | 0 | 0 | 0 | 1.458.200 | 1.455.557 |
+| B2 con GPU impegnate dal mese 49 | 77 | 0 | 0 | 0 | 1.503.076 | 1.501.552 |
+| WS TS e FEA wholesale dal mese 37 | 75 | 2 | 0 | 0 | 1.454.536 | 1.485.880 |
+| Volumi AI ×1,5 | 77 | 0 | 0 | 0 | 1.613.298 | 1.612.467 |
+| Compensi founder 5.000 €/mese | 77 | 0 | 0 | 0 | 2.019.399 | 2.019.836 |
+| Sviluppo interamente esterno | 77 | 0 | 0 | 0 | 1.880.589 | 1.878.307 |
+| Referral disattivato | 74 | 3 | 0 | 0 | 1.509.307 | 1.475.616 |
+| Referral fino alla gratuità (12 mesi al 100%, 30% di referral) | 68 | 3 | 0 | **6** | 1.793.430 | 1.576.829 |
+| Capitale disponibile insufficiente (750.000 €) | 79 | 0 | 0 | 0 | 1.503.076 | 1.501.552 |
+
+Nessun errore di formula in alcun caso (gli unici `#N/D` sono i DS voluti nella colonna In uso di Input). Le riconciliazioni del foglio Controlli sono a zero in tutti i casi. Nel caso con capitale insufficiente il workbook segnala ERRORE (cassa negativa, proiezione non finanziata) come Python. Le differenze di K fra Excel e Python oltre il 2% (referral disattivato, WS TS/FEA, fatturazione mensile) dipendono dal mese del minimo di cassa: al mese del minimo di Python la riserva di Excel coincide entro la tolleranza.
+
+**Scostamenti non spiegati: 6, tutti nel caso «referral fino alla gratuità»** (MRR A2 −5%, cassa senza capitale A4–A5 −4%/−12%, deficit +2,3%, mese del minimo m49 contro m42, payback economico A1 45 contro 38 mesi). Causa: approssimazione 1 del §4 (premi applicati senza coda per presentatore), che con premi così intensi anticipa l'uso dei premi del 10–15%. Il workbook lo segnala da sé (controlli 32–33 in ATTENZIONE). In quella zona di ipotesi fa fede `05_modello.py`.
+
+**Per riprendere o ripetere le verifiche** (dalla radice del repository; richiede LibreOffice):
+
+```bash
+python3 business_plan/06_verifica.py
+```
+
+Un solo caso o alcuni (stampa solo gli esiti non OK e non riscrive il rapporto):
+
+```bash
+python3 business_plan/06_verifica.py ref_gratuita base
+```
+
+Identificativi dei casi: base, prudente, espansivo, esatto, prezzo70, fatt_mensile, cfg_b, cambio_aws_m36, b2_m49, ws_fea_m37, ai_vol15, fon5000, svi_esterno, ref_off, ref_gratuita, capitale_750k.
 
 **Tolleranze e motivazioni.**
 
