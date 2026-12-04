@@ -1,0 +1,1235 @@
+caso;gruppo;grandezza;excel;python;diff;tolleranza;esito
+base;Studi serviti (fine anno);Studi serviti (fine anno) A1;24.9059809403863;25;-0.09401905961370005;"± max(10.0% × valore; 2)";OK
+base;Studi serviti (fine anno);Studi serviti (fine anno) A2;101.102392693022;103;-1.8976073069780028;"± max(4.9% × valore; 2)";OK
+base;Studi serviti (fine anno);Studi serviti (fine anno) A3;247.063367001472;250;-2.9366329985280117;"± max(3.2% × valore; 2)";OK
+base;Studi serviti (fine anno);Studi serviti (fine anno) A4;531.34191977473;534;-2.658080225270055;"± max(3.0% × valore; 2)";OK
+base;Studi serviti (fine anno);Studi serviti (fine anno) A5;989.861219174809;991;-1.13878082519102;"± max(3.0% × valore; 2)";OK
+base;MRR (fine anno);MRR (fine anno) A1;4189.43505398238;4094.0;95.43505398237994;"± max(10.0% × valore; 500)";OK
+base;MRR (fine anno);MRR (fine anno) A2;16618.4146916198;17088.0;-469.5853083801994;"± max(4.9% × valore; 500)";OK
+base;MRR (fine anno);MRR (fine anno) A3;40892.6678670982;41563.0;-670.3321329017999;"± max(3.2% × valore; 500)";OK
+base;MRR (fine anno);MRR (fine anno) A4;88045.4396991763;88110.0;-64.56030082369398;"± max(3.0% × valore; 500)";OK
+base;MRR (fine anno);MRR (fine anno) A5;164072.271353171;165362.0;-1289.7286468289967;"± max(3.0% × valore; 500)";OK
+base;Ricavi;Ricavi A1;18695.78086787221;17961.8751;733.9057678722093;"± max(10.0% × valore; 3.000)";OK
+base;Ricavi;Ricavi A2;158608.18569670198;159324.45197;-716.2662732980098;"± max(4.9% × valore; 3.000)";OK
+base;Ricavi;Ricavi A3;436324.1753789788;441437.1098299999;-5112.934451021138;"± max(3.2% × valore; 3.000)";OK
+base;Ricavi;Ricavi A4;977022.3070321842;978793.2850100008;-1770.9779778165976;"± max(3.0% × valore; 3.000)";OK
+base;Ricavi;Ricavi A5;1976719.637690827;1977461.9195699976;-742.2818791705649;"± max(3.0% × valore; 3.000)";OK
+base;COGS;COGS A1;31295.6284906251;31206.301684583334;89.32680604176494;"± max(10.0% × valore; 3.000)";OK
+base;COGS;COGS A2;121455.26483505027;122091.65821036666;-636.3933753163874;"± max(4.9% × valore; 3.000)";OK
+base;COGS;COGS A3;257940.0726637773;260222.90878960016;-2282.8361258228542;"± max(3.2% × valore; 3.000)";OK
+base;COGS;COGS A4;500956.2035375344;502215.73771666625;-1259.5341791318497;"± max(3.0% × valore; 3.000)";OK
+base;COGS;COGS A5;929263.4190858258;929579.2828500007;-315.8637641748646;"± max(3.0% × valore; 3.000)";OK
+base;EBITDA;EBITDA A1;-437610.5817797036;-438256.05441105133;645.4726313477149;"± max(6.0% × costi; 3.000)";OK
+base;EBITDA;EBITDA A2;-417523.6792732102;-417513.6809548776;-9.998318332596682;"± max(6.0% × costi; 3.000)";OK
+base;EBITDA;EBITDA A3;-363779.2134416613;-361150.1507717116;-2629.0626699497225;"± max(6.0% × costi; 3.000)";OK
+base;EBITDA;EBITDA A4;-268406.5039079518;-267942.8106228782;-463.69328507361934;"± max(6.0% × costi; 3.000)";OK
+base;EBITDA;EBITDA A5;107164.80754734778;107609.54253593668;-444.734988588898;"± max(6.0% × costi; 3.000)";OK
+base;Risultato netto;Risultato netto A1;-437610.5817797036;-438256.05441105133;645.4726313477149;"± max(6.0% × costi; 3.000)";OK
+base;Risultato netto;Risultato netto A2;-417523.6792732102;-417513.6809548776;-9.998318332596682;"± max(6.0% × costi; 3.000)";OK
+base;Risultato netto;Risultato netto A3;-364307.2014749778;-361683.054570835;-2624.146904142748;"± max(6.0% × costi; 3.000)";OK
+base;Risultato netto;Risultato netto A4;-268675.5244643509;-268218.6204142232;-456.90405012771953;"± max(6.0% × costi; 3.000)";OK
+base;Risultato netto;Risultato netto A5;98773.38005300118;99200.77037703515;-427.3903240339714;"± max(6.0% × costi; 3.000)";OK
+base;Incassi;Incassi A1;53392.9055775845;51024.300067818;2368.605509766494;"± max(10.0% × valore; 3.000)";OK
+base;Incassi;Incassi A2;262235.5866062089;267074.502689412;-4838.916083203105;"± max(4.9% × valore; 3.000)";OK
+base;Incassi;Incassi A3;659677.0264780989;665507.2606973998;-5830.23421930091;"± max(3.2% × valore; 3.000)";OK
+base;Incassi;Incassi A4;1442096.4798881148;1443706.6207677305;-1610.1408796156757;"± max(3.0% × valore; 3.000)";OK
+base;Incassi;Incassi A5;2788205.519964399;2793126.6852564216;-4921.16529202275;"± max(3.0% × valore; 3.000)";OK
+base;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A1;-384831.936697264;-387142.2837431648;2310.347045900766;"± max(2.0% × valore; 5.000)";OK
+base;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A2;-707183.824388554;-705269.6550930737;-1914.169295480242;"± max(2.0% × valore; 5.000)";OK
+base;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A3;-909776.237705563;-905272.3526996952;-4503.885005867807;"± max(2.0% × valore; 5.000)";OK
+base;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A4;-920623.925733883;-916870.4094848064;-3753.516249076696;"± max(2.0% × valore; 5.000)";OK
+base;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A5;-417118.250962957;-409654.3905983209;-7463.860364636057;"± max(2.0% × valore; 5.000)";OK
+base;Capitale;Capitale necessario K;1503075.95604771;1501552.053698568;1523.9023491421249;± 30.031;OK
+base;Capitale;Riserva;540944.953976976;542190.9212642636;-1245.9672872875817;± 10.844;OK
+base;Capitale;Deficit massimo;962131.002070729;959361.1324343043;2769.8696364247007;± 19.187;OK
+base;Mesi;Mese di lancio;8.0;8;0.0;± 0 mesi;OK
+base;Mesi;Mese del minimo di cassa;41.0;41;0.0;± 2 mesi;OK
+base;Mesi;Pareggio EBITDA;53.0;54;-1.0;± 2 mesi;OK
+base;Mesi;Pareggio di cassa;49.0;50;-1.0;± 2 mesi;OK
+base;Coorte A1;A1: studi iniziali;17.0;17.0;0.0;± 1.00;OK
+base;Coorte A1;A1: CAC B;2778.87484681373;2778.874846813726;4.092726157978177e-12;± 673.98;OK
+base;Coorte A1;A1: LTV B;3494.02054867292;3611.9265306887723;-117.90598201585226;± 876.02;OK
+base;Coorte A1;A1: payback economico;29;28;1.0;± 4 mesi;OK
+base;Coorte A1;A1: payback di cassa;26;26;0.0;± 4 mesi;OK
+base;Coorte A2;A2: studi iniziali;85.0;85.0;0.0;± 4.25;OK
+base;Coorte A2;A2: CAC B;1825.59329044118;1825.5932904411773;2.7284841053187847e-12;± 198.01;OK
+base;Coorte A2;A2: LTV B;3365.91032134731;3487.8842813774722;-121.97396003016229;± 378.31;OK
+base;Coorte A2;A2: payback economico;19;19;0.0;± 4 mesi;OK
+base;Coorte A2;A2: payback di cassa;14;14;0.0;± 4 mesi;OK
+base;Coorte A3;A3: studi iniziali;172.0;172.0;0.0;± 8.60;OK
+base;Coorte A3;A3: CAC B;1270.21270389212;1270.2127038921174;2.7284841053187847e-12;± 127.02;OK
+base;Coorte A3;A3: LTV B;2984.42843117722;2903.5325750610323;80.89585611618759;± 290.35;OK
+base;Coorte A3;A3: payback economico;12;12;0.0;± 4 mesi;OK
+base;Coorte A3;A3: payback di cassa;2;2;0.0;± 4 mesi;OK
+base;Coorte A4;A4: studi iniziali;345.0;345.0;0.0;± 17.25;OK
+base;Coorte A4;A4: CAC B;1145.96612265206;1145.9661226520602;-2.2737367544323206e-13;± 114.60;OK
+base;Coorte A4;A4: LTV B;1903.69189039524;1885.5260516995013;18.165838695738785;± 188.55;OK
+base;Coorte A4;A4: payback economico;11;11;0.0;± 4 mesi;OK
+base;Coorte A4;A4: payback di cassa;2;2;0.0;± 4 mesi;OK
+base;Coorte A5;A5: studi iniziali;580.0;580.0;0.0;± 29.00;OK
+base;Coorte A5;A5: CAC B;1071.07863479849;1071.0786347984952;-5.229594535194337e-12;± 107.11;OK
+base;Coorte A5;A5: LTV B;710.896828767221;714.2406849050151;-3.3438561377940914;± 71.42;OK
+base;Coorte A5;A5: payback economico;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+base;Coorte A5;A5: payback di cassa;2;2;0.0;± 4 mesi;OK
+base;Coorte ex piloti;ex piloti: studi iniziali;10.0;10.0;0.0;± 1.00;OK
+base;Coorte ex piloti;ex piloti: CAC B;717.799479166667;717.7994791666666;3.410605131648481e-13;± 226.99;OK
+base;Coorte ex piloti;ex piloti: LTV B;2488.30396770158;2490.725805124501;-2.4218374229212714;± 787.64;OK
+base;Coorte ex piloti;ex piloti: payback economico;13;13;0.0;± 4 mesi;OK
+base;Coorte ex piloti;ex piloti: payback di cassa;5;5;0.0;± 4 mesi;OK
+prudente;Studi serviti (fine anno);Studi serviti (fine anno) A1;7.95931656067697;8;-0.04068343932302998;"± max(17.7% × valore; 2)";OK
+prudente;Studi serviti (fine anno);Studi serviti (fine anno) A2;37.2032175992307;39;-1.7967824007693025;"± max(8.0% × valore; 2)";OK
+prudente;Studi serviti (fine anno);Studi serviti (fine anno) A3;82.8488695073128;86;-3.1511304926872015;"± max(5.4% × valore; 2)";OK
+prudente;Studi serviti (fine anno);Studi serviti (fine anno) A4;160.974461466991;161;-0.0255385330090121;"± max(3.9% × valore; 2)";OK
+prudente;Studi serviti (fine anno);Studi serviti (fine anno) A5;297.130726705271;299;-1.8692732947289983;"± max(3.0% × valore; 2)";OK
+prudente;MRR (fine anno);MRR (fine anno) A1;1338.83663867147;1246.0;92.83663867146993;"± max(17.7% × valore; 500)";OK
+prudente;MRR (fine anno);MRR (fine anno) A2;6223.68631236269;6408.0;-184.31368763731007;"± max(8.0% × valore; 500)";OK
+prudente;MRR (fine anno);MRR (fine anno) A3;13842.8774962536;14329.0;-486.12250374639916;"± max(5.4% × valore; 500)";OK
+prudente;MRR (fine anno);MRR (fine anno) A4;26893.0230143089;26700.0;193.0230143088993;"± max(3.9% × valore; 500)";OK
+prudente;MRR (fine anno);MRR (fine anno) A5;49672.511005635;49573.0;99.51100563500222;"± max(3.0% × valore; 500)";OK
+prudente;Ricavi;Ricavi A1;6325.43817932879;6165.880493;159.55768632879062;"± max(17.7% × valore; 3.000)";OK
+prudente;Ricavi;Ricavi A2;63272.233547679796;61756.42089;1515.812657679795;"± max(8.0% × valore; 3.000)";OK
+prudente;Ricavi;Ricavi A3;164976.69708019434;168534.576683;-3557.879602805653;"± max(5.4% × valore; 3.000)";OK
+prudente;Ricavi;Ricavi A4;332427.138594169;338773.48614600016;-6346.347551831161;"± max(3.9% × valore; 3.000)";OK
+prudente;Ricavi;Ricavi A5;624992.0362632379;623985.9735300003;1006.0627332376316;"± max(3.0% × valore; 3.000)";OK
+prudente;COGS;COGS A1;20627.07002390213;20715.303033;-88.23300909786849;"± max(17.7% × valore; 3.000)";OK
+prudente;COGS;COGS A2;64666.723157458706;64730.849894499996;-64.12673704128974;"± max(8.0% × valore; 3.000)";OK
+prudente;COGS;COGS A3;133080.07447111516;137207.21512332503;-4127.14065220987;"± max(5.4% × valore; 3.000)";OK
+prudente;COGS;COGS A4;214480.8240154608;215952.66846960015;-1471.8444541393546;"± max(3.9% × valore; 3.000)";OK
+prudente;COGS;COGS A5;370611.8653106831;370941.4533441068;-329.58803342370084;"± max(3.0% × valore; 3.000)";OK
+prudente;EBITDA;EBITDA A1;-421461.3085112399;-421709.09920666664;247.7906954267528;"± max(6.0% × costi; 3.000)";OK
+prudente;EBITDA;EBITDA A2;-389518.8547057196;-391381.6563248196;1862.801619099977;"± max(6.0% × costi; 3.000)";OK
+prudente;EBITDA;EBITDA A3;-411845.8168898598;-416624.6157950083;4778.79890514852;"± max(6.0% × costi; 3.000)";OK
+prudente;EBITDA;EBITDA A4;-358931.7793922833;-354200.08307057526;-4731.696321708034;"± max(6.0% × costi; 3.000)";OK
+prudente;EBITDA;EBITDA A5;-313199.0554303566;-314584.17216777353;1385.1167374169454;"± max(6.0% × costi; 3.000)";OK
+prudente;Risultato netto;Risultato netto A1;-421461.3085112399;-421709.09920666664;247.7906954267528;"± max(6.0% × costi; 3.000)";OK
+prudente;Risultato netto;Risultato netto A2;-389518.8547057196;-391381.6563248196;1862.801619099977;"± max(6.0% × costi; 3.000)";OK
+prudente;Risultato netto;Risultato netto A3;-411845.8168898598;-416624.6157950083;4778.79890514852;"± max(6.0% × costi; 3.000)";OK
+prudente;Risultato netto;Risultato netto A4;-359154.2998655877;-354432.4290241321;-4721.870841455588;"± max(6.0% × costi; 3.000)";OK
+prudente;Risultato netto;Risultato netto A5;-313986.5251238761;-315376.53109246946;1390.005968593352;"± max(6.0% × costi; 3.000)";OK
+prudente;Incassi;Incassi A1;17571.8223159651;17252.043221358;319.7790946071;"± max(17.7% × valore; 3.000)";OK
+prudente;Incassi;Incassi A2;100882.10880193919;102105.0894501198;-1222.9806481806154;"± max(8.0% × valore; 3.000)";OK
+prudente;Incassi;Incassi A3;241016.7098003106;246220.74235503358;-5204.032554722973;"± max(5.4% × valore; 3.000)";OK
+prudente;Incassi;Incassi A4;471288.2625980896;473068.6128967987;-1780.3502987091197;"± max(3.9% × valore; 3.000)";OK
+prudente;Incassi;Incassi A5;879240.7795557602;879761.4671128539;-520.6875570936827;"± max(3.0% × valore; 3.000)";OK
+prudente;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A1;-392526.063765213;-393006.83670592215;480.7729407091392;"± max(2.0% × valore; 5.000)";OK
+prudente;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A2;-750764.306729819;-750253.4609430535;-510.845786765567;"± max(2.0% × valore; 5.000)";OK
+prudente;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A3;-1097013.671275;-1098014.0011219627;1000.3298469625879;"± max(2.0% × valore; 5.000)";OK
+prudente;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A4;-1355086.03633779;-1357520.3184326487;2434.282094858587;"± max(2.0% × valore; 5.000)";OK
+prudente;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A5;-1520724.30946951;-1523376.9238420106;2652.6143725004513;"± max(2.0% × valore; 5.000)";OK
+prudente;Capitale;Capitale necessario K;2043163.83581325;2046185.9601031183;-3022.1242898683995;± 40.924;OK
+prudente;Capitale;Riserva;522439.52634374;522809.0362611079;-369.50991736789;± 10.456;OK
+prudente;Capitale;Deficit massimo;1520724.30946951;1523376.9238420106;-2652.6143725004513;± 30.468;OK
+prudente;Mesi;Mese di lancio;10.0;10;0.0;± 0 mesi;OK
+prudente;Mesi;Mese del minimo di cassa;60.0;60;0.0;± 2 mesi;OK
+prudente;Mesi;Pareggio EBITDA;999.0;999;0.0;± 2 mesi;OK
+prudente;Mesi;Pareggio di cassa;999.0;999;0.0;± 2 mesi;OK
+prudente;Coorte A1;A1: CAC B;5500.49479166667;5500.494791666667;2.7284841053187847e-12;coorte di 2 studi: esito di poche estrazioni;N.C.
+prudente;Coorte A1;A1: LTV B;3082.54229327853;1595.4312422462426;1487.1110510322874;coorte di 2 studi: esito di poche estrazioni;N.C.
+prudente;Coorte A1;A1: payback economico;non raggiunto;non raggiunto;;coorte di 2 studi: esito di poche estrazioni;N.C.
+prudente;Coorte A1;A1: payback di cassa;non raggiunto;non raggiunto;;coorte di 2 studi: esito di poche estrazioni;N.C.
+prudente;Coorte A1;A1: studi iniziali;2;2.0;0.0;esatto;OK
+prudente;Coorte A2;A2: studi iniziali;33.0;33.0;0.0;± 1.65;OK
+prudente;Coorte A2;A2: CAC B;3011.88762626263;3011.8876262626263;3.637978807091713e-12;± 524.30;OK
+prudente;Coorte A2;A2: LTV B;2924.79947965458;2950.5856161903416;-25.78613653576167;± 513.63;OK
+prudente;Coorte A2;A2: payback economico;39;38;1.0;± 4 mesi;OK
+prudente;Coorte A2;A2: payback di cassa;26;26;0.0;± 4 mesi;OK
+prudente;Coorte A3;A3: studi iniziali;60.0;60.0;0.0;± 3.00;OK
+prudente;Coorte A3;A3: CAC B;2400.93012152778;2460.476996527776;-59.54687499999591;± 317.65;OK
+prudente;Coorte A3;A3: LTV B;2473.00784940009;2449.357474279536;23.650375120554145;± 316.21;OK
+prudente;Coorte A3;A3: payback economico;31;non raggiunto;;"± 4 mesi; Excel all'età 31.0: 101% del CAC (età 30.0: 99%)";SPIEGATO
+prudente;Coorte A3;A3: payback di cassa;14;26;-12.0;"± 4 mesi; Excel all'età 14.0: 100% del CAC (età 13.0: 45%)";SPIEGATO
+prudente;Coorte A4;A4: studi iniziali;108.0;108.0;0.0;± 5.40;OK
+prudente;Coorte A4;A4: CAC B;1552.22692418982;1552.2269241898157;4.320099833421409e-12;± 155.22;OK
+prudente;Coorte A4;A4: LTV B;1697.50440558802;1718.3091777529514;-20.804772164931364;± 171.83;OK
+prudente;Coorte A4;A4: payback economico;18;18;0.0;± 4 mesi;OK
+prudente;Coorte A4;A4: payback di cassa;2;2;0.0;± 4 mesi;OK
+prudente;Coorte A5;A5: studi iniziali;193.0;193.0;0.0;± 9.65;OK
+prudente;Coorte A5;A5: CAC B;1286.85337956966;1286.8533795696615;-1.3642420526593924e-12;± 128.69;OK
+prudente;Coorte A5;A5: LTV B;633.852624184124;633.8314268492404;0.02119733488359543;± 63.38;OK
+prudente;Coorte A5;A5: payback economico;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+prudente;Coorte A5;A5: payback di cassa;2;2;0.0;± 4 mesi;OK
+prudente;Coorte ex piloti;ex piloti: studi iniziali;10.0;10.0;0.0;± 1.00;OK
+prudente;Coorte ex piloti;ex piloti: CAC B;717.799479166667;717.7994791666666;3.410605131648481e-13;± 226.99;OK
+prudente;Coorte ex piloti;ex piloti: LTV B;1592.68504079281;1883.8761112653779;-291.19107047256784;± 595.73;OK
+prudente;Coorte ex piloti;ex piloti: payback economico;17;17;0.0;± 4 mesi;OK
+prudente;Coorte ex piloti;ex piloti: payback di cassa;5;5;0.0;± 4 mesi;OK
+espansivo;Studi serviti (fine anno);Studi serviti (fine anno) A1;42.9096906055857;43;-0.09030939441429808;"± max(7.6% × valore; 2)";OK
+espansivo;Studi serviti (fine anno);Studi serviti (fine anno) A2;197.480067209523;200;-2.519932790476986;"± max(3.5% × valore; 2)";OK
+espansivo;Studi serviti (fine anno);Studi serviti (fine anno) A3;580.415047300742;583;-2.5849526992579968;"± max(3.0% × valore; 2)";OK
+espansivo;Studi serviti (fine anno);Studi serviti (fine anno) A4;1526.03750875449;1528;-1.9624912455099093;"± max(3.0% × valore; 2)";OK
+espansivo;Studi serviti (fine anno);Studi serviti (fine anno) A5;2752.16878517516;2754;-1.8312148248401172;"± max(3.0% × valore; 2)";OK
+espansivo;MRR (fine anno);MRR (fine anno) A1;7217.83905676556;7120.0;97.83905676555969;"± max(7.6% × valore; 500)";OK
+espansivo;MRR (fine anno);MRR (fine anno) A2;32099.5036017927;31773.0;326.5036017927014;"± max(3.5% × valore; 500)";OK
+espansivo;MRR (fine anno);MRR (fine anno) A3;95069.6887118392;96031.0;-961.3112881607958;"± max(3.0% × valore; 500)";OK
+espansivo;MRR (fine anno);MRR (fine anno) A4;250391.998227889;250090.0;301.9982278890093;"± max(3.0% × valore; 500)";OK
+espansivo;MRR (fine anno);MRR (fine anno) A5;452068.124856753;450874.0;1194.1248567529838;"± max(3.0% × valore; 500)";OK
+espansivo;Ricavi;Ricavi A1;32004.56361988821;31737.646872;266.9167478882082;"± max(7.6% × valore; 3.000)";OK
+espansivo;Ricavi;Ricavi A2;275811.6309868206;275752.346056;59.284930820635054;"± max(3.5% × valore; 3.000)";OK
+espansivo;Ricavi;Ricavi A3;902716.7078357562;907783.7474639993;-5067.039628243074;"± max(3.0% × valore; 3.000)";OK
+espansivo;Ricavi;Ricavi A4;2462192.744841928;2461834.5045919954;358.2402499327436;"± max(3.0% × valore; 3.000)";OK
+espansivo;Ricavi;Ricavi A5;5285273.670906681;5278090.844879992;7182.82602668833;"± max(3.0% × valore; 3.000)";OK
+espansivo;COGS;COGS A1;39620.77053604731;39709.665302;-88.89476595268934;"± max(7.6% × valore; 3.000)";OK
+espansivo;COGS;COGS A2;179955.21641943525;181734.92251498668;-1779.7060955514316;"± max(3.5% × valore; 3.000)";OK
+espansivo;COGS;COGS A3;452963.4173431626;458367.6127866667;-5404.195443504141;"± max(3.0% × valore; 3.000)";OK
+espansivo;COGS;COGS A4;1063181.9290789245;1063482.9777485589;-301.0486696343869;"± max(3.0% × valore; 3.000)";OK
+espansivo;COGS;COGS A5;2080886.927820074;2080868.2656899018;18.662130172131583;"± max(3.0% × valore; 3.000)";OK
+espansivo;EBITDA;EBITDA A1;-455000.12813926884;-455357.0951190155;356.9669797466486;"± max(6.0% × costi; 3.000)";OK
+espansivo;EBITDA;EBITDA A2;-435282.9114800407;-437205.8601185986;1922.948638557922;"± max(6.0% × costi; 3.000)";OK
+espansivo;EBITDA;EBITDA A3;-373038.2651907742;-373488.99796663487;450.7327758606407;"± max(6.0% × costi; 3.000)";OK
+espansivo;EBITDA;EBITDA A4;-73666.51458983927;-74348.18005214758;681.6654623083159;"± max(6.0% × costi; 3.000)";OK
+espansivo;EBITDA;EBITDA A5;1416661.2134111994;1409582.453132198;7078.760279001435;"± max(6.0% × costi; 3.000)";OK
+espansivo;Risultato netto;Risultato netto A1;-455000.12813926884;-455357.0951190155;356.9669797466486;"± max(6.0% × costi; 3.000)";OK
+espansivo;Risultato netto;Risultato netto A2;-435509.6062089337;-437439.4851287138;1929.8789197800797;"± max(6.0% × costi; 3.000)";OK
+espansivo;Risultato netto;Risultato netto A3;-374526.5266320596;-374984.5971653907;458.07053333107615;"± max(6.0% × costi; 3.000)";OK
+espansivo;Risultato netto;Risultato netto A4;-75742.22514581567;-76390.08700963283;647.8618638171611;"± max(6.0% × costi; 3.000)";OK
+espansivo;Risultato netto;Risultato netto A5;1338666.2101162944;1334383.0711350634;4283.138981231023;"± max(6.0% × costi; 3.000)";OK
+espansivo;Incassi;Incassi A1;91322.21671379203;91224.941669928;97.27504386403598;"± max(7.6% × valore; 3.000)";OK
+espansivo;Incassi;Incassi A2;478155.9041069781;479742.31276424637;-1586.4086572682718;"± max(3.5% × valore; 3.000)";OK
+espansivo;Incassi;Incassi A3;1455319.0678891507;1461251.0666102965;-5931.998721145792;"± max(3.0% × valore; 3.000)";OK
+espansivo;Incassi;Incassi A4;3884836.87161294;3883485.8878776557;1350.9837352843024;"± max(3.0% × valore; 3.000)";OK
+espansivo;Incassi;Incassi A5;7436192.048021743;7420967.049640959;15224.998380783945;"± max(3.0% × valore; 3.000)";OK
+espansivo;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A1;-377304.268203;-377540.30549600266;236.03729300264968;"± max(2.0% × valore; 5.000)";OK
+espansivo;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A2;-637674.313150328;-637996.0851570602;321.77200673217885;"± max(2.0% × valore; 5.000)";OK
+espansivo;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A3;-614797.176725194;-615168.2550748216;371.07834962767083;"± max(2.0% × valore; 5.000)";OK
+espansivo;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A4;162980.90180741;160788.01242638117;2192.889381028828;"± max(2.0% × valore; 5.000)";OK
+espansivo;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A5;2573738.22772627;2558911.8779534562;14826.34977281373;"± max(2.0% × valore; 5.000)";OK
+espansivo;Capitale;Capitale necessario K;1178406.07274659;1176382.4772562492;2023.595490340842;± 23.528;OK
+espansivo;Capitale;Riserva;483422.09280949;484182.31548087974;-760.2226713897544;± 9.684;OK
+espansivo;Capitale;Deficit massimo;694983.9799371;692200.1617753693;2783.8181617306545;± 13.844;OK
+espansivo;Mesi;Mese di lancio;7.0;7;0.0;± 0 mesi;OK
+espansivo;Mesi;Mese del minimo di cassa;29.0;29;0.0;± 2 mesi;OK
+espansivo;Mesi;Pareggio EBITDA;45.0;45;0.0;± 2 mesi;OK
+espansivo;Mesi;Pareggio di cassa;36.0;36;0.0;± 2 mesi;OK
+espansivo;Coorte A1;A1: studi iniziali;35.0;35.0;0.0;± 1.75;OK
+espansivo;Coorte A1;A1: CAC B;2089.34895833333;2089.348958333334;-4.092726157978177e-12;± 353.16;OK
+espansivo;Coorte A1;A1: LTV B;3705.42746322799;3575.399729048725;130.02773417926483;± 604.35;OK
+espansivo;Coorte A1;A1: payback economico;21;22;-1.0;± 4 mesi;OK
+espansivo;Coorte A1;A1: payback di cassa;14;14;0.0;± 4 mesi;OK
+espansivo;Coorte A2;A2: studi iniziali;167.0;167.0;0.0;± 8.35;OK
+espansivo;Coorte A2;A2: CAC B;1296.28156187625;1296.2815618762459;4.092726157978177e-12;± 129.63;OK
+espansivo;Coorte A2;A2: LTV B;3759.20559242568;3739.979148633868;19.226443791812017;± 374.00;OK
+espansivo;Coorte A2;A2: payback economico;13;13;0.0;± 4 mesi;OK
+espansivo;Coorte A2;A2: payback di cassa;2;2;0.0;± 4 mesi;OK
+espansivo;Coorte A3;A3: studi iniziali;421.0;421.0;0.0;± 21.05;OK
+espansivo;Coorte A3;A3: CAC B;1110.18940106229;1110.1894010622848;5.229594535194337e-12;± 111.02;OK
+espansivo;Coorte A3;A3: LTV B;3227.32587528411;3217.087139417019;10.238735867091236;± 321.71;OK
+espansivo;Coorte A3;A3: payback economico;10;10;0.0;± 4 mesi;OK
+espansivo;Coorte A3;A3: payback di cassa;2;2;0.0;± 4 mesi;OK
+espansivo;Coorte A4;A4: studi iniziali;1050.0;1050.0;0.0;± 52.50;OK
+espansivo;Coorte A4;A4: CAC B;1015.03769154278;1015.0376915427765;3.410605131648481e-12;± 101.50;OK
+espansivo;Coorte A4;A4: LTV B;1994.24683108358;1981.5119939597544;12.734837123825628;± 198.15;OK
+espansivo;Coorte A4;A4: payback economico;9;9;0.0;± 4 mesi;OK
+espansivo;Coorte A4;A4: payback di cassa;2;2;0.0;± 4 mesi;OK
+espansivo;Coorte A5;A5: studi iniziali;1440.0;1440.0;0.0;± 72.00;OK
+espansivo;Coorte A5;A5: CAC B;974.888888888889;974.8888888889139;-2.489741746103391e-11;± 97.49;OK
+espansivo;Coorte A5;A5: LTV B;756.290963063492;757.3382789546766;-1.0473158911846667;± 75.73;OK
+espansivo;Coorte A5;A5: payback economico;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+espansivo;Coorte A5;A5: payback di cassa;2;2;0.0;± 4 mesi;OK
+espansivo;Coorte ex piloti;ex piloti: studi iniziali;10.0;10.0;0.0;± 1.00;OK
+espansivo;Coorte ex piloti;ex piloti: CAC B;1131.46614583333;1131.4661458333333;-3.183231456205249e-12;± 357.80;OK
+espansivo;Coorte ex piloti;ex piloti: LTV B;2944.98814291775;3236.149441489951;-291.1612985722013;± 1.023.36;OK
+espansivo;Coorte ex piloti;ex piloti: payback economico;16;15;1.0;± 4 mesi;OK
+espansivo;Coorte ex piloti;ex piloti: payback di cassa;5;5;0.0;± 4 mesi;OK
+esatto;Studi serviti (fine anno);Studi serviti (fine anno) A1;25.0;25;0.0;± 1e-06;OK
+esatto;Studi serviti (fine anno);Studi serviti (fine anno) A2;110.0;110;0.0;± 1e-06;OK
+esatto;Studi serviti (fine anno);Studi serviti (fine anno) A3;282.0;282;0.0;± 1e-06;OK
+esatto;Studi serviti (fine anno);Studi serviti (fine anno) A4;627.0;627;0.0;± 1e-06;OK
+esatto;Studi serviti (fine anno);Studi serviti (fine anno) A5;1207.0;1207;0.0;± 1e-06;OK
+esatto;MRR (fine anno);MRR (fine anno) A1;4450.0;4450.0;0.0;± 0.01;OK
+esatto;MRR (fine anno);MRR (fine anno) A2;19580.0;19580.0;0.0;± 0.01;OK
+esatto;MRR (fine anno);MRR (fine anno) A3;50196.0;50196.0;0.0;± 0.01;OK
+esatto;MRR (fine anno);MRR (fine anno) A4;111606.0;111606.0;0.0;± 0.01;OK
+esatto;MRR (fine anno);MRR (fine anno) A5;214846.0;214846.0;0.0;± 0.01;OK
+esatto;Ricavi;Ricavi A1;19614.576;19614.576000000005;-3.637978807091713e-12;± 0.01;OK
+esatto;Ricavi;Ricavi A2;178503.904;178503.90399999995;5.820766091346741e-11;± 0.01;OK
+esatto;Ricavi;Ricavi A3;521123.488;521123.488;0.0;± 0.01;OK
+esatto;Ricavi;Ricavi A4;1210634.16;1210634.1599999997;2.3283064365386963e-10;± 0.01;OK
+esatto;Ricavi;Ricavi A5;2517939.2;2517939.1999999937;6.51925802230835e-09;± 0.01;OK
+esatto;COGS;COGS A1;31624.02383333335;31624.023833333333;1.8189894035458565e-11;± 0.01;OK
+esatto;COGS;COGS A2;128729.64134000007;128729.64133999997;1.0186340659856796e-10;± 0.01;OK
+esatto;COGS;COGS A3;285780.6669266664;285780.66692666686;-4.656612873077393e-10;± 0.01;OK
+esatto;COGS;COGS A4;591957.9285833335;591957.928583334;-4.656612873077393e-10;± 0.01;OK
+esatto;COGS;COGS A5;1105131.7548483324;1105131.7548483335;-1.1641532182693481e-09;± 0.01;OK
+esatto;EBITDA;EBITDA A1;-437920.9668853333;-437920.9668853333;0.0;± 0.01;OK
+esatto;EBITDA;EBITDA A2;-408286.2543919555;-408286.2543919556;1.1641532182693481e-10;± 0.01;OK
+esatto;EBITDA;EBITDA A3;-314419.0959296888;-314419.0959296891;3.4924596548080444e-10;± 0.01;OK
+esatto;EBITDA;EBITDA A4;-142134.66410860015;-142134.66410860096;8.149072527885437e-10;± 0.01;OK
+esatto;EBITDA;EBITDA A5;449192.0634751665;449192.06347515975;6.752088665962219e-09;± 0.01;OK
+esatto;Risultato netto;Risultato netto A1;-437920.9668853333;-437920.9668853333;0.0;± 0.01;OK
+esatto;Risultato netto;Risultato netto A2;-408286.2543919555;-408286.2543919556;1.1641532182693481e-10;± 0.01;OK
+esatto;Risultato netto;Risultato netto A3;-315155.7507054078;-315155.75070540805;2.3283064365386963e-10;± 0.01;OK
+esatto;Risultato netto;Risultato netto A4;-142480.48554500015;-142480.48554500096;8.149072527885437e-10;± 0.01;OK
+esatto;Risultato netto;Risultato netto A5;427461.572999635;427461.57299962855;6.461050361394882e-09;± 0.01;OK
+esatto;Incassi;Incassi A1;56460.031372800004;56460.031372800004;0.0;± 0.01;OK
+esatto;Incassi;Incassi A2;300655.8954432;300655.89544319996;5.820766091346741e-11;± 0.01;OK
+esatto;Incassi;Incassi A3;797267.7364608;797267.7364607999;1.1641532182693481e-10;± 0.01;OK
+esatto;Incassi;Incassi A4;1801941.748992;1801941.7489919988;1.1641532182693481e-09;± 0.01;OK
+esatto;Incassi;Incassi A5;3585400.099776;3585400.0997759905;9.313225746154785e-09;± 0.01;OK
+esatto;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A1;-382792.802660833;-382792.8026608328;-1.7462298274040222e-10;± 0.01;OK
+esatto;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A2;-677029.412980384;-677029.4129803844;4.656612873077393e-10;± 0.01;OK
+esatto;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A3;-800121.516027837;-800121.5160278371;1.1641532182693481e-10;± 0.01;OK
+esatto;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A4;-623401.792724416;-623401.7927244178;1.7462298274040222e-09;± 0.01;OK
+esatto;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A5;349351.058876263;349351.05887625355;9.42964106798172e-09;± 0.01;OK
+esatto;Capitale;Capitale necessario K;1364942.79177762;1364942.7917776182;1.862645149230957e-09;± 0;OK
+esatto;Capitale;Riserva;540949.873285328;540949.8732853285;-4.656612873077393e-10;± 0;OK
+esatto;Capitale;Deficit massimo;823992.91849229;823992.9184922898;1.1641532182693481e-10;± 0;OK
+esatto;Mesi;Mese di lancio;8.0;8;0.0;± 0 mesi;OK
+esatto;Mesi;Mese del minimo di cassa;39.0;39;0.0;± 0 mesi;OK
+esatto;Mesi;Pareggio EBITDA;49.0;49;0.0;± 0 mesi;OK
+esatto;Mesi;Pareggio di cassa;43.0;43;0.0;± 0 mesi;OK
+esatto;Coorte A1;A1: studi iniziali;17.0;17.0;0.0;± 0.00;OK
+esatto;Coorte A1;A1: CAC B;2796.52190563726;2796.5219056372553;4.547473508864641e-12;± 0.01;OK
+esatto;Coorte A1;A1: LTV B;4675.94062196294;4675.940621962941;-9.094947017729282e-13;± 0.01;OK
+esatto;Coorte A1;A1: payback economico;23;23;0.0;± 0 mesi;OK
+esatto;Coorte A1;A1: payback di cassa;14;14;0.0;± 0 mesi;OK
+esatto;Coorte A2;A2: studi iniziali;85.0;85.0;0.0;± 0.00;OK
+esatto;Coorte A2;A2: CAC B;1857.35799632353;1857.3579963235302;-2.2737367544323206e-13;± 0.01;OK
+esatto;Coorte A2;A2: LTV B;4758.43920697265;4758.439206972646;3.637978807091713e-12;± 0.01;OK
+esatto;Coorte A2;A2: payback economico;16;16;0.0;± 0 mesi;OK
+esatto;Coorte A2;A2: payback di cassa;2;2;0.0;± 0 mesi;OK
+esatto;Coorte A3;A3: studi iniziali;172.0;172.0;0.0;± 0.00;OK
+esatto;Coorte A3;A3: CAC B;1299.86386668282;1299.8638666828151;4.774847184307873e-12;± 0.01;OK
+esatto;Coorte A3;A3: LTV B;3981.77645039847;3981.7764503984686;1.3642420526593924e-12;± 0.01;OK
+esatto;Coorte A3;A3: payback economico;11;11;0.0;± 0 mesi;OK
+esatto;Coorte A3;A3: payback di cassa;2;2;0.0;± 0 mesi;OK
+esatto;Coorte A4;A4: studi iniziali;345.0;345.0;0.0;± 0.00;OK
+esatto;Coorte A4;A4: CAC B;1175.53134004336;1175.5313400433645;-4.547473508864641e-12;± 0.01;OK
+esatto;Coorte A4;A4: LTV B;2326.21078910367;2326.210789103669;9.094947017729282e-13;± 0.01;OK
+esatto;Coorte A4;A4: payback economico;10;10;0.0;± 0 mesi;OK
+esatto;Coorte A4;A4: payback di cassa;2;2;0.0;± 0 mesi;OK
+esatto;Coorte A5;A5: studi iniziali;580.0;580.0;0.0;± 0.00;OK
+esatto;Coorte A5;A5: CAC B;1101.07863479849;1101.0786347984956;-5.6843418860808015e-12;± 0.01;OK
+esatto;Coorte A5;A5: LTV B;803.091878086482;803.0918780864826;-5.684341886080801e-13;± 0.01;OK
+esatto;Coorte A5;A5: payback economico;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+esatto;Coorte A5;A5: payback di cassa;2;2;0.0;± 0 mesi;OK
+esatto;Coorte ex piloti;ex piloti: studi iniziali;10.0;10.0;0.0;± 0.00;OK
+esatto;Coorte ex piloti;ex piloti: CAC B;717.799479166667;717.7994791666666;3.410605131648481e-13;± 0.01;OK
+esatto;Coorte ex piloti;ex piloti: LTV B;3337.39225769775;3337.3922576977466;3.637978807091713e-12;± 0.01;OK
+esatto;Coorte ex piloti;ex piloti: payback economico;12;12;0.0;± 0 mesi;OK
+esatto;Coorte ex piloti;ex piloti: payback di cassa;5;5;0.0;± 0 mesi;OK
+prezzo70;Studi serviti (fine anno);Studi serviti (fine anno) A1;24.9059809403863;25;-0.09401905961370005;"± max(10.0% × valore; 2)";OK
+prezzo70;Studi serviti (fine anno);Studi serviti (fine anno) A2;101.102392693022;103;-1.8976073069780028;"± max(4.9% × valore; 2)";OK
+prezzo70;Studi serviti (fine anno);Studi serviti (fine anno) A3;247.063367001472;250;-2.9366329985280117;"± max(3.2% × valore; 2)";OK
+prezzo70;Studi serviti (fine anno);Studi serviti (fine anno) A4;531.34191977473;534;-2.658080225270055;"± max(3.0% × valore; 2)";OK
+prezzo70;Studi serviti (fine anno);Studi serviti (fine anno) A5;989.861219174809;991;-1.13878082519102;"± max(3.0% × valore; 2)";OK
+prezzo70;MRR (fine anno);MRR (fine anno) A1;3295.06127841311;3220.0;75.0612784131099;"± max(10.0% × valore; 500)";OK
+prezzo70;MRR (fine anno);MRR (fine anno) A2;13070.6632405998;13440.0;-369.3367594001993;"± max(4.9% × valore; 500)";OK
+prezzo70;MRR (fine anno);MRR (fine anno) A3;32162.7724797402;32690.0;-527.2275202597993;"± max(3.2% × valore; 500)";OK
+prezzo70;MRR (fine anno);MRR (fine anno) A4;69249.2222353072;69300.0;-50.7777646928007;"± max(3.0% × valore; 500)";OK
+prezzo70;MRR (fine anno);MRR (fine anno) A5;129045.606682269;130060.0;-1014.3933177309955;"± max(3.0% × valore; 500)";OK
+prezzo70;Ricavi;Ricavi A1;15761.02309883194;15168.875100000001;592.1479988319388;"± max(10.0% × valore; 3.000)";OK
+prezzo70;Ricavi;Ricavi A2;131910.02606179565;132534.45197;-624.4259082043427;"± max(4.9% × valore; 3.000)";OK
+prezzo70;Ricavi;Ricavi A3;362883.974108728;367204.1098299999;-4320.135721271916;"± max(3.2% × valore; 3.000)";OK
+prezzo70;Ricavi;Ricavi A4;812511.6197261307;814063.2850100008;-1551.6652838700684;"± max(3.0% × valore; 3.000)";OK
+prezzo70;Ricavi;Ricavi A5;1643813.081647739;1644429.9195699976;-616.8379222585354;"± max(3.0% × valore; 3.000)";OK
+prezzo70;COGS;COGS A1;31295.6284906251;31206.301684583334;89.32680604176494;"± max(10.0% × valore; 3.000)";OK
+prezzo70;COGS;COGS A2;121455.26483505027;122091.65821036666;-636.3933753163874;"± max(4.9% × valore; 3.000)";OK
+prezzo70;COGS;COGS A3;257940.0726637773;260222.90878960016;-2282.8361258228542;"± max(3.2% × valore; 3.000)";OK
+prezzo70;COGS;COGS A4;500956.2035375344;502215.73771666625;-1259.5341791318497;"± max(3.0% × valore; 3.000)";OK
+prezzo70;COGS;COGS A5;929263.4190858258;929579.2828500007;-315.8637641748646;"± max(3.0% × valore; 3.000)";OK
+prezzo70;EBITDA;EBITDA A1;-440545.3395487439;-441049.05441105133;503.7148623074172;"± max(6.0% × costi; 3.000)";OK
+prezzo70;EBITDA;EBITDA A2;-443953.7204841165;-444036.64735487755;82.92687076103175;"± max(6.0% × costi; 3.000)";OK
+prezzo70;EBITDA;EBITDA A3;-436434.1044235654;-434583.90437171154;-1850.2000518538407;"± max(6.0% × costi; 3.000)";OK
+prezzo70;EBITDA;EBITDA A4;-431129.7944066559;-430886.0962228782;-243.69818377768388;"± max(6.0% × costi; 3.000)";OK
+prezzo70;EBITDA;EBITDA A5;-221981.4647408032;-221671.93346406327;-309.53127673993004;"± max(6.0% × costi; 3.000)";OK
+prezzo70;Risultato netto;Risultato netto A1;-440545.3395487439;-441049.05441105133;503.7148623074172;"± max(6.0% × costi; 3.000)";OK
+prezzo70;Risultato netto;Risultato netto A2;-443953.7204841165;-444036.64735487755;82.92687076103175;"± max(6.0% × costi; 3.000)";OK
+prezzo70;Risultato netto;Risultato netto A3;-436688.4462132394;-434841.764170835;-1846.682042404369;"± max(6.0% × costi; 3.000)";OK
+prezzo70;Risultato netto;Risultato netto A4;-432193.839808116;-431955.28549144324;-238.55431667278754;"± max(6.0% × costi; 3.000)";OK
+prezzo70;Risultato netto;Risultato netto A5;-222425.4370364382;-222109.11562813027;-316.3214083079365;"± max(6.0% × costi; 3.000)";OK
+prezzo70;Incassi;Incassi A1;42983.60205758449;41110.677667818;1872.9243897664855;"± max(10.0% × valore; 3.000)";OK
+prezzo70;Incassi;Incassi A2;214025.47269386335;217873.56188941197;-3848.089195548615;"± max(4.9% × valore; 3.000)";OK
+prezzo70;Incassi;Incassi A3;540969.0445897612;545901.2422973999;-4932.197707638727;"± max(3.2% × valore; 3.000)";OK
+prezzo70;Incassi;Incassi A4;1184183.5409167516;1185677.0599677314;-1493.519050979754;"± max(3.0% × valore; 3.000)";OK
+prezzo70;Incassi;Incassi A5;2295292.713161882;2299189.628456422;-3896.9152945401147;"± max(3.0% × valore; 3.000)";OK
+prezzo70;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A1;-395241.240217264;-397055.90614316484;1814.6659259008593;"± max(2.0% × valore; 5.000)";OK
+prezzo70;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A2;-765803.2418209;-764384.2182930736;-1419.0235278264154;"± max(2.0% × valore; 5.000)";OK
+prezzo70;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A3;-1059465.36641837;-1056213.490299695;-3251.876118675107;"± max(2.0% × valore; 5.000)";OK
+prezzo70;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A4;-1248393.67566381;-1245898.2682105259;-2495.407453284133;"± max(2.0% × valore; 5.000)";OK
+prezzo70;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A5;-1176889.83609436;-1171472.067439607;-5417.768654752988;"± max(2.0% × valore; 5.000)";OK
+prezzo70;Capitale;Capitale necessario K;2112375.53431566;2111964.31288393;411.2214317303151;± 42.239;OK
+prezzo70;Capitale;Riserva;802723.67787892;802928.3305672472;-204.65268832724541;± 16.059;OK
+prezzo70;Capitale;Deficit massimo;1309651.85643674;1309035.9823166826;615.8741200573277;± 26.181;OK
+prezzo70;Mesi;Mese di lancio;8.0;8;0.0;± 0 mesi;OK
+prezzo70;Mesi;Mese del minimo di cassa;51.0;51;0.0;± 2 mesi;OK
+prezzo70;Mesi;Pareggio EBITDA;999.0;999;0.0;± 2 mesi;OK
+prezzo70;Mesi;Pareggio di cassa;59.0;59;0.0;± 2 mesi;OK
+prezzo70;Coorte A1;A1: studi iniziali;17.0;17.0;0.0;± 1.00;OK
+prezzo70;Coorte A1;A1: CAC B;2778.87484681373;2778.874846813726;4.092726157978177e-12;± 673.98;OK
+prezzo70;Coorte A1;A1: LTV B;2449.35699106088;2538.8270953946553;-89.47010433377545;± 615.76;OK
+prezzo70;Coorte A1;A1: payback economico;43;41;2.0;± 4 mesi;OK
+prezzo70;Coorte A1;A1: payback di cassa;38;26;12.0;"± 4 mesi; Excel all'età 26: 97% del CAC";SPIEGATO
+prezzo70;Coorte A2;A2: studi iniziali;85.0;85.0;0.0;± 4.25;OK
+prezzo70;Coorte A2;A2: CAC B;1825.59329044118;1825.5932904411773;2.7284841053187847e-12;± 198.01;OK
+prezzo70;Coorte A2;A2: LTV B;2375.03841520191;2466.8942013774727;-91.85578617556257;± 267.57;OK
+prezzo70;Coorte A2;A2: payback economico;28;27;1.0;± 4 mesi;OK
+prezzo70;Coorte A2;A2: payback di cassa;14;14;0.0;± 4 mesi;OK
+prezzo70;Coorte A3;A3: studi iniziali;172.0;172.0;0.0;± 8.60;OK
+prezzo70;Coorte A3;A3: CAC B;1270.21270389212;1270.2127038921174;2.7284841053187847e-12;± 127.02;OK
+prezzo70;Coorte A3;A3: LTV B;2119.72857955609;2059.841728549404;59.886851006686356;± 205.98;OK
+prezzo70;Coorte A3;A3: payback economico;18;18;0.0;± 4 mesi;OK
+prezzo70;Coorte A3;A3: payback di cassa;2;2;0.0;± 4 mesi;OK
+prezzo70;Coorte A4;A4: studi iniziali;345.0;345.0;0.0;± 17.25;OK
+prezzo70;Coorte A4;A4: CAC B;1145.96612265206;1145.9661226520602;-2.2737367544323206e-13;± 114.60;OK
+prezzo70;Coorte A4;A4: LTV B;1342.18239778118;1328.6317560473278;13.550641733852217;± 132.86;OK
+prezzo70;Coorte A4;A4: payback economico;16;16;0.0;± 4 mesi;OK
+prezzo70;Coorte A4;A4: payback di cassa;2;2;0.0;± 4 mesi;OK
+prezzo70;Coorte A5;A5: studi iniziali;580.0;580.0;0.0;± 29.00;OK
+prezzo70;Coorte A5;A5: CAC B;1071.07863479849;1071.0786347984952;-5.229594535194337e-12;± 107.11;OK
+prezzo70;Coorte A5;A5: LTV B;495.722891060922;498.28306835329084;-2.5601772923688486;± 50.00;OK
+prezzo70;Coorte A5;A5: payback economico;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+prezzo70;Coorte A5;A5: payback di cassa;2;2;0.0;± 4 mesi;OK
+prezzo70;Coorte ex piloti;ex piloti: studi iniziali;10.0;10.0;0.0;± 1.00;OK
+prezzo70;Coorte ex piloti;ex piloti: CAC B;717.799479166667;717.7994791666666;3.410605131648481e-13;± 226.99;OK
+prezzo70;Coorte ex piloti;ex piloti: LTV B;1716.21153759344;1706.9104451245016;9.30109246893835;± 539.77;OK
+prezzo70;Coorte ex piloti;ex piloti: payback economico;18;18;0.0;± 4 mesi;OK
+prezzo70;Coorte ex piloti;ex piloti: payback di cassa;5;5;0.0;± 4 mesi;OK
+fatt_mensile;Studi serviti (fine anno);Studi serviti (fine anno) A1;24.9059809403863;25;-0.09401905961370005;"± max(10.0% × valore; 2)";OK
+fatt_mensile;Studi serviti (fine anno);Studi serviti (fine anno) A2;101.102392693022;103;-1.8976073069780028;"± max(4.9% × valore; 2)";OK
+fatt_mensile;Studi serviti (fine anno);Studi serviti (fine anno) A3;247.063367001472;250;-2.9366329985280117;"± max(3.2% × valore; 2)";OK
+fatt_mensile;Studi serviti (fine anno);Studi serviti (fine anno) A4;531.34191977473;534;-2.658080225270055;"± max(3.0% × valore; 2)";OK
+fatt_mensile;Studi serviti (fine anno);Studi serviti (fine anno) A5;989.861219174809;991;-1.13878082519102;"± max(3.0% × valore; 2)";OK
+fatt_mensile;MRR (fine anno);MRR (fine anno) A1;4189.43505398238;4094.0;95.43505398237994;"± max(10.0% × valore; 500)";OK
+fatt_mensile;MRR (fine anno);MRR (fine anno) A2;16618.4146916198;17088.0;-469.5853083801994;"± max(4.9% × valore; 500)";OK
+fatt_mensile;MRR (fine anno);MRR (fine anno) A3;40892.6678670982;41563.0;-670.3321329017999;"± max(3.2% × valore; 500)";OK
+fatt_mensile;MRR (fine anno);MRR (fine anno) A4;88045.4396991763;88110.0;-64.56030082369398;"± max(3.0% × valore; 500)";OK
+fatt_mensile;MRR (fine anno);MRR (fine anno) A5;164072.271353171;165362.0;-1289.7286468289967;"± max(3.0% × valore; 500)";OK
+fatt_mensile;Ricavi;Ricavi A1;18539.86081163519;17961.8751;577.9857116351886;"± max(10.0% × valore; 3.000)";OK
+fatt_mensile;Ricavi;Ricavi A2;157314.25888805877;159324.45197;-2010.1930819412228;"± max(4.9% × valore; 3.000)";OK
+fatt_mensile;Ricavi;Ricavi A3;432878.5391769275;438233.1098299999;-5354.570653072442;"± max(3.2% × valore; 3.000)";OK
+fatt_mensile;Ricavi;Ricavi A4;969382.9716959316;973275.2850100008;-3892.313314069179;"± max(3.0% × valore; 3.000)";OK
+fatt_mensile;Ricavi;Ricavi A5;1961370.75248269;1961708.9195699976;-338.1670873076655;"± max(3.0% × valore; 3.000)";OK
+fatt_mensile;COGS;COGS A1;31310.28718055245;31221.004684583335;89.28249596911337;"± max(10.0% × valore; 3.000)";OK
+fatt_mensile;COGS;COGS A2;121676.24332164945;122312.13783703333;-635.8945153838722;"± max(4.9% × valore; 3.000)";OK
+fatt_mensile;COGS;COGS A3;258571.2491135228;260849.87145626682;-2278.6223427440273;"± max(3.2% × valore; 3.000)";OK
+fatt_mensile;COGS;COGS A4;502382.3373158577;503629.9577166662;-1247.6204008085188;"± max(3.0% × valore; 3.000)";OK
+fatt_mensile;COGS;COGS A5;932210.7547867441;932483.3608500008;-272.6060632566223;"± max(3.0% × valore; 3.000)";OK
+fatt_mensile;EBITDA;EBITDA A1;-437781.1605258679;-438270.7574110513;489.59688518341864;"± max(6.0% × costi; 3.000)";OK
+fatt_mensile;EBITDA;EBITDA A2;-418356.3297100898;-417049.02078154427;-1307.3089285455062;"± max(6.0% × costi; 3.000)";OK
+fatt_mensile;EBITDA;EBITDA A3;-366582.4757355017;-363690.09723837825;-2892.378497123427;"± max(6.0% × costi; 3.000)";OK
+fatt_mensile;EBITDA;EBITDA A4;-274991.5173779424;-272422.2084228782;-2569.308955064218;"± max(6.0% × costi; 3.000)";OK
+fatt_mensile;EBITDA;EBITDA A5;93757.4580117411;93807.07633593667;-49.61832419557322;"± max(6.0% × costi; 3.000)";OK
+fatt_mensile;Risultato netto;Risultato netto A1;-437781.1605258679;-438270.7574110513;489.59688518341864;"± max(6.0% × costi; 3.000)";OK
+fatt_mensile;Risultato netto;Risultato netto A2;-418356.3297100898;-417049.02078154427;-1307.3089285455062;"± max(6.0% × costi; 3.000)";OK
+fatt_mensile;Risultato netto;Risultato netto A3;-366628.855309999;-363744.74771625636;-2884.107593742665;"± max(6.0% × costi; 3.000)";OK
+fatt_mensile;Risultato netto;Risultato netto A4;-275903.8530537688;-273339.34455504315;-2564.508498725656;"± max(6.0% × costi; 3.000)";OK
+fatt_mensile;Risultato netto;Risultato netto A5;85494.94920814205;85539.68904076813;-44.73983262608817;"± max(6.0% × costi; 3.000)";OK
+fatt_mensile;Incassi;Incassi A1;15988.87121739664;15443.719867818003;545.1513495786367;"± max(10.0% × valore; 3.000)";OK
+fatt_mensile;Incassi;Incassi A2;170881.96405448669;172479.606689412;-1597.642634925316;"± max(4.9% × valore; 3.000)";OK
+fatt_mensile;Incassi;Incassi A3;485638.2754206835;491796.6334973996;-6158.358076716133;"± max(3.2% × valore; 3.000)";OK
+fatt_mensile;Incassi;Incassi A4;1098534.002058784;1104132.4429677345;-5598.440908950521;"± max(3.0% × valore; 3.000)";OK
+fatt_mensile;Incassi;Incassi A5;2252383.198147942;2251248.423056426;1134.775091515854;"± max(3.0% × valore; 3.000)";OK
+fatt_mensile;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A1;-422250.210028094;-422737.14510316483;486.9350750708254;"± max(2.0% × valore; 5.000)";OK
+fatt_mensile;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A2;-836178.819569858;-835681.9796170738;-496.8399527842412;"± max(2.0% × valore; 5.000)";OK
+fatt_mensile;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A3;-1164805.1646367;-1161725.0726317833;-3080.0920049166307;"± max(2.0% × valore; 5.000)";OK
+fatt_mensile;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A4;-1425499.42225232;-1419024.1938462104;-6475.228406109614;"± max(2.0% × valore; 5.000)";OK
+fatt_mensile;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A5;-1388521.12256515;-1383513.01762929;-5008.1049358600285;"± max(2.0% × valore; 5.000)";OK
+fatt_mensile;Capitale;Capitale necessario K;2300875.67078396;2334378.5223562145;-33502.85157225467;± 46.688;OK
+fatt_mensile;Capitale;Riserva;793502.441476615;830432.6788773481;-36930.23740073305;"± 16.609; al minimo di Python (m52. Excel m51) Excel dà 830.016";SPIEGATO
+fatt_mensile;Capitale;Deficit massimo;1507373.22930735;1503945.8434788664;3427.385828483617;± 30.079;OK
+fatt_mensile;Mesi;Mese di lancio;8.0;8;0.0;± 0 mesi;OK
+fatt_mensile;Mesi;Mese del minimo di cassa;51.0;52;-1.0;± 2 mesi;OK
+fatt_mensile;Mesi;Pareggio EBITDA;53.0;53;0.0;± 2 mesi;OK
+fatt_mensile;Mesi;Pareggio di cassa;60.0;60;0.0;± 2 mesi;OK
+fatt_mensile;Coorte A1;A1: studi iniziali;17.0;17.0;0.0;± 1.00;OK
+fatt_mensile;Coorte A1;A1: CAC B;2778.87484681373;2778.874846813726;4.092726157978177e-12;± 673.98;OK
+fatt_mensile;Coorte A1;A1: LTV B;3447.73925055733;3571.013037747597;-123.27378719026729;± 866.10;OK
+fatt_mensile;Coorte A1;A1: payback economico;29;28;1.0;± 4 mesi;OK
+fatt_mensile;Coorte A1;A1: payback di cassa;30;30;0.0;± 4 mesi;OK
+fatt_mensile;Coorte A2;A2: studi iniziali;85.0;85.0;0.0;± 4.25;OK
+fatt_mensile;Coorte A2;A2: CAC B;1825.59329044118;1825.5932904411773;2.7284841053187847e-12;± 198.01;OK
+fatt_mensile;Coorte A2;A2: LTV B;3322.33441628924;3433.1676439657076;-110.83322767646769;± 372.38;OK
+fatt_mensile;Coorte A2;A2: payback economico;19;19;0.0;± 4 mesi;OK
+fatt_mensile;Coorte A2;A2: payback di cassa;21;20;1.0;± 4 mesi;OK
+fatt_mensile;Coorte A3;A3: studi iniziali;172.0;172.0;0.0;± 8.60;OK
+fatt_mensile;Coorte A3;A3: CAC B;1270.21270389212;1270.2127038921174;2.7284841053187847e-12;± 127.02;OK
+fatt_mensile;Coorte A3;A3: LTV B;2944.98700884899;2882.8596084718847;62.12740037710546;± 288.29;OK
+fatt_mensile;Coorte A3;A3: payback economico;12;12;0.0;± 4 mesi;OK
+fatt_mensile;Coorte A3;A3: payback di cassa;14;14;0.0;± 4 mesi;OK
+fatt_mensile;Coorte A4;A4: studi iniziali;345.0;345.0;0.0;± 17.25;OK
+fatt_mensile;Coorte A4;A4: CAC B;1145.96612265206;1145.9661226520602;-2.2737367544323206e-13;± 114.60;OK
+fatt_mensile;Coorte A4;A4: LTV B;1881.9279092504;1867.3354059024002;14.59250334799981;± 186.73;OK
+fatt_mensile;Coorte A4;A4: payback economico;11;11;0.0;± 4 mesi;OK
+fatt_mensile;Coorte A4;A4: payback di cassa;12;12;0.0;± 4 mesi;OK
+fatt_mensile;Coorte A5;A5: studi iniziali;580.0;580.0;0.0;± 29.00;OK
+fatt_mensile;Coorte A5;A5: CAC B;1071.07863479849;1071.0786347984952;-5.229594535194337e-12;± 107.11;OK
+fatt_mensile;Coorte A5;A5: LTV B;705.288252231975;708.3753255946702;-3.0870733626952642;± 70.84;OK
+fatt_mensile;Coorte A5;A5: payback economico;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+fatt_mensile;Coorte A5;A5: payback di cassa;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+fatt_mensile;Coorte ex piloti;ex piloti: studi iniziali;10.0;10.0;0.0;± 1.00;OK
+fatt_mensile;Coorte ex piloti;ex piloti: CAC B;717.799479166667;717.7994791666666;3.410605131648481e-13;± 226.99;OK
+fatt_mensile;Coorte ex piloti;ex piloti: LTV B;2455.94353612249;2493.0979571245016;-37.15442100201153;± 788.39;OK
+fatt_mensile;Coorte ex piloti;ex piloti: payback economico;13;13;0.0;± 4 mesi;OK
+fatt_mensile;Coorte ex piloti;ex piloti: payback di cassa;14;14;0.0;± 4 mesi;OK
+cfg_b;Studi serviti (fine anno);Studi serviti (fine anno) A1;24.9059809403863;25;-0.09401905961370005;"± max(10.0% × valore; 2)";OK
+cfg_b;Studi serviti (fine anno);Studi serviti (fine anno) A2;101.102392693022;103;-1.8976073069780028;"± max(4.9% × valore; 2)";OK
+cfg_b;Studi serviti (fine anno);Studi serviti (fine anno) A3;247.063367001472;250;-2.9366329985280117;"± max(3.2% × valore; 2)";OK
+cfg_b;Studi serviti (fine anno);Studi serviti (fine anno) A4;531.34191977473;534;-2.658080225270055;"± max(3.0% × valore; 2)";OK
+cfg_b;Studi serviti (fine anno);Studi serviti (fine anno) A5;989.861219174809;991;-1.13878082519102;"± max(3.0% × valore; 2)";OK
+cfg_b;MRR (fine anno);MRR (fine anno) A1;4189.43505398238;4094.0;95.43505398237994;"± max(10.0% × valore; 500)";OK
+cfg_b;MRR (fine anno);MRR (fine anno) A2;16618.4146916198;17088.0;-469.5853083801994;"± max(4.9% × valore; 500)";OK
+cfg_b;MRR (fine anno);MRR (fine anno) A3;40892.6678670982;41563.0;-670.3321329017999;"± max(3.2% × valore; 500)";OK
+cfg_b;MRR (fine anno);MRR (fine anno) A4;88045.4396991763;88110.0;-64.56030082369398;"± max(3.0% × valore; 500)";OK
+cfg_b;MRR (fine anno);MRR (fine anno) A5;164072.271353171;165362.0;-1289.7286468289967;"± max(3.0% × valore; 500)";OK
+cfg_b;Ricavi;Ricavi A1;18695.78086787221;17961.8751;733.9057678722093;"± max(10.0% × valore; 3.000)";OK
+cfg_b;Ricavi;Ricavi A2;158608.18569670198;159324.45197;-716.2662732980098;"± max(4.9% × valore; 3.000)";OK
+cfg_b;Ricavi;Ricavi A3;436324.1753789788;441437.1098299999;-5112.934451021138;"± max(3.2% × valore; 3.000)";OK
+cfg_b;Ricavi;Ricavi A4;977022.3070321842;978793.2850100008;-1770.9779778165976;"± max(3.0% × valore; 3.000)";OK
+cfg_b;Ricavi;Ricavi A5;1976719.637690827;1977461.9195699976;-742.2818791705649;"± max(3.0% × valore; 3.000)";OK
+cfg_b;COGS;COGS A1;28156.70871283853;28043.686684583336;113.02202825519271;"± max(10.0% × valore; 3.000)";OK
+cfg_b;COGS;COGS A2;129444.9096468922;130227.08821036667;-782.1785634744592;"± max(4.9% × valore; 3.000)";OK
+cfg_b;COGS;COGS A3;292119.7875475037;295029.7837896002;-2909.996242096473;"± max(3.2% × valore; 3.000)";OK
+cfg_b;COGS;COGS A4;587870.6339050304;589506.8752166661;-1636.2413116357056;"± max(3.0% × valore; 3.000)";OK
+cfg_b;COGS;COGS A5;1142532.7066817032;1143010.5503500006;-477.84366829739884;"± max(3.0% × valore; 3.000)";OK
+cfg_b;EBITDA;EBITDA A1;-435765.2820019172;-436387.05941105133;621.7774091341416;"± max(6.0% × costi; 3.000)";OK
+cfg_b;EBITDA;EBITDA A2;-426080.9240850523;-426216.71095487755;135.78686982527142;"± max(6.0% × costi; 3.000)";OK
+cfg_b;EBITDA;EBITDA A3;-398526.5283253877;-396524.6257717116;-2001.9025536761037;"± max(6.0% × costi; 3.000)";OK
+cfg_b;EBITDA;EBITDA A4;-355888.5342754475;-355801.5481228781;-86.98615256935591;"± max(6.0% × costi; 3.000)";OK
+cfg_b;EBITDA;EBITDA A5;-106672.08004853119;-106389.32496406334;-282.75508446784806;"± max(6.0% × costi; 3.000)";OK
+cfg_b;Risultato netto;Risultato netto A1;-435765.2820019172;-436387.05941105133;621.7774091341416;"± max(6.0% × costi; 3.000)";OK
+cfg_b;Risultato netto;Risultato netto A2;-426080.9240850523;-426216.71095487755;135.78686982527142;"± max(6.0% × costi; 3.000)";OK
+cfg_b;Risultato netto;Risultato netto A3;-399102.7046868712;-397106.02362083504;-1996.6810660361662;"± max(6.0% × costi; 3.000)";OK
+cfg_b;Risultato netto;Risultato netto A4;-356165.9337528003;-356085.76796422317;-80.16578857711283;"± max(6.0% × costi; 3.000)";OK
+cfg_b;Risultato netto;Risultato netto A5;-106723.86892663849;-106452.14129046488;-271.7276361736149;"± max(6.0% × costi; 3.000)";OK
+cfg_b;Incassi;Incassi A1;53392.9055775845;51024.300067818;2368.605509766494;"± max(10.0% × valore; 3.000)";OK
+cfg_b;Incassi;Incassi A2;262235.5866062089;267074.502689412;-4838.916083203105;"± max(4.9% × valore; 3.000)";OK
+cfg_b;Incassi;Incassi A3;659677.0264780989;665507.2606973998;-5830.23421930091;"± max(3.2% × valore; 3.000)";OK
+cfg_b;Incassi;Incassi A4;1442096.4798881148;1443706.6207677305;-1610.1408796156757;"± max(3.0% × valore; 3.000)";OK
+cfg_b;Incassi;Incassi A5;2788205.519964399;2793126.6852564216;-4921.16529202275;"± max(3.0% × valore; 3.000)";OK
+cfg_b;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A1;-382158.29286872;-384456.4537431648;2298.1608744447585;"± max(2.0% × valore; 5.000)";OK
+cfg_b;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A2;-709769.688592973;-707928.4800930736;-1841.2084998994833;"± max(2.0% × valore; 5.000)";OK
+cfg_b;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A3;-946318.886169156;-942496.0267496948;-3822.859419461107;"± max(2.0% × valore; 5.000)";OK
+cfg_b;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A4;-1039285.9716768;-1036647.0360848061;-2638.93559199397;"± max(2.0% × valore; 5.000)";OK
+cfg_b;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A5;-737088.902196314;-730884.1571983206;-6204.744997993344;"± max(2.0% × valore; 5.000)";OK
+cfg_b;Capitale;Capitale necessario K;1864902.40465081;1866655.5058135714;-1753.1011627614498;± 37.333;OK
+cfg_b;Capitale;Riserva;811559.021247936;812411.9934592857;-852.9722113497555;± 16.248;OK
+cfg_b;Capitale;Deficit massimo;1053343.38340287;1054243.5123542857;-900.1289514156524;± 21.085;OK
+cfg_b;Mesi;Mese di lancio;8.0;8;0.0;± 0 mesi;OK
+cfg_b;Mesi;Mese del minimo di cassa;49.0;49;0.0;± 2 mesi;OK
+cfg_b;Mesi;Pareggio EBITDA;57.0;58;-1.0;± 2 mesi;OK
+cfg_b;Mesi;Pareggio di cassa;52.0;52;0.0;± 2 mesi;OK
+cfg_b;Coorte A1;A1: studi iniziali;17.0;17.0;0.0;± 1.00;OK
+cfg_b;Coorte A1;A1: CAC B;2778.87484681373;2778.874846813726;4.092726157978177e-12;± 673.98;OK
+cfg_b;Coorte A1;A1: LTV B;2811.9445201488;2921.2371189240675;-109.29259877526738;± 708.50;OK
+cfg_b;Coorte A1;A1: payback economico;36;35;1.0;± 4 mesi;OK
+cfg_b;Coorte A1;A1: payback di cassa;26;26;0.0;± 4 mesi;OK
+cfg_b;Coorte A2;A2: studi iniziali;85.0;85.0;0.0;± 4.25;OK
+cfg_b;Coorte A2;A2: CAC B;1825.59329044118;1825.5932904411773;2.7284841053187847e-12;± 198.01;OK
+cfg_b;Coorte A2;A2: LTV B;2722.62095332461;2830.415340201003;-107.79438687639276;± 307.00;OK
+cfg_b;Coorte A2;A2: payback economico;24;23;1.0;± 4 mesi;OK
+cfg_b;Coorte A2;A2: payback di cassa;14;14;0.0;± 4 mesi;OK
+cfg_b;Coorte A3;A3: studi iniziali;172.0;172.0;0.0;± 8.60;OK
+cfg_b;Coorte A3;A3: CAC B;1270.21270389212;1270.2127038921174;2.7284841053187847e-12;± 127.02;OK
+cfg_b;Coorte A3;A3: LTV B;2424.73376956226;2353.1511797121957;71.58258985006432;± 235.32;OK
+cfg_b;Coorte A3;A3: payback economico;16;16;0.0;± 4 mesi;OK
+cfg_b;Coorte A3;A3: payback di cassa;2;2;0.0;± 4 mesi;OK
+cfg_b;Coorte A4;A4: studi iniziali;345.0;345.0;0.0;± 17.25;OK
+cfg_b;Coorte A4;A4: CAC B;1145.96612265206;1145.9661226520602;-2.2737367544323206e-13;± 114.60;OK
+cfg_b;Coorte A4;A4: LTV B;1542.44486014634;1526.3900806850093;16.05477946133078;± 152.64;OK
+cfg_b;Coorte A4;A4: payback economico;14;14;0.0;± 4 mesi;OK
+cfg_b;Coorte A4;A4: payback di cassa;2;2;0.0;± 4 mesi;OK
+cfg_b;Coorte A5;A5: studi iniziali;580.0;580.0;0.0;± 29.00;OK
+cfg_b;Coorte A5;A5: CAC B;1071.07863479849;1071.0786347984952;-5.229594535194337e-12;± 107.11;OK
+cfg_b;Coorte A5;A5: LTV B;574.048929265426;576.9769262843255;-2.927997018899532;± 57.70;OK
+cfg_b;Coorte A5;A5: payback economico;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+cfg_b;Coorte A5;A5: payback di cassa;2;2;0.0;± 4 mesi;OK
+cfg_b;Coorte ex piloti;ex piloti: studi iniziali;10.0;10.0;0.0;± 1.00;OK
+cfg_b;Coorte ex piloti;ex piloti: CAC B;717.799479166667;717.7994791666666;3.410605131648481e-13;± 226.99;OK
+cfg_b;Coorte ex piloti;ex piloti: LTV B;1908.92072826;1876.1908051245014;32.729923135498666;± 593.30;OK
+cfg_b;Coorte ex piloti;ex piloti: payback economico;17;17;0.0;± 4 mesi;OK
+cfg_b;Coorte ex piloti;ex piloti: payback di cassa;5;5;0.0;± 4 mesi;OK
+cambio_aws_m36;Studi serviti (fine anno);Studi serviti (fine anno) A1;24.9059809403863;25;-0.09401905961370005;"± max(10.0% × valore; 2)";OK
+cambio_aws_m36;Studi serviti (fine anno);Studi serviti (fine anno) A2;101.102392693022;103;-1.8976073069780028;"± max(4.9% × valore; 2)";OK
+cambio_aws_m36;Studi serviti (fine anno);Studi serviti (fine anno) A3;247.063367001472;250;-2.9366329985280117;"± max(3.2% × valore; 2)";OK
+cambio_aws_m36;Studi serviti (fine anno);Studi serviti (fine anno) A4;531.34191977473;534;-2.658080225270055;"± max(3.0% × valore; 2)";OK
+cambio_aws_m36;Studi serviti (fine anno);Studi serviti (fine anno) A5;989.861219174809;991;-1.13878082519102;"± max(3.0% × valore; 2)";OK
+cambio_aws_m36;MRR (fine anno);MRR (fine anno) A1;4189.43505398238;4094.0;95.43505398237994;"± max(10.0% × valore; 500)";OK
+cambio_aws_m36;MRR (fine anno);MRR (fine anno) A2;16618.4146916198;17088.0;-469.5853083801994;"± max(4.9% × valore; 500)";OK
+cambio_aws_m36;MRR (fine anno);MRR (fine anno) A3;40892.6678670982;41563.0;-670.3321329017999;"± max(3.2% × valore; 500)";OK
+cambio_aws_m36;MRR (fine anno);MRR (fine anno) A4;88045.4396991763;88110.0;-64.56030082369398;"± max(3.0% × valore; 500)";OK
+cambio_aws_m36;MRR (fine anno);MRR (fine anno) A5;164072.271353171;165362.0;-1289.7286468289967;"± max(3.0% × valore; 500)";OK
+cambio_aws_m36;Ricavi;Ricavi A1;18695.78086787221;17961.8751;733.9057678722093;"± max(10.0% × valore; 3.000)";OK
+cambio_aws_m36;Ricavi;Ricavi A2;158608.18569670198;159324.45197;-716.2662732980098;"± max(4.9% × valore; 3.000)";OK
+cambio_aws_m36;Ricavi;Ricavi A3;436324.1753789788;441437.1098299999;-5112.934451021138;"± max(3.2% × valore; 3.000)";OK
+cambio_aws_m36;Ricavi;Ricavi A4;977022.3070321842;978793.2850100008;-1770.9779778165976;"± max(3.0% × valore; 3.000)";OK
+cambio_aws_m36;Ricavi;Ricavi A5;1976719.637690827;1977461.9195699976;-742.2818791705649;"± max(3.0% × valore; 3.000)";OK
+cambio_aws_m36;COGS;COGS A1;31295.6284906251;31206.301684583334;89.32680604176494;"± max(10.0% × valore; 3.000)";OK
+cambio_aws_m36;COGS;COGS A2;121455.26483505027;122091.65821036666;-636.3933753163874;"± max(4.9% × valore; 3.000)";OK
+cambio_aws_m36;COGS;COGS A3;258120.4280527494;260404.84628960016;-2284.418236850761;"± max(3.2% × valore; 3.000)";OK
+cambio_aws_m36;COGS;COGS A4;482948.337013138;484156.4852166662;-1208.1482035281952;"± max(3.0% × valore; 3.000)";OK
+cambio_aws_m36;COGS;COGS A5;930412.9712226501;930730.3203500006;-317.3491273504915;"± max(3.0% × valore; 3.000)";OK
+cambio_aws_m36;EBITDA;EBITDA A1;-437610.5817797036;-438256.05441105133;645.4726313477149;"± max(6.0% × costi; 3.000)";OK
+cambio_aws_m36;EBITDA;EBITDA A2;-417523.6792732102;-417513.6809548776;-9.998318332596682;"± max(6.0% × costi; 3.000)";OK
+cambio_aws_m36;EBITDA;EBITDA A3;-363959.5688306334;-361332.0882717116;-2627.480558921816;"± max(6.0% × costi; 3.000)";OK
+cambio_aws_m36;EBITDA;EBITDA A4;-250398.6373835553;-249883.55812287814;-515.0792606771574;"± max(6.0% × costi; 3.000)";OK
+cambio_aws_m36;EBITDA;EBITDA A5;106015.2554105234;106458.50503593673;-443.24962541332934;"± max(6.0% × costi; 3.000)";OK
+cambio_aws_m36;Risultato netto;Risultato netto A1;-437610.5817797036;-438256.05441105133;645.4726313477149;"± max(6.0% × costi; 3.000)";OK
+cambio_aws_m36;Risultato netto;Risultato netto A2;-417523.6792732102;-417513.6809548776;-9.998318332596682;"± max(6.0% × costi; 3.000)";OK
+cambio_aws_m36;Risultato netto;Risultato netto A3;-364487.5568639499;-361864.992070835;-2622.5647931148997;"± max(6.0% × costi; 3.000)";OK
+cambio_aws_m36;Risultato netto;Risultato netto A4;-250670.530903621;-250162.25541422315;-508.27548939784174;"± max(6.0% × costi; 3.000)";OK
+cambio_aws_m36;Risultato netto;Risultato netto A5;97668.660449513;98094.6233395352;-425.96289002220146;"± max(6.0% × costi; 3.000)";OK
+cambio_aws_m36;Incassi;Incassi A1;53392.9055775845;51024.300067818;2368.605509766494;"± max(10.0% × valore; 3.000)";OK
+cambio_aws_m36;Incassi;Incassi A2;262235.5866062089;267074.502689412;-4838.916083203105;"± max(4.9% × valore; 3.000)";OK
+cambio_aws_m36;Incassi;Incassi A3;659677.0264780989;665507.2606973998;-5830.23421930091;"± max(3.2% × valore; 3.000)";OK
+cambio_aws_m36;Incassi;Incassi A4;1442096.4798881148;1443706.6207677305;-1610.1408796156757;"± max(3.0% × valore; 3.000)";OK
+cambio_aws_m36;Incassi;Incassi A5;2788205.519964399;2793126.6852564216;-4921.16529202275;"± max(3.0% × valore; 3.000)";OK
+cambio_aws_m36;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A1;-384831.936697264;-387142.2837431648;2310.347045900766;"± max(2.0% × valore; 5.000)";OK
+cambio_aws_m36;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A2;-707183.824388554;-705269.6550930737;-1914.169295480242;"± max(2.0% × valore; 5.000)";OK
+cambio_aws_m36;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A3;-909776.237705563;-905272.3526996952;-4503.885005867807;"± max(2.0% × valore; 5.000)";OK
+cambio_aws_m36;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A4;-904573.725306903;-900775.3969848063;-3798.328322096728;"± max(2.0% × valore; 5.000)";OK
+cambio_aws_m36;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A5;-400098.992317785;-392586.39809832093;-7512.594219464052;"± max(2.0% × valore; 5.000)";OK
+cambio_aws_m36;Capitale;Capitale necessario K;1458200.1250996;1455556.8207048527;2643.3043947473634;± 29.111;OK
+cambio_aws_m36;Capitale;Riserva;499229.20155574;501079.6679802312;-1850.4664244912565;± 10.022;OK
+cambio_aws_m36;Capitale;Deficit massimo;958970.92354386;954477.1527246216;4493.770819238387;± 19.090;OK
+cambio_aws_m36;Mesi;Mese di lancio;8.0;8;0.0;± 0 mesi;OK
+cambio_aws_m36;Mesi;Mese del minimo di cassa;39.0;39;0.0;± 2 mesi;OK
+cambio_aws_m36;Mesi;Pareggio EBITDA;53.0;54;-1.0;± 2 mesi;OK
+cambio_aws_m36;Mesi;Pareggio di cassa;48.0;48;0.0;± 2 mesi;OK
+cambio_aws_m36;Coorte A1;A1: studi iniziali;17.0;17.0;0.0;± 1.00;OK
+cambio_aws_m36;Coorte A1;A1: CAC B;2778.87484681373;2778.874846813726;4.092726157978177e-12;± 673.98;OK
+cambio_aws_m36;Coorte A1;A1: LTV B;3494.02054867292;3611.9265306887723;-117.90598201585226;± 876.02;OK
+cambio_aws_m36;Coorte A1;A1: payback economico;29;28;1.0;± 4 mesi;OK
+cambio_aws_m36;Coorte A1;A1: payback di cassa;26;26;0.0;± 4 mesi;OK
+cambio_aws_m36;Coorte A2;A2: studi iniziali;85.0;85.0;0.0;± 4.25;OK
+cambio_aws_m36;Coorte A2;A2: CAC B;1825.59329044118;1825.5932904411773;2.7284841053187847e-12;± 198.01;OK
+cambio_aws_m36;Coorte A2;A2: LTV B;3365.91032134731;3487.8842813774722;-121.97396003016229;± 378.31;OK
+cambio_aws_m36;Coorte A2;A2: payback economico;19;19;0.0;± 4 mesi;OK
+cambio_aws_m36;Coorte A2;A2: payback di cassa;14;14;0.0;± 4 mesi;OK
+cambio_aws_m36;Coorte A3;A3: studi iniziali;172.0;172.0;0.0;± 8.60;OK
+cambio_aws_m36;Coorte A3;A3: CAC B;1270.21270389212;1270.2127038921174;2.7284841053187847e-12;± 127.02;OK
+cambio_aws_m36;Coorte A3;A3: LTV B;2984.42843117722;2903.5325750610323;80.89585611618759;± 290.35;OK
+cambio_aws_m36;Coorte A3;A3: payback economico;12;12;0.0;± 4 mesi;OK
+cambio_aws_m36;Coorte A3;A3: payback di cassa;2;2;0.0;± 4 mesi;OK
+cambio_aws_m36;Coorte A4;A4: studi iniziali;345.0;345.0;0.0;± 17.25;OK
+cambio_aws_m36;Coorte A4;A4: CAC B;1145.96612265206;1145.9661226520602;-2.2737367544323206e-13;± 114.60;OK
+cambio_aws_m36;Coorte A4;A4: LTV B;1903.69189039524;1885.5260516995013;18.165838695738785;± 188.55;OK
+cambio_aws_m36;Coorte A4;A4: payback economico;11;11;0.0;± 4 mesi;OK
+cambio_aws_m36;Coorte A4;A4: payback di cassa;2;2;0.0;± 4 mesi;OK
+cambio_aws_m36;Coorte A5;A5: studi iniziali;580.0;580.0;0.0;± 29.00;OK
+cambio_aws_m36;Coorte A5;A5: CAC B;1071.07863479849;1071.0786347984952;-5.229594535194337e-12;± 107.11;OK
+cambio_aws_m36;Coorte A5;A5: LTV B;710.896828767221;714.2406849050151;-3.3438561377940914;± 71.42;OK
+cambio_aws_m36;Coorte A5;A5: payback economico;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+cambio_aws_m36;Coorte A5;A5: payback di cassa;2;2;0.0;± 4 mesi;OK
+cambio_aws_m36;Coorte ex piloti;ex piloti: studi iniziali;10.0;10.0;0.0;± 1.00;OK
+cambio_aws_m36;Coorte ex piloti;ex piloti: CAC B;717.799479166667;717.7994791666666;3.410605131648481e-13;± 226.99;OK
+cambio_aws_m36;Coorte ex piloti;ex piloti: LTV B;2488.30396770158;2490.725805124501;-2.4218374229212714;± 787.64;OK
+cambio_aws_m36;Coorte ex piloti;ex piloti: payback economico;13;13;0.0;± 4 mesi;OK
+cambio_aws_m36;Coorte ex piloti;ex piloti: payback di cassa;5;5;0.0;± 4 mesi;OK
+b2_m49;Studi serviti (fine anno);Studi serviti (fine anno) A1;24.9059809403863;25;-0.09401905961370005;"± max(10.0% × valore; 2)";OK
+b2_m49;Studi serviti (fine anno);Studi serviti (fine anno) A2;101.102392693022;103;-1.8976073069780028;"± max(4.9% × valore; 2)";OK
+b2_m49;Studi serviti (fine anno);Studi serviti (fine anno) A3;247.063367001472;250;-2.9366329985280117;"± max(3.2% × valore; 2)";OK
+b2_m49;Studi serviti (fine anno);Studi serviti (fine anno) A4;531.34191977473;534;-2.658080225270055;"± max(3.0% × valore; 2)";OK
+b2_m49;Studi serviti (fine anno);Studi serviti (fine anno) A5;989.861219174809;991;-1.13878082519102;"± max(3.0% × valore; 2)";OK
+b2_m49;MRR (fine anno);MRR (fine anno) A1;4189.43505398238;4094.0;95.43505398237994;"± max(10.0% × valore; 500)";OK
+b2_m49;MRR (fine anno);MRR (fine anno) A2;16618.4146916198;17088.0;-469.5853083801994;"± max(4.9% × valore; 500)";OK
+b2_m49;MRR (fine anno);MRR (fine anno) A3;40892.6678670982;41563.0;-670.3321329017999;"± max(3.2% × valore; 500)";OK
+b2_m49;MRR (fine anno);MRR (fine anno) A4;88045.4396991763;88110.0;-64.56030082369398;"± max(3.0% × valore; 500)";OK
+b2_m49;MRR (fine anno);MRR (fine anno) A5;164072.271353171;165362.0;-1289.7286468289967;"± max(3.0% × valore; 500)";OK
+b2_m49;Ricavi;Ricavi A1;18695.78086787221;17961.8751;733.9057678722093;"± max(10.0% × valore; 3.000)";OK
+b2_m49;Ricavi;Ricavi A2;158608.18569670198;159324.45197;-716.2662732980098;"± max(4.9% × valore; 3.000)";OK
+b2_m49;Ricavi;Ricavi A3;436324.1753789788;441437.1098299999;-5112.934451021138;"± max(3.2% × valore; 3.000)";OK
+b2_m49;Ricavi;Ricavi A4;977022.3070321842;978793.2850100008;-1770.9779778165976;"± max(3.0% × valore; 3.000)";OK
+b2_m49;Ricavi;Ricavi A5;1976719.637690827;1977461.9195699976;-742.2818791705649;"± max(3.0% × valore; 3.000)";OK
+b2_m49;COGS;COGS A1;31295.6284906251;31206.301684583334;89.32680604176494;"± max(10.0% × valore; 3.000)";OK
+b2_m49;COGS;COGS A2;121455.26483505027;122091.65821036666;-636.3933753163874;"± max(4.9% × valore; 3.000)";OK
+b2_m49;COGS;COGS A3;257940.0726637773;260222.90878960016;-2282.8361258228542;"± max(3.2% × valore; 3.000)";OK
+b2_m49;COGS;COGS A4;500956.2035375344;502215.73771666625;-1259.5341791318497;"± max(3.0% × valore; 3.000)";OK
+b2_m49;COGS;COGS A5;920524.8289512863;920828.2728500006;-303.44389871438034;"± max(3.0% × valore; 3.000)";OK
+b2_m49;EBITDA;EBITDA A1;-437610.5817797036;-438256.05441105133;645.4726313477149;"± max(6.0% × costi; 3.000)";OK
+b2_m49;EBITDA;EBITDA A2;-417523.6792732102;-417513.6809548776;-9.998318332596682;"± max(6.0% × costi; 3.000)";OK
+b2_m49;EBITDA;EBITDA A3;-363779.2134416613;-361150.1507717116;-2629.0626699497225;"± max(6.0% × costi; 3.000)";OK
+b2_m49;EBITDA;EBITDA A4;-268406.5039079518;-267942.8106228782;-463.69328507361934;"± max(6.0% × costi; 3.000)";OK
+b2_m49;EBITDA;EBITDA A5;115903.39768188728;116360.5525359367;-457.1548540494259;"± max(6.0% × costi; 3.000)";OK
+b2_m49;Risultato netto;Risultato netto A1;-437610.5817797036;-438256.05441105133;645.4726313477149;"± max(6.0% × costi; 3.000)";OK
+b2_m49;Risultato netto;Risultato netto A2;-417523.6792732102;-417513.6809548776;-9.998318332596682;"± max(6.0% × costi; 3.000)";OK
+b2_m49;Risultato netto;Risultato netto A3;-364307.2014749778;-361683.054570835;-2624.146904142748;"± max(6.0% × costi; 3.000)";OK
+b2_m49;Risultato netto;Risultato netto A4;-268675.5244643509;-268218.6204142232;-456.90405012771953;"± max(6.0% × costi; 3.000)";OK
+b2_m49;Risultato netto;Risultato netto A5;107171.16517229367;107610.49098703517;-439.32581474150356;"± max(6.0% × costi; 3.000)";OK
+b2_m49;Incassi;Incassi A1;53392.9055775845;51024.300067818;2368.605509766494;"± max(10.0% × valore; 3.000)";OK
+b2_m49;Incassi;Incassi A2;262235.5866062089;267074.502689412;-4838.916083203105;"± max(4.9% × valore; 3.000)";OK
+b2_m49;Incassi;Incassi A3;659677.0264780989;665507.2606973998;-5830.23421930091;"± max(3.2% × valore; 3.000)";OK
+b2_m49;Incassi;Incassi A4;1442096.4798881148;1443706.6207677305;-1610.1408796156757;"± max(3.0% × valore; 3.000)";OK
+b2_m49;Incassi;Incassi A5;2788205.519964399;2793126.6852564216;-4921.16529202275;"± max(3.0% × valore; 3.000)";OK
+b2_m49;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A1;-384831.936697264;-387142.2837431648;2310.347045900766;"± max(2.0% × valore; 5.000)";OK
+b2_m49;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A2;-707183.824388554;-705269.6550930737;-1914.169295480242;"± max(2.0% × valore; 5.000)";OK
+b2_m49;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A3;-909776.237705563;-905272.3526996952;-4503.885005867807;"± max(2.0% × valore; 5.000)";OK
+b2_m49;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A4;-920623.925733883;-916870.4094848064;-3753.516249076696;"± max(2.0% × valore; 5.000)";OK
+b2_m49;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A5;-410372.780383284;-402908.510598321;-7464.2697849630495;"± max(2.0% × valore; 5.000)";OK
+b2_m49;Capitale;Capitale necessario K;1503075.95604771;1501552.053698568;1523.9023491421249;± 30.031;OK
+b2_m49;Capitale;Riserva;540944.953976976;542190.9212642636;-1245.9672872875817;± 10.844;OK
+b2_m49;Capitale;Deficit massimo;962131.002070729;959361.1324343043;2769.8696364247007;± 19.187;OK
+b2_m49;Mesi;Mese di lancio;8.0;8;0.0;± 0 mesi;OK
+b2_m49;Mesi;Mese del minimo di cassa;41.0;41;0.0;± 2 mesi;OK
+b2_m49;Mesi;Pareggio EBITDA;53.0;53;0.0;± 2 mesi;OK
+b2_m49;Mesi;Pareggio di cassa;49.0;50;-1.0;± 2 mesi;OK
+b2_m49;Coorte A1;A1: studi iniziali;17.0;17.0;0.0;± 1.00;OK
+b2_m49;Coorte A1;A1: CAC B;2778.87484681373;2778.874846813726;4.092726157978177e-12;± 673.98;OK
+b2_m49;Coorte A1;A1: LTV B;3494.02054867292;3611.9265306887723;-117.90598201585226;± 876.02;OK
+b2_m49;Coorte A1;A1: payback economico;29;28;1.0;± 4 mesi;OK
+b2_m49;Coorte A1;A1: payback di cassa;26;26;0.0;± 4 mesi;OK
+b2_m49;Coorte A2;A2: studi iniziali;85.0;85.0;0.0;± 4.25;OK
+b2_m49;Coorte A2;A2: CAC B;1825.59329044118;1825.5932904411773;2.7284841053187847e-12;± 198.01;OK
+b2_m49;Coorte A2;A2: LTV B;3366.93991656118;3486.811891264178;-119.87197470299816;± 378.20;OK
+b2_m49;Coorte A2;A2: payback economico;19;19;0.0;± 4 mesi;OK
+b2_m49;Coorte A2;A2: payback di cassa;14;14;0.0;± 4 mesi;OK
+b2_m49;Coorte A3;A3: studi iniziali;172.0;172.0;0.0;± 8.60;OK
+b2_m49;Coorte A3;A3: CAC B;1270.21270389212;1270.2127038921174;2.7284841053187847e-12;± 127.02;OK
+b2_m49;Coorte A3;A3: LTV B;2991.87070807561;2911.2209577998733;80.64975027573655;± 291.12;OK
+b2_m49;Coorte A3;A3: payback economico;12;12;0.0;± 4 mesi;OK
+b2_m49;Coorte A3;A3: payback di cassa;2;2;0.0;± 4 mesi;OK
+b2_m49;Coorte A4;A4: studi iniziali;345.0;345.0;0.0;± 17.25;OK
+b2_m49;Coorte A4;A4: CAC B;1145.96612265206;1145.9661226520602;-2.2737367544323206e-13;± 114.60;OK
+b2_m49;Coorte A4;A4: LTV B;1912.60302193465;1894.1560030073524;18.447018927297677;± 189.42;OK
+b2_m49;Coorte A4;A4: payback economico;11;11;0.0;± 4 mesi;OK
+b2_m49;Coorte A4;A4: payback di cassa;2;2;0.0;± 4 mesi;OK
+b2_m49;Coorte A5;A5: studi iniziali;580.0;580.0;0.0;± 29.00;OK
+b2_m49;Coorte A5;A5: CAC B;1071.07863479849;1071.0786347984952;-5.229594535194337e-12;± 107.11;OK
+b2_m49;Coorte A5;A5: LTV B;720.416106749864;723.9799618605011;-3.563855110637178;± 72.40;OK
+b2_m49;Coorte A5;A5: payback economico;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+b2_m49;Coorte A5;A5: payback di cassa;2;2;0.0;± 4 mesi;OK
+b2_m49;Coorte ex piloti;ex piloti: studi iniziali;10.0;10.0;0.0;± 1.00;OK
+b2_m49;Coorte ex piloti;ex piloti: CAC B;717.799479166667;717.7994791666666;3.410605131648481e-13;± 226.99;OK
+b2_m49;Coorte ex piloti;ex piloti: LTV B;2488.30396770158;2490.725805124501;-2.4218374229212714;± 787.64;OK
+b2_m49;Coorte ex piloti;ex piloti: payback economico;13;13;0.0;± 4 mesi;OK
+b2_m49;Coorte ex piloti;ex piloti: payback di cassa;5;5;0.0;± 4 mesi;OK
+ws_fea_m37;Studi serviti (fine anno);Studi serviti (fine anno) A1;24.9059809403863;25;-0.09401905961370005;"± max(10.0% × valore; 2)";OK
+ws_fea_m37;Studi serviti (fine anno);Studi serviti (fine anno) A2;101.102392693022;103;-1.8976073069780028;"± max(4.9% × valore; 2)";OK
+ws_fea_m37;Studi serviti (fine anno);Studi serviti (fine anno) A3;247.063367001472;250;-2.9366329985280117;"± max(3.2% × valore; 2)";OK
+ws_fea_m37;Studi serviti (fine anno);Studi serviti (fine anno) A4;531.34191977473;534;-2.658080225270055;"± max(3.0% × valore; 2)";OK
+ws_fea_m37;Studi serviti (fine anno);Studi serviti (fine anno) A5;989.861219174809;991;-1.13878082519102;"± max(3.0% × valore; 2)";OK
+ws_fea_m37;MRR (fine anno);MRR (fine anno) A1;4189.43505398238;4094.0;95.43505398237994;"± max(10.0% × valore; 500)";OK
+ws_fea_m37;MRR (fine anno);MRR (fine anno) A2;16618.4146916198;17088.0;-469.5853083801994;"± max(4.9% × valore; 500)";OK
+ws_fea_m37;MRR (fine anno);MRR (fine anno) A3;40892.6678670982;41563.0;-670.3321329017999;"± max(3.2% × valore; 500)";OK
+ws_fea_m37;MRR (fine anno);MRR (fine anno) A4;88045.4396991763;88110.0;-64.56030082369398;"± max(3.0% × valore; 500)";OK
+ws_fea_m37;MRR (fine anno);MRR (fine anno) A5;164072.271353171;165362.0;-1289.7286468289967;"± max(3.0% × valore; 500)";OK
+ws_fea_m37;Ricavi;Ricavi A1;18695.78086787221;17961.8751;733.9057678722093;"± max(10.0% × valore; 3.000)";OK
+ws_fea_m37;Ricavi;Ricavi A2;158608.18569670198;159324.45197;-716.2662732980098;"± max(4.9% × valore; 3.000)";OK
+ws_fea_m37;Ricavi;Ricavi A3;436324.1753789788;441437.1098299999;-5112.934451021138;"± max(3.2% × valore; 3.000)";OK
+ws_fea_m37;Ricavi;Ricavi A4;901960.6292642849;903461.1813699999;-1500.5521057150327;"± max(3.0% × valore; 3.000)";OK
+ws_fea_m37;Ricavi;Ricavi A5;1824968.640020186;1825654.6760900016;-686.0360698155127;"± max(3.0% × valore; 3.000)";OK
+ws_fea_m37;COGS;COGS A1;31295.6284906251;31206.301684583334;89.32680604176494;"± max(10.0% × valore; 3.000)";OK
+ws_fea_m37;COGS;COGS A2;121455.26483505027;122091.65821036666;-636.3933753163874;"± max(4.9% × valore; 3.000)";OK
+ws_fea_m37;COGS;COGS A3;257940.0726637773;260222.90878960016;-2282.8361258228542;"± max(3.2% × valore; 3.000)";OK
+ws_fea_m37;COGS;COGS A4;416116.7545867113;417070.63636566635;-953.8817789550521;"± max(3.0% × valore; 3.000)";OK
+ws_fea_m37;COGS;COGS A5;757744.8572449322;757997.1484430004;-252.29119806818198;"± max(3.0% × valore; 3.000)";OK
+ws_fea_m37;EBITDA;EBITDA A1;-437610.5817797036;-438256.05441105133;645.4726313477149;"± max(6.0% × costi; 3.000)";OK
+ws_fea_m37;EBITDA;EBITDA A2;-417523.6792732102;-417513.6809548776;-9.998318332596682;"± max(6.0% × costi; 3.000)";OK
+ws_fea_m37;EBITDA;EBITDA A3;-363779.2134416613;-361150.1507717116;-2629.0626699497225;"± max(6.0% × costi; 3.000)";OK
+ws_fea_m37;EBITDA;EBITDA A4;-258281.36873293848;-257780.39750270318;-500.9712302353;"± max(6.0% × costi; 3.000)";OK
+ws_fea_m37;EBITDA;EBITDA A5;128231.9749048099;128684.96912078108;-452.9942159711791;"± max(6.0% × costi; 3.000)";OK
+ws_fea_m37;Risultato netto;Risultato netto A1;-437610.5817797036;-438256.05441105133;645.4726313477149;"± max(6.0% × costi; 3.000)";OK
+ws_fea_m37;Risultato netto;Risultato netto A2;-417523.6792732102;-417513.6809548776;-9.998318332596682;"± max(6.0% × costi; 3.000)";OK
+ws_fea_m37;Risultato netto;Risultato netto A3;-364307.2014749778;-361683.054570835;-2624.146904142748;"± max(6.0% × costi; 3.000)";OK
+ws_fea_m37;Risultato netto;Risultato netto A4;-258550.3892893375;-258056.2072940482;-494.1819952893129;"± max(6.0% × costi; 3.000)";OK
+ws_fea_m37;Risultato netto;Risultato netto A5;119018.9278835223;119454.25532507061;-435.32744154831744;"± max(6.0% × costi; 3.000)";OK
+ws_fea_m37;Incassi;Incassi A1;53392.9055775845;51024.300067818;2368.605509766494;"± max(10.0% × valore; 3.000)";OK
+ws_fea_m37;Incassi;Incassi A2;262235.5866062089;267074.502689412;-4838.916083203105;"± max(4.9% × valore; 3.000)";OK
+ws_fea_m37;Incassi;Incassi A3;659677.0264780989;665507.2606973998;-5830.23421930091;"± max(3.2% × valore; 3.000)";OK
+ws_fea_m37;Incassi;Incassi A4;1361860.135947506;1363147.6347551695;-1287.4988076635636;"± max(3.0% × valore; 3.000)";OK
+ws_fea_m37;Incassi;Incassi A5;2613915.279315605;2618791.585454089;-4876.306138484273;"± max(3.0% × valore; 3.000)";OK
+ws_fea_m37;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A1;-384831.936697264;-387142.2837431648;2310.347045900766;"± max(2.0% × valore; 5.000)";OK
+ws_fea_m37;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A2;-707183.824388554;-705269.6550930737;-1914.169295480242;"± max(2.0% × valore; 5.000)";OK
+ws_fea_m37;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A3;-909776.237705563;-905272.3526996952;-4503.885005867807;"± max(2.0% × valore; 5.000)";OK
+ws_fea_m37;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A4;-911115.839845733;-907324.2671233675;-3791.5727223654976;"± max(2.0% × valore; 5.000)";OK
+ws_fea_m37;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A5;-387004.17693682;-379496.9688448148;-7507.208092005167;"± max(2.0% × valore; 5.000)";OK
+ws_fea_m37;Capitale;Capitale necessario K;1454536.49887021;1485880.4794470842;-31343.980576874223;"± 29.718; al minimo di Python (m41. Excel m39) Excel dà 1.487.537";SPIEGATO
+ws_fea_m37;Capitale;Riserva;494438.708905975;529261.8846735636;-34823.17576758866;"± 10.585; al minimo di Python (m41. Excel m39) Excel dà 528.125";SPIEGATO
+ws_fea_m37;Capitale;Deficit massimo;960097.789964238;956618.5947735206;3479.1951907173498;± 19.132;OK
+ws_fea_m37;Mesi;Mese di lancio;8.0;8;0.0;± 0 mesi;OK
+ws_fea_m37;Mesi;Mese del minimo di cassa;39.0;41;-2.0;± 2 mesi;OK
+ws_fea_m37;Mesi;Pareggio EBITDA;53.0;53;0.0;± 2 mesi;OK
+ws_fea_m37;Mesi;Pareggio di cassa;49.0;49;0.0;± 2 mesi;OK
+ws_fea_m37;Coorte A1;A1: studi iniziali;17.0;17.0;0.0;± 1.00;OK
+ws_fea_m37;Coorte A1;A1: CAC B;2778.87484681373;2778.874846813726;4.092726157978177e-12;± 673.98;OK
+ws_fea_m37;Coorte A1;A1: LTV B;3508.16396546355;3627.6393706888666;-119.47540522531654;± 879.83;OK
+ws_fea_m37;Coorte A1;A1: payback economico;29;28;1.0;± 4 mesi;OK
+ws_fea_m37;Coorte A1;A1: payback di cassa;26;26;0.0;± 4 mesi;OK
+ws_fea_m37;Coorte A2;A2: studi iniziali;85.0;85.0;0.0;± 4.25;OK
+ws_fea_m37;Coorte A2;A2: CAC B;1825.59329044118;1825.5932904411773;2.7284841053187847e-12;± 198.01;OK
+ws_fea_m37;Coorte A2;A2: LTV B;3393.41987145995;3515.892738296178;-122.4728668362277;± 381.35;OK
+ws_fea_m37;Coorte A2;A2: payback economico;19;19;0.0;± 4 mesi;OK
+ws_fea_m37;Coorte A2;A2: payback di cassa;14;14;0.0;± 4 mesi;OK
+ws_fea_m37;Coorte A3;A3: studi iniziali;172.0;172.0;0.0;± 8.60;OK
+ws_fea_m37;Coorte A3;A3: CAC B;1270.21270389212;1270.2127038921174;2.7284841053187847e-12;± 127.02;OK
+ws_fea_m37;Coorte A3;A3: LTV B;3026.49429789329;2944.7143037680844;81.77999412520558;± 294.47;OK
+ws_fea_m37;Coorte A3;A3: payback economico;12;12;0.0;± 4 mesi;OK
+ws_fea_m37;Coorte A3;A3: payback di cassa;2;2;0.0;± 4 mesi;OK
+ws_fea_m37;Coorte A4;A4: studi iniziali;345.0;345.0;0.0;± 17.25;OK
+ws_fea_m37;Coorte A4;A4: CAC B;1145.96612265206;1145.9661226520602;-2.2737367544323206e-13;± 114.60;OK
+ws_fea_m37;Coorte A4;A4: LTV B;1939.21100672473;1920.8064999313215;18.404506793408473;± 192.08;OK
+ws_fea_m37;Coorte A4;A4: payback economico;11;11;0.0;± 4 mesi;OK
+ws_fea_m37;Coorte A4;A4: payback di cassa;2;2;0.0;± 4 mesi;OK
+ws_fea_m37;Coorte A5;A5: studi iniziali;580.0;580.0;0.0;± 29.00;OK
+ws_fea_m37;Coorte A5;A5: CAC B;1071.07863479849;1071.0786347984952;-5.229594535194337e-12;± 107.11;OK
+ws_fea_m37;Coorte A5;A5: LTV B;724.468649475296;727.8606535574453;-3.392004082149242;± 72.79;OK
+ws_fea_m37;Coorte A5;A5: payback economico;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+ws_fea_m37;Coorte A5;A5: payback di cassa;2;2;0.0;± 4 mesi;OK
+ws_fea_m37;Coorte ex piloti;ex piloti: studi iniziali;10.0;10.0;0.0;± 1.00;OK
+ws_fea_m37;Coorte ex piloti;ex piloti: CAC B;717.799479166667;717.7994791666666;3.410605131648481e-13;± 226.99;OK
+ws_fea_m37;Coorte ex piloti;ex piloti: LTV B;2492.95061503271;2495.2454719245015;-2.294856891791369;± 789.07;OK
+ws_fea_m37;Coorte ex piloti;ex piloti: payback economico;13;13;0.0;± 4 mesi;OK
+ws_fea_m37;Coorte ex piloti;ex piloti: payback di cassa;5;5;0.0;± 4 mesi;OK
+ai_vol15;Studi serviti (fine anno);Studi serviti (fine anno) A1;24.9059809403863;25;-0.09401905961370005;"± max(10.0% × valore; 2)";OK
+ai_vol15;Studi serviti (fine anno);Studi serviti (fine anno) A2;101.102392693022;103;-1.8976073069780028;"± max(4.9% × valore; 2)";OK
+ai_vol15;Studi serviti (fine anno);Studi serviti (fine anno) A3;247.063367001472;250;-2.9366329985280117;"± max(3.2% × valore; 2)";OK
+ai_vol15;Studi serviti (fine anno);Studi serviti (fine anno) A4;531.34191977473;534;-2.658080225270055;"± max(3.0% × valore; 2)";OK
+ai_vol15;Studi serviti (fine anno);Studi serviti (fine anno) A5;989.861219174809;991;-1.13878082519102;"± max(3.0% × valore; 2)";OK
+ai_vol15;MRR (fine anno);MRR (fine anno) A1;4189.43505398238;4094.0;95.43505398237994;"± max(10.0% × valore; 500)";OK
+ai_vol15;MRR (fine anno);MRR (fine anno) A2;16618.4146916198;17088.0;-469.5853083801994;"± max(4.9% × valore; 500)";OK
+ai_vol15;MRR (fine anno);MRR (fine anno) A3;40892.6678670982;41563.0;-670.3321329017999;"± max(3.2% × valore; 500)";OK
+ai_vol15;MRR (fine anno);MRR (fine anno) A4;88045.4396991763;88110.0;-64.56030082369398;"± max(3.0% × valore; 500)";OK
+ai_vol15;MRR (fine anno);MRR (fine anno) A5;164072.271353171;165362.0;-1289.7286468289967;"± max(3.0% × valore; 500)";OK
+ai_vol15;Ricavi;Ricavi A1;21170.15968484559;20401.312650000003;768.8470348455849;"± max(10.0% × valore; 3.000)";OK
+ai_vol15;Ricavi;Ricavi A2;175382.37834750913;176241.67795500005;-859.299607490917;"± max(4.9% × valore; 3.000)";OK
+ai_vol15;Ricavi;Ricavi A3;482481.5811460389;488294.1647450001;-5812.5835989611805;"± max(3.2% × valore; 3.000)";OK
+ai_vol15;Ricavi;Ricavi A4;1080232.113963046;1082374.9275149978;-2142.8135519516654;"± max(3.0% × valore; 3.000)";OK
+ai_vol15;Ricavi;Ricavi A5;2185377.259487955;2186196.8793550003;-819.6198670454323;"± max(3.0% × valore; 3.000)";OK
+ai_vol15;COGS;COGS A1;34724.97644560279;34585.43361020833;139.54283539445896;"± max(10.0% × valore; 3.000)";OK
+ai_vol15;COGS;COGS A2;144433.0792364675;145257.6201822167;-824.5409457491769;"± max(4.9% × valore; 3.000)";OK
+ai_vol15;COGS;COGS A3;320519.1828429781;323739.31083439995;-3220.1279914218467;"± max(3.2% × valore; 3.000)";OK
+ai_vol15;COGS;COGS A4;640520.2539463936;642288.7006166666;-1768.4466702729696;"± max(3.0% × valore; 3.000)";OK
+ai_vol15;COGS;COGS A5;1211417.8355376918;1211851.673149995;-433.8376123032067;"± max(3.0% × valore; 3.000)";OK
+ai_vol15;EBITDA;EBITDA A1;-438568.2754529522;-439198.6589499103;630.3834969581221;"± max(6.0% × costi; 3.000)";OK
+ai_vol15;EBITDA;EBITDA A2;-423809.45757832273;-423843.49342953856;34.03585121582728;"± max(6.0% × costi; 3.000)";OK
+ai_vol15;EBITDA;EBITDA A3;-380527.5942075924;-378141.77969090024;-2385.8145166921895;"± max(6.0% × costi; 3.000)";OK
+ai_vol15;EBITDA;EBITDA A4;-305558.7683538001;-305240.11613015446;-318.65222364565125;"± max(6.0% × costi; 3.000)";OK
+ai_vol15;EBITDA;EBITDA A5;31947.058510199466;32349.875491415252;-402.81698121578665;"± max(6.0% × costi; 3.000)";OK
+ai_vol15;Risultato netto;Risultato netto A1;-438568.2754529522;-439198.6589499103;630.3834969581221;"± max(6.0% × costi; 3.000)";OK
+ai_vol15;Risultato netto;Risultato netto A2;-423809.45757832273;-423843.49342953856;34.03585121582728;"± max(6.0% × costi; 3.000)";OK
+ai_vol15;Risultato netto;Risultato netto A3;-381048.5772065398;-378667.62340888067;-2380.953797659138;"± max(6.0% × costi; 3.000)";OK
+ai_vol15;Risultato netto;Risultato netto A4;-305825.99766947667;-305514.1155751595;-311.88209431717405;"± max(6.0% × costi; 3.000)";OK
+ai_vol15;Risultato netto;Risultato netto A5;26489.123228301665;26876.230347250057;-387.10711894839187;"± max(6.0% × costi; 3.000)";OK
+ai_vol15;Incassi;Incassi A1;55709.6738063767;53317.702901726996;2391.970904649701;"± max(10.0% × valore; 3.000)";OK
+ai_vol15;Incassi;Incassi A2;280440.2183777675;285377.97163411806;-4937.753256350581;"± max(4.9% × valore; 3.000)";OK
+ai_vol15;Incassi;Incassi A3;711488.9505576207;718131.0058461002;-6642.055288479431;"± max(3.2% × valore; 3.000)";OK
+ai_vol15;Incassi;Incassi A4;1559085.4680308215;1561227.5387515922;-2142.070720770629;"± max(3.0% × valore; 3.000)";OK
+ai_vol15;Incassi;Incassi A5;3027854.600856494;3032837.4474846353;-4982.846628141124;"± max(3.0% × valore; 3.000)";OK
+ai_vol15;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A1;-385634.848751054;-387935.6983579309;2300.8496068768436;"± max(2.0% × valore; 5.000)";OK
+ai_vol15;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A2;-714002.732930094;-712103.5388811491;-1899.1940489448607;"± max(2.0% × valore; 5.000)";OK
+ai_vol15;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A3;-932251.947304397;-927999.5023365119;-4252.444967885152;"± max(2.0% × valore; 5.000)";OK
+ai_vol15;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A4;-978282.356066512;-974945.4910704212;-3336.864996090764;"± max(2.0% × valore; 5.000)";OK
+ai_vol15;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A5;-547087.354597406;-540071.1356745171;-7016.21892288886;"± max(2.0% × valore; 5.000)";OK
+ai_vol15;Capitale;Capitale necessario K;1613297.61823084;1612466.6765555071;830.9416753328405;± 32.249;OK
+ai_vol15;Capitale;Riserva;615841.670675955;617498.7891800392;-1657.118504084181;± 12.350;OK
+ai_vol15;Capitale;Deficit massimo;997455.947554888;994967.8873754679;2488.0601794200484;± 19.899;OK
+ai_vol15;Mesi;Mese di lancio;8.0;8;0.0;± 0 mesi;OK
+ai_vol15;Mesi;Mese del minimo di cassa;42.0;42;0.0;± 2 mesi;OK
+ai_vol15;Mesi;Pareggio EBITDA;57.0;57;0.0;± 2 mesi;OK
+ai_vol15;Mesi;Pareggio di cassa;51.0;51;0.0;± 2 mesi;OK
+ai_vol15;Coorte A1;A1: studi iniziali;17.0;17.0;0.0;± 1.00;OK
+ai_vol15;Coorte A1;A1: CAC B;2778.87484681373;2778.874846813726;4.092726157978177e-12;± 673.98;OK
+ai_vol15;Coorte A1;A1: LTV B;3245.76246594988;3362.1144647671563;-116.35199881727613;± 815.43;OK
+ai_vol15;Coorte A1;A1: payback economico;31;30;1.0;± 4 mesi;OK
+ai_vol15;Coorte A1;A1: payback di cassa;26;26;0.0;± 4 mesi;OK
+ai_vol15;Coorte A2;A2: studi iniziali;85.0;85.0;0.0;± 4.25;OK
+ai_vol15;Coorte A2;A2: CAC B;1825.59329044118;1825.5932904411773;2.7284841053187847e-12;± 198.01;OK
+ai_vol15;Coorte A2;A2: LTV B;3135.50754580739;3253.5607813760557;-118.05323556866551;± 352.90;OK
+ai_vol15;Coorte A2;A2: payback economico;21;20;1.0;± 4 mesi;OK
+ai_vol15;Coorte A2;A2: payback di cassa;14;14;0.0;± 4 mesi;OK
+ai_vol15;Coorte A3;A3: studi iniziali;172.0;172.0;0.0;± 8.60;OK
+ai_vol15;Coorte A3;A3: CAC B;1270.21270389212;1270.2127038921174;2.7284841053187847e-12;± 127.02;OK
+ai_vol15;Coorte A3;A3: LTV B;2785.96693405178;2708.0768804474433;77.89005360433657;± 270.81;OK
+ai_vol15;Coorte A3;A3: payback economico;13;13;0.0;± 4 mesi;OK
+ai_vol15;Coorte A3;A3: payback di cassa;2;2;0.0;± 4 mesi;OK
+ai_vol15;Coorte A4;A4: studi iniziali;345.0;345.0;0.0;± 17.25;OK
+ai_vol15;Coorte A4;A4: CAC B;1145.96612265206;1145.9661226520602;-2.2737367544323206e-13;± 114.60;OK
+ai_vol15;Coorte A4;A4: LTV B;1775.66809543809;1758.336940348393;17.33115508969695;± 175.83;OK
+ai_vol15;Coorte A4;A4: payback economico;12;12;0.0;± 4 mesi;OK
+ai_vol15;Coorte A4;A4: payback di cassa;2;2;0.0;± 4 mesi;OK
+ai_vol15;Coorte A5;A5: studi iniziali;580.0;580.0;0.0;± 29.00;OK
+ai_vol15;Coorte A5;A5: CAC B;1071.07863479849;1071.0786347984952;-5.229594535194337e-12;± 107.11;OK
+ai_vol15;Coorte A5;A5: LTV B;662.354804384582;665.504909215251;-3.1501048306689654;± 66.55;OK
+ai_vol15;Coorte A5;A5: payback economico;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+ai_vol15;Coorte A5;A5: payback di cassa;2;2;0.0;± 4 mesi;OK
+ai_vol15;Coorte ex piloti;ex piloti: studi iniziali;10.0;10.0;0.0;± 1.00;OK
+ai_vol15;Coorte ex piloti;ex piloti: CAC B;717.799479166667;717.7994791666666;3.410605131648481e-13;± 226.99;OK
+ai_vol15;Coorte ex piloti;ex piloti: LTV B;2276.3364253646;2265.828875947225;10.50754941737523;± 716.52;OK
+ai_vol15;Coorte ex piloti;ex piloti: payback economico;14;14;0.0;± 4 mesi;OK
+ai_vol15;Coorte ex piloti;ex piloti: payback di cassa;5;5;0.0;± 4 mesi;OK
+fon5000;Studi serviti (fine anno);Studi serviti (fine anno) A1;24.9059809403863;25;-0.09401905961370005;"± max(10.0% × valore; 2)";OK
+fon5000;Studi serviti (fine anno);Studi serviti (fine anno) A2;101.102392693022;103;-1.8976073069780028;"± max(4.9% × valore; 2)";OK
+fon5000;Studi serviti (fine anno);Studi serviti (fine anno) A3;247.063367001472;250;-2.9366329985280117;"± max(3.2% × valore; 2)";OK
+fon5000;Studi serviti (fine anno);Studi serviti (fine anno) A4;531.34191977473;534;-2.658080225270055;"± max(3.0% × valore; 2)";OK
+fon5000;Studi serviti (fine anno);Studi serviti (fine anno) A5;989.861219174809;991;-1.13878082519102;"± max(3.0% × valore; 2)";OK
+fon5000;MRR (fine anno);MRR (fine anno) A1;4189.43505398238;4094.0;95.43505398237994;"± max(10.0% × valore; 500)";OK
+fon5000;MRR (fine anno);MRR (fine anno) A2;16618.4146916198;17088.0;-469.5853083801994;"± max(4.9% × valore; 500)";OK
+fon5000;MRR (fine anno);MRR (fine anno) A3;40892.6678670982;41563.0;-670.3321329017999;"± max(3.2% × valore; 500)";OK
+fon5000;MRR (fine anno);MRR (fine anno) A4;88045.4396991763;88110.0;-64.56030082369398;"± max(3.0% × valore; 500)";OK
+fon5000;MRR (fine anno);MRR (fine anno) A5;164072.271353171;165362.0;-1289.7286468289967;"± max(3.0% × valore; 500)";OK
+fon5000;Ricavi;Ricavi A1;18695.78086787221;17961.8751;733.9057678722093;"± max(10.0% × valore; 3.000)";OK
+fon5000;Ricavi;Ricavi A2;158608.18569670198;159324.45197;-716.2662732980098;"± max(4.9% × valore; 3.000)";OK
+fon5000;Ricavi;Ricavi A3;436324.1753789788;441437.1098299999;-5112.934451021138;"± max(3.2% × valore; 3.000)";OK
+fon5000;Ricavi;Ricavi A4;977022.3070321842;978793.2850100008;-1770.9779778165976;"± max(3.0% × valore; 3.000)";OK
+fon5000;Ricavi;Ricavi A5;1976719.637690827;1977461.9195699976;-742.2818791705649;"± max(3.0% × valore; 3.000)";OK
+fon5000;COGS;COGS A1;31295.6284906251;31206.301684583334;89.32680604176494;"± max(10.0% × valore; 3.000)";OK
+fon5000;COGS;COGS A2;121455.26483505027;122091.65821036666;-636.3933753163874;"± max(4.9% × valore; 3.000)";OK
+fon5000;COGS;COGS A3;257940.0726637773;260222.90878960016;-2282.8361258228542;"± max(3.2% × valore; 3.000)";OK
+fon5000;COGS;COGS A4;500956.2035375344;502215.73771666625;-1259.5341791318497;"± max(3.0% × valore; 3.000)";OK
+fon5000;COGS;COGS A5;929263.4190858258;929579.2828500007;-315.8637641748646;"± max(3.0% × valore; 3.000)";OK
+fon5000;EBITDA;EBITDA A1;-509610.5817797036;-510256.05441105133;645.4726313477149;"± max(6.0% × costi; 3.000)";OK
+fon5000;EBITDA;EBITDA A2;-489523.6792732102;-489513.6809548776;-9.998318332596682;"± max(6.0% × costi; 3.000)";OK
+fon5000;EBITDA;EBITDA A3;-435779.2134416613;-433150.15077171155;-2629.0626699497807;"± max(6.0% × costi; 3.000)";OK
+fon5000;EBITDA;EBITDA A4;-340406.5039079518;-339942.8106228782;-463.69328507361934;"± max(6.0% × costi; 3.000)";OK
+fon5000;EBITDA;EBITDA A5;35164.807547347744;35609.54253593668;-444.73498858893436;"± max(6.0% × costi; 3.000)";OK
+fon5000;Risultato netto;Risultato netto A1;-509610.5817797036;-510256.05441105133;645.4726313477149;"± max(6.0% × costi; 3.000)";OK
+fon5000;Risultato netto;Risultato netto A2;-489523.6792732102;-489513.6809548776;-9.998318332596682;"± max(6.0% × costi; 3.000)";OK
+fon5000;Risultato netto;Risultato netto A3;-436307.2014749778;-433683.05457083497;-2624.1469041428063;"± max(6.0% × costi; 3.000)";OK
+fon5000;Risultato netto;Risultato netto A4;-340675.5244643509;-340218.6204142232;-456.90405012771953;"± max(6.0% × costi; 3.000)";OK
+fon5000;Risultato netto;Risultato netto A5;26773.38005300114;27200.77037703515;-427.3903240340114;"± max(6.0% × costi; 3.000)";OK
+fon5000;Incassi;Incassi A1;53392.9055775845;51024.300067818;2368.605509766494;"± max(10.0% × valore; 3.000)";OK
+fon5000;Incassi;Incassi A2;262235.5866062089;267074.502689412;-4838.916083203105;"± max(4.9% × valore; 3.000)";OK
+fon5000;Incassi;Incassi A3;659677.0264780989;665507.2606973998;-5830.23421930091;"± max(3.2% × valore; 3.000)";OK
+fon5000;Incassi;Incassi A4;1442096.4798881148;1443706.6207677305;-1610.1408796156757;"± max(3.0% × valore; 3.000)";OK
+fon5000;Incassi;Incassi A5;2788205.519964399;2793126.6852564216;-4921.16529202275;"± max(3.0% × valore; 3.000)";OK
+fon5000;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A1;-454490.47328263;-456800.8203285307;2310.3470459007076;"± max(2.0% × valore; 5.000)";OK
+fon5000;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A2;-848842.36097392;-846928.1916784398;-1914.1692954801256;"± max(2.0% × valore; 5.000)";OK
+fon5000;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A3;-1123434.77429093;-1118930.8892850613;-4503.8850058687385;"± max(2.0% × valore; 5.000)";OK
+fon5000;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A4;-1206282.46231925;-1202528.9460701726;-3753.5162490773946;"± max(2.0% × valore; 5.000)";OK
+fon5000;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A5;-774776.787548323;-767312.9271836872;-7463.860364635824;"± max(2.0% × valore; 5.000)";OK
+fon5000;Capitale;Capitale necessario K;2019398.93300987;2019835.814523938;-436.88151406822726;± 40.397;OK
+fon5000;Capitale;Riserva;803394.870556026;804057.9171842858;-663.0466282598209;± 16.081;OK
+fon5000;Capitale;Deficit massimo;1216004.06245384;1215777.8973396523;226.16511418763548;± 24.316;OK
+fon5000;Mesi;Mese di lancio;8.0;8;0.0;± 0 mesi;OK
+fon5000;Mesi;Mese del minimo di cassa;49.0;49;0.0;± 2 mesi;OK
+fon5000;Mesi;Pareggio EBITDA;57.0;57;0.0;± 2 mesi;OK
+fon5000;Mesi;Pareggio di cassa;51.0;51;0.0;± 2 mesi;OK
+fon5000;Coorte A1;A1: studi iniziali;17.0;17.0;0.0;± 1.00;OK
+fon5000;Coorte A1;A1: CAC B;2778.87484681373;2778.874846813726;4.092726157978177e-12;± 673.98;OK
+fon5000;Coorte A1;A1: LTV B;3494.02054867292;3611.9265306887723;-117.90598201585226;± 876.02;OK
+fon5000;Coorte A1;A1: payback economico;29;28;1.0;± 4 mesi;OK
+fon5000;Coorte A1;A1: payback di cassa;26;26;0.0;± 4 mesi;OK
+fon5000;Coorte A2;A2: studi iniziali;85.0;85.0;0.0;± 4.25;OK
+fon5000;Coorte A2;A2: CAC B;1825.59329044118;1825.5932904411773;2.7284841053187847e-12;± 198.01;OK
+fon5000;Coorte A2;A2: LTV B;3365.91032134731;3487.8842813774722;-121.97396003016229;± 378.31;OK
+fon5000;Coorte A2;A2: payback economico;19;19;0.0;± 4 mesi;OK
+fon5000;Coorte A2;A2: payback di cassa;14;14;0.0;± 4 mesi;OK
+fon5000;Coorte A3;A3: studi iniziali;172.0;172.0;0.0;± 8.60;OK
+fon5000;Coorte A3;A3: CAC B;1270.21270389212;1270.2127038921174;2.7284841053187847e-12;± 127.02;OK
+fon5000;Coorte A3;A3: LTV B;2984.42843117722;2903.5325750610323;80.89585611618759;± 290.35;OK
+fon5000;Coorte A3;A3: payback economico;12;12;0.0;± 4 mesi;OK
+fon5000;Coorte A3;A3: payback di cassa;2;2;0.0;± 4 mesi;OK
+fon5000;Coorte A4;A4: studi iniziali;345.0;345.0;0.0;± 17.25;OK
+fon5000;Coorte A4;A4: CAC B;1145.96612265206;1145.9661226520602;-2.2737367544323206e-13;± 114.60;OK
+fon5000;Coorte A4;A4: LTV B;1903.69189039524;1885.5260516995013;18.165838695738785;± 188.55;OK
+fon5000;Coorte A4;A4: payback economico;11;11;0.0;± 4 mesi;OK
+fon5000;Coorte A4;A4: payback di cassa;2;2;0.0;± 4 mesi;OK
+fon5000;Coorte A5;A5: studi iniziali;580.0;580.0;0.0;± 29.00;OK
+fon5000;Coorte A5;A5: CAC B;1071.07863479849;1071.0786347984952;-5.229594535194337e-12;± 107.11;OK
+fon5000;Coorte A5;A5: LTV B;710.896828767221;714.2406849050151;-3.3438561377940914;± 71.42;OK
+fon5000;Coorte A5;A5: payback economico;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+fon5000;Coorte A5;A5: payback di cassa;2;2;0.0;± 4 mesi;OK
+fon5000;Coorte ex piloti;ex piloti: studi iniziali;10.0;10.0;0.0;± 1.00;OK
+fon5000;Coorte ex piloti;ex piloti: CAC B;717.799479166667;717.7994791666666;3.410605131648481e-13;± 226.99;OK
+fon5000;Coorte ex piloti;ex piloti: LTV B;2488.30396770158;2490.725805124501;-2.4218374229212714;± 787.64;OK
+fon5000;Coorte ex piloti;ex piloti: payback economico;13;13;0.0;± 4 mesi;OK
+fon5000;Coorte ex piloti;ex piloti: payback di cassa;5;5;0.0;± 4 mesi;OK
+svi_esterno;Studi serviti (fine anno);Studi serviti (fine anno) A1;24.9059809403863;25;-0.09401905961370005;"± max(10.0% × valore; 2)";OK
+svi_esterno;Studi serviti (fine anno);Studi serviti (fine anno) A2;101.102392693022;103;-1.8976073069780028;"± max(4.9% × valore; 2)";OK
+svi_esterno;Studi serviti (fine anno);Studi serviti (fine anno) A3;247.063367001472;250;-2.9366329985280117;"± max(3.2% × valore; 2)";OK
+svi_esterno;Studi serviti (fine anno);Studi serviti (fine anno) A4;531.34191977473;534;-2.658080225270055;"± max(3.0% × valore; 2)";OK
+svi_esterno;Studi serviti (fine anno);Studi serviti (fine anno) A5;989.861219174809;991;-1.13878082519102;"± max(3.0% × valore; 2)";OK
+svi_esterno;MRR (fine anno);MRR (fine anno) A1;4189.43505398238;4094.0;95.43505398237994;"± max(10.0% × valore; 500)";OK
+svi_esterno;MRR (fine anno);MRR (fine anno) A2;16618.4146916198;17088.0;-469.5853083801994;"± max(4.9% × valore; 500)";OK
+svi_esterno;MRR (fine anno);MRR (fine anno) A3;40892.6678670982;41563.0;-670.3321329017999;"± max(3.2% × valore; 500)";OK
+svi_esterno;MRR (fine anno);MRR (fine anno) A4;88045.4396991763;88110.0;-64.56030082369398;"± max(3.0% × valore; 500)";OK
+svi_esterno;MRR (fine anno);MRR (fine anno) A5;164072.271353171;165362.0;-1289.7286468289967;"± max(3.0% × valore; 500)";OK
+svi_esterno;Ricavi;Ricavi A1;18695.78086787221;17961.8751;733.9057678722093;"± max(10.0% × valore; 3.000)";OK
+svi_esterno;Ricavi;Ricavi A2;158608.18569670198;159324.45197;-716.2662732980098;"± max(4.9% × valore; 3.000)";OK
+svi_esterno;Ricavi;Ricavi A3;436324.1753789788;441437.1098299999;-5112.934451021138;"± max(3.2% × valore; 3.000)";OK
+svi_esterno;Ricavi;Ricavi A4;977022.3070321842;978793.2850100008;-1770.9779778165976;"± max(3.0% × valore; 3.000)";OK
+svi_esterno;Ricavi;Ricavi A5;1976719.637690827;1977461.9195699976;-742.2818791705649;"± max(3.0% × valore; 3.000)";OK
+svi_esterno;COGS;COGS A1;31295.6284906251;31206.301684583334;89.32680604176494;"± max(10.0% × valore; 3.000)";OK
+svi_esterno;COGS;COGS A2;121455.26483505027;122091.65821036666;-636.3933753163874;"± max(4.9% × valore; 3.000)";OK
+svi_esterno;COGS;COGS A3;257940.0726637773;260222.90878960016;-2282.8361258228542;"± max(3.2% × valore; 3.000)";OK
+svi_esterno;COGS;COGS A4;500956.2035375344;502215.73771666625;-1259.5341791318497;"± max(3.0% × valore; 3.000)";OK
+svi_esterno;COGS;COGS A5;929263.4190858258;929579.2828500007;-315.8637641748646;"± max(3.0% × valore; 3.000)";OK
+svi_esterno;EBITDA;EBITDA A1;-528296.7634463704;-528942.236077718;645.4726313475985;"± max(6.0% × costi; 3.000)";OK
+svi_esterno;EBITDA;EBITDA A2;-496805.2392732101;-496795.2409548775;-9.998318332596682;"± max(6.0% × costi; 3.000)";OK
+svi_esterno;EBITDA;EBITDA A3;-443060.7734416613;-440431.71077171154;-2629.0626699497807;"± max(6.0% × costi; 3.000)";OK
+svi_esterno;EBITDA;EBITDA A4;-347688.0639079517;-347224.3706228782;-463.6932850735029;"± max(6.0% × costi; 3.000)";OK
+svi_esterno;EBITDA;EBITDA A5;27883.247547347797;28327.982535936695;-444.734988588898;"± max(6.0% × costi; 3.000)";OK
+svi_esterno;Risultato netto;Risultato netto A1;-528296.7634463704;-528942.236077718;645.4726313475985;"± max(6.0% × costi; 3.000)";OK
+svi_esterno;Risultato netto;Risultato netto A2;-496805.2392732101;-496795.2409548775;-9.998318332596682;"± max(6.0% × costi; 3.000)";OK
+svi_esterno;Risultato netto;Risultato netto A3;-443060.7734416613;-440431.71077171154;-2629.0626699497807;"± max(6.0% × costi; 3.000)";OK
+svi_esterno;Risultato netto;Risultato netto A4;-347688.0639079517;-347224.3706228782;-463.6932850735029;"± max(6.0% × costi; 3.000)";OK
+svi_esterno;Risultato netto;Risultato netto A5;22583.800893001295;23011.191217035164;-427.39032403386955;"± max(6.0% × costi; 3.000)";OK
+svi_esterno;Incassi;Incassi A1;53392.9055775845;51024.300067818;2368.605509766494;"± max(10.0% × valore; 3.000)";OK
+svi_esterno;Incassi;Incassi A2;262235.5866062089;267074.502689412;-4838.916083203105;"± max(4.9% × valore; 3.000)";OK
+svi_esterno;Incassi;Incassi A3;659677.0264780989;665507.2606973998;-5830.23421930091;"± max(3.2% × valore; 3.000)";OK
+svi_esterno;Incassi;Incassi A4;1442096.4798881148;1443706.6207677305;-1610.1408796156757;"± max(3.0% × valore; 3.000)";OK
+svi_esterno;Incassi;Incassi A5;2788205.519964399;2793126.6852564216;-4921.16529202275;"± max(3.0% × valore; 3.000)";OK
+svi_esterno;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A1;-532636.182790427;-534946.5298363273;2310.3470459003;"± max(2.0% × valore; 5.000)";OK
+svi_esterno;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A2;-995386.796200235;-993472.6269047549;-1914.1692954801256;"± max(2.0% × valore; 5.000)";OK
+svi_esterno;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A3;-1285051.14387082;-1280050.766518428;-5000.377352392068;"± max(2.0% × valore; 5.000)";OK
+svi_esterno;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A4;-1275174.70009289;-1271409.478843056;-3765.2212498341687;"± max(2.0% × valore; 5.000)";OK
+svi_esterno;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A5;-859469.103840479;-851993.5384750889;-7475.565365390154;"± max(2.0% × valore; 5.000)";OK
+svi_esterno;Capitale;Capitale necessario K;1880589.40114533;1878307.0399727342;2282.36117259576;± 37.566;OK
+svi_esterno;Capitale;Riserva;557073.979843436;558437.7234240184;-1363.7435805823188;± 11.169;OK
+svi_esterno;Capitale;Deficit massimo;1323515.42130189;1319869.3165487158;3646.1047531741206;± 26.397;OK
+svi_esterno;Mesi;Mese di lancio;8.0;8;0.0;± 0 mesi;OK
+svi_esterno;Mesi;Mese del minimo di cassa;41.0;41;0.0;± 2 mesi;OK
+svi_esterno;Mesi;Pareggio EBITDA;57.0;57;0.0;± 2 mesi;OK
+svi_esterno;Mesi;Pareggio di cassa;48.0;48;0.0;± 2 mesi;OK
+svi_esterno;Coorte A1;A1: studi iniziali;17.0;17.0;0.0;± 1.00;OK
+svi_esterno;Coorte A1;A1: CAC B;2778.87484681373;2778.874846813726;4.092726157978177e-12;± 673.98;OK
+svi_esterno;Coorte A1;A1: LTV B;3494.02054867292;3611.9265306887723;-117.90598201585226;± 876.02;OK
+svi_esterno;Coorte A1;A1: payback economico;29;28;1.0;± 4 mesi;OK
+svi_esterno;Coorte A1;A1: payback di cassa;26;26;0.0;± 4 mesi;OK
+svi_esterno;Coorte A2;A2: studi iniziali;85.0;85.0;0.0;± 4.25;OK
+svi_esterno;Coorte A2;A2: CAC B;1825.59329044118;1825.5932904411773;2.7284841053187847e-12;± 198.01;OK
+svi_esterno;Coorte A2;A2: LTV B;3365.91032134731;3487.8842813774722;-121.97396003016229;± 378.31;OK
+svi_esterno;Coorte A2;A2: payback economico;19;19;0.0;± 4 mesi;OK
+svi_esterno;Coorte A2;A2: payback di cassa;14;14;0.0;± 4 mesi;OK
+svi_esterno;Coorte A3;A3: studi iniziali;172.0;172.0;0.0;± 8.60;OK
+svi_esterno;Coorte A3;A3: CAC B;1270.21270389212;1270.2127038921174;2.7284841053187847e-12;± 127.02;OK
+svi_esterno;Coorte A3;A3: LTV B;2984.42843117722;2903.5325750610323;80.89585611618759;± 290.35;OK
+svi_esterno;Coorte A3;A3: payback economico;12;12;0.0;± 4 mesi;OK
+svi_esterno;Coorte A3;A3: payback di cassa;2;2;0.0;± 4 mesi;OK
+svi_esterno;Coorte A4;A4: studi iniziali;345.0;345.0;0.0;± 17.25;OK
+svi_esterno;Coorte A4;A4: CAC B;1145.96612265206;1145.9661226520602;-2.2737367544323206e-13;± 114.60;OK
+svi_esterno;Coorte A4;A4: LTV B;1903.69189039524;1885.5260516995013;18.165838695738785;± 188.55;OK
+svi_esterno;Coorte A4;A4: payback economico;11;11;0.0;± 4 mesi;OK
+svi_esterno;Coorte A4;A4: payback di cassa;2;2;0.0;± 4 mesi;OK
+svi_esterno;Coorte A5;A5: studi iniziali;580.0;580.0;0.0;± 29.00;OK
+svi_esterno;Coorte A5;A5: CAC B;1071.07863479849;1071.0786347984952;-5.229594535194337e-12;± 107.11;OK
+svi_esterno;Coorte A5;A5: LTV B;710.896828767221;714.2406849050151;-3.3438561377940914;± 71.42;OK
+svi_esterno;Coorte A5;A5: payback economico;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+svi_esterno;Coorte A5;A5: payback di cassa;2;2;0.0;± 4 mesi;OK
+svi_esterno;Coorte ex piloti;ex piloti: studi iniziali;10.0;10.0;0.0;± 1.00;OK
+svi_esterno;Coorte ex piloti;ex piloti: CAC B;717.799479166667;717.7994791666666;3.410605131648481e-13;± 226.99;OK
+svi_esterno;Coorte ex piloti;ex piloti: LTV B;2488.30396770158;2490.725805124501;-2.4218374229212714;± 787.64;OK
+svi_esterno;Coorte ex piloti;ex piloti: payback economico;13;13;0.0;± 4 mesi;OK
+svi_esterno;Coorte ex piloti;ex piloti: payback di cassa;5;5;0.0;± 4 mesi;OK
+ref_off;Studi serviti (fine anno);Studi serviti (fine anno) A1;24.9059809403863;25;-0.09401905961370005;"± max(10.0% × valore; 2)";OK
+ref_off;Studi serviti (fine anno);Studi serviti (fine anno) A2;101.102392693022;103;-1.8976073069780028;"± max(4.9% × valore; 2)";OK
+ref_off;Studi serviti (fine anno);Studi serviti (fine anno) A3;247.063367001472;249;-1.9366329985280117;"± max(3.2% × valore; 2)";OK
+ref_off;Studi serviti (fine anno);Studi serviti (fine anno) A4;531.34191977473;533;-1.658080225270055;"± max(3.0% × valore; 2)";OK
+ref_off;Studi serviti (fine anno);Studi serviti (fine anno) A5;989.861219174809;992;-2.13878082519102;"± max(3.0% × valore; 2)";OK
+ref_off;MRR (fine anno);MRR (fine anno) A1;4189.43505398238;4094.0;95.43505398237994;"± max(10.0% × valore; 500)";OK
+ref_off;MRR (fine anno);MRR (fine anno) A2;17006.4334748932;17088.0;-81.56652510679851;"± max(4.9% × valore; 500)";OK
+ref_off;MRR (fine anno);MRR (fine anno) A3;41558.5289633175;41207.0;351.528963317498;"± max(3.2% × valore; 500)";OK
+ref_off;MRR (fine anno);MRR (fine anno) A4;89377.0243253073;89178.0;199.02432530729857;"± max(3.0% × valore; 500)";OK
+ref_off;MRR (fine anno);MRR (fine anno) A5;166504.555677395;167053.0;-548.4443226050062;"± max(3.0% × valore; 500)";OK
+ref_off;Ricavi;Ricavi A1;18695.78086787221;17961.8751;733.9057678722093;"± max(10.0% × valore; 3.000)";OK
+ref_off;Ricavi;Ricavi A2;160519.93083712918;157871.3657;2648.5651371291897;"± max(4.9% × valore; 3.000)";OK
+ref_off;Ricavi;Ricavi A3;442093.8931865294;438808.97065999993;3284.9225265294663;"± max(3.2% × valore; 3.000)";OK
+ref_off;Ricavi;Ricavi A4;988620.4535882968;985820.2208900007;2800.2326982960803;"± max(3.0% × valore; 3.000)";OK
+ref_off;Ricavi;Ricavi A5;1999652.986517215;2003900.1070999973;-4247.120582782431;"± max(3.0% × valore; 3.000)";OK
+ref_off;COGS;COGS A1;31295.6284906251;31206.301684583334;89.32680604176494;"± max(10.0% × valore; 3.000)";OK
+ref_off;COGS;COGS A2;121455.26483505027;121186.84723356666;268.4176014836121;"± max(4.9% × valore; 3.000)";OK
+ref_off;COGS;COGS A3;257940.0726637773;257618.17024560017;321.9024181771383;"± max(3.2% × valore; 3.000)";OK
+ref_off;COGS;COGS A4;500956.2035375344;500115.64611666626;840.5574208681355;"± max(3.0% × valore; 3.000)";OK
+ref_off;COGS;COGS A5;929263.4190858258;930019.0735000008;-755.6544141749619;"± max(3.0% × valore; 3.000)";OK
+ref_off;EBITDA;EBITDA A1;-438510.5817797036;-439156.05441105133;645.4726313477149;"± max(6.0% × costi; 3.000)";OK
+ref_off;EBITDA;EBITDA A2;-418611.934132783;-421021.39876327757;2409.4646304945927;"± max(6.0% × costi; 3.000)";OK
+ref_off;EBITDA;EBITDA A3;-364061.3487899651;-367157.9869198818;3096.6381299166824;"± max(6.0% × costi; 3.000)";OK
+ref_off;EBITDA;EBITDA A4;-269511.7032959863;-271489.09051373624;1977.387217749958;"± max(6.0% × costi; 3.000)";OK
+ref_off;EBITDA;EBITDA A5;115190.16415230925;118600.26844168456;-3410.104289375304;"± max(6.0% × costi; 3.000)";OK
+ref_off;Risultato netto;Risultato netto A1;-438510.5817797036;-439156.05441105133;645.4726313477149;"± max(6.0% × costi; 3.000)";OK
+ref_off;Risultato netto;Risultato netto A2;-418611.934132783;-421021.39876327757;2409.4646304945927;"± max(6.0% × costi; 3.000)";OK
+ref_off;Risultato netto;Risultato netto A3;-364586.249437446;-367667.8016459291;3081.5522084831027;"± max(6.0% × costi; 3.000)";OK
+ref_off;Risultato netto;Risultato netto A4;-269781.1288209452;-271750.0676654462;1968.9388445009827;"± max(6.0% × costi; 3.000)";OK
+ref_off;Risultato netto;Risultato netto A5;106485.74775036926;109762.85797245886;-3277.110222089599;"± max(6.0% × costi; 3.000)";OK
+ref_off;Incassi;Incassi A1;53392.9055775845;51024.300067818;2368.605509766494;"± max(10.0% × valore; 3.000)";OK
+ref_off;Incassi;Incassi A2;264749.3891320774;264235.31006657396;514.0790655034361;"± max(4.9% × valore; 3.000)";OK
+ref_off;Incassi;Incassi A3;666840.3465426472;660416.0199805079;6424.326562139322;"± max(3.2% × valore; 3.000)";OK
+ref_off;Incassi;Incassi A4;1456469.5723429546;1453256.1563628246;3213.4159801299684;"± max(3.0% × valore; 3.000)";OK
+ref_off;Incassi;Incassi A5;2816574.595996121;2823455.3179876534;-6880.721991532482;"± max(3.0% × valore; 3.000)";OK
+ref_off;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A1;-385563.936697264;-387874.2837431648;2310.347045900766;"± max(2.0% × valore; 5.000)";OK
+ref_off;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A2;-709062.021862686;-711573.1638334317;2511.141970745637;"± max(2.0% × valore; 5.000)";OK
+ref_off;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A3;-911133.289145775;-918563.6017259712;7430.312580196187;"± max(2.0% × valore; 5.000)";OK
+ref_off;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A4;-921951.759609286;-931030.2208867534;9078.461277467432;"± max(2.0% × valore; 5.000)";OK
+ref_off;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A5;-411444.417919886;-415180.0009608364;3735.5830409504124;"± max(2.0% × valore; 5.000)";OK
+ref_off;Capitale;Capitale necessario K;1509307.45270319;1475616.2061991678;33691.246504022274;"± 29.512; al minimo di Python (m39. Excel m41) Excel dà 1.467.399";SPIEGATO
+ref_off;Capitale;Riserva;545729.235198258;503571.9570068333;42157.27819142467;"± 10.071; al minimo di Python (m39. Excel m41) Excel dà 504.658";SPIEGATO
+ref_off;Capitale;Deficit massimo;963578.217504936;972044.2491923346;-8466.031687398558;± 19.441;OK
+ref_off;Mesi;Mese di lancio;8.0;8;0.0;± 0 mesi;OK
+ref_off;Mesi;Mese del minimo di cassa;41.0;39;2.0;± 2 mesi;OK
+ref_off;Mesi;Pareggio EBITDA;53.0;53;0.0;± 2 mesi;OK
+ref_off;Mesi;Pareggio di cassa;49.0;50;-1.0;± 2 mesi;OK
+ref_off;Coorte A1;A1: studi iniziali;17.0;17.0;0.0;± 1.00;OK
+ref_off;Coorte A1;A1: CAC B;2796.52190563726;2796.5219056372553;4.547473508864641e-12;± 678.26;OK
+ref_off;Coorte A1;A1: LTV B;3638.9454729199;3594.8817385766915;44.06373434320858;± 871.89;OK
+ref_off;Coorte A1;A1: payback economico;27;28;-1.0;± 4 mesi;OK
+ref_off;Coorte A1;A1: payback di cassa;14;26;-12.0;"± 4 mesi; Excel all'età 14.0: 102% del CAC (età 13.0: 44%)";SPIEGATO
+ref_off;Coorte A2;A2: studi iniziali;85.0;85.0;0.0;± 4.25;OK
+ref_off;Coorte A2;A2: CAC B;1857.35799632353;1857.3579963235302;-2.2737367544323206e-13;± 201.46;OK
+ref_off;Coorte A2;A2: LTV B;3466.43319754741;3363.329194466031;103.10400308137923;± 364.80;OK
+ref_off;Coorte A2;A2: payback economico;19;20;-1.0;± 4 mesi;OK
+ref_off;Coorte A2;A2: payback di cassa;14;14;0.0;± 4 mesi;OK
+ref_off;Coorte A3;A3: studi iniziali;172.0;172.0;0.0;± 8.60;OK
+ref_off;Coorte A3;A3: CAC B;1299.86386668282;1299.8638666828151;4.774847184307873e-12;± 129.99;OK
+ref_off;Coorte A3;A3: LTV B;3064.09338154672;3029.48604948049;34.607332066230356;± 302.95;OK
+ref_off;Coorte A3;A3: payback economico;13;13;0.0;± 4 mesi;OK
+ref_off;Coorte A3;A3: payback di cassa;2;2;0.0;± 4 mesi;OK
+ref_off;Coorte A4;A4: studi iniziali;345.0;345.0;0.0;± 17.25;OK
+ref_off;Coorte A4;A4: CAC B;1175.53134004336;1175.5313400433645;-4.547473508864641e-12;± 117.55;OK
+ref_off;Coorte A4;A4: LTV B;1937.92959350793;1950.2512539019474;-12.3216603940175;± 195.03;OK
+ref_off;Coorte A4;A4: payback economico;11;11;0.0;± 4 mesi;OK
+ref_off;Coorte A4;A4: payback di cassa;2;2;0.0;± 4 mesi;OK
+ref_off;Coorte A5;A5: studi iniziali;580.0;580.0;0.0;± 29.00;OK
+ref_off;Coorte A5;A5: CAC B;1101.07863479849;1101.0786347984956;-5.6843418860808015e-12;± 110.11;OK
+ref_off;Coorte A5;A5: LTV B;710.896828767221;718.1062332022263;-7.209404435005354;± 71.81;OK
+ref_off;Coorte A5;A5: payback economico;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+ref_off;Coorte A5;A5: payback di cassa;2;2;0.0;± 4 mesi;OK
+ref_off;Coorte ex piloti;ex piloti: studi iniziali;10.0;10.0;0.0;± 1.00;OK
+ref_off;Coorte ex piloti;ex piloti: CAC B;717.799479166667;717.7994791666666;3.410605131648481e-13;± 226.99;OK
+ref_off;Coorte ex piloti;ex piloti: LTV B;2625.96145246932;3022.8656504986443;-396.9041980293241;± 955.91;OK
+ref_off;Coorte ex piloti;ex piloti: payback economico;13;13;0.0;± 4 mesi;OK
+ref_off;Coorte ex piloti;ex piloti: payback di cassa;5;5;0.0;± 4 mesi;OK
+ref_gratuita;Studi serviti (fine anno);Studi serviti (fine anno) A1;24.9059809403863;25;-0.09401905961370005;"± max(10.0% × valore; 2)";OK
+ref_gratuita;Studi serviti (fine anno);Studi serviti (fine anno) A2;101.102392693022;103;-1.8976073069780028;"± max(4.9% × valore; 2)";OK
+ref_gratuita;Studi serviti (fine anno);Studi serviti (fine anno) A3;247.063367001472;250;-2.9366329985280117;"± max(3.2% × valore; 2)";OK
+ref_gratuita;Studi serviti (fine anno);Studi serviti (fine anno) A4;531.34191977473;533;-1.658080225270055;"± max(3.0% × valore; 2)";OK
+ref_gratuita;Studi serviti (fine anno);Studi serviti (fine anno) A5;989.861219174809;992;-2.13878082519102;"± max(3.0% × valore; 2)";OK
+ref_gratuita;MRR (fine anno);MRR (fine anno) A1;4189.43505398238;4094.0;95.43505398237994;"± max(10.0% × valore; 500)";OK
+ref_gratuita;MRR (fine anno);MRR (fine anno) A2;14920.734058424;15753.0;-832.2659415760008;"± max(4.9% × valore; 500)";FUORI
+ref_gratuita;MRR (fine anno);MRR (fine anno) A3;36955.8407764758;37380.0;-424.15922352419875;"± max(3.2% × valore; 500)";OK
+ref_gratuita;MRR (fine anno);MRR (fine anno) A4;79921.8994241489;82325.0;-2403.100575851102;"± max(3.0% × valore; 500)";OK
+ref_gratuita;MRR (fine anno);MRR (fine anno) A5;148130.697923621;151122.0;-2991.302076379012;"± max(3.0% × valore; 500)";OK
+ref_gratuita;Ricavi;Ricavi A1;18695.78086787221;17961.8751;733.9057678722093;"± max(10.0% × valore; 3.000)";OK
+ref_gratuita;Ricavi;Ricavi A2;152917.75478259908;154942.09369999997;-2024.3389174008917;"± max(4.9% × valore; 3.000)";OK
+ref_gratuita;Ricavi;Ricavi A3;398834.6461223072;406357.01889999997;-7522.372777692741;"± max(3.2% × valore; 3.000)";OK
+ref_gratuita;Ricavi;Ricavi A4;903667.928077481;920767.9924200007;-17100.064342519734;"± max(3.0% × valore; 3.000)";OK
+ref_gratuita;Ricavi;Ricavi A5;1830487.395772265;1865197.6385099974;-34710.24273773236;"± max(3.0% × valore; 3.000)";OK
+ref_gratuita;COGS;COGS A1;31295.6284906251;31206.301684583334;89.32680604176494;"± max(10.0% × valore; 3.000)";OK
+ref_gratuita;COGS;COGS A2;121455.26483505027;121944.5660869;-489.3012518497271;"± max(4.9% × valore; 3.000)";OK
+ref_gratuita;COGS;COGS A3;257940.0726637773;259748.29510960015;-1808.2224458228447;"± max(3.2% × valore; 3.000)";OK
+ref_gratuita;COGS;COGS A4;500956.2035375344;503216.05801666627;-2259.854479131871;"± max(3.0% × valore; 3.000)";OK
+ref_gratuita;COGS;COGS A5;929263.4190858258;933561.0315500007;-4297.612464174861;"± max(3.0% × valore; 3.000)";OK
+ref_gratuita;EBITDA;EBITDA A1;-435810.5817797036;-436456.05441105133;645.4726313477149;"± max(6.0% × costi; 3.000)";OK
+ref_gratuita;EBITDA;EBITDA A2;-416914.110187313;-415435.9175014109;-1478.1926859021187;"± max(6.0% × costi; 3.000)";OK
+ref_gratuita;EBITDA;EBITDA A3;-388519.1490919684;-383055.2418433929;-5463.907248575473;"± max(6.0% × costi; 3.000)";OK
+ref_gratuita;EBITDA;EBITDA A4;-316332.1183739974;-301581.9556985543;-14750.162675443105;"± max(6.0% × costi; 3.000)";OK
+ref_gratuita;EBITDA;EBITDA A5;-7405.355620329906;22570.8846360606;-29976.240256390505;"± max(6.0% × costi; 3.000)";OK
+ref_gratuita;Risultato netto;Risultato netto A1;-435810.5817797036;-436456.05441105133;645.4726313477149;"± max(6.0% × costi; 3.000)";OK
+ref_gratuita;Risultato netto;Risultato netto A2;-416914.110187313;-415435.9175014109;-1478.1926859021187;"± max(6.0% × costi; 3.000)";OK
+ref_gratuita;Risultato netto;Risultato netto A3;-388961.0583009945;-383510.85859569063;-5450.199705303879;"± max(6.0% × costi; 3.000)";OK
+ref_gratuita;Risultato netto;Risultato netto A4;-316573.455458617;-301838.94170216925;-14734.513756447763;"± max(6.0% × costi; 3.000)";OK
+ref_gratuita;Risultato netto;Risultato netto A5;-11328.546751137006;17478.620135254238;-28807.166886391242;"± max(6.0% × costi; 3.000)";OK
+ref_gratuita;Incassi;Incassi A1;53392.9055775845;51024.300067818;2368.605509766494;"± max(10.0% × valore; 3.000)";OK
+ref_gratuita;Incassi;Incassi A2;238864.7714795058;248047.81404737398;-9183.042567868164;"± max(4.9% × valore; 3.000)";OK
+ref_gratuita;Incassi;Incassi A3;602683.2738211256;609168.6652083119;-6485.391387186246;"± max(3.2% × valore; 3.000)";OK
+ref_gratuita;Incassi;Incassi A4;1326339.8806676979;1365738.4724159886;-39398.591748290695;"± max(3.0% × valore; 3.000)";OK
+ref_gratuita;Incassi;Incassi A5;2560707.262736474;2610036.052602855;-49328.78986638086;"± max(3.0% × valore; 3.000)";OK
+ref_gratuita;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A1;-382635.936697264;-384946.2837431648;2310.347045900766;"± max(2.0% × valore; 5.000)";OK
+ref_gratuita;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A2;-721770.639515257;-715371.500753965;-6399.138761291979;"± max(2.0% × valore; 5.000)";OK
+ref_gratuita;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A3;-958388.844235915;-949113.1343208619;-9275.7099150531;"± max(2.0% × valore; 5.000)";OK
+ref_gratuita;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A4;-1038907.98490382;-1000098.6105147849;-38809.374389035045;"± max(2.0% × valore; 5.000)";FUORI
+ref_gratuita;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A5;-688461.904842073;-613484.4211684663;-74977.48367360665;"± max(2.0% × valore; 5.000)";FUORI
+ref_gratuita;Capitale;Capitale necessario K;1793430.15475717;1576829.491323815;216600.66343335505;"± 31.537; al minimo di Python (m42. Excel m49) Excel dà 1.583.939";SPIEGATO
+ref_gratuita;Capitale;Riserva;742509.994953185;549650.827431512;192859.16752167302;"± 10.993; al minimo di Python (m42. Excel m49) Excel dà 548.257";SPIEGATO
+ref_gratuita;Capitale;Deficit massimo;1050920.15980399;1027178.663892303;23741.49591168703;± 20.544;FUORI
+ref_gratuita;Mesi;Mese di lancio;8.0;8;0.0;± 0 mesi;OK
+ref_gratuita;Mesi;Mese del minimo di cassa;49.0;42;7.0;± 2 mesi;FUORI
+ref_gratuita;Mesi;Pareggio EBITDA;57.0;57;0.0;± 2 mesi;OK
+ref_gratuita;Mesi;Pareggio di cassa;51.0;51;0.0;± 2 mesi;OK
+ref_gratuita;Coorte A1;A1: studi iniziali;17.0;17.0;0.0;± 1.00;OK
+ref_gratuita;Coorte A1;A1: CAC B;2708.28661151961;2708.2866115196084;1.3642420526593924e-12;± 656.86;OK
+ref_gratuita;Coorte A1;A1: LTV B;2314.62761215747;2649.726214354107;-335.0986021966369;± 642.65;OK
+ref_gratuita;Coorte A1;A1: payback economico;45;38;7.0;"± 4 mesi; Excel all'età 38: 89% del CAC";FUORI
+ref_gratuita;Coorte A1;A1: payback di cassa;38;26;12.0;"± 4 mesi; Excel all'età 26: 95% del CAC";SPIEGATO
+ref_gratuita;Coorte A2;A2: studi iniziali;85.0;85.0;0.0;± 4.25;OK
+ref_gratuita;Coorte A2;A2: CAC B;1769.12270220588;1769.1227022058831;-3.183231456205249e-12;± 191.89;OK
+ref_gratuita;Coorte A2;A2: LTV B;2560.80088644928;2724.421627044052;-163.6207405947721;± 295.51;OK
+ref_gratuita;Coorte A2;A2: payback economico;22;22;0.0;± 4 mesi;OK
+ref_gratuita;Coorte A2;A2: payback di cassa;2;2;0.0;± 4 mesi;OK
+ref_gratuita;Coorte A3;A3: studi iniziali;172.0;172.0;0.0;± 8.60;OK
+ref_gratuita;Coorte A3;A3: CAC B;1209.16619226421;1209.1661922642104;-4.547473508864641e-13;± 120.92;OK
+ref_gratuita;Coorte A3;A3: LTV B;2474.68214479551;2492.796691340816;-18.114546545305984;± 249.28;OK
+ref_gratuita;Coorte A3;A3: payback economico;12;12;0.0;± 4 mesi;OK
+ref_gratuita;Coorte A3;A3: payback di cassa;2;2;0.0;± 4 mesi;OK
+ref_gratuita;Coorte A4;A4: studi iniziali;345.0;345.0;0.0;± 17.25;OK
+ref_gratuita;Coorte A4;A4: CAC B;1085.96612265206;1085.9661226520602;-2.2737367544323206e-13;± 108.60;OK
+ref_gratuita;Coorte A4;A4: LTV B;1756.42811127351;1801.7064366647749;-45.27832539126484;± 180.17;OK
+ref_gratuita;Coorte A4;A4: payback economico;10;10;0.0;± 4 mesi;OK
+ref_gratuita;Coorte A4;A4: payback di cassa;2;2;0.0;± 4 mesi;OK
+ref_gratuita;Coorte A5;A5: studi iniziali;580.0;580.0;0.0;± 29.00;OK
+ref_gratuita;Coorte A5;A5: CAC B;1011.07863479849;1011.0786347984935;-3.410605131648481e-12;± 101.11;OK
+ref_gratuita;Coorte A5;A5: LTV B;710.896828767221;715.2889991980728;-4.39217043085182;± 71.53;OK
+ref_gratuita;Coorte A5;A5: payback economico;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+ref_gratuita;Coorte A5;A5: payback di cassa;2;2;0.0;± 4 mesi;OK
+ref_gratuita;Coorte ex piloti;ex piloti: studi iniziali;10.0;10.0;0.0;± 1.00;OK
+ref_gratuita;Coorte ex piloti;ex piloti: CAC B;717.799479166667;717.7994791666666;3.410605131648481e-13;± 226.99;OK
+ref_gratuita;Coorte ex piloti;ex piloti: LTV B;1248.09903195885;1681.4874112484442;-433.38837928959424;± 531.73;OK
+ref_gratuita;Coorte ex piloti;ex piloti: payback economico;13;13;0.0;± 4 mesi;OK
+ref_gratuita;Coorte ex piloti;ex piloti: payback di cassa;5;5;0.0;± 4 mesi;OK
+capitale_750k;Studi serviti (fine anno);Studi serviti (fine anno) A1;24.9059809403863;25;-0.09401905961370005;"± max(10.0% × valore; 2)";OK
+capitale_750k;Studi serviti (fine anno);Studi serviti (fine anno) A2;101.102392693022;103;-1.8976073069780028;"± max(4.9% × valore; 2)";OK
+capitale_750k;Studi serviti (fine anno);Studi serviti (fine anno) A3;247.063367001472;250;-2.9366329985280117;"± max(3.2% × valore; 2)";OK
+capitale_750k;Studi serviti (fine anno);Studi serviti (fine anno) A4;531.34191977473;534;-2.658080225270055;"± max(3.0% × valore; 2)";OK
+capitale_750k;Studi serviti (fine anno);Studi serviti (fine anno) A5;989.861219174809;991;-1.13878082519102;"± max(3.0% × valore; 2)";OK
+capitale_750k;MRR (fine anno);MRR (fine anno) A1;4189.43505398238;4094.0;95.43505398237994;"± max(10.0% × valore; 500)";OK
+capitale_750k;MRR (fine anno);MRR (fine anno) A2;16618.4146916198;17088.0;-469.5853083801994;"± max(4.9% × valore; 500)";OK
+capitale_750k;MRR (fine anno);MRR (fine anno) A3;40892.6678670982;41563.0;-670.3321329017999;"± max(3.2% × valore; 500)";OK
+capitale_750k;MRR (fine anno);MRR (fine anno) A4;88045.4396991763;88110.0;-64.56030082369398;"± max(3.0% × valore; 500)";OK
+capitale_750k;MRR (fine anno);MRR (fine anno) A5;164072.271353171;165362.0;-1289.7286468289967;"± max(3.0% × valore; 500)";OK
+capitale_750k;Ricavi;Ricavi A1;18695.78086787221;17961.8751;733.9057678722093;"± max(10.0% × valore; 3.000)";OK
+capitale_750k;Ricavi;Ricavi A2;158608.18569670198;159324.45197;-716.2662732980098;"± max(4.9% × valore; 3.000)";OK
+capitale_750k;Ricavi;Ricavi A3;436324.1753789788;441437.1098299999;-5112.934451021138;"± max(3.2% × valore; 3.000)";OK
+capitale_750k;Ricavi;Ricavi A4;977022.3070321842;978793.2850100008;-1770.9779778165976;"± max(3.0% × valore; 3.000)";OK
+capitale_750k;Ricavi;Ricavi A5;1976719.637690827;1977461.9195699976;-742.2818791705649;"± max(3.0% × valore; 3.000)";OK
+capitale_750k;COGS;COGS A1;31295.6284906251;31206.301684583334;89.32680604176494;"± max(10.0% × valore; 3.000)";OK
+capitale_750k;COGS;COGS A2;121455.26483505027;122091.65821036666;-636.3933753163874;"± max(4.9% × valore; 3.000)";OK
+capitale_750k;COGS;COGS A3;257940.0726637773;260222.90878960016;-2282.8361258228542;"± max(3.2% × valore; 3.000)";OK
+capitale_750k;COGS;COGS A4;500956.2035375344;502215.73771666625;-1259.5341791318497;"± max(3.0% × valore; 3.000)";OK
+capitale_750k;COGS;COGS A5;929263.4190858258;929579.2828500007;-315.8637641748646;"± max(3.0% × valore; 3.000)";OK
+capitale_750k;EBITDA;EBITDA A1;-437610.5817797036;-438256.05441105133;645.4726313477149;"± max(6.0% × costi; 3.000)";OK
+capitale_750k;EBITDA;EBITDA A2;-417523.6792732102;-417513.6809548776;-9.998318332596682;"± max(6.0% × costi; 3.000)";OK
+capitale_750k;EBITDA;EBITDA A3;-363779.2134416613;-361150.1507717116;-2629.0626699497225;"± max(6.0% × costi; 3.000)";OK
+capitale_750k;EBITDA;EBITDA A4;-268406.5039079518;-267942.8106228782;-463.69328507361934;"± max(6.0% × costi; 3.000)";OK
+capitale_750k;EBITDA;EBITDA A5;107164.80754734778;107609.54253593668;-444.734988588898;"± max(6.0% × costi; 3.000)";OK
+capitale_750k;Risultato netto;Risultato netto A1;-437610.5817797036;-438256.05441105133;645.4726313477149;"± max(6.0% × costi; 3.000)";OK
+capitale_750k;Risultato netto;Risultato netto A2;-417523.6792732102;-417513.6809548776;-9.998318332596682;"± max(6.0% × costi; 3.000)";OK
+capitale_750k;Risultato netto;Risultato netto A3;-364307.2014749778;-361683.054570835;-2624.146904142748;"± max(6.0% × costi; 3.000)";OK
+capitale_750k;Risultato netto;Risultato netto A4;-268675.5244643509;-268218.6204142232;-456.90405012771953;"± max(6.0% × costi; 3.000)";OK
+capitale_750k;Risultato netto;Risultato netto A5;98773.38005300118;99200.77037703515;-427.3903240339714;"± max(6.0% × costi; 3.000)";OK
+capitale_750k;Incassi;Incassi A1;53392.9055775845;51024.300067818;2368.605509766494;"± max(10.0% × valore; 3.000)";OK
+capitale_750k;Incassi;Incassi A2;262235.5866062089;267074.502689412;-4838.916083203105;"± max(4.9% × valore; 3.000)";OK
+capitale_750k;Incassi;Incassi A3;659677.0264780989;665507.2606973998;-5830.23421930091;"± max(3.2% × valore; 3.000)";OK
+capitale_750k;Incassi;Incassi A4;1442096.4798881148;1443706.6207677305;-1610.1408796156757;"± max(3.0% × valore; 3.000)";OK
+capitale_750k;Incassi;Incassi A5;2788205.519964399;2793126.6852564216;-4921.16529202275;"± max(3.0% × valore; 3.000)";OK
+capitale_750k;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A1;-384831.936697264;-387142.2837431648;2310.347045900766;"± max(2.0% × valore; 5.000)";OK
+capitale_750k;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A2;-707183.824388554;-705269.6550930737;-1914.169295480242;"± max(2.0% × valore; 5.000)";OK
+capitale_750k;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A3;-909776.237705563;-905272.3526996952;-4503.885005867807;"± max(2.0% × valore; 5.000)";OK
+capitale_750k;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A4;-920623.925733883;-916870.4094848064;-3753.516249076696;"± max(2.0% × valore; 5.000)";OK
+capitale_750k;Cassa senza capitale (fine anno);Cassa senza capitale (fine anno) A5;-417118.250962957;-409654.3905983209;-7463.860364636057;"± max(2.0% × valore; 5.000)";OK
+capitale_750k;Capitale;Capitale necessario K;1503075.95604771;1501552.053698568;1523.9023491421249;± 30.031;OK
+capitale_750k;Capitale;Riserva;540944.953976976;542190.9212642636;-1245.9672872875817;± 10.844;OK
+capitale_750k;Capitale;Deficit massimo;962131.002070729;959361.1324343043;2769.8696364247007;± 19.187;OK
+capitale_750k;Capitale;Capitale aggiuntivo (modalità B);753075.956047706;751552.0536985679;1523.9023491380503;± 15.031;OK
+capitale_750k;Mesi;Mese di lancio;8.0;8;0.0;± 0 mesi;OK
+capitale_750k;Mesi;Mese del minimo di cassa;41.0;41;0.0;± 2 mesi;OK
+capitale_750k;Mesi;Pareggio EBITDA;53.0;54;-1.0;± 2 mesi;OK
+capitale_750k;Mesi;Pareggio di cassa;49.0;50;-1.0;± 2 mesi;OK
+capitale_750k;Mesi;Primo mese di cassa negativa (modalità B);26.0;26;0.0;± 2 mesi;OK
+capitale_750k;Coorte A1;A1: studi iniziali;17.0;17.0;0.0;± 1.00;OK
+capitale_750k;Coorte A1;A1: CAC B;2778.87484681373;2778.874846813726;4.092726157978177e-12;± 673.98;OK
+capitale_750k;Coorte A1;A1: LTV B;3494.02054867292;3611.9265306887723;-117.90598201585226;± 876.02;OK
+capitale_750k;Coorte A1;A1: payback economico;29;28;1.0;± 4 mesi;OK
+capitale_750k;Coorte A1;A1: payback di cassa;26;26;0.0;± 4 mesi;OK
+capitale_750k;Coorte A2;A2: studi iniziali;85.0;85.0;0.0;± 4.25;OK
+capitale_750k;Coorte A2;A2: CAC B;1825.59329044118;1825.5932904411773;2.7284841053187847e-12;± 198.01;OK
+capitale_750k;Coorte A2;A2: LTV B;3365.91032134731;3487.8842813774722;-121.97396003016229;± 378.31;OK
+capitale_750k;Coorte A2;A2: payback economico;19;19;0.0;± 4 mesi;OK
+capitale_750k;Coorte A2;A2: payback di cassa;14;14;0.0;± 4 mesi;OK
+capitale_750k;Coorte A3;A3: studi iniziali;172.0;172.0;0.0;± 8.60;OK
+capitale_750k;Coorte A3;A3: CAC B;1270.21270389212;1270.2127038921174;2.7284841053187847e-12;± 127.02;OK
+capitale_750k;Coorte A3;A3: LTV B;2984.42843117722;2903.5325750610323;80.89585611618759;± 290.35;OK
+capitale_750k;Coorte A3;A3: payback economico;12;12;0.0;± 4 mesi;OK
+capitale_750k;Coorte A3;A3: payback di cassa;2;2;0.0;± 4 mesi;OK
+capitale_750k;Coorte A4;A4: studi iniziali;345.0;345.0;0.0;± 17.25;OK
+capitale_750k;Coorte A4;A4: CAC B;1145.96612265206;1145.9661226520602;-2.2737367544323206e-13;± 114.60;OK
+capitale_750k;Coorte A4;A4: LTV B;1903.69189039524;1885.5260516995013;18.165838695738785;± 188.55;OK
+capitale_750k;Coorte A4;A4: payback economico;11;11;0.0;± 4 mesi;OK
+capitale_750k;Coorte A4;A4: payback di cassa;2;2;0.0;± 4 mesi;OK
+capitale_750k;Coorte A5;A5: studi iniziali;580.0;580.0;0.0;± 29.00;OK
+capitale_750k;Coorte A5;A5: CAC B;1071.07863479849;1071.0786347984952;-5.229594535194337e-12;± 107.11;OK
+capitale_750k;Coorte A5;A5: LTV B;710.896828767221;714.2406849050151;-3.3438561377940914;± 71.42;OK
+capitale_750k;Coorte A5;A5: payback economico;non raggiunto;non raggiunto;;entrambi non raggiunti;OK
+capitale_750k;Coorte A5;A5: payback di cassa;2;2;0.0;± 4 mesi;OK
+capitale_750k;Coorte ex piloti;ex piloti: studi iniziali;10.0;10.0;0.0;± 1.00;OK
+capitale_750k;Coorte ex piloti;ex piloti: CAC B;717.799479166667;717.7994791666666;3.410605131648481e-13;± 226.99;OK
+capitale_750k;Coorte ex piloti;ex piloti: LTV B;2488.30396770158;2490.725805124501;-2.4218374229212714;± 787.64;OK
+capitale_750k;Coorte ex piloti;ex piloti: payback economico;13;13;0.0;± 4 mesi;OK
+capitale_750k;Coorte ex piloti;ex piloti: payback di cassa;5;5;0.0;± 4 mesi;OK
