@@ -733,3 +733,35 @@ Modifiche introdotte dal passo 4 ([04_clienti_ricavi.md](./04_clienti_ricavi.md)
 4. **PRZ_FATTURAZIONE.** Il periodo di fatturazione deve anche dividere la durata dell'impegno (es. trimestrale su 12 mesi), oltre a non superarla (K-05).
 5. **INC_DECORRENZA = firma** resta un'alternativa, ma non è implementata: richiede una regola sugli anticipi degli studi in coda di attivazione. Il modello la rifiuta in modo esplicito.
 6. **REF_REQ_PRESENTATO = pagamento del 1° anno.** Con fatturazione annuale anticipata coincide con «presentato attivo alla fine della prova» (base `REF_DECORRENZA` = fine_prova). Per presentati fatturati mensilmente si usa `REF_DECORRENZA` = permanenza con 12 mesi.
+
+## 10. Integrazioni del passo 5
+
+Modifiche introdotte dal passo 5 ([05_finanza.md](./05_finanza.md)); valori, natura e proposte in [05_input.toml](./05_input.toml). Nessuna variabile esistente cambia significato, salvo le tre precisazioni in fondo.
+
+**Input aggiunti**, indispensabili al calcolo:
+
+| ID | Scopo | Base | Natura |
+|---|---|---|---|
+| `SRV_FEA_WHOLESALE_DAL` | Mese da cui si usa il fornitore FEA wholesale (stessa tariffa per costo e rifatturazione) | mai (Openapi) | D |
+| `CAL_SVI_INIZIO`, `CAL_LANCIO_MODO`, `CAL_LANCIO_MESE`, `CAL_LANCIO_RITARDO` | Inizio dello sviluppo retribuito; lancio calcolato o inserito (segnalato se precede il realizzabile); ritardo | raccolta · calcolato · — · 0 | D/0S |
+| `CAL_M1_MIN_MESI`, `CAL_M2_MIN_MESI`, `CAL_PIL_DURATA_MIN` | Tempi esterni incomprimibili (pareri, pentest, CASA, Meta) e durata minima del pilota | 2 · 2 · DS (PROP 3) | S/DS |
+| `SVI_FTE_POST`, `SVI_EVENTI`, `SVI_E04_SOGLIA`, `SVI_E34_MESI` | Capacità di sviluppo dopo M2; eventi tecnici dentro la capacità o esterni; soglia di E-04; distribuzione di E-34 | DS (PROP 2,0) · capacità · 400 · 12 | DS/D/S/P |
+| `RIS_ORE_GG`, `RIS_TOLLERANZA`, `RIS_MENSILITA`, `RIS_RITENUTE`, `RIS_SDR_VARIABILE`, `RIS_UTILIZZO` | Conversione ore; carico assorbito prima di un'assunzione; mensilità; quota trattenuta e versata il mese dopo; variabile SDR; ore utili per ruolo | 8 · DS · DS · DS · DS · DS (PROP 0,1 · 13 · 25% · 6.500 · per ruolo) | P/DS |
+| `RIS_NON_RETRIB_ORE`, `RIS_ECCEDENZA`, `RIS_MAX_FTE` | Capacità non retribuita (non attribuita a persone); regola per il carico scoperto (esterna o blocco); tetti di FTE | 0 · esterna · nessuno | 0S/D |
+| `FON_REGIME`, `FON_CAPACITA_FTE` | Compenso da amministratore (Gestione Separata) o da dipendente; FTE per founder usabili dalle coperture (input economico) | amministratore · 0 | D/0S |
+| `COP_SVILUPPO`, `COP_SRE`, `COP_MLOPS`, `COP_ONBOARDING`, `COP_ASSISTENZA`, `COP_VENDITA` | Coperture per fasi (dal mese o dagli studi serviti) con quote `esterna`, ruolo, `founder`, `non_retribuita` | full-stack; altri DS (PROP) | D/DS |
+| `COP_TEST_SICUREZZA`, `COP_DPO`, `COP_LEGALE` | Forma di copertura di pentest, DPO e legale | esterna | D |
+| `ONB_EXT_MAX_ORE` | Ore di onboarding acquistabili all'esterno: genera la coda del passo 4 se insufficienti | DS (PROP 160) | DS |
+| `CAN_DEMO_PER_FIRMA` | Demo per contratto firmato in modalità «inserite» (carico commerciale) | DS (PROP 3) | DS |
+| `TEC_AI_PIANO`, `TEC_AI_APPROV`, `TEC_AI_PREZZO_MOLT`, `FX_USD_EUR` | Stack AI per periodo (nessun passaggio automatico); approvazione OpenAI; moltiplicatore e cambio dei listini | A2 → B1 al lancio · DS (PROP lancio) · 1 · 1,11 | D/DS/P/S |
+| `TEC_FISCALE_WS_DAL`, `TEC_CAMBIO`, `TEC_GMAIL_READONLY` | Mese del WS TS diretto; cambio di provider in corsa; funzione Gmail (CASA) | mai · nessuno · sì | D |
+| `PAG_FORNITORI_MESI`, `IVA_RIMBORSO`, `IVA_FORNITORI`, `TAX_MODO`, `TAX_IRAP_BASE` | Pagamenti a 30 giorni; credito IVA solo riportato; trattamento IVA per voce; imposte calcolate; base IRAP | 1 · no · per voce · calcolate · EBIT + amministratori | P/S/DV |
+| `FIN_PRE`, `FIN_PRE_FONTE`, `FIN_CASSA_INIZIALE`, `FIN_ALTRE`, `FIN_TRANCHE` | Spese prima della raccolta; cassa iniziale; altre fonti separate; modalità capitale disponibile | vietate · — · 0 · nessuna · vuoto | D/R/0S |
+| `LTV_ORIZZ`, `BREAKEVEN_MESI` | Orizzonte dell'LTV; mesi consecutivi per il pareggio | 36 · 3 | P |
+
+**Valori PROP.** Il passo 5 introduce la natura **PROP**: valore proposto e motivato per un DS, solo nel livello `[proposta]` di `05_input.toml`. Il dizionario resta DS; eseguito senza proposte, il modello elenca i 32 DS mancanti e non esporta numeri.
+
+**Precisazioni**:
+1. **FEA wholesale** (`SRV_FEA_COSTO`): la tariffa 0,70 € non dipende più da N > 200, ma dalla scelta esplicita del fornitore, con E-31 completato e contratto da verificare. Il CSV di `03` è stato corretto (unica fonte); vale per costo e rifatturazione.
+2. **ARPA**: `arpa_commerciale` e `arpa_lordo` usano la stessa popolazione (clienti commerciali, compresi quelli azzerati dal referral); `arpa_paganti` è un indicatore distinto. Sostituiscono `ARPA` e `ARPA_LORDO` di §5 nelle uscite.
+3. **FIN_RISERVA** «mesi di uscite»: media delle uscite lorde di cassa (fornitori, personale, IVA, imposte, rimborsi) dei 12 mesi che terminano al minimo di cassa senza raccolta.

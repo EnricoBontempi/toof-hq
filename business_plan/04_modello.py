@@ -225,7 +225,7 @@ class Studio:
 
 class Fattura:
     __slots__ = ("netto", "iva", "lordo", "aperto", "scaduto", "incassato", "rimborsato", "perso",
-                 "nc_lordo", "mese_incasso", "mese_perdita", "q_ins", "tipo")
+                 "nc_lordo", "mese_incasso", "mese_perdita", "q_ins", "tipo", "sid")
 
     def __init__(self, netto, iva_al, mese_incasso, q_ins, tipo):
         self.netto, self.tipo = netto, tipo
@@ -233,6 +233,7 @@ class Fattura:
         self.lordo = self.aperto = netto + self.iva
         self.scaduto = self.incassato = self.rimborsato = self.perso = self.nc_lordo = 0.0
         self.mese_incasso, self.mese_perdita, self.q_ins = mese_incasso, None, q_ins
+        self.sid = None
 
 
 class Lotto:
@@ -423,9 +424,24 @@ class Modello:
         self.wa_visita = self.C.wa_msg_visita()
         self.fea_visita = self.C.val("SRV_FEA_VOLUME")
         self.wa_costo = {c: self.C.val("SRV_WA_COSTO", opzione=f"{c} poltrone") for c in SIZES}
-        self.fea_costo = (self.C.val("SRV_FEA_COSTO", opzione="≤200 studi (Openapi)"),
-                          self.C.val("SRV_FEA_COSTO", opzione=">200 studi (Namirial/Aruba)"))
+        # FEA: stessa tariffa per costo (passo 5) e rifatturazione. La tariffa wholesale vale solo dal mese
+        # scelto in SRV_FEA_WHOLESALE_DAL (prerequisiti E-31 e contratto verificati al passo 5), mai per soglia di N.
+        self.fea_prezzi = {"openapi": self.C.val("SRV_FEA_COSTO", opzione="Openapi"),
+                           "wholesale": self.C.val("SRV_FEA_COSTO", opzione="wholesale (Namirial/Aruba)")}
+        fw = P("SRV_FEA_WHOLESALE_DAL", "mai")
+        if fw != "mai" and not isinstance(fw, int):
+            raise InputErrato("SRV_FEA_WHOLESALE_DAL: mese del piano (intero) oppure \"mai\"")
+        self.fea_wholesale_dal = None if fw == "mai" else fw
+        if self.fea_wholesale_dal is not None:
+            self.avvisi.append(f"FEA wholesale dal mese {fw}: prerequisiti tecnici e commerciali verificati al passo 5")
         self.conserv_curva = self.C.curva("SRV_CONSERV_COSTO")
+
+    def fea_fornitore(self, t):
+        return "wholesale" if self.fea_wholesale_dal is not None and t >= self.fea_wholesale_dal else "openapi"
+
+    def fea_unit(self, t):
+        """€/firma del fornitore FEA in uso nel mese t (unica fonte per costo e rifatturazione)."""
+        return self.fea_prezzi[self.fea_fornitore(t)]
 
     # ------------------------------------------------------------------ calendario
     def data(self, t):
@@ -467,7 +483,24 @@ class Modello:
         self.o["iva_fatture"] += f.iva
         if studio is not None:
             studio.fatture.append(f)
+            f.sid = studio.id
+            c = self._cella(studio, t)
+            if c is not None:
+                c["fatturato"] += netto
         return f
+
+    CAMPI_COORTE = ("studi", "canone_netto", "premio_sconto", "premio_nc", "rettifiche", "fatturato", "incassi", "rimborsi")
+
+    def _cella(self, s, t):
+        """Cella di coorte (mese di attivazione × dimensione × canale × contratto × pilota) all'età t − attivazione + 1.
+        Raccoglie i flussi dello studio s: base per sopravvivenza, LTV e payback del passo 5."""
+        if self.coorti is None or s.attivazione is None:
+            return None
+        key = (s.attivazione, s.dim, s.canale, "pilota" if s.era_pilota else s.contratto, int(s.era_pilota), t - s.attivazione + 1)
+        c = self.coorti.get(key)
+        if c is None:
+            c = self.coorti[key] = dict.fromkeys(self.CAMPI_COORTE, 0.0)
+        return c
 
     def nota_credito(self, f, lordo, t):
         """Nota di credito sulla fattura f: riduce prima l'aperto, poi lo scaduto, poi rimborsa l'incassato."""
@@ -484,12 +517,16 @@ class Modello:
             d = min(x, f.incassato - f.rimborsato)
             f.rimborsato += d
             self.o["rimborsi"] += d
+            if f.sid is not None:
+                c = self._cella(self.studi[f.sid], t)
+                if c is not None:
+                    c["rimborsi"] += d
             x -= d
         if x > 1e-6:  # su crediti già persi: rettifica della perdita
             f.perso -= x
             self.o["perdite_crediti"] -= x
 
-    def nota_credito_libera(self, netto, t):
+    def nota_credito_libera(self, netto, t, studio=None):
         """Nota di credito non collegata a una fattura aperta (premio referral pagato in denaro):
         riduce i ricavi del mese e genera un rimborso immediato, IVA compresa."""
         lordo = netto * (1 + self.iva)
@@ -497,6 +534,10 @@ class Modello:
         self.o["iva_note_credito"] += lordo - netto
         self.o["rimborsi"] += lordo
         self.nc_lib += lordo
+        c = self._cella(studio, t) if studio is not None else None
+        if c is not None:
+            c["premio_nc"] += netto
+            c["rimborsi"] += lordo
 
     # ------------------------------------------------------------------ referral
     def _programma(self, s, inizio, fine):
@@ -561,7 +602,7 @@ class Modello:
                 self.o["ref_utilizzati_mesi"] += lotto.unita
                 self.o["ref_utilizzati_eur"] += eur
                 self.o["nc_referral"] -= eur
-                self.nota_credito_libera(eur, t)
+                self.nota_credito_libera(eur, t, studio=p)
             elif self.ref_app == "proroga":
                 k = int(round(lotto.unita))
                 for m in range(p.term_end + 1, p.term_end + k + 1):
@@ -581,9 +622,12 @@ class Modello:
         s.uscita, s.motivo, s.stato = t, motivo, "cessato"
         self.attivi.remove(s)
         self.o[f"uscite_{motivo}"] += 1
+        cella = self._cella(s, t)
         if motivo == "recesso_prova":
             cn = sum(f.netto for f in s.fatture)
             self.o["storni_prova"] += s.L - cn
+            if cella is not None:
+                cella["rettifiche"] += s.L - cn
             for f in s.fatture:
                 self.nota_credito(f, f.lordo - f.nc_lordo, t)
             s.L = 0.0
@@ -600,6 +644,8 @@ class Modello:
                             break
                 else:
                     self.o["ricavi_residui_cessazione"] += s.L
+                    if cella is not None:
+                        cella["rettifiche"] += s.L
                 s.L = 0.0
             elif s.L < -EPS:  # mesi serviti e non ancora fatturati (scadenza posticipata)
                 self.fattura(-s.L, t, "canone", studio=s)
@@ -611,6 +657,8 @@ class Modello:
                 if imp > EPS:
                     self.fattura(imp, t, "residuo", q_ins=self.q_ins_residuo, studio=s)
                     self.o["canoni_residui"] += imp
+                    if cella is not None:
+                        cella["rettifiche"] += imp
         # premi referral non goduti
         if self.ref_on and (s.banca or any(m >= t for m in s.sched)):
             fee = self.canone(s, t)["prima_referral"] if s.contratto else 0.0
@@ -628,7 +676,7 @@ class Modello:
             lotto.rimborsate_eur += eur
             self.o["ref_rimborsati_eur"] += eur
             self.o["rimborso_decadenza_referral"] -= eur
-            self.nota_credito_libera(eur, t)
+            self.nota_credito_libera(eur, t, studio=self.studi[lotto.presentatore])
         else:
             lotto.decadute += u
             lotto.decadute_eur += eur
@@ -892,11 +940,15 @@ class Modello:
             o["studi_reali" if s.reale else "studi_ipotetici"] += 1
             eta = t - s.attivazione + 1
             o["anz_0_12" if eta <= 12 else "anz_13_24" if eta <= 24 else "anz_25_36" if eta <= 36 else "anz_37_oltre"] += 1
-            if self.coorti is not None:
-                key = (s.attivazione, s.dim, s.canale, "pilota" if s.era_pilota else s.contratto, int(s.era_pilota))
-                cell = self.coorti.setdefault(key + (eta,), [0, 0.0])
-                cell[0] += 1
-                cell[1] += r["netto"]
+            if not s.pilota:
+                o["clienti_commerciali"] += 1
+                o["mrr_commerciale"] += r["netto"]
+                o["mrr_commerciale_lordo_referral"] += r["prima_referral"]
+            cell = self._cella(s, t)
+            if cell is not None:
+                cell["studi"] += 1
+                cell["canone_netto"] += r["netto"]
+                cell["premio_sconto"] += r["referral"]
             # volumi d'uso (studi serviti: anche gratuiti, piloti e in prova)
             v = self.vol[s.dim]
             vis = v["visite"] * self.vol_molt
@@ -921,7 +973,7 @@ class Modello:
                     if srv == "WA":
                         costo = self.wa_costo[s.dim]
                     elif srv == "FEA":
-                        costo = vis * self.fea_visita * self.fea_costo[0 if n_serviti <= 200 else 1]
+                        costo = vis * self.fea_visita * self.fea_unit(t)
                     else:
                         costo = interp_totali(self.conserv_curva, n_serviti)
                     imp = costo * (1 + self.markup)
@@ -935,9 +987,14 @@ class Modello:
         o["mrr"] = o["canone_netto"]
         o["mrr_listino"] = o["canone_listino"]
         o["arr"] = 12 * o["mrr"]
-        o["arpa"] = o["mrr"] / o["studi_paganti"] if o["studi_paganti"] else 0.0
-        o["arpa_lordo"] = o["mrr_lordo_referral"] / o["studi_paganti"] if o["studi_paganti"] else 0.0
-        o["arpp"] = o["mrr"] / o["poltrone_paganti"] if o["poltrone_paganti"] else 0.0
+        # Popolazioni coerenti fra numeratore e denominatore (raccordo del passo 5):
+        # - clienti commerciali = serviti non piloti, compresi studi in prova e con canone azzerato dal referral;
+        # - paganti = canone netto > 0 (compresi i piloti paganti), solo per l'ARPA dei paganti.
+        cc = o["clienti_commerciali"]
+        o["arpa_commerciale"] = o["mrr_commerciale"] / cc if cc else 0.0
+        o["arpa_lordo"] = o["mrr_commerciale_lordo_referral"] / cc if cc else 0.0
+        o["arpa_paganti"] = o["mrr"] / o["studi_paganti"] if o["studi_paganti"] else 0.0
+        o["arpp_paganti"] = o["mrr"] / o["poltrone_paganti"] if o["poltrone_paganti"] else 0.0
         # fattura aggregata del mese per servizi accessori e migrazioni (emessa a fine mese)
         if self.acc_fatt > EPS:
             self.fattura(self.acc_fatt, t, "accessori", n=self.acc_fatt_n)
@@ -949,6 +1006,10 @@ class Modello:
             if f.aperto <= EPS:
                 continue
             k = f.aperto * (1 - f.q_ins)
+            if f.sid is not None:
+                c = self._cella(self.studi[f.sid], t)
+                if c is not None:
+                    c["incassi"] += k
             f.incassato += k
             f.scaduto += f.aperto - k
             o["incassi"] += k
@@ -1112,6 +1173,16 @@ def riconcilia(m):
                 per.setdefault(l.presentatore, []).append(l.maturazione)
             ok("referral: tetto rispettato su ogni finestra di 12 mesi",
                all(sum(1 for y in v if x - 12 < y <= x) <= m.ref_tetto for v in per.values() for x in v))
+    if m.coorti is not None:
+        rc = sum(c["canone_netto"] + c["rettifiche"] - c["premio_nc"] for c in m.coorti.values())
+        ok("coorti: Σ ricavi di canone delle coorti = Σ ricavi di canone (convenzione B)", abs(rc - tot("ricavi_canoni")) < 1e-4,
+           f"{rc:.2f} vs {tot('ricavi_canoni'):.2f}")
+        ok("coorti: Σ sconti referral delle coorti = Σ sconto_referral", abs(sum(c["premio_sconto"] for c in m.coorti.values())
+                                                                          - tot("sconto_referral")) < 1e-4)
+        inc_st = sum(f.incassato for f in m.tutte if f.sid is not None)
+        ok("coorti: Σ incassi delle coorti = incassi delle fatture di canone", abs(sum(c["incassi"] for c in m.coorti.values()) - inc_st) < 1e-4)
+        ok("coorti: studi attivi delle coorti = studi serviti", all(
+            sum(c["studi"] for k, c in m.coorti.items() if k[0] + k[5] - 1 == r["mese"]) == r["studi_serviti"] for r in R))
     for nome, esito, det in esiti:
         if not esito:
             raise AssertionError(f"riconciliazione fallita [{m.nome}]: {nome} {det}")
@@ -1140,7 +1211,8 @@ ricavi_residui_cessazione canoni_residui rimborso_decadenza_referral ricavi_cano
 ricavi_migrazione ricavi_accessori ricavi_totali periodi_gratuiti fatture_n fatturato_netto iva_fatture fatturato_lordo
 note_credito_netto iva_note_credito iva_vendite_netta incassi rimborsi incassi_netti nuovi_scaduti perdite_crediti
 iva_recuperabile_perdite crediti_non_scaduti crediti_scaduti risconti_passivi fatture_da_emettere
-mrr mrr_lordo_referral mrr_listino arr arpa arpa_lordo arpp""".split()
+clienti_commerciali mrr mrr_lordo_referral mrr_commerciale mrr_commerciale_lordo_referral mrr_listino arr
+arpa_commerciale arpa_lordo arpa_paganti arpp_paganti""".split()
 
 
 def colonne(m):
@@ -1182,9 +1254,11 @@ def esporta(m, d=D_OUT):
         with open(os.path.join(d, f"{m.nome}_coorti.csv"), "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f, delimiter=";")
             w.writerow(["mese_attivazione", "dimensione", "canale", "contratto", "era_pilota", "eta_mesi",
-                        "studi_attivi", "canone_netto"])
+                        "studi_attivi", "canone_netto", "premio_sconto_referral", "premio_nc_referral", "rettifiche_ricavi",
+                        "fatturato_netto", "incassi_lordi", "rimborsi_lordi"])
             for k in sorted(m.coorti):
-                w.writerow(list(k) + [m.coorti[k][0], f"{m.coorti[k][1]:.2f}"])
+                c = m.coorti[k]
+                w.writerow(list(k) + [int(c["studi"])] + [f"{c[x]:.2f}" for x in Modello.CAMPI_COORTE[1:]])
 
 
 def riepilogo(modelli, stati):

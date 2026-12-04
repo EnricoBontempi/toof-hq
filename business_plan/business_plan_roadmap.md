@@ -1,6 +1,6 @@
 # Roadmap business plan Toof
 
-Aggiornata: 3 dicembre 2026. Stato: passi 1–3 completati; passo 4 consegnato, da discutere; passo 5 non avviato.
+Aggiornata: 3 dicembre 2026. Stato: passi 1–4 completati; passo 5 consegnato, da discutere; passo 6 non avviato.
 
 ## Obiettivo
 
@@ -69,7 +69,7 @@ Tradurre le ricerche in costi iniziali, fissi, per utilizzo e a scaglioni: infra
 
 ## 4. Calcoli di clienti, vendite, ricavi e incassi
 
-**Stato: consegnato, da discutere.** Consegna: [04_clienti_ricavi.md](./04_clienti_ricavi.md), con motore [04_modello.py](./04_modello.py), input [04_input.toml](./04_input.toml), verifiche [04_verifiche.py](./04_verifiche.py) e risultati in [04_output/](./04_output/) (`python3 business_plan/04_modello.py`).
+**Stato: completato.** Consegna: [04_clienti_ricavi.md](./04_clienti_ricavi.md), con motore [04_modello.py](./04_modello.py), input [04_input.toml](./04_input.toml), verifiche [04_verifiche.py](./04_verifiche.py) e risultati in [04_output/](./04_output/) (`python3 business_plan/04_modello.py`).
 
 Nota: simulazione mensile per studio, con:
 - firme, coda di onboarding a capacità parametrica, piloti gratuiti/scontati/paganti con conversione, prova, cessazioni e rinnovi in sequenza;
@@ -77,7 +77,7 @@ Nota: simulazione mensile per studio, con:
 - referral con presentatore esplicito e regole selezionabili (credito al rinnovo, rimborso, proroga, banca/finestre, tetto, decadenza);
 - ricavi, fatture, note di credito, IVA vendite, incassi, insoluti e perdite, risconti; volumi d'uso per i costi del passo 3.
 
-Acquisizioni inserite o da imbuto, mai sommate. Input DS segnalati e risultati dipendenti bloccati: il dizionario da solo non produce serie. Scenari prudente/base/espansivo (e base con imbuto) solo illustrativi, con ipotesi ILL dichiarate. Verifiche: 110/110 su casi calcolati a mano, più 17 riconciliazioni per scenario.
+Acquisizioni inserite o da imbuto, mai sommate. Input DS segnalati e risultati dipendenti bloccati: il dizionario da solo non produce serie. Scenari prudente/base/espansivo (e base con imbuto) solo illustrativi, con ipotesi ILL dichiarate. Verifiche: 121/121 su casi calcolati a mano, più 21 riconciliazioni per scenario (dopo i raccordi del passo 5: ARPA con popolazioni coerenti e FEA per fornitore scelto, non per soglia di studi).
 
 Da discutere: risconto trattenuto alla cessazione come ricavo (DV), valori ILL di piloti/prova/referral/capacità, servizi rifatturati durante i piloti. Non supportati in modo esplicito: fatturazione alla firma, passaggio al mensile al rinnovo, tetto referral in euro.
 
@@ -87,7 +87,30 @@ Costruire una crescita mensile spiegabile con contatti, demo, conversioni e capa
 
 ## 5. Calcoli di cassa, finanziamento e risultati
 
-**Stato: non avviato; dipende dal passo 4.**
+**Stato: consegnato, da discutere.** Consegna: [05_finanza.md](./05_finanza.md), con motore [05_modello.py](./05_modello.py) (importa il motore del passo 4), input [05_input.toml](./05_input.toml), verifiche [05_verifiche.py](./05_verifiche.py) e risultati in [05_output/](./05_output/) (`python3 business_plan/05_modello.py`).
+
+Nota: conto economico, cassa, IVA, imposte e stato patrimoniale mensili, in equilibrio ogni mese. Il calendario (fine M1, piloti, lancio) è calcolato prima del passo 4, senza circolarità. Personale e coperture seguono i carichi:
+- interni, esterni, misti o non retribuiti;
+- eccedenze segnalate;
+- coda di onboarding se la capacità non basta.
+
+Configurazioni tecniche confrontate sullo stesso percorso (provider, stack AI, B2 con GPU impegnate, WS TS e FEA wholesale, cambio provider). Fabbisogno = deficit massimo + riserva di 6 mesi di uscite; modalità «capitale disponibile» con data di esaurimento. Metriche per coorte (LTV, LTV/CAC, payback economico e di cassa) nelle due convenzioni referral, riconciliate.
+
+Capitale illustrativo:
+
+| Scenario | Capitale | Composizione | Pareggio EBITDA |
+|---|---:|---|---|
+| Base | 1,50 M€ | deficit 0,96 + riserva 0,54 | m54 |
+| Espansivo | 1,18 M€ | — | m45 |
+| Prudente | 2,05 M€, solo fino a m60 | — | non raggiunto |
+
+32 valori PROP dichiarati per i DS; senza di essi il modello elenca i mancanti e non esporta numeri. Verifiche: 93/93 su casi calcolati a mano, più 24 riconciliazioni per esecuzione.
+
+Da discutere:
+- rampa di vendita, costi commerciali e piloti, che sono illustrativi e muovono il capitale più di ogni scelta tecnica;
+- compensi dei founder e copertura dello sviluppo;
+- incasso annuale anticipato (vale circa 0,8 M€);
+- fiscalità semplificata (DV).
 
 Unire ricavi e costi per stimare risultato economico, flussi di cassa, massimo fabbisogno, margine di sicurezza e raccolta necessaria. Collegare l'uso dei fondi a tempi e traguardi; mostrare anche quanto si riesce a fare dato un investimento. Gli anticipi annuali devono coprire il servizio futuro, non apparire come utile immediato.
 
@@ -95,7 +118,7 @@ Unire ricavi e costi per stimare risultato economico, flussi di cassa, massimo f
 
 ## 6. Excel completo e verificato
 
-**Stato: da avviare; dipende dal passo 5.**
+**Stato: non avviato; dipende dal passo 5.**
 
 Realizzare l'Excel con input riconoscibili, formule collegate, dashboard e pochi grafici utili: cassa, clienti, ricavi/costi, uso dei fondi e sensibilità. Aggiungere definizioni e fonti per spiegare ogni numero agli investitori.
 

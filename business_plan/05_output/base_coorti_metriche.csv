@@ -1,0 +1,7 @@
+coorte;studi_iniziali;mesi_osservati;ltv_tipo;ltv_B;ltv_A;cac_totale_B;cac_totale_A;ltv_cac_B;ltv_cac_A;payback_economico_mesi;payback_cassa_mesi;premi_referral;contributo_B_tot;contributo_A_tot
+A1;17.00;52;LTV_36;3630.56;3693.39;2351.33;2351.33;1.54;1.57;24;26;3916.00;79764.22;83680.22
+A2;85.00;48;LTV_36;3505.94;3577.14;1903.74;1922.42;1.84;1.86;20;14;7476.00;339157.93;346633.93
+A3;172.00;36;LTV_PIANO (coorte non completa: fino alla fine del piano);2909.51;3002.65;1336.12;1379.53;2.18;2.18;13;14;16020.00;500435.40;516455.40
+A4;345.00;24;LTV_PIANO (coorte non completa: fino alla fine del piano);1882.31;1916.10;1198.54;1231.91;1.57;1.56;11;5;11659.00;649395.58;661054.58
+A5;580.00;12;LTV_PIANO (coorte non completa: fino alla fine del piano);703.42;703.42;1124.38;1166.79;0.63;0.60;non raggiunto;non raggiunto;0.00;407983.69;407983.69
+ex piloti;10.00;56;LTV_36;2504.99;2789.79;non definito;non definito;non definito;non definito;non raggiunto;non raggiunto;3916.00;38155.12;42071.12

@@ -20,7 +20,7 @@ Non calcola costi, cassa complessiva, CAC, LTV, payback o fabbisogno (passo 5).
 |---|---|
 | [04_input.toml](./04_input.toml) | Input con valore, natura e nota. Tre livelli: `dizionario` (valori di `02`), `illustrativo` (riempie i DS per gli esempi), `scenari.*` |
 | [04_modello.py](./04_modello.py) | Motore mensile, riconciliazioni interne, esportazione |
-| [04_verifiche.py](./04_verifiche.py) | 110 verifiche con risultati attesi calcolati a mano |
+| [04_verifiche.py](./04_verifiche.py) | 121 verifiche con risultati attesi calcolati a mano |
 | [04_output/](./04_output/) | Risultati rigenerabili: `riepilogo.md`; per scenario `_mensile.csv`, `_referral.csv` (un premio per riga), `_coorti.csv` (coorte × età) |
 
 I costi restano solo in [03_costi_dati.csv](./03_costi_dati.csv). Il modello ne legge soltanto:
@@ -243,18 +243,22 @@ Note:
 | Ricavi | `canone_listino`, `sconto_pilota/lancio/presentato/referral`, `canone_netto`, `storni_prova`, `nc_referral`, `ricavi_residui_cessazione`, `canoni_residui`, `rimborso_decadenza_referral`, `ricavi_canoni`, `ricavi_wa/fea/conserv/migrazione`, `ricavi_accessori`, `ricavi_totali` |
 | Fatture e IVA | `fatture_n` (per le commissioni d'incasso), `fatturato_netto`, `iva_fatture`, `fatturato_lordo`, `note_credito_netto`, `iva_note_credito`, `iva_vendite_netta`, `periodi_gratuiti` |
 | Incassi e saldi | `incassi`, `rimborsi`, `incassi_netti`, `nuovi_scaduti`, `perdite_crediti`, `iva_recuperabile_perdite`, `crediti_non_scaduti`, `crediti_scaduti`, `risconti_passivi`, `fatture_da_emettere` |
-| Metriche | `mrr`, `mrr_lordo_referral`, `mrr_listino`, `arr`, `arpa`, `arpa_lordo`, `arpp` |
+| Metriche | `clienti_commerciali`, `mrr`, `mrr_lordo_referral`, `mrr_commerciale`, `mrr_commerciale_lordo_referral`, `mrr_listino`, `arr`, `arpa_commerciale`, `arpa_lordo`, `arpa_paganti`, `arpp_paganti` |
 
 **Definizioni delle metriche**
 - **MRR**: somma dei canoni netti del mese (sconti di pilota, lancio e referral applicati) degli studi serviti. Comprende i piloti paganti; i canoni annuali contano per 1/12. Esclude storni, rettifiche e accessori. Non è cassa.
 - **ARR** = 12 × MRR.
-- **ARPA** = MRR / studi paganti (canone netto > 0).
-- **ARPA_LORDO** = MRR al lordo dei premi referral / studi paganti: solo per la convenzione A.
-- **ARPP** = MRR / poltrone paganti.
+- **Clienti commerciali**: studi serviti esclusi i piloti in corso; comprendono gli studi in prova e quelli con canone azzerato dal referral, che restano clienti e generano costi.
+- **ARPA_COMMERCIALE** = MRR dei clienti commerciali / clienti commerciali (convenzione B: premio referral come minor ricavo).
+- **ARPA_LORDO** = MRR dei clienti commerciali al lordo dei premi referral / clienti commerciali (convenzione A). Stessa popolazione al numeratore e al denominatore: la differenza fra le due ARPA è solo il premio.
+- **ARPA_PAGANTI** = MRR / studi con canone netto > 0 (compresi i piloti paganti). Etichetta distinta: non va confrontata con le due precedenti, perché esclude i clienti resi gratuiti dal referral.
+- **ARPP_PAGANTI** = MRR / poltrone paganti.
+
+Revisione del passo 5: la vecchia `arpa_lordo` divideva un MRR lordo di tutti i serviti per i soli paganti, mescolando popolazioni diverse; è sostituita dalle definizioni sopra (verifiche 6r–6u). LTV e payback non usano medie di ARPA, ma le coorti.
 
 **Studi serviti e paganti.** `studi_serviti` comprende piloti gratuiti, studi in prova e studi con canone azzerato dal referral: tutti generano volumi e costi. `studi_paganti` ha canone netto > 0.
 
-`<scenario>_coorti.csv` dà, per coorte (mese di attivazione × dimensione × canale × contratto × pilota) ed età in mesi, gli studi attivi e il canone netto. È la base per la sopravvivenza e l'LTV del passo 5.
+`<scenario>_coorti.csv` dà, per coorte (mese di attivazione × dimensione × canale × contratto × pilota) ed età in mesi: studi attivi, canone netto, premio referral come sconto (`premio_sconto_referral`) e come nota di credito pagata (`premio_nc_referral`), rettifiche di ricavo (storni di prova, risconti trattenuti, canoni residui), fatturato netto, incassi e rimborsi IVA inclusa. È la base di sopravvivenza, LTV e payback del passo 5; quattro riconciliazioni in più verificano che le coorti sommino ai totali mensili (ricavi di canone, premi, incassi, studi serviti).
 
 ## 8. Input: natura, mancanti, scenari
 
@@ -296,16 +300,18 @@ Il quarto esempio, `base_imbuto`, calcola le acquisizioni con l'imbuto (diretto,
 
 | Scenario | Studi serviti a fine A1 / A3 / A5 | MRR fine A5 | Ricavi A5 | Incassi netti A5 (IVA incl.) | Risconti fine piano |
 |---|---|---:|---:|---:|---:|
-| Prudente | 10 / 90 / 293 | 48,8 k€ | 598 k€ | 834 k€ | 295 k€ |
-| Base | 20 / 232 / 956 | 159,1 k€ | 1.734 k€ | 2.511 k€ | 964 k€ |
-| Espansivo | 28 / 494 / 2.559 | 420,3 k€ | 4.479 k€ | 6.507 k€ | 2.554 k€ |
-| Base con imbuto | 12 / 120 / 400 | 66,5 k€ | 750 k€ | 1.055 k€ | 398 k€ |
+| Prudente | 10 / 90 / 293 | 48,8 k€ | 646 k€ | 884 k€ | 295 k€ |
+| Base | 20 / 232 / 956 | 159,1 k€ | 1.879 k€ | 2.676 k€ | 964 k€ |
+| Espansivo | 28 / 494 / 2.559 | 420,3 k€ | 4.790 k€ | 6.863 k€ | 2.554 k€ |
+| Base con imbuto | 12 / 120 / 400 | 66,5 k€ | 812 k€ | 1.127 k€ | 398 k€ |
+
+Rispetto alla prima consegna i ricavi A5 crescono (base +144 k€) solo per la FEA rifatturata: non scende più a 0,70 €/firma oltre 200 studi (v. §10). I canoni sono invariati. Nel passo 5 il calendario sposta piloti e lancio: i valori di questa tabella sono quelli del passo 4 da solo.
 
 Gli incassi superano i ricavi per due ragioni: l'IVA incassata va versata, e i canoni annuali anticipati coprono servizio futuro (risconti). Nel prudente gli ultimi 7 mesi mostrano studi pronti fermi per capacità (avviso K-14).
 
 ## 9. Verifiche
 
-`04_verifiche.py`: **110 verifiche superate su 110** (3/12/2026). In più, ogni esecuzione controlla **17 riconciliazioni** interne per scenario: 68 su 68 sui quattro esempi.
+`04_verifiche.py`: **121 verifiche superate su 121** (3/12/2026, dopo i raccordi del passo 5). In più, ogni esecuzione controlla **21 riconciliazioni** interne per scenario: 84 su 84 sui quattro esempi.
 
 | # | Caso | Risultato atteso (a mano) |
 |---|---|---|
@@ -314,11 +320,11 @@ Gli incassi superano i ricavi per due ragioni: l'IVA incassata va versata, e i c
 | 3 | Piloti | gratuito: 2 serviti, 0 paganti, utilizzo pieno; in m4 una conversione e un'uscita; acquisiti una volta. Scontato al 50%: 178 €/mese di ricavi e di sconto |
 | 4 | Coda di onboarding | 5 firme, capacità 2: attivazioni 2/2/1, attesa 5/3/1/0, nessun ricavo prima dell'attivazione |
 | 5 | Cessazione e mancato rinnovo | 2 cessazioni, poi 4 rinnovi su 8 sopravvissuti; 6 uscite e 4 attivi; con tassi 10%/80% su 99 studi: 99 × 0,9 × 0,8 ± 3; 10 disdette su 100 con impegno mensile |
-| 6 | Referral | 1 referral: fattura di rinnovo 1.424 (8 × 178), 4 mesi gratuiti, 712 €; finestre: 118,67 €/mese per 12 mesi; 3 referral: anno gratuito senza fattura, il 4° escluso dal tetto; rimborso: −712 € e 868,64 € in m4; proroga: rinnovo spostato a m17; presentato che recede: nessun premio; nessuna catena nello stesso mese |
+| 6 | Referral | 1 referral: fattura di rinnovo 1.424 (8 × 178), 4 mesi gratuiti, 712 €; finestre: 118,67 €/mese per 12 mesi; 3 referral: anno gratuito senza fattura, il 4° escluso dal tetto; rimborso: −712 € e 868,64 € in m4; proroga: rinnovo spostato a m17; presentato che recede: nessun premio; nessuna catena nello stesso mese. ARPA con un cliente azzerato dal referral (6r–6u): 5 clienti commerciali, 4 paganti; commerciale 71,20 €, lorda 106,80 €, paganti 89 €; MRR lordo − MRR = sconto; piloti esclusi |
 | 7 | Decadenza | 4 mesi in banca persi (712 €) o rimborsati (868,64 €); fine piano prima del rinnovo: 4 mesi residui |
-| 8 | Servizi | FEA rifatturata 224 × 0,19 × 1,10 = 46,816 €/mese con IVA incassata; inclusa: nessun ricavo; diretta: volumi a carico dello studio; WhatsApp 8,88 €; conservazione 1,00 €; add-on e migrazione a pagamento |
+| 8 | Servizi | FEA rifatturata 224 × 0,19 × 1,10 = 46,816 €/mese con IVA incassata; inclusa: nessun ricavo; diretta: volumi a carico dello studio; WhatsApp 8,88 €; conservazione 1,00 €; add-on e migrazione a pagamento. FEA wholesale scelta dal mese 3 (8g–8j): 224 × 0,19 × 0,70 da m3; 250 studi senza scelta restano a 1,10 €; valore non valido → errore |
 | 9 | Insoluto, rimborso, saldi | insoluto 10%: incasso 2.345,33, scaduto 260,59, perdita in m8, ricavi invariati; recesso in prova già incassato: rimborso 2.605,92, ricavi netti 0; non ancora incassato: nessun movimento; firma in m6 con orizzonte 6: risconti 1.958 e credito 2.605,92 |
-| 10 | Riconciliazioni | 9 combinazioni complete (contratti misti, finestre, proroga, rimborso, decadenza rimborsata + pro quota, residui fatturati, tetto illimitato, attivazioni desiderate, lancio + premio al presentato); imbuto 50 → 30 demo, coda +20, 6 firme |
+| 10 | Riconciliazioni | 9 combinazioni complete (contratti misti, finestre, proroga, rimborso, decadenza rimborsata + pro quota, residui fatturati, tetto illimitato, attivazioni desiderate, lancio + premio al presentato); imbuto 50 → 30 demo, coda +20, 6 firme; coorti = totali mensili su contratti misti, rimborso e decadenza (10c) |
 | 11 | Sensibilità | prezzo +10% → ricavi di canone esattamente +10% e clienti invariati; mix verso 3 poltrone → più poltrone e MRR; acquisizioni ×2 → firme ×2; rinnovo 95% → invariato fino alla prima scadenza, poi più studi; quota referral doppia → stesse firme, più premi, meno canone |
 | 12 | Non supportato ed errori | eccezione esplicita (v. §10) |
 | 13 | Input mancanti | dizionario bloccato; solo insoluti DS → bloccata solo la cassa; DS non usato non blocca |
@@ -353,7 +359,7 @@ Limiti rilevanti:
 - il nuovo listino si applica solo tramite `PRZ_RINNOVO`;
 - le demo in coda non decadono;
 - un insoluto non causa un'uscita (le uscite per morosità stanno in `CES_ANNUA`) e non annulla i premi referral;
-- il prezzo FEA passa allo scaglione «> 200 studi» in base agli studi serviti, senza verificare E-31 (configurazione del passo 5);
+- FEA: la tariffa dipende dal fornitore scelto, non dal numero di studi. Openapi (1,10 €/firma) dal primo mese; wholesale (0,70 €) solo dal mese `SRV_FEA_WHOLESALE_DAL`, che il passo 5 accetta solo con E-31 completato (WS TS diretto) e segnala il contratto con volumi minimi come da verificare. La stessa tariffa vale per costo e rifatturazione (verifiche 8g–8j);
 - `ACQ_LAG` non serve qui: è usato dal passo 5 per sfasare la spesa commerciale.
 
 ## 11. Passaggio di consegne al passo 5

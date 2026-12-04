@@ -83,6 +83,7 @@ REF_QUOTA       = { n = "DS", nota = "modo inserite: quota dei nuovi contratti d
 # --- servizi accessori (02 §3.2; costi unitari letti da 03_costi_dati.csv)
 SRV_WA          = { v = "diretto", n = "D", nota = "incluso · addon · consumo (rifatturato) · diretto (lo studio paga Meta)" }
 SRV_FEA         = { v = "consumo", n = "D", nota = "base 02: a consumo, pass-through" }
+SRV_FEA_WHOLESALE_DAL = { v = "mai", n = "D", nota = "nuovo (passo 5): mese da cui si usa il fornitore FEA wholesale (Namirial/Aruba) · \"mai\" = Openapi. Stessa tariffa per costo e rifatturazione; prerequisiti E-31 e contratto wholesale verificati dal passo 5; nessun passaggio automatico oltre 200 studi" }
 SRV_CONSERV     = { v = "non_attivo", n = "D", nota = "base 02: non inclusa (AdE gratuita)" }
 SRV_MIG         = { v = "incluso", n = "D", nota = "incluso · pagamento" }
 SRV_WA_PREZZO   = { n = "DS", nota = "€/studio/mese, solo addon" }

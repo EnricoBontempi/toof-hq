@@ -1,0 +1,42 @@
+voce;tabella;classe;descrizione;driver;pagamento;iva;A1;A2;A3;A4;A5;totale
+TEC_INFRA;T1;Costo del servizio (COGS);infrastruttura del provider (curva del CSV, totali interpolati, minimo 10 studi);variabile a scaglioni di N;fornitore +1 mese;rc;3858.00;8520.38;10504.44;12800.36;16510.85;52194.03
+TEC_INFRA_PRE;T1;Sviluppo (R&D);ambiente target nei mesi prima del primo studio;fisso;fornitore +1 mese;rc;1179.00;0.00;0.00;0.00;0.00;1179.00
+GEA_ASSICURAZIONI;T10;Generali e amministrative;assicurazioni generali;annuale anticipato;anticipato annuale (risconto);fuori;1250.00;1250.00;1250.00;1250.00;1250.00;6250.00
+GEA_BANCA;T10;Generali e amministrative;conto e servizi bancari;fisso;nel mese;fuori;180.00;180.00;180.00;180.00;180.00;900.00
+GEA_CCIAA;T10;Generali e amministrative;diritto camerale;annuale, giugno;nel mese;fuori;120.00;120.00;120.00;120.00;120.00;600.00
+GEA_COMMERCIALISTA;T10;Generali e amministrative;commercialista;fisso;fornitore +1 mese;it22;4250.00;4250.00;4250.00;4250.00;4250.00;21250.00
+GEA_COSTITUZIONE;T10;Generali e amministrative;costituzione (onorario notarile);una tantum alla raccolta;fornitore +1 mese;it22;2599.13;0.00;0.00;0.00;0.00;2599.13
+GEA_COSTITUZIONE_IMPOSTE;T10;Generali e amministrative;imposte e diritti della costituzione;una tantum;nel mese;fuori;775.87;0.00;0.00;0.00;0.00;775.87
+GEA_LEGALE_RACCOLTA;T10;Generali e amministrative;legale della raccolta, a ogni tranche;evento;fornitore +1 mese;it22;6500.00;0.00;0.00;0.00;0.00;6500.00
+GEA_PAGHE;T10;Generali e amministrative;elaborazione paghe per persona retribuita;per persona;fornitore +1 mese;it22;2660.00;2520.00;3150.00;3395.00;4340.00;16065.00
+GEA_SOFTWARE;T10;Generali e amministrative;suite di produttività per persona;per persona;fornitore +1 mese;rc;516.80;489.60;612.00;659.60;843.20;3121.20
+GEA_TASSA_LIBRI;T10;Generali e amministrative;tassa vidimazione libri (dal 2° anno);annuale, marzo;nel mese;fuori;0.00;309.87;309.87;309.87;309.87;1239.48
+GEA_VARIE;T10;Generali e amministrative;varie in % delle G&A mensili;% G&A;fornitore +1 mese;it22;579.51;590.21;646.64;668.59;753.23;3238.18
+CMP_DPO;T11;Legale e compliance;DPO esterno da CMP_DPO_SOGLIA studi;annuale per N, mensilizzato;fornitore +1 mese;it22;0.00;0.00;3601.39;5713.89;7107.03;16422.31
+CMP_LEG;T11;Legale e compliance;pareri e documenti legali di M1 (CMP_LEG_01A…03B);una tantum distribuito su M1;fornitore +1 mese;it22;28541.67;0.00;0.00;0.00;0.00;28541.67
+CMP_MANUT_FISC;T11;Legale e compliance;manutenzione fiscale;annuale per N, mensilizzato;fornitore +1 mese;it22;437.50;1921.88;2304.38;2614.17;3038.59;10316.51
+CMP_PRIVACY_MANUT;T11;Legale e compliance;manutenzione privacy;annuale per N, mensilizzato;fornitore +1 mese;it22;375.00;1757.81;2365.52;2978.33;3794.77;11271.43
+CMP_RC;T11;Legale e compliance;polizza RC prodotto / E&O;annuale anticipato;anticipato annuale (risconto);fuori;3250.00;3250.00;3250.00;3250.00;3250.00;16250.00
+CMP_TEST_INIZ;T11;Legale e compliance;penetration test iniziale prima del lancio;una tantum;fornitore +1 mese;it22;6500.00;0.00;0.00;0.00;0.00;6500.00
+CMP_TEST_SICUREZZA;T11;Legale e compliance;pentest annuale dal 2° anno;annuale per scaglioni di N;fornitore +1 mese;it22;0.00;3162.50;6083.33;7740.00;9437.50;26423.33
+INC_COMMISSIONI;T12;Costo del servizio (COGS);"commissioni di incasso (SDD per incasso; billing se attivo)";per incasso;nel mese (trattenuta);fuori;16.80;101.85;275.80;545.65;1019.20;1959.30
+INC_SDI_TOOF;T12;Costo del servizio (COGS);fatture elettroniche emesse ai clienti;per fattura;fornitore +1 mese;it22;2.32;11.60;24.63;42.53;68.07;149.16
+EST_SRE;T2;Costo del servizio (COGS);operations/SRE esterno;ore × tariffa;fornitore +1 mese;it22;10800.00;24075.00;30561.00;39288.00;52134.00;156858.00
+TEC_AI_STUDIO;T3;Costo del servizio (COGS);AI a consumo per studio servito (piloti compresi);variabile per studio e dimensione;fornitore +1 mese;rc;850.37;4743.19;12950.77;25640.41;47738.07;91922.81
+TEC_AI_TEST;T3;Sviluppo (R&D);consumi AI di sviluppo e collaudo;fisso per fase;fornitore +1 mese;rc;544.26;330.96;330.96;330.96;330.96;1868.10
+SRV_FEA_COSTO;T4;Costo del servizio (COGS);firme FEA (stessa tariffa della rifatturazione);variabile per firma;fornitore +1 mese;it22;2961.88;15832.42;43222.58;85568.49;159316.97;306902.34
+TEC_CONN_CASA;T4;Costo del servizio (COGS);Google CASA annuale;fisso annuale anticipato;anticipato annuale (risconto);rc;192.50;770.00;770.00;770.00;770.00;3272.50
+TEC_CONN_DOC;T4;Costo del servizio (COGS);documenti fiscali via intermediario (10% con WS TS diretto);variabile per documento, prezzo per N;fornitore +1 mese;it22;283.43;1349.26;3032.37;5300.65;8467.44;18433.16
+TEC_CONN_TEST;T4;Sviluppo (R&D);connettori e FEA in produzione per collaudo;fisso;fornitore +1 mese;it22;156.00;153.94;149.73;147.67;145.37;752.70
+TEC_CONN_TEST_WA;T4;Sviluppo (R&D);messaggi WhatsApp di collaudo;fisso;fornitore +1 mese;rc;59.52;59.52;59.52;59.52;59.52;297.60
+EST_ONBOARDING;T5;Attivazione (onboarding);onboarding esterno (ONB_ORA_EXT);ore × tariffa;fornitore +1 mese;it22;7256.25;19954.69;6291.02;0.00;0.00;33501.95
+AST_STRUMENTI;T6;Costo del servizio (COGS);helpdesk per posto di assistenza interno;per FTE;fornitore +1 mese;rc;0.00;0.00;200.00;325.00;600.00;1125.00
+EST_ASSISTENZA;T6;Costo del servizio (COGS);assistenza esterna (AST_ORA_EXT);ore × tariffa;fornitore +1 mese;it22;1750.00;9327.50;7560.00;0.00;0.00;18637.50
+RIS_STRUMENTI;T7;Sviluppo (R&D);strumenti AI di sviluppo per posto interno;per FTE di sviluppo;fornitore +1 mese;rc;3847.50;3240.00;3240.00;3240.00;3240.00;16807.50
+FON_COMP;T8;Generali e amministrative;compensi dei founder retribuiti (amministratori);fisso dalla raccolta;netto nel mese, ritenute e GS +1;fuori;108000.00;108000.00;108000.00;108000.00;108000.00;540000.00
+RIS_assistenza clienti;T8;Costo del servizio (COGS);assistenza sul carico;FTE × RAL × coeff.;come sopra;fuori;0.00;0.00;28106.67;45673.33;84320.00;158100.00
+RIS_commerciale SDR;T8;Vendita e marketing;SDR sul carico di demo e chiusure (fisso + variabile);FTE × RAL × coeff.;come sopra;fuori;28956.67;49640.00;49640.00;49640.00;95143.33;273020.00
+RIS_data ops / onboarding;T8;Attivazione (onboarding);data ops sul carico di onboarding;FTE × RAL × coeff.;come sopra;fuori;0.00;0.00;54400.00;65280.00;92480.00;212160.00
+RIS_full-stack senior;T8;Sviluppo (R&D);full-stack (sviluppo a piano);FTE × RAL × coeff.;netto nel mese, ritenute e contributi +1, TFR maturato;fuori;185725.00;156400.00;156400.00;156400.00;156400.00;811325.00
+ACQ_CAC_VAR;T9;Vendita e marketing;costo esterno per contratto non da referral, ACQ_LAG mesi prima della firma;per firma;fornitore +1 mese;it22;3900.00;12300.00;21600.00;39300.00;48600.00;125700.00
+ACQ_FISSO;T9;Vendita e marketing;marketing fisso da ACQ_LAG mesi prima del lancio;fisso;fornitore +1 mese;it22;9000.00;18000.00;18000.00;18000.00;18000.00;81000.00

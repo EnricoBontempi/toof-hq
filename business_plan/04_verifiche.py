@@ -74,7 +74,7 @@ check("1e ricavi 178 €/mese per 24 mesi", S(m, "ricavi_totali"), [178] * 24)
 check("1f risconti fine m1, m12, m13, m24", [S(m, "risconti_passivi")[i] for i in (0, 11, 12, 23)], [1958, 0, 1958, 0])
 check("1g crediti non scaduti fine m1 / m2", [S(m, "crediti_non_scaduti")[i] for i in (0, 1)], [2605.92, 0])
 check("1h scadenza e rinnovo in m13", [S(m, "scadenze")[12], S(m, "rinnovi")[12]], [1, 1])
-check("1i MRR 178, ARR 2.136, ARPA 178", [S(m, "mrr")[5], S(m, "arr")[5], S(m, "arpa")[5]], [178, 2136, 178])
+check("1i MRR 178, ARR 2.136, ARPA 178", [S(m, "mrr")[5], S(m, "arr")[5], S(m, "arpa_paganti")[5], S(m, "arpa_commerciale")[5]], [178, 2136, 178, 178])
 m = caso("annuale_18", [studio("A")], CAL_ORIZZONTE=18)
 check("1j orizzonte 18: ricavi 18 × 178, nessun ricavo oltre il piano", T(m, "ricavi_totali"), 3204)
 check("1k orizzonte 18: risconti finali 6 × 178", m.saldi["risconti_passivi (anticipi per servizio futuro)"], 1068)
@@ -185,6 +185,17 @@ check("6p presentato che recede in prova: nessun premio", [T(m, "ref_maturati_n"
 m = caso("ref_catena", ACQ_RAMPA={"inizio": 1, "iniziale": 5, "crescita": 0, "tetto": 5}, REF_QUOTA=1.0, CAL_ORIZZONTE=3)
 check("6q nessuna catena nello stesso mese: in m1 nessun presentatore idoneo", [S(m, "firmati_referral")[0], S(m, "referral_non_assegnati")[0], S(m, "firmati_referral")[1]], [0, 5, 5])
 
+# ARPA con un cliente reso gratuito dal referral: la popolazione del numeratore e del denominatore coincide.
+# m3: P (2 poltrone) ha 3 premi → gratuito in m13–m24; R1–R4 da 1 poltrona pagano 89. In m14: commerciali 5, paganti 4.
+r14 = m3.righe[13]
+check("6r ARPA: clienti commerciali 5 (P gratuito incluso), paganti 4", [r14["clienti_commerciali"], r14["studi_paganti"]], [5, 4])
+check("6s ARPA commerciale = 356 / 5; ARPA lordo = (356 + 178) / 5; ARPA paganti = 356 / 4",
+      [r14["arpa_commerciale"], r14["arpa_lordo"], r14["arpa_paganti"]], [71.2, 106.8, 89])
+check("6t MRR lordo referral − MRR = sconto referral del mese", r14["mrr_lordo_referral"] - r14["mrr"], r14["sconto_referral"])
+mp = caso("arpa_pilota", PIL_N=2, PIL_INIZIO=1, PIL_DURATA=3, PIL_PREZZO=0.0, PIL_CONV=1.0, CLI_MIX=mix2, CAL_ORIZZONTE=6)
+check("6u piloti gratuiti esclusi dai clienti commerciali e dall'ARPA lordo", [mp.righe[1]["clienti_commerciali"], mp.righe[1]["arpa_lordo"],
+      mp.righe[4]["clienti_commerciali"], mp.righe[4]["arpa_lordo"]], [0, 0, 2, 178])
+
 # ---------------------------------------------------------------- 7. decadenza e cliente gratuito
 m = caso("dec_perso", [studio("P", uscita={"mese": 10, "motivo": "cessazione"}), R("R1", 3)], **ref)
 check("7a presentatore cessa con 4 mesi in banca: credito perso 712 €", [T(m, "ref_decaduti_mesi"), T(m, "ref_decaduti_eur"), T(m, "ref_utilizzati_eur")], [4, 712, 0])
@@ -207,6 +218,14 @@ m = caso("wa_consumo", uno, SRV_WA="consumo", SRV_FEA="diretto", SRV_CONSERV="co
 check("8e WhatsApp rifatturato 8,88 €; conservazione 1,00 € (scaglione a 10)", [S(m, "ricavi_wa")[0], S(m, "ricavi_conserv")[0]], [8.88, 1.0])
 m = caso("addon_mig", uno, SRV_WA="addon", SRV_WA_PREZZO=15.0, SRV_MIG="pagamento", SRV_MIG_PREZZO=300.0, CAL_ORIZZONTE=3)
 check("8f add-on 15 €/mese e migrazione 300 € una tantum", [S(m, "ricavi_wa")[1], T(m, "ricavi_migrazione")], [15, 300])
+
+m = caso("fea_wholesale", uno, SRV_FEA="consumo", SRV_FEA_WHOLESALE_DAL=3, CAL_ORIZZONTE=4)
+check("8g FEA: Openapi 1,10 €/firma in m1–m2, wholesale 0,70 dal mese scelto (non per soglia di studi)",
+      S(m, "ricavi_fea"), [46.816, 46.816, 224 * 0.19 * 0.70, 224 * 0.19 * 0.70], tol=0.001)
+check("8h FEA: tariffa unica per costo e rifatturazione", [m.fea_unit(2), m.fea_unit(3)], [1.10, 0.70])
+m = caso("fea_200", [studio(f"F{i}") for i in range(250)], SRV_FEA="consumo", CAL_ORIZZONTE=2)
+check("8i FEA con 250 studi e nessuna scelta wholesale: resta 1,10 €/firma", S(m, "ricavi_fea")[0] / 250, 46.816, tol=0.001)
+solleva("8j SRV_FEA_WHOLESALE_DAL non valido → errore", M.InputErrato, SRV_FEA_WHOLESALE_DAL="200 studi")
 
 # ---------------------------------------------------------------- 9. insoluto, rimborso e saldi di fine piano
 m = caso("insoluto", uno, INC_INSOLUTI=0.1, CAL_ORIZZONTE=12)
@@ -254,6 +273,17 @@ imb = [{"canale": "diretto", "contatti": {"inizio": 1, "iniziale": 100, "crescit
 m = caso("imbuto", ACQ_MODO="imbuto", CAN_IMBUTO=imb, CAN_CAPACITA_DEMO=[[1, 30]], CAL_ORIZZONTE=4)
 check("10b imbuto: 50 demo richieste, 30 svolte, coda +20/mese, 6 contratti dal mese 2",
       [S(m, "demo_richieste")[0], S(m, "demo_svolte")[0], S(m, "coda_demo")[1], S(m, "contratti_firmati")[0], S(m, "contratti_firmati")[1]], [50, 30, 40, 0, 6])
+
+# coorti: flussi per coorte riconciliati con i totali (controllo interno con coorti attive)
+for nome in ("contratti_misti", "rimborso_ref", "decadenza_rimb_pq"):
+    try:
+        m = M.Modello(M.carica_input(None, sovrascrivi={**dict(CAL_ORIZZONTE=24, PIL_N=0, ONB_GO_LIVE=0, ONB_CAPACITA="illimitata",
+            CHURN_MENS=0.0, SRV_FEA="diretto", STUDI_NOTI=[], CON_MIX=[dict(c) for c in (ANN, MEN, TRI_POST, UNO)]),
+            **gen, **combos[nome].get("kw", {}), **{k: v for k, v in combos[nome].items() if k != "contratti"},
+            **({"CON_MIX": [dict(c) for c in combos[nome]["contratti"]]} if "contratti" in combos[nome] else {})}), COSTI, nome).esegui(coorti=True)
+        vero(f"10c coorti riconciliate: {nome} ({len(m.controlli)} controlli)", any("coorti" in c[0] for c in m.controlli))
+    except AssertionError as e:
+        vero(f"10c coorti riconciliate: {nome}", False, str(e))
 
 # ---------------------------------------------------------------- 11. sensibilità sullo scenario base
 def scen(nome="base", **kw):

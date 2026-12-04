@@ -1,0 +1,322 @@
+# Passo 5 — Input economici, di calendario, di risorse e di finanziamento
+#
+# Stessa forma di 04_input.toml: ogni input è { v = valore, n = natura, nota = motivazione o fonte }.
+#   n: V verificato · S stima delle ricerche · P ipotesi di 02 · D decisione aperta (base di calcolo) · R roadmap ·
+#      DV da validare · 0S zero scelto · DS da stimare (il modello NON lo tratta come zero) ·
+#      PROP valore proposto al passo 5 per una voce DS: motivato, non validato, sempre modificabile.
+#
+# Regola di una sola fonte: i valori di costo stanno in 03_costi_dati.csv; qui ci sono solo scelte (date, coperture,
+# configurazioni), parametri nuovi e le proposte PROP per le voci che nel CSV o in 02 sono DS.
+# I clienti e i ricavi vengono dal motore del passo 4 (04_modello.py con 04_input.toml): qui non si ricalcolano.
+#
+# Livelli, applicati in quest'ordine:
+#   [dizionario]              valori di 02/03 (DS dove mancano). Da solo dà il «caso con dati incompleti».
+#   [proposta]                riempie i DS con valori PROP dichiarati.
+#   [scenari.<nome>]          ipotesi di mercato ed esecuzione; `passo4` indica lo scenario del passo 4 da usare.
+#   [configurazioni.<nome>]   scelte tecniche e commerciali da confrontare (provider, stack AI, WS TS, FEA, B2).
+#   [[sensibilita]]           variazioni di una sola variabile sul caso base (p4 = input del passo 4, p5 = di questo file).
+# Mesi del piano numerati da 1 (m1 = CAL_INIZIO del passo 4, gennaio 2027). Importi IVA esclusa.
+# "lancio" e "svi_inizio" nelle date sono riferimenti al calendario calcolato (§3 di 05_finanza.md).
+
+# ============================================================================ DIZIONARIO (02, 03)
+[dizionario]
+# --- finanziamento (02 §2.1, §3.1)
+FIN_RACC_MESE      = { n = "DS", nota = "02: mese di chiusura della raccolta (m1–m18)" }
+FIN_PRE            = { v = "vietate", n = "D", nota = "spese prima della raccolta: vietate (K-01) · differite (pagate alla chiusura) · fonte_dichiarata" }
+FIN_PRE_FONTE      = { n = "DS", nota = "solo con FIN_PRE = fonte_dichiarata: { importo, fonte }; mai apporti personali nella base" }
+FIN_CASSA_INIZIALE = { v = 0, n = "R", nota = "nessun apporto personale (roadmap)" }
+FIN_RISERVA        = { v = { criterio = "mesi_uscite", mesi = 6 }, n = "P", nota = "02: 6 mesi di uscite (3–12) oppure { criterio = \"importo\", eur = ... }. Uscite = media delle uscite lorde mensili dei 12 mesi che finiscono al minimo di cassa" }
+FIN_ALTRE          = { v = [], n = "0S", nota = "bandi, crediti d'imposta, finanziamenti non acquisiti: righe separate { nome, mese, eur, stato }, mai nel capitale base (K-18)" }
+FIN_TRANCHE        = { v = [], n = "D", nota = "modalità capitale disponibile: [{ mese, eur }]; vuoto = modalità fabbisogno" }
+
+# --- calendario (02 §3.1, §4)
+CAL_SVI_INIZIO     = { v = "raccolta", n = "D", nota = "inizio dello sviluppo retribuito: = mese di raccolta (02) oppure un mese inserito" }
+CAL_LANCIO_MODO    = { v = "calcolato", n = "D", nota = "calcolato (fine M1 + pilota) · inserito (CAL_LANCIO_MESE): se precede il calcolato la combinazione è segnalata non realizzabile" }
+CAL_LANCIO_MESE    = { n = "DS", nota = "solo con CAL_LANCIO_MODO = inserito" }
+CAL_LANCIO_RITARDO = { v = 0, n = "0S", nota = "mesi di ritardo aggiunti al lancio calcolato (sensibilità)" }
+CAL_M1_MIN_MESI    = { v = 2, n = "S", nota = "tempi esterni incomprimibili prima dei dati reali: pareri legali 4–6 settimane (03 §2.7)" }
+CAL_M2_MIN_MESI    = { v = 2, n = "S", nota = "pentest e CASA 4–8 settimane, Meta 2–4 settimane prima del lancio (03 §2.7)" }
+CAL_PIL_DURATA_MIN = { n = "DS", nota = "durata minima del pilota prima del lancio; 02: CAL_PIL_DURATA = durata M2, range 1–6" }
+
+# --- sviluppo (02 §3.5, 03 T7)
+SVI_EFFORT_BASE    = { v = "AI-assistito", n = "S", nota = "02: classico · AI-assistito" }
+SVI_RANGE          = { v = "base", n = "P", nota = "punto del range del CSV: min · base (centro) · max" }
+SVI_EFFORT_MOLT    = { v = 1.0, n = "P", nota = "02 §3.10" }
+SVI_FTE            = { v = 2.5, n = "S", nota = "06: M1 con 2,5 FTE; capacità finanziata fino alla fine di M2" }
+SVI_FTE_POST       = { n = "DS", nota = "nuovo: capacità di sviluppo finanziata dopo M2 (manutenzione SVI_MANUT, M3, eventi tecnici, evoluzione)" }
+SVI_E14            = { v = "si", n = "D", nota = "E-14 pseudonimizzazione (opzionale) inclusa nel totale M2 di 03" }
+SVI_EVENTI         = { v = "capacita", n = "D", nota = "E-04, E-20, E-31, E-34, cambio provider: capacita (dentro SVI_FTE_POST, esborso 0 incrementale, carico visibile) · esterna (tariffa esterna)" }
+SVI_E04_SOGLIA     = { v = 400, n = "S", nota = "05a: Valkey e replica intorno a 400 studi (prima parte di E-04)" }
+SVI_E34_MESI       = { v = 12, n = "P", nota = "adapter on-premise distribuiti nei primi 12 mesi dopo il lancio (03: al primo cliente di ogni gestionale)" }
+SVI_CAPITALIZZA    = { v = "no", n = "D", nota = "02 §3.8: sì = M1/M2 a immobilizzazioni (DV); incide sul risultato, non sulla cassa" }
+SVI_VITA_UTILE     = { v = 5, n = "DV", nota = "anni, solo con SVI_CAPITALIZZA = si" }
+TEC_TEST_INIZIO    = { v = "svi_inizio", n = "P", nota = "03: = CAL_SVI_INIZIO" }
+
+# --- risorse e coperture (02 §3.5, 03 T8)
+RIS_GG_MESE        = { v = 20, n = "P", nota = "02 §3.5" }
+RIS_ORE_GG         = { v = 8, n = "P", nota = "conversione giorni-persona ↔ ore" }
+RIS_LAG_ASSUNZIONE = { v = 1, n = "P", nota = "02: anticipo dell'assunzione sul bisogno, mesi" }
+RIS_TOLLERANZA     = { n = "DS", nota = "nuovo: carico oltre la capacità accettato prima di un'assunzione intera (frazione di FTE)" }
+RIS_MENSILITA      = { n = "DS", nota = "nuovo: mensilità della RAL (13 o 14 secondo CCNL, DV)" }
+RIS_RITENUTE       = { n = "DS", nota = "nuovo: quota della retribuzione lorda trattenuta (IRPEF e contributi del lavoratore) e versata il 16 del mese successivo" }
+RIS_SDR_VARIABILE  = { n = "DS", nota = "03 T8: variabile SDR 5–8 k€/anno a obiettivo" }
+RIS_UTILIZZO       = { n = "DS", nota = "nuovo: quota delle ore usabile per l'attività, per ruolo (assistenza da AST_UTILIZZO; vendita 70% da 03 T9)" }
+RIS_NON_RETRIB_ORE = { v = 0, n = "0S", nota = "copertura interna non retribuita disponibile (ore/mese, a gradini [[dal_mese, ore]]); 0 = nessuna attività non retribuita" }
+RIS_ECCEDENZA      = { v = "esterna", n = "D", nota = "carico oltre la capacità coperta: esterna (alla tariffa dell'attività, con avviso) · blocco (scenario non realizzabile)" }
+RIS_MAX_FTE        = { v = {}, n = "D", nota = "tetti di FTE per ruolo, a gradini { ruolo = [[dal_mese, fte]] }; vuoto = adeguamento al carico senza tetto" }
+FON_N              = { n = "DS", nota = "02: founder retribuiti (0–3)" }
+FON_COMP           = { n = "DS", nota = "02: compenso per founder, €/mese costo per la società" }
+FON_DEC            = { v = "raccolta", n = "R", nota = "roadmap: nessun compenso prima della raccolta" }
+FON_REGIME         = { v = "amministratore", n = "D", nota = "amministratore (Gestione Separata, RIS_COEFF_GS) · dipendente (RIS_COSTO_AZIENDA)" }
+FON_IMPUTAZIONE    = { n = "DS", nota = "02: ripartizione del compenso fra aree { rnd, vendita, gea } quando non consuma capacità" }
+FON_CAPACITA_FTE   = { v = 0, n = "0S", nota = "FTE per founder usabili dalle coperture (ruolo \"founder\"): input economico, nessuna valutazione personale" }
+
+# Coperture per fasi: lista di { dal_mese?, dal_studi?, quote = { esterna, non_retribuita, <ruolo> } }.
+# Vale l'ultima fase la cui condizione (mese ≥, studi serviti ≥) è soddisfatta. Le quote sommano a 1 (K-12).
+COP_SVILUPPO       = { v = [{ quote = { "full-stack senior" = 1.0 } }], n = "D", nota = "02: base di calcolo interna retribuita" }
+COP_SRE            = { n = "DS", nota = "T2: personale (DevOps), esterno o non retribuito" }
+COP_MLOPS          = { n = "DS", nota = "T3: solo con B2" }
+COP_ONBOARDING     = { n = "DS", nota = "T5: 02 personale già contabilizzato · esterna · mista" }
+COP_ASSISTENZA     = { n = "DS", nota = "T6" }
+COP_VENDITA        = { n = "DS", nota = "T9: demo e chiusura" }
+COP_TEST_SICUREZZA = { v = "esterna", n = "D", nota = "T11: esterna (pentest) · interna (carico DevOps, esborso 0)" }
+COP_DPO            = { v = "esterna", n = "D", nota = "T11: interno ammesso solo con i requisiti artt. 37.5 e 38.6 (DV)" }
+COP_LEGALE         = { v = "esterna", n = "D", nota = "T11: esterna (componenti CMP_LEG_*) · mista (bozza interna, revisione al 50%)" }
+AST_ORA_EXT        = { n = "DS", nota = "03 T6: assistenza esternalizzata €/h" }
+AST_STRUMENTI      = { n = "DS", nota = "03 T6: helpdesk €/posto/mese" }
+ONB_EXT_MAX_ORE    = { n = "DS", nota = "nuovo: ore/mese di onboarding acquistabili all'esterno (capacità del fornitore)" }
+
+# --- vendita (02 §3.3, 03 T9)
+CAN_DEMO_PER_FIRMA = { n = "DS", nota = "nuovo, modo «inserite»: demo svolte per contratto firmato (1 / conversione demo→cliente)" }
+ACQ_FISSO          = { n = "DS", nota = "03 T9: eventi, digitale, materiali, €/mese" }
+ACQ_CAC_VAR        = { n = "DS", nota = "03 T9: costo esterno per nuovo contratto non da referral (contatti, trasferte); il personale è a parte" }
+ACQ_LAG            = { v = 2, n = "P", nota = "02 §3.10: mesi fra spesa commerciale e cliente; anticipo di ACQ_FISSO sul lancio e sfasamento del CAC" }
+CAN_PARTNER_QUOTA  = { n = "DS", nota = "03 T9: quota ricorrente ai partner (COGS), solo canale partner dell'imbuto" }
+
+# --- G&A (03 T10): DS nel CSV
+GEA_COMMERCIALISTA  = { n = "DS", nota = "€/anno; CSV 2.500 · DS · 6.000" }
+GEA_PAGHE           = { n = "DS", nota = "€/cedolino/mese; CSV 25 · DS · 45" }
+GEA_BANCA           = { n = "DS", nota = "€/mese; CSV 0 · DS · 30" }
+GEA_ASSICURAZIONI   = { n = "DS", nota = "€/anno; CSV 500 · DS · 2.000" }
+GEA_LEGALE_RACCOLTA = { n = "DS", nota = "€/round; CSV 3.000 · DS · 10.000" }
+GEA_VARIE           = { n = "DS", nota = "% delle G&A; CSV 5 · DS · 10" }
+
+# --- compliance (03 T11)
+CMP_DPO_SOGLIA     = { n = "DS", nota = "studi serviti da cui serve il DPO; GDPR art. 37 senza soglie numeriche (DV)" }
+CMP_RC_DAL         = { v = "svi_inizio", n = "P", nota = "03: attiva da M1 (misura prudenziale)" }
+CMP_RC_OLTRE_200   = { n = "DS", nota = "03: premio oltre 200 studi DS (broker), €/anno" }
+CMP_ISO            = { v = "no", n = "D", nota = "opzione commerciale" }
+TEC_MDR            = { v = "no", n = "DV", nota = "scenario dispositivo medico classe IIa" }
+MDR_DURATA         = { v = 18, n = "S", nota = "01: 12–24 mesi; con TEC_MDR = si i piloti e il lancio attendono la fine del percorso" }
+TEC_GMAIL_READONLY = { v = "si", n = "D", nota = "funzione opzionale che richiede Google CASA (03 T4: base dal lancio)" }
+
+# --- configurazione tecnica (02 §2.6, 03 T1–T4)
+TEC_CLOUD          = { v = "OVH_HDS", n = "D", nota = "02: base di calcolo OVH HDS" }
+TEC_SUPPORTO_HDS   = { v = "si", n = "D", nota = "già incluso nella curva OVH; no = −250 €/mese ammesso solo con N ≤ 50" }
+TEC_AI_PIANO       = { v = [[1, "A2"], ["lancio", "B1"]], n = "D", nota = "02: A2 fino al router (E-19 in M2), poi B1. Stack ammessi: A1 A2 A3 B1 B2" }
+TEC_AI_APPROV      = { n = "DS", nota = "mese di approvazione OpenAI UE (A1, B1, B2); lead time 2–6 settimane" }
+TEC_AI_PREZZO_MOLT = { v = 1.0, n = "P", nota = "03 §2.3 g" }
+FX_USD_EUR         = { v = 1.11, n = "S", nota = "cambio dei listini AI del CSV; un valore diverso riscala solo le voci in USD" }
+TEC_FISCALE_WS_DAL = { v = "mai", n = "D", nota = "mese di attivazione del WS TS diretto (E-31 completato prima); mai = solo intermediario" }
+TEC_CAMBIO         = { v = "nessuno", n = "D", nota = "cambio di provider in corsa: { mese, destinazione }" }
+
+# --- incassi, IVA, imposte (03 T12)
+PAG_FORNITORI_MESI = { v = 1, n = "P", nota = "03 §3.5: 30 giorni = mese successivo" }
+INC_METODO         = { n = "DS", nota = "02: bonifico · SDD · carta" }
+INC_BILLING        = { v = "no", n = "D", nota = "Stripe Billing 0,7% sulle fatture di abbonamento: opzionale" }
+IVA_LIQ            = { v = "trimestrale_se_ammessa", n = "DV", nota = "03 T12: trimestrale con volume d'affari dell'anno precedente ≤ 500.000 € (+1% interessi), poi mensile" }
+IVA_RIMBORSO       = { v = "no", n = "P", nota = "il credito IVA si compensa solo con l'IVA successiva: nessun rimborso o compensazione orizzontale nella base" }
+TAX_MODO           = { v = "calcolate", n = "DV", nota = "calcolate · 0S (azzerate in modo visibile) · DS (risultato netto e cassa incompleti)" }
+TAX_IRAP_BASE      = { v = "ebit_piu_amministratori", n = "DV", nota = "valore della produzione ≈ EBIT + compensi degli amministratori (non deducibili); personale dipendente deducibile" }
+# Trattamento IVA degli acquisti (03 T12, IVA_ACQUISTI): it22 = fornitore italiano, IVA detraibile; rc = reverse charge
+# (UE/extra-UE, neutra); fuori = esente o fuori campo (stipendi, imposte, assicurazioni, servizi di pagamento).
+IVA_FORNITORI      = { n = "S", nota = "da IVA_ACQUISTI e dalla sede dei fornitori delle fonti", v = { infra = "rc", ai = "rc", gpu = "rc", connettori = "it22", wa = "rc", fea = "it22", conserv = "it22", casa = "rc", esterni = "it22", strumenti = "rc", software = "rc", legale = "it22", compliance = "it22", rc_polizza = "fuori", gea_servizi = "it22", banca = "fuori", imposte = "fuori", commissioni = "fuori", marketing = "it22", mdr = "it22", costituzione_onorario = "it22" } }
+
+# --- metriche (02 §5)
+LTV_ORIZZ          = { v = 36, n = "P", nota = "mesi dall'attivazione; solo coorti con almeno 36 mesi nel piano" }
+BREAKEVEN_MESI     = { v = 3, n = "P", nota = "02 §5: EBITDA ≥ 0 per almeno 3 mesi consecutivi" }
+
+# ============================================================================ PROPOSTA (valori PROP per i DS)
+# Ogni valore è un'ipotesi motivata del passo 5, da sostituire con preventivi, dati dei piloti o decisioni.
+[proposta]
+FIN_RACC_MESE      = { v = 1, n = "PROP", nota = "raccolta chiusa a gennaio 2027, come negli esempi del passo 4: la data è un input, non un risultato" }
+CAL_PIL_DURATA_MIN = { v = 3, n = "PROP", nota = "un trimestre di uso reale prima del lancio commerciale (coerente con l'esempio del passo 4)" }
+SVI_FTE_POST       = { v = 2.0, n = "PROP", nota = "manutenzione (≈0,2 FTE), M3, eventi tecnici ed evoluzione del prodotto; 1,0 in sensibilità" }
+RIS_TOLLERANZA     = { v = 0.1, n = "PROP", nota = "fino al 10% di FTE oltre la capacità prima di assumere una persona in più" }
+RIS_MENSILITA      = { v = 13, n = "PROP", nota = "13 mensilità; 14 con CCNL commercio (DV)" }
+RIS_RITENUTE       = { v = 0.25, n = "PROP", nota = "IRPEF e contributi del lavoratore indicativi su RAL 30–60 k€; incide solo sul mese di pagamento" }
+RIS_SDR_VARIABILE  = { v = 6500, n = "PROP", nota = "centro del range 5–8 k€/anno di 03 T8, pagato con lo stipendio" }
+RIS_UTILIZZO       = { n = "PROP", nota = "ore utili per FTE: sviluppo e operations misurate già in giorni o FTE; onboarding come assistenza", v = { "full-stack senior" = 1.0, "DevOps/SRE senior" = 1.0, "data ops / onboarding" = 0.75, "assistenza clienti" = 0.75, "commerciale SDR" = 0.70, founder = 1.0 } }
+FON_N              = { v = 3, n = "PROP", nota = "founder retribuiti dopo la raccolta (roadmap: compensi possibili, importi variabili)" }
+FON_COMP           = { v = 3000, n = "PROP", nota = "€/mese costo per la società ciascuno (compenso amministratore ≈ 2.440 € × 1,23); 0 e 5.000 in sensibilità" }
+FON_IMPUTAZIONE    = { v = { gea = 1.0 }, n = "PROP", nota = "direzione e coordinamento; nessuna attività coperta dai founder nella base (FON_CAPACITA_FTE = 0)" }
+COP_SRE            = { n = "PROP", nota = "esterno frazionario finché costa meno di un DevOps (0,54 FTE ≈ 580 studi, 03 §4.2 c)", v = [{ quote = { esterna = 1.0 } }, { dal_studi = 580, quote = { "DevOps/SRE senior" = 1.0 } }] }
+COP_MLOPS          = { n = "PROP", nota = "come SRE", v = [{ quote = { esterna = 1.0 } }, { dal_studi = 580, quote = { "DevOps/SRE senior" = 1.0 } }] }
+COP_ONBOARDING     = { n = "PROP", nota = "fornitore esterno per piloti e primi studi, poi data ops interno (≈16 attivazioni/mese per FTE)", v = [{ quote = { esterna = 1.0 } }, { dal_studi = 50, quote = { "data ops / onboarding" = 1.0 } }] }
+COP_ASSISTENZA     = { n = "PROP", nota = "esterna finché il carico è sotto ½ FTE (≈60 studi nel primo anno), poi ruolo interno", v = [{ quote = { esterna = 1.0 } }, { dal_studi = 60, quote = { "assistenza clienti" = 1.0 } }] }
+COP_VENDITA        = { n = "PROP", nota = "SDR assunti sul carico di demo e chiusure (≈45 demo/FTE/mese, 03 T9)", v = [{ quote = { "commerciale SDR" = 1.0 } }] }
+AST_ORA_EXT        = { v = 35, n = "PROP", nota = "assistenza di primo livello esternalizzata; il ruolo interno costa ≈29 €/h produttiva (03 T6)" }
+AST_STRUMENTI      = { v = 25, n = "PROP", nota = "helpdesk, metà del range 0–60 €/posto/mese di 03 T6, posti = FTE di assistenza interni" }
+ONB_EXT_MAX_ORE    = { v = 160, n = "PROP", nota = "un fornitore a tempo pieno: ≈16–30 attivazioni/mese" }
+CAN_DEMO_PER_FIRMA = { v = 3, n = "PROP", nota = "conversione demo→contratto ≈33% (esempio dell'imbuto del passo 4: 30–50%)" }
+ACQ_FISSO          = { v = 1500, n = "PROP", nota = "digitale, materiali e 1–2 eventi di settore l'anno; da ACQ_LAG mesi prima del lancio" }
+ACQ_CAC_VAR        = { v = 300, n = "PROP", nota = "minimo del range 300–1.500 di 03 T9, perché personale e attivazione sono contati a parte; 0 per i referral (REF_COSTI_RESIDUI)" }
+GEA_COMMERCIALISTA  = { v = 4250, n = "PROP", nota = "centro del range 2.500–6.000 €/anno" }
+GEA_PAGHE           = { v = 35, n = "PROP", nota = "centro del range 25–45 €/cedolino" }
+GEA_BANCA           = { v = 15, n = "PROP", nota = "centro del range 0–30 €/mese" }
+GEA_ASSICURAZIONI   = { v = 1250, n = "PROP", nota = "centro del range 500–2.000 €/anno" }
+GEA_LEGALE_RACCOLTA = { v = 6500, n = "PROP", nota = "centro del range 3.000–10.000 €/round" }
+GEA_VARIE           = { v = 0.075, n = "PROP", nota = "centro del range 5–10% delle G&A" }
+CMP_DPO_SOGLIA     = { v = 50, n = "PROP", nota = "interpretazione di 02 («da 50 studi»), DV" }
+CMP_RC_OLTRE_200   = { v = 5000, n = "PROP", nota = "massimo del range 1,5–5 k€/anno in attesa del broker" }
+TEC_AI_APPROV      = { v = "lancio", n = "PROP", nota = "richiesta durante M1 (lead time 2–6 settimane): disponibile al lancio, quando inizia B1" }
+INC_METODO         = { v = "SDD", n = "PROP", nota = "addebito SEPA: 0,35 €/incasso (03 T12), il più economico per canoni annuali" }
+
+# ============================================================================ SCENARI
+# Ipotesi di mercato ed esecuzione (02 §3.10). Lo scenario del passo 4 fornisce clienti e ricavi; qui si aggiungono
+# le ipotesi economiche collegate. Prezzo, mix, referral, risorse e configurazione restano quelli di base.
+[scenari.prudente]
+passo4          = "prudente"
+SVI_EFFORT_MOLT = { v = 1.3, n = "P", nota = "02 §3.10" }
+SVI_RANGE       = { v = "max", n = "P", nota = "02 §3.10" }
+ACQ_LAG         = { v = 3, n = "P", nota = "02 §3.10" }
+
+[scenari.base]
+passo4 = "base"
+
+[scenari.espansivo]
+passo4          = "espansivo"
+SVI_EFFORT_MOLT = { v = 0.9, n = "P", nota = "02 §3.10" }
+SVI_RANGE       = { v = "min", n = "P", nota = "02 §3.10" }
+ACQ_LAG         = { v = 1, n = "P", nota = "02 §3.10" }
+
+# ============================================================================ CONFIGURAZIONI
+# Scelte tecniche da confrontare sullo stesso percorso di crescita. Nessun passaggio automatico a soglie di N.
+[configurazioni.cfg_a]
+nota = "riferimento: OVH HDS, A2 → B1 al lancio, intermediario fiscale, FEA Openapi"
+
+[configurazioni.cfg_b]
+nota = "AWS Milano, A3 Bedrock fisso (nessuna approvazione, nessun router E-19)"
+TEC_CLOUD   = { v = "AWS_MILANO", n = "D" }
+TEC_AI_PIANO = { v = [[1, "A3"]], n = "D" }
+
+[configurazioni.cfg_c]
+nota = "Scaleway HDS, A2 fisso"
+TEC_CLOUD   = { v = "SCALEWAY_HDS", n = "D" }
+TEC_AI_PIANO = { v = [[1, "A2"]], n = "D" }
+
+[configurazioni.b2_m49]
+nota = "B2 (STT in casa) dal mese 49: GPU impegnate 12 mesi, E-20 e un mese di transizione"
+TEC_AI_PIANO = { v = [[1, "A2"], ["lancio", "B1"], [49, "B2"]], n = "D" }
+
+[configurazioni.ws_fea_m37]
+nota = "WS TS diretto e FEA wholesale dal mese 37 (E-31 completato prima; contratto wholesale da verificare)"
+TEC_FISCALE_WS_DAL = { v = 37, n = "D" }
+passo4 = { SRV_FEA_WHOLESALE_DAL = 37 }
+
+[configurazioni.cambio_aws_m36]
+nota = "partenza su OVH, passaggio ad AWS Milano al mese 36: lavoro, doppia infrastruttura, egress"
+TEC_CAMBIO = { v = { mese = 36, destinazione = "AWS_MILANO" }, n = "D" }
+
+# ============================================================================ CAPITALE DISPONIBILE (modalità B)
+# Importi di prova, tutti disponibili al mese di raccolta. Illustrano «dato un capitale, fin dove arriviamo».
+[capitale_disponibile]
+importi = [250000, 500000, 750000, 1000000, 1500000, 2000000]
+
+# ============================================================================ SENSIBILITÀ (una variabile alla volta, sul caso base)
+[[sensibilita]]
+gruppo = "prezzo"
+nome = "prezzo 70 €/poltrona"
+p4 = { PRZ_POLTRONA = 70 }
+[[sensibilita]]
+gruppo = "prezzo"
+nome = "prezzo 110 €/poltrona"
+p4 = { PRZ_POLTRONA = 110 }
+[[sensibilita]]
+gruppo = "acquisizione"
+nome = "firme −50% (2/mese, tetto 25)"
+p4 = { ACQ_RAMPA = { inizio = 9, iniziale = 2, crescita = 0.06, tetto = 25 } }
+[[sensibilita]]
+gruppo = "acquisizione"
+nome = "firme +50% (6/mese, tetto 75)"
+p4 = { ACQ_RAMPA = { inizio = 9, iniziale = 6, crescita = 0.06, tetto = 75 } }
+[[sensibilita]]
+gruppo = "rinnovi"
+nome = "rinnovo 75%, cessazioni 4%"
+p4 = { REN_TASSO = 0.75, CES_ANNUA = 0.04 }
+[[sensibilita]]
+gruppo = "rinnovi"
+nome = "rinnovo 92%, cessazioni 1%"
+p4 = { REN_TASSO = 0.92, CES_ANNUA = 0.01 }
+[[sensibilita]]
+gruppo = "incasso"
+nome = "impegno 12 mesi fatturato mensilmente"
+p4 = { CON_MIX = [{ id = "12m_mensile", durata = 12, fatturazione = 1, scadenza = "anticipata", maggiorazione = 0.0, quota = 1.0 }] }
+[[sensibilita]]
+gruppo = "costo commerciale"
+nome = "costo commerciale ×2 (CAC_VAR 600, fisso 3.000, 6 demo/firma)"
+p5 = { ACQ_CAC_VAR = 600, ACQ_FISSO = 3000, CAN_DEMO_PER_FIRMA = 6 }
+[[sensibilita]]
+gruppo = "costo commerciale"
+nome = "costo commerciale minimo (CAC_VAR 0, fisso 0, 2 demo/firma)"
+p5 = { ACQ_CAC_VAR = 0, ACQ_FISSO = 0, CAN_DEMO_PER_FIRMA = 2 }
+[[sensibilita]]
+gruppo = "referral"
+nome = "referral spento"
+p4 = { REF_ATTIVO = false }
+[[sensibilita]]
+gruppo = "referral"
+nome = "quota referral 30%"
+p4 = { REF_QUOTA = 0.30 }
+[[sensibilita]]
+gruppo = "utilizzo AI"
+nome = "volumi d'uso ×1,5"
+p4 = { TEC_AI_VOL_MOLT = 1.5 }
+[[sensibilita]]
+gruppo = "utilizzo AI"
+nome = "listini AI ×1,3"
+p5 = { TEC_AI_PREZZO_MOLT = 1.3 }
+[[sensibilita]]
+gruppo = "provider"
+nome = "cfg B: AWS + A3"
+cfg = "cfg_b"
+[[sensibilita]]
+gruppo = "provider"
+nome = "cfg C: Scaleway + A2"
+cfg = "cfg_c"
+[[sensibilita]]
+gruppo = "coperture e compensi"
+nome = "compensi founder 0"
+p5 = { FON_COMP = 0 }
+[[sensibilita]]
+gruppo = "coperture e compensi"
+nome = "compensi founder 5.000 €/mese"
+p5 = { FON_COMP = 5000 }
+[[sensibilita]]
+gruppo = "coperture e compensi"
+nome = "sviluppo esterno (500 €/gg)"
+p5 = { COP_SVILUPPO = [{ quote = { esterna = 1.0 } }] }
+[[sensibilita]]
+gruppo = "coperture e compensi"
+nome = "sviluppo dai founder retribuiti (1 FTE ciascuno)"
+p5 = { COP_SVILUPPO = [{ quote = { founder = 1.0 } }], FON_CAPACITA_FTE = 1.0, FON_IMPUTAZIONE = { rnd = 1.0 } }
+[[sensibilita]]
+gruppo = "coperture e compensi"
+nome = "sviluppo dopo M2 1,0 FTE"
+p5 = { SVI_FTE_POST = 1.0 }
+[[sensibilita]]
+gruppo = "lancio"
+nome = "lancio +3 mesi"
+p5 = { CAL_LANCIO_RITARDO = 3 }
+[[sensibilita]]
+gruppo = "lancio"
+nome = "lancio +6 mesi"
+p5 = { CAL_LANCIO_RITARDO = 6 }
+[[sensibilita]]
+gruppo = "lancio"
+nome = "effort di sviluppo ×1,3"
+p5 = { SVI_EFFORT_MOLT = 1.3 }
+[[sensibilita]]
+gruppo = "regolatorio"
+nome = "scenario MDR (classe IIa)"
+p5 = { TEC_MDR = "si" }

@@ -337,7 +337,7 @@ Ogni servizio ha **una sola** riga di costo (`SRV_*_COSTO`), richiamata dalle qu
 |---|---|---|---|---|
 | WhatsApp Cloud API | `SRV_WA_TARIFFA` | utility 0,0248 · marketing 0,0658 · service 0 €/msg fino a 1.000 al mese per numero | **V**, listino Meta Italia (`05b` §2.2, 30/11/2026; variazioni solo a inizio trimestre) | 1,2 utility + 0,15 recall + 0,8 service per visita (S) |
 |  | `SRV_WA_COSTO` | 1 · 2 · 3 poltrone: **3,39–4,02 · 7,50–8,88 · 12,32–14,58** €/studio/mese; SMS di riserva 10% (Brevo 0,044 €/SMS): +0,54 · +1,18 · +1,94 | S (tariffe V × volumi P) | base = recall «marketing» (prudente) |
-| Firma FEA OTP | `SRV_FEA_COSTO` | 0,85–1,10 €/firma fino a 200 studi (Openapi); 0,45–0,70 oltre (Namirial/Aruba, dopo E-31) | S, `05b` §1.4 | `SRV_FEA_VOLUME` 0,19 firme/visita (P, da `03` §6.2), cioè circa 19 · 43 · 70 firme/mese |
+| Firma FEA OTP | `SRV_FEA_COSTO` | Openapi 0,85–1,10 €/firma; wholesale Namirial/Aruba 0,45–0,70 €/firma solo dal mese scelto `SRV_FEA_WHOLESALE_DAL`, con E-31 completato e contratto wholesale (rev. passo 5: non più a soglia di 200 studi; stessa tariffa per costo e rifatturazione) | S, `05b` §1.4 | `SRV_FEA_VOLUME` 0,19 firme/visita (P, da `03` §6.2), cioè circa 19 · 43 · 70 firme/mese |
 | Conservazione AgID gestita | `SRV_CONSERV_COSTO` | curva sotto; 0 con AdE gratuita (base) | S, `05b` | per studio attivo, a scaglioni |
 | Migrazione assistita | `ONB_MIG_*` (T5) | — | S | per nuovo studio |
 
