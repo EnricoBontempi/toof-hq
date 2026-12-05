@@ -225,4 +225,5 @@ Formato: **domanda aperta** · **che cosa serve** · **chi e con quale richiesta
 
 | Gruppo | Prodotti | Commit |
 |---|---|---|
-| 1 | AlfaDocs, XDENT, OrisDent | checkpoint 1 (questo documento, script, output) |
+| 1 | AlfaDocs, XDENT, OrisDent | checkpoint 1 `e9544dc` (questo documento, script, output) |
+| 2 | Windent, UNO, ConfiDent | checkpoint 2 |

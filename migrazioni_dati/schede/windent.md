@@ -141,3 +141,10 @@ Non documentati. Per la copia di immagini e documenti non è indicato come un fi
 4. Risposta scritta del fornitore sull'esistenza di un export massivo dell'archivio clinico. Le fonti pubbliche non lo escludono né lo descrivono.
 
 **Fonti del passo 3:** fonti del passo 2 (§8); confronto Infodent «Software gestionali da studio» n. 8-9/2025 (`dev.infodent.it/sites/default/files/2025-09/confronti/…`, letto; dichiarazioni dei fornitori; i simboli sì/no della tabella non si leggono in modo affidabile dal PDF e non sono stati usati); ricerca web del 2026-12-05 (nessuna fonte tecnica su archivi Windent).
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R4). Le evidenze dei passi 2 e 3 restano valide.
+
+- Il sito del fornitore (`quadernoelettronico.it`) risponde con un blocco anti-bot (HTTP 999), che non è stato aggirato. Non c'è un installer dimostrativo raggiungibile in modo autorizzato.
+- **Serve:** l'installer dimostrativo, fornito dal produttore e installato in una macchina virtuale isolata, ed esempi di output di Backup Immagini e Documenti, Export RX e CSV/XLS personalizzato. **Richiesta:** al fornitore Windent, testo in R4. **Controllo:** cartella dati, formato (tabelle aperte o proprietarie), password, associazione immagini ↔ paziente, caso fittizio comune. **Sospeso:** leggibilità dell'archivio clinico ed esistenza di un export massivo.

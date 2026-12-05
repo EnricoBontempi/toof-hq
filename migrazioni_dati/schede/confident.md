@@ -109,3 +109,36 @@ Non documentati. La cifratura dichiarata del database desktop implica che una co
 I codici N restano.
 
 **Fonti del passo 3:** https://mlsw.com/en/faq/, https://mlsw.com/confident/confident-basic/ (e `-pro/`, `-full/`, `-cloud/`), https://mlsw.com/documenti/ con i moduli `M-DTBS_Lettera_Visione-database.pdf`, `M-DSA_Disdetta_Servizio_Assistenza.pdf`, `M-TLUS_Rev3_Trasferimento_Licenza_d_uso_software.pdf` (letti il 2026-12-05 dopo la consegna); fonti del passo 2; ricerca web del 2026-12-05 su backup e formati di ConfiDent (nessuna fonte pertinente).
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **svolta** per l'installer desktop **ConfiDent Full 9** (file ispezionato, nessun export) · **non eseguibile** per ConfiDent Cloud · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (V3, R6). Le evidenze dei passi 2 e 3 restano valide. Questa sezione aggiorna il punto «file del database e loro cifratura».
+
+**Fonte.** Pagina `mlsw.com/confident/download-confident-link/`, menu «Scegli la versione»: Basic, Pro e Full sono link pubblici a Google Drive; Cloud punta a `demo.mlsw.com`. Scaricata la **Full** (`CONFIDENT-FULL-9.EXE`, 115 MB, sha256 `039320cf…e18c`) il 2026-12-05.
+
+**Procedura.** L'installer è di tipo **Wise**. Non è stato eseguito: lo script [`wise_extract.py`](../verifiche/scripts/wise_extract.py) ne ha estratto 1.244 file con CRC verificato. I database sono stati letti con `mdbtools`. [Output](../verifiche/output/confident_full9_mdb.txt): solo struttura e conteggi.
+
+**Osservato** (archivio **dimostrativo** del fornitore, versione 9; non è il backup di uno studio):
+
+| Aspetto | Osservazione |
+|---|---|
+| Formato | Database **Microsoft Access (Jet 4 e Jet 3)**, leggibili con uno strumento libero **senza fornire password**. Se usino una password o la cifratura Jet non è stato determinato |
+| File | `Dati\ConfiDENT.mdb` (principale: 161 tabelle, 89 con righe), `EVENTS.mdb`, `STORICO\ConfiDENT.mdb`; `Immagini\IMMAGINI.MDB` e varianti (DB separato per le immagini); `Dati\SKDENT\<data><codice paziente>.MDR` (odontogrammi disegnati, formato non riconosciuto); `Dati\DOCPAZIENTI\`; `Dati\xml\INVIATE\` ed `ELIMINATE\` (fatture elettroniche); `xml\schema.xsd` = XSD FatturaPA 1.2 |
+| Tabelle principali | `PAZIENTI` (121 colonne), `AGENDA`, `DIARIO`, `ANAMNESI`, `PARODONT`, `SKEDA`, `TESTPREV`/`RIGPREV` (preventivi), `FATTURE`, `FATT_ELE`, `SPESETS` (spese TS, con `Inviato`, `DtInvio`), `PAGAME`, `MOVCONT`, `DOC_PAZ`, `NewSKDent` |
+| Collegamento al paziente | **Nessun vincolo dichiarato.** Funziona per convenzione verso `PAZIENTI.Codice`, con colonne dai nomi diversi: `Cod_Paz`, `CodPaz`, `Cod_Cli`, `CodPazFor` (paziente **o fornitore**), `Cod_PazF`. L'agenda ha anche il nome copiato (`NomePaz`). Il dente compare in diario, preventivo, scheda e immagini |
+| File collegati | Immagini: codice in `Immagini.Immagine` (codice paziente + progressivo), senza percorso. Odontogramma: nome file = data + codice paziente. Fattura elettronica: nome del file XML in `FATT_ELE.Progr` |
+| Funzioni presenti nell'interfaccia (**N·app**) | Dal file di layout delle maschere: `UtilityBackup`, export pazienti in **vCard**, **export immagini** con scelta della cartella, export TS, generazione e invio XML, **13 export contabili** (COGE, Zucchetti, IPSOA, Profis, …), import pazienti. **Nessuna eseguita**: i file prodotti non sono stati visti |
+| Dati sensibili tecnici | `PAZIENTI` contiene le credenziali dell'app paziente (`Pwd_MIODENTISTA`): un'estrazione dovrebbe escluderle |
+
+**Conclusioni consentite.** Per la versione desktop 9, i dati dell'archivio dimostrativo stanno in file Access leggibili fuori dal programma. Le relazioni vanno però **ricostruite dai nomi delle colonne**, e immagini e odontogrammi stanno in file e database separati.
+
+**Conclusioni non consentite:**
+- che il backup di uno studio contenga gli stessi file;
+- che sia senza password;
+- che valga per Basic, Pro, ConfiDent X o Cloud;
+- che le funzioni di export producano file completi.
+
+**Residuo (R6):**
+- installare la demo in una **macchina virtuale isolata**, inserire il caso fittizio comune, eseguire Backup, vCard ed export immagini e confrontarne i file con i `.mdb`;
+- decodificare il formato `.MDR`;
+- per Cloud: `demo.mlsw.com` presenta un certificato autofirmato in HTTPS e il suo nome non si risolve in HTTP. Va chiesto a Media Lab un accesso valido.

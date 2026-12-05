@@ -119,3 +119,10 @@ Non documentati.
 - I codici restano invariati.
 
 **Fonti del passo 3:** https://unoblog.dentaltrey.it/backup-3-2-1-nello-studio-dentistico-una-difesa-concreta-contro-il-ransomware (letta il 2026-12-05 dopo la consegna); `https://www.dentaltrey-uno.it/robots.txt` (letto); fonti del passo 2; ricerche web del 2026-12-05 su database e formati di UNO (nessuna fonte pertinente); confronto Infodent 8-9/2024 (`infodent.it/sites/default/files/2024-09/confronti/INFO_gest_dastudio.pdf`, letto: UNO è tra i prodotti, ma la tabella non ha righe su export o formati).
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R5). Le evidenze dei passi 2 e 3 restano valide.
+
+- Il `robots.txt` di `www.dentaltrey-uno.it` esclude i client automatici diversi da Google e Bing, e la regola è stata rispettata. Non risultano demo pubbliche.
+- **Serve:** una sessione osservata con dati fittizi, per vedere i report MBC esportati (formato, colonne, dettaglio per record o aggregato), e una risposta scritta di Dental Trey su motore, export completo o tracciato e consegna su richiesta. **Sospeso:** tutte le categorie.
