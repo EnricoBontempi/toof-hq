@@ -3,7 +3,13 @@
 Scheda di riferimento: [`../schede/alfadocs.md`](../schede/alfadocs.md), sezione «Passo 3 — Formati e contenuti».
 **Consultazione:** 2026-12-05. **Ambito:** AlfaDocs Cloud, Italia. Nessuna prova svolta: tutto ciò che segue è documentazione del fornitore o materiale pubblico.
 
-Codici di contenuto usati qui e nelle schede: **S** descritta mediante campi o schema documentato · **C** osservabile in un campione pubblico · **D** dichiarata inclusa, senza struttura nota · **E** esplicitamente esclusa · **N** non accertata.
+Codici di contenuto (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)); ogni codice vale per il percorso indicato:
+- **S-p**: campi documentati dal prodotto per quel percorso (qui: API e CSV fatture).
+- **S-std**: standard pubblico (qui: FatturaPA), che non dice quali campi il prodotto valorizzi.
+- **C**: campione pubblico, con fonte e data.
+- **D**: dichiarata inclusa in quel percorso.
+- **E**: esplicitamente esclusa.
+- **N**: non accertata.
 
 ---
 
@@ -64,7 +70,7 @@ La guida elenca 23 sezioni contenute in `data.xml` [D]: Anamnesi, Appuntamenti, 
 
 **Fonte:** https://app.alfadocs.com/api.html (pagina Redoc). La specifica OpenAPI è **incorporata nella pagina** (oggetto `__redoc_state`), non pubblicata come file separato. Estratta e letta integralmente il 2026-12-05.
 
-### 2.1 Caratteristiche generali [S]
+### 2.1 Caratteristiche generali [S-p]
 
 | Voce | Valore nella specifica |
 |---|---|
@@ -78,7 +84,7 @@ La guida elenca 23 sezioni contenute in `data.xml` [D]: Anamnesi, Appuntamenti, 
 | Date | Esempi `2020-01-01 00:00:00` (date-time senza fuso orario) e `2020-01-01` (date); il parametro degli appuntamenti dichiara il formato `Y-m-d` |
 | Importi | Piani e voci di piano con importi **interi** (esempio `price: 6000`); fatture, scadenze e transazioni con importi **decimali** (esempio `12.23`). L'unità degli interi (euro o centesimi) **non è dichiarata** [N] |
 
-### 2.2 Endpoint di lettura ed entità esposte [S]
+### 2.2 Endpoint di lettura ed entità esposte [S-p]
 
 | Entità | Endpoint GET | Campi principali (nomi esatti) | Riferimenti ad altre entità |
 |---|---|---|---|
@@ -115,9 +121,9 @@ Non c'è evidenza che `data.xml` segua gli schemi dell'API. Le differenze osserv
 
 | Export | Formato e struttura documentati | Non documentato |
 |---|---|---|
-| **Scarica CSV** (`Contabilità > Fatture`) | Colonne della guida: Data, Data consegna SdI, Numero (con linea di fatturazione se presente), Tipo (acconto, saldo, proforma…), Controparte (nome del paziente), Piano (numero del piano), Codice fiscale, Indirizzo, CAP, Città, Provincia, Direzione, Importo netto, IVA, Ritenuta d'acconto, Tipo di contributo integrativo, Contributo integrativo, Bollo, Lordo paziente, Lordo ente, Nome ente, Lordo, Da pagare [S] | Intestazioni letterali nel file, separatore (la guida spiega CSV come «valori separati da una virgola», senza dire quale carattere usi il file), codifica, formato di date e importi [N] |
-| **Scarica CSV con prestazioni** | Come sopra, più la colonna «Descrizione» con «le voci della fattura e il relativo bollo» [S] | Se le voci stiano in una cella o in più righe [N] |
-| **XML fatture** (singola o «lotto» da filtri avanzati) | FatturaPA (vedi [`fatture_xml_e_sistema_ts.md`](fatture_xml_e_sistema_ts.md)). «Tutte le fatture create in AlfaDocs» sono scaricabili in XML, anche quelle «emesse verso pazienti»; **escluse** le proforma («un file XML non esiste») e **le fatture importate da un altro software** [D] | Contenitore del lotto (ZIP o file multipli) e nomi dei file [N] |
+| **Scarica CSV** (`Contabilità > Fatture`) | Colonne della guida: Data, Data consegna SdI, Numero (con linea di fatturazione se presente), Tipo (acconto, saldo, proforma…), Controparte (nome del paziente), Piano (numero del piano), Codice fiscale, Indirizzo, CAP, Città, Provincia, Direzione, Importo netto, IVA, Ritenuta d'acconto, Tipo di contributo integrativo, Contributo integrativo, Bollo, Lordo paziente, Lordo ente, Nome ente, Lordo, Da pagare [S-p] | Intestazioni letterali nel file, separatore (la guida spiega CSV come «valori separati da una virgola», senza dire quale carattere usi il file), codifica, formato di date e importi [N] |
+| **Scarica CSV con prestazioni** | Come sopra, più la colonna «Descrizione» con «le voci della fattura e il relativo bollo» [S-p] | Se le voci stiano in una cella o in più righe [N] |
+| **XML fatture** (singola o «lotto» da filtri avanzati) | FatturaPA, struttura **S-std** con download documentato; campi facoltativi valorizzati N (vedi [`fatture_xml_e_sistema_ts.md`](fatture_xml_e_sistema_ts.md)). «Tutte le fatture create in AlfaDocs» sono scaricabili in XML, anche quelle «emesse verso pazienti»; **escluse** le proforma («un file XML non esiste») e **le fatture importate da un altro software** [D] | Contenitore del lotto (ZIP o file multipli) e nomi dei file [N] |
 | **Export TeamSystem** (`Contabilità → Export Avanzato → TeamSystem`) | File «compatibile con TeamSystem», filtro per date e sezionali [D] | Tracciato [N] |
 
 Fonti: https://tutorial.alfadocs.com/scaricare-fatture-formato-csv, https://tutorial.alfadocs.com/scaricare-fattura-elettronica-xml, https://tutorial.alfadocs.com/export-dati-per-teamsystem (lette integralmente il 2026-12-05).

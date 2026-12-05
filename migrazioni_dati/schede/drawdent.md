@@ -87,7 +87,16 @@ Non noti per l'estrazione.
 ## Passo 3 — Formati e contenuti
 
 > **Consultazione:** 2026-12-05 · **Ambito:** DrawDent Desktop (Windows, licenza perpetua) e DrawDent Cloud, Italia. Le due varianti sono tenute separate · **Nessuna prova svolta.** Le pagine prodotto sono state rilette il 2026-12-05. La pagina di confronto delle versioni (letta con il browser nel passo 2) non è stata riscaricata: connessione interrotta.
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
 
@@ -125,17 +134,17 @@ Nessun tracciato e nessuna colonna degli export CSV o Excel. Le pagine descrivon
 
 ### P3.3 Contenuto per categoria
 
-| Categoria | Desktop | Cloud |
-|---|---|---|
-| Anagrafiche | **D** nel backup (formato N) | **N**: nessun export di anagrafiche citato |
-| Agenda | **D** nel backup | **D** CSV degli elenchi filtrati (colonne N) |
-| Anamnesi, diario, odontogramma | **D** nel backup; PDF per la stampa | **N** come dati strutturati; PDF di diario e note |
-| Prestazioni, listini, piani, preventivi | **D** nel backup; PDF | **D** CSV delle statistiche prestazioni (aggregato); preventivi in PDF |
-| Fatture, pagamenti, scadenze | **D** XML FatturaPA; Excel per il TS; backup | **D** Prima Nota in formato Excel; fatture N |
-| Immagini | **D** archiviate nella scheda; estrazione N | **D** archiviate nella scheda; estrazione N |
-| Consensi e allegati | **D** archiviati con data e ora; estrazione N | **D** archiviati; estrazione N |
+| Categoria | Desktop: backup degli archivi | Desktop: XML, Excel, PDF | Cloud: CSV, Excel, PDF | Contesto: dato nel programma (Desktop e Cloud) |
+|---|---|---|---|---|
+| Anagrafiche | **Dg** | — | **N**: nessun export di anagrafiche citato | **N·app** |
+| Agenda | **Dg** | — | **D** CSV degli elenchi filtrati (colonne N) | — |
+| Anamnesi, diario, odontogramma | **Dg** | PDF di cartelle e odontogrammi **D** (documento) | PDF di diario e note **D** (documento); dati strutturati **N** | Odontogramma FDI con superfici e stati (Cloud) **N·app** |
+| Prestazioni, listini, piani, preventivi | **Dg** | PDF di piani e preventivi **D** | CSV delle statistiche prestazioni **D** (aggregato); preventivi in PDF **D** | **N·app** |
+| Fatture, pagamenti, scadenze | **Dg** | XML FatturaPA **S-std** (da caricare sul portale: file per lo studio **D**); Excel per ANDI Brain **D** (colonne N); ricevute PDF **D** | Prima Nota in formato Excel **D**; fatture **N** | — |
+| Immagini | **Dg** | — | — | Archiviate nella scheda **N·app**; estrazione N |
+| Consensi e allegati | **Dg** | PDF dei consensi **D** (documento) | — | Archiviati con data e ora (Desktop), con firma grafica (Cloud) **N·app**; estrazione N |
 
-Per il Desktop, «**D** nel backup» significa soltanto che il backup copia «gli archivi del gestionale». Non è documentato che cosa contengano, né che un altro programma possa leggerli.
+«Dg» per il backup del Desktop significa soltanto che il backup copia «gli archivi del gestionale». Non è elencato che cosa contenga, né è documentato che un altro programma possa leggerlo. Nel Cloud i backup giornalieri sono del fornitore e non sono consegnati allo studio. Il registro UDI esce in Excel (Desktop) e in CSV (Cloud) [D], con colonne N.
 
 ### P3.4 Collegamenti fra dati
 

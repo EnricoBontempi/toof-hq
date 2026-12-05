@@ -60,14 +60,23 @@ Non noti.
 ## Passo 3 — Formati e contenuti
 
 > **Consultazione:** 2026-12-05 · **Ambito:** ConfiDent Basic/Pro/Full (desktop) e ConfiDent X (cloud), Italia · **Nessuna prova svolta.**
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
 
 | Percorso | Natura | File e struttura | Evidenza |
 |---|---|---|---|
-| Fatture elettroniche (MiaFatturaElettronica) | Documenti fiscali | FatturaPA [D]; vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Pagina servizio (passo 2) |
-| Database desktop | — | Dichiarato **cifrato** [D]; motore, file e chiavi [N] | FAQ GDPR (passo 2) |
+| Fatture elettroniche (MiaFatturaElettronica) | Documenti fiscali | FatturaPA [D], struttura **S-std** (vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md)); download dei file per lo studio e campi valorizzati [N] | Pagina servizio (passo 2) |
+| Database desktop | Archiviazione interna, **non** un percorso di estrazione documentato | Dichiarato **cifrato** [D]; motore, file e chiavi [N]. Possibilità per lo studio di ottenerne una copia, contenuto e leggibilità fuori da ConfiDent [N] | FAQ GDPR (passo 2) |
 | «Statistiche» (Full), «Storicizzazione dei dati» | — | Export e formato [N] | Elenco funzioni (passo 2) |
 | ConfiDent X (cloud) | — | Nessun percorso di estrazione documentato [N]; dati «su Server criptati all'interno dell'Unione Europea… una copia in Francia e una in Germania» [D] | FAQ (riletta dopo la consegna) |
 | Conversione database (modulo M-DTBS) | Servizio del fornitore **in entrata** | Lettera con cui lo studio autorizza Media Lab a visionare il database «di un precedente gestionale» per convertirlo nel database di ConfiDent [D]. Non è un percorso di uscita da ConfiDent | `mlsw.com/documenti/` (letto dopo la consegna) |
@@ -78,7 +87,7 @@ Nessuna.
 
 ### P3.3 Contenuto per categoria
 
-Tutte le categorie: **N**, per entrambe le edizioni. Fatture: **S** solo come FatturaPA (dati del cliente e righe), non come registro completo di fatture e incassi.
+Tutte le categorie: **N**, per entrambe le edizioni. Il programma gestisce anagrafiche, ciclo di cura, schede dentale, parodontale, ortodontica e gnatologica, contabilità e immagini (**N·app**), ma nessun percorso di uscita documentato li contiene. Fatture: **S-std** solo come FatturaPA (dati del cliente e righe), non come registro completo di fatture e incassi, e con download per lo studio non documentato.
 
 ### P3.4 Collegamenti fra dati
 

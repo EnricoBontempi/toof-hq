@@ -56,7 +56,16 @@ Export incluso nel servizio secondo i Termini [D]; tempi [N].
 ## Passo 3 — Formati e contenuti
 
 > **Consultazione:** 2026-12-05 · **Ambito:** DentalManager (cloud, `manager.dental`), Italia · **Nessuna prova svolta**: la prova di 30 giorni richiede registrazione. Home e termini riletti il 2026-12-05; la sitemap non risponde.
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
 
@@ -70,22 +79,22 @@ Export incluso nel servizio secondo i Termini [D]; tempi [N].
 
 ### P3.2 Struttura interna documentata
 
-- **S** solo per FatturaPA.
+- **S-std** solo per FatturaPA (lo standard, non i campi effettivamente valorizzati).
 - Nessuno schema degli export «universali». Dal sito emerge il modello a video: «Odontogramma FDI con stato ogni dente», odontogramma 2D e 3D, «DICOM Viewer integrato» per panoramiche e immagini diagnostiche, cartelle «con storico, immagini diagnostiche, pianificazioni e firma digitale dei consensi», farmaci e terapie, ricerca per tessera sanitaria.
 
 ### P3.3 Contenuto per categoria
 
-| Categoria | Codice | Evidenza |
-|---|---|---|
-| Anagrafiche | **D** | «tutti i tuoi dati in formati standard» (FAQ), formato N |
-| Agenda | **D** | Idem |
-| Anamnesi, diario, odontogramma | **D** | Idem. Rappresentazione dell'odontogramma 2D/3D nell'export: N |
-| Prestazioni, listini, piani, preventivi | **D** + PDF | PDF dei piani e preventivi; dati strutturati secondo la FAQ |
-| Fatture, pagamenti, scadenze | **S** (FatturaPA) + **D** | |
-| Immagini | **D** | Generico «tutti i tuoi dati». Non è noto se i file DICOM originali siano inclusi |
-| Consensi e allegati | **D** | Idem. Formato della firma digitale dei consensi: N |
+| Categoria | Export «universale» (Termini §2.1, FAQ) | PDF / XML | Evidenza |
+|---|---|---|---|
+| Anagrafiche | **Dg** | — | «tutti i tuoi dati in formati standard» (FAQ), formato N |
+| Agenda | **Dg** | — | Idem |
+| Anamnesi, diario, odontogramma | **Dg** | — | Idem. Odontogramma 2D/3D e FDI a video: **N·app**; rappresentazione nell'export N |
+| Prestazioni, listini, piani, preventivi | **Dg** | PDF dei piani con preventivi **D** | «Piani di cura con preventivi automatici e export PDF» |
+| Fatture, pagamenti, scadenze | **Dg** | XML FatturaPA **S-std** («Formato ufficiale per SDI»); download dei file per lo studio non descritto [N] | |
+| Immagini | **Dg** | — | Viewer DICOM integrato: **N·app**. Non è noto se i file DICOM originali escano |
+| Consensi e allegati | **Dg** | — | Firma digitale dei consensi a video: **N·app**; formato della firma nell'export N |
 
-Il codice **D** discende da una frase generica del contratto e della FAQ. Non ci sono elenchi di entità.
+**Dg** discende da una frase generica del contratto e della FAQ, senza elenco di entità.
 
 ### P3.4 Collegamenti fra dati
 

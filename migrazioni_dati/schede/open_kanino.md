@@ -68,7 +68,16 @@
 ## Passo 3 — Formati e contenuti
 
 > **Consultazione:** 2026-12-05 · **Ambito:** Open Kanino (cloud, `app.openkanino.it`), piani FREE, PLUS ed ENTERPRISE; fornitore spagnolo, servizio in italiano · **Nessuna prova svolta**: l'export richiede un account, non creato.
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
 
@@ -109,19 +118,19 @@ Nessuna. Il contratto fissa i **formati** (XML, ZIP), non la **struttura**. L'al
 
 ### P3.3 Contenuto per categoria
 
-Il codice **D** indica qui un'inclusione **dichiarata dal contratto** («tutti i propri dati», DPA §11.2), letta insieme all'allegato 1. Non è una struttura verificata.
+Il contratto promette «**tutti i propri dati**» (DPA §11.2) e nomina nell'export solo due contenitori: «tabelle in formato XML» e «immagini diagnostiche e documenti in archivio ZIP». L'allegato 1 del DPA elenca i dati **trattati**, non il contenuto dell'export. Le categorie non nominate sono quindi **Dg**: coperte dalla promessa generale, inclusione non verificata. La formula dei «dati principali» (T&C §2.1) è una riserva ulteriore.
 
 | Categoria | Codice | Evidenza |
 |---|---|---|
-| Anagrafiche | **D** | Allegato 1; tabelle XML |
-| Agenda | **D** | Allegato 1 («appuntamenti») |
-| Anamnesi, diario, odontogramma | **D** per anamnesi e diario; **N** per l'odontogramma | L'odontogramma («interattivo nei piani di trattamento», home) non è nominato nell'allegato 1. Come venga rappresentato nell'XML non si sa |
-| Prestazioni, listini, piani, preventivi | **D** | Allegato 1 («piani di cura e prestazioni», «preventivi»); listini citati solo in home |
-| Fatture, pagamenti, scadenze | **D** + FatturaPA | Allegato 1; XML fattura elettronica |
-| Immagini | **D** | «immagini diagnostiche… in archivio ZIP» |
-| Consensi e allegati | **D** per i documenti; **N** per i dati di firma | Documenti nello ZIP. La home precisa che con la firma grafometrica «i dati della firma sono cifrati e il documento firmato resta protetto». Non è noto se l'export contenga il PDF firmato, i dati biometrici cifrati o entrambi |
+| Anagrafiche | **Dg** | «tutti i propri dati»; allegato 1 come dati trattati |
+| Agenda | **Dg** | Allegato 1 («appuntamenti») come dati trattati |
+| Anamnesi, diario, odontogramma | **Dg** per anamnesi e diario; **N** per l'odontogramma | L'odontogramma («interattivo nei piani di trattamento», home) non è nominato neppure nell'allegato 1. Come venga rappresentato nell'XML non si sa |
+| Prestazioni, listini, piani, preventivi | **Dg** | Allegato 1 («piani di cura e prestazioni», «preventivi»); listini citati solo in home |
+| Fatture, pagamenti, scadenze | **Dg**; XML FatturaPA **S-std** | «Crea ed esporta… in formato XML» [D]: il file esce. Campi facoltativi valorizzati [N] |
+| Immagini | **D** | «immagini diagnostiche… in archivio ZIP» (DPA §11.2); formato originale o convertito [N] |
+| Consensi e allegati | **D** per i documenti; **N** per i dati di firma | «documenti in archivio ZIP». La home precisa che con la firma grafometrica «i dati della firma sono cifrati e il documento firmato resta protetto». Non è noto se l'export contenga il PDF firmato, i dati biometrici cifrati o entrambi |
 
-Nessuna categoria è esplicitamente esclusa. La riserva è la formula dei «dati principali» (T&C §2.1).
+Nessuna categoria è esplicitamente esclusa.
 
 ### P3.4 Collegamenti fra dati
 

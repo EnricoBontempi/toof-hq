@@ -84,7 +84,16 @@ Ricerche web su export/manuale/backup Windent: nessun risultato pertinente.
 ## Passo 3 — Formati e contenuti
 
 > **Consultazione:** 2026-12-05 · **Ambito:** Windent desktop/LAN (release `settembre 2026.08`) e «Quaderno Online», Italia · **Nessuna prova svolta.**
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 > **Nota di metodo:** `quadernoelettronico.it` risponde ai client automatici con HTTP 999 o con il reset della connessione. Al passo 2 le pagine erano state lette con il browser; in questo passo non si è aggirato il blocco e si usano i contenuti già registrati nelle sezioni 3–4 di questa scheda, più ricerche web.
 
 ### P3.1 Pacchetto e formato effettivo
@@ -107,13 +116,15 @@ Nessuna. Nessun tracciato dei flussi contabili, del backup o dei supporti per pa
 
 | Categoria | Backup di Manutenzione | Export RX (per paziente) | Sync calendario/rubrica | Export commercialista / XML | Backup Immagini e Documenti |
 |---|---|---|---|---|---|
-| Anagrafiche | **N** | **D** (dati del paziente) | Contatti **D** | Dati del cliente nelle fatture **S** (FatturaPA) | — |
+| Anagrafiche | **N** | **D** (dati del paziente) | Contatti **D** | Dati del cliente nelle fatture **S-std** (FatturaPA) | — |
 | Agenda | **N** | Appuntamenti **D** | **D** | — | — |
 | Anamnesi, diario, odontogramma | **N** | «Dati clinici» **D** (quali, N) | — | — | — |
-| Prestazioni, piani, preventivi | **N** | **N** | — | Righe di fattura **S** | Preventivi come documenti **D** (Sistema Documentale) |
-| Fatture, pagamenti | **N** | — | — | **D** (flussi, tracciato N); XML **S** | — |
+| Prestazioni, piani, preventivi | **N** | **N** | — | Righe di fattura **S-std** | Documenti dei pazienti **D**; che fra questi ci siano i preventivi del Sistema Documentale [I] |
+| Fatture, pagamenti | **N** | — | — | **D** (flussi, tracciato N); XML **S-std** (file per lo studio N) | — |
 | Immagini, radiografie | **N** | Immagini RX **D** | — | — | **D** |
 | Consensi, documenti, allegati | **N** | — | — | — | **D** |
+
+Il Backup di Manutenzione è un percorso documentato, ma il suo contenuto non è elencato: **N** per tutte le categorie, non «tutto». Che il programma gestisca un dato non dice che il backup lo contenga in forma leggibile fuori da Windent. Per l'XML delle fatture è dichiarata la generazione [D], non il salvataggio di copie per lo studio.
 
 ### P3.4 Collegamenti fra dati
 

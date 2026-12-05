@@ -117,7 +117,16 @@ Ambito dichiarato dalla guida: tutto l'archivio dello studio, senza selezione di
 ## Passo 3 — Formati e contenuti
 
 > **Consultazione:** 2026-12-05 · **Ambito:** AlfaDocs Cloud, Italia, rilascio continuo (nessun numero di versione nelle guide). API: specifica 1.1.1. Campione del backup: screenshot del fornitore con file datati 29/09/2023 · **Nessuna prova svolta.**
-> **Codici di contenuto:** **S** campi o schema documentati · **C** osservabile in un campione pubblico · **D** dichiarata inclusa, senza struttura nota · **A** assente da una specifica pubblicata (la specifica non prevede il dato: non è una dichiarazione di esclusione dall'archivio) · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 > Dettaglio voluminoso (tracciato API, trascrizione del campione): [`../formati/alfadocs.md`](../formati/alfadocs.md).
 
 ### P3.1 Pacchetto e formato effettivo
@@ -125,9 +134,9 @@ Ambito dichiarato dalla guida: tutto l'archivio dello studio, senza selezione di
 | Percorso | Natura | File e struttura | Cifratura e strumenti | Evidenza |
 |---|---|---|---|---|
 | Backup (`Impostazioni > Studio > scarica backup`) | Dati strutturati leggibili + documenti. **Non** ripristinabile in AlfaDocs («non sarà riproducibile», Condizioni §2.2) | ZIP con struttura **piatta**: `data.xml`, `data.zip`, `file_document_N`, `file_signed_document_N` (numerazione unica, **nessuna estensione**). Nome del file: `alfadocs_<numero>_<data-ora>.zip` [C] | ZIP con password per voce scelta dall'utente; algoritmo [N]; WinRAR/WinZip/7-Zip [D] | Guida + screenshot del fornitore (file 29/09/2023; lista backup 09/11/2026) |
-| API REST | Risposte JSON | OpenAPI 3.0.0 «AlfaDocs API» 1.1.1; percorsi `/api/v1/practices/{practiceId}/archives/{archiveId}/…` [S] | `X-Api-Key` o OAuth2; piano Elite (passo 2); 10 richieste/s | Specifica incorporata in `app.alfadocs.com/api.html`, letta integralmente |
-| Fatture CSV / CSV con prestazioni | Dati strutturati (elenco fatture) | Un file CSV; colonne elencate dalla guida [S] | Nessuna cifratura documentata | Guida CSV |
-| Fatture XML | Documenti fiscali strutturati | FatturaPA, singola o «lotto» [S, schema pubblico]; contenitore del lotto [N] | — | Guida XML; [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) |
+| API REST | Risposte JSON | OpenAPI 3.0.0 «AlfaDocs API» 1.1.1; percorsi `/api/v1/practices/{practiceId}/archives/{archiveId}/…` [S-p] | `X-Api-Key` o OAuth2; piano Elite (passo 2); 10 richieste/s | Specifica incorporata in `app.alfadocs.com/api.html`, letta integralmente |
+| Fatture CSV / CSV con prestazioni | Dati strutturati (elenco fatture) | Un file CSV; colonne elencate dalla guida [S-p] | Nessuna cifratura documentata | Guida CSV |
+| Fatture XML | Documenti fiscali strutturati | FatturaPA, singola o «lotto» [S-std, schema pubblico; download documentato dalla guida]; contenitore del lotto [N] | — | Guida XML; [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) |
 | Export TeamSystem | Tracciato contabile | File «compatibile con TeamSystem» [D]; tracciato [N] | — | Guida TeamSystem |
 
 Il file di backup resta disponibile sul server per un periodo limitato: la pagina «Lista dei backup» avvisa «I backup verranno eliminati dopo 30 giorni» [C].
@@ -136,28 +145,28 @@ Il file di backup resta disponibile sul server per un periodo limitato: la pagin
 
 - **`data.xml`:** uno screenshot pubblico mostra soltanto elementi `<care_category>` con figli `<id>`, `<name>`, `<deleted>` (0/1) e `<reference>` (es. `care_category_561909`) [C]. Se ne ricava che i nomi degli elementi sono in inglese `snake_case`, che i record cancellati logicamente sono presenti con `deleted=1` e che ogni record porta un riferimento testuale composto da tipo e id. **Non visibili:** radice, codifica, nomi e campi delle altre 22 sezioni, riferimenti fra record e verso gli allegati [N]. Le 23 sezioni sono note solo per nome italiano [D].
 - **`data.zip`** (dentro il backup): non descritto dalla guida; contenuto [N].
-- **API 1.1.1:** entità, campi e riferimenti in [`../formati/alfadocs.md`](../formati/alfadocs.md) §2. Punti chiave [S]: solo l'elenco pazienti è paginato (`offset`/`limit`); fatture e transazioni si leggono **per finestre di massimo 31 giorni**; il dettaglio della singola fattura è un oggetto senza proprietà (righe non descritte); la timeline del paziente ha elementi senza schema.
+- **API 1.1.1:** entità, campi e riferimenti in [`../formati/alfadocs.md`](../formati/alfadocs.md) §2. Punti chiave [S-p]: solo l'elenco pazienti è paginato (`offset`/`limit`); fatture e transazioni si leggono **per finestre di massimo 31 giorni**; il dettaglio della singola fattura è un oggetto senza proprietà (righe non descritte); la timeline del paziente ha elementi senza schema.
 - **`data.xml` e API sono tracciati distinti:** JSON `camelCase` contro XML `snake_case`, e sezioni del backup senza endpoint. Gli schemi dell'API non descrivono il backup.
 - **CSV fatture:** colonne note, separatore, codifica e formati di data/importo non documentati.
 
 ### P3.3 Contenuto per categoria
 
-| Categoria | Backup (`data.xml` + file) | API 1.1.1 | CSV / XML fatture |
+| Categoria | Backup (`data.xml` + file) | API 1.1.1 | CSV fatture (colonne della guida) / XML FatturaPA |
 |---|---|---|---|
-| Anagrafiche | **D** (sezione Pazienti) | **S** (`PatientItem`, telefoni, documento d'identità) | **S** parziale (Controparte, codice fiscale, indirizzo) |
-| Agenda e appuntamenti | **D** (Appuntamenti) | **S** (`AppointmentItem`) | — |
+| Anagrafiche | **D** (sezione Pazienti) | **S-p** (`PatientItem`, telefoni, documento d'identità) | CSV **S-p** parziale (Controparte, codice fiscale, indirizzo); XML cessionario **S-std** |
+| Agenda e appuntamenti | **D** (Appuntamenti) | **S-p** (`AppointmentItem`) | — |
 | Anamnesi, diario clinico, odontogramma | Anamnesi **D**; Note **D**; Stato parodontale **D**; diario come entità distinta **N**; odontogramma **N** (nessuna sezione con quel nome) | **A** (anamnesi, note, odontogramma, parodontale assenti dalla specifica) | — |
-| Prestazioni, listini, piani, preventivi | Categorie prestazioni **C**; Prestazioni, Listini prezzi, Piani di trattamento **D** | Piani e voci di piano **S** (senza dente o superficie); listini e catalogo prestazioni **A** | Voci in «Descrizione» del CSV con prestazioni **S** parziale; righe FatturaPA **S** |
-| Fatture, pagamenti, scadenze | Fatture, Pagamenti, Scadenze, Tipi di pagamento **D** | Testata fattura, scadenze e transazioni **S**; righe di fattura **A** | CSV **S**; XML FatturaPA **S**; proforma e **fatture importate da un altro software esclusi dall'XML (E)** |
-| Immagini, radiografie, scansioni | File allegati presenti **C**, tipo **N**. Radiografie importate nella sezione «Doc.» plausibilmente tra gli allegati [I]; immagini rimaste nel software radiografico locale non in AlfaDocs (passo 2) | Come documenti del paziente (`type` `xray`/`image`, contenuto binario) **S**; DICOM strutturato **A** | — |
-| Consensi, documenti firmati, allegati | `file_signed_document_N` **C**; metadati di firma **N** | Documenti **S**; firma solo come `isSigned` del piano e accettazione dei termini di firma elettronica **S**; firmatario, data, file originale/firmato **A** | — |
+| Prestazioni, listini, piani, preventivi | Categorie prestazioni **C** [screenshot del fornitore, file del 29/09/2023, solo `care_category`]; Prestazioni, Listini prezzi, Piani di trattamento **D** | Piani e voci di piano **S-p** (senza dente o superficie); listini e catalogo prestazioni **A** | Voci in «Descrizione» del CSV con prestazioni **S-p** parziale; righe FatturaPA **S-std** |
+| Fatture, pagamenti, scadenze | Fatture, Pagamenti, Scadenze, Tipi di pagamento **D** | Testata fattura, scadenze e transazioni **S-p**; righe di fattura **A** | CSV **S-p**; XML FatturaPA **S-std** (download documentato dalla guida; campi facoltativi valorizzati N); proforma e **fatture importate da un altro software esclusi dall'XML (E)** |
+| Immagini, radiografie, scansioni | File allegati presenti **C** [stesso screenshot: nomi `file_document_N`], tipo **N**. Radiografie importate nella sezione «Doc.» plausibilmente tra gli allegati [I]; immagini rimaste nel software radiografico locale non in AlfaDocs (passo 2) | Come documenti del paziente (`type` `xray`/`image`, contenuto binario) **S-p**; DICOM strutturato **A** | — |
+| Consensi, documenti firmati, allegati | `file_signed_document_N` **C** [stesso screenshot: solo i nomi dei file]; metadati di firma **N** | Documenti **S-p**; firma solo come `isSigned` del piano e accettazione dei termini di firma elettronica **S-p**; firmatario, data, file originale/firmato **A** | — |
 
-La dichiarazione «Il backup contiene tutti i dati inseriti in AlfaDocs» resta in contrasto con le Condizioni §2.2 («dati principali»): nessuna categoria si considera completa solo per quella frase.
+La dichiarazione «Il backup contiene tutti i dati inseriti in AlfaDocs» resta in contrasto con le Condizioni §2.2 («dati principali»): nessuna categoria si considera completa solo per quella frase. I **D** del backup valgono per le 23 sezioni **nominate** dalla guida; per ciò che non vi è nominato (diario come entità distinta, odontogramma) vale **N**, non «tutti i dati».
 
 ### P3.4 Collegamenti fra dati
 
 - **Backup:** visibili solo `id` e `reference` di un'entità. Come pazienti, appuntamenti, piani, fatture, pagamenti e allegati si riferiscano fra loro **non è documentato** [N]; non lo si ricostruisce dai nomi.
-- **API [S]:** `patientId` in appuntamenti e piani; appuntamento → voci di piano tramite `…/appointments/{id}/entries`; voce di piano → piano solo tramite il percorso; fattura → `carePlanId`, `companyId`, `operatorId`, `counterpartItalianFiscalCode`, **nessun `patientId`** (il paziente si raggiunge dal piano o dal codice fiscale); scadenze e transazioni → `billId`; transazione → `accountId`, `paymentTypeId`; documento → paziente tramite il percorso, `folderId` senza endpoint delle cartelle.
+- **API [S-p]:** `patientId` in appuntamenti e piani; appuntamento → voci di piano tramite `…/appointments/{id}/entries`; voce di piano → piano solo tramite il percorso; fattura → `carePlanId`, `companyId`, `operatorId`, `counterpartItalianFiscalCode`, **nessun `patientId`** (il paziente si raggiunge dal piano o dal codice fiscale); scadenze e transazioni → `billId`; transazione → `accountId`, `paymentTypeId`; documento → paziente tramite il percorso, `folderId` senza endpoint delle cartelle.
 - **Codifiche:** nessun campo dente o superficie nell'API. Stato appuntamento enumerato; stato del piano con valori non elencati (esempio `estimate`); `done`/`dateDone` per le voci. Date senza fuso orario. Importi interi nei piani e decimali in fatture e transazioni, con unità degli interi non dichiarata.
 - **Firma:** nessun metadato di firma documentato oltre ai booleani citati.
 

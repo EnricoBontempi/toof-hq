@@ -53,11 +53,20 @@ Contratto SaaS, DPA e condizioni di uscita non pubblici [N].
 ## Passo 3 — Formati e contenuti
 
 > **Consultazione:** 2026-12-05 · **Ambito:** GipoDental / GipoNext, cloud, Italia · **Nessuna prova svolta.**
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
 
-Nessun percorso documentato. La «portabilità dei dati» della pagina GDPR non indica formato, ambito (singolo paziente o archivio) né procedura [D generica]. La stessa pagina dichiara l'hosting su Microsoft Azure e che «i dati conservati in GipoNext sono sottoposti a backup quotidiano» [D]: è un backup del fornitore, non una copia consegnata allo studio [I]. La pagina «Report e analisi dati» descrive grafici, tabelle e dashboard, senza export su file [N].
+Nessun percorso documentato. La «portabilità dei dati» della pagina GDPR non indica formato, ambito (singolo paziente o archivio) né procedura [**Dg** come promessa, non come percorso: nessun percorso è descritto]. La stessa pagina dichiara l'hosting su Microsoft Azure e che «i dati conservati in GipoNext sono sottoposti a backup quotidiano» [D]: è un backup del fornitore, non una copia consegnata allo studio [I]. La pagina «Report e analisi dati» descrive grafici, tabelle e dashboard, senza export su file [N].
 
 ### P3.2 Struttura interna documentata
 

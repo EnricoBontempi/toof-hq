@@ -88,7 +88,16 @@ Problemi documentati:
 ## Passo 3 — Formati e contenuti
 
 > **Consultazione:** 2026-12-05 · **Ambito:** Dento 4.x–6.9.8 (FileMaker), Mac e Windows, Italia · **Nessuna prova svolta.** Fonti: forum e articoli del sito dell'autore. Nelle pagine del forum compaiono indirizzi e-mail, password e credenziali predefinite: **non sono riportate qui**.
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
 
@@ -113,19 +122,25 @@ Nessuna. Non sono pubblicati tabelle, campi o relazioni dei file FileMaker, né 
 
 ### P3.3 Contenuto per categoria
 
-Riferimento: il pacchetto `Esporta dati`, l'unico che dovrebbe contenere l'archivio. Gli altri percorsi sono indicati a parte.
+Riferimento: il pacchetto `Esporta dati`, l'unico che dovrebbe contenere l'archivio. Serve a **reimportare** l'archivio in una nuova versione di Dento: le categorie che il forum o il passo 2 dicono trasferite con questo percorso sono **D**; le altre sono **Dg**, perché valgono solo per lo scopo generale del percorso. Gli altri percorsi sono indicati a parte.
 
-| Categoria | Codice | Evidenza |
-|---|---|---|
-| Anagrafiche | **D** | Il forum le cita fra i dati da trasferire. Un export Excel della lista pazienti è **escluso** nella copia distribuita (2015) |
-| Agenda | **D** | Fra i dati del programma; nessun dettaglio |
-| Anamnesi, diario, odontogramma | **D** | «Piani di lavoro», scheda dentale e ortodontica migrano tra versioni (passo 2); struttura non documentata |
-| Prestazioni, listini, piani, preventivi | **D** | Tariffario e piani di lavoro migrano (dalle versioni 1.0/2.0 la struttura del tariffario è cambiata) |
-| Fatture, pagamenti, scadenze | **D** + XML/Excel | Nei file FileMaker; inoltre XML FatturaPA per fattura ed Excel per il 730. Prima nota citata; scadenze non accertate |
-| Immagini | **N** (inferenza: interne ai file) | Vedi P3.4. Esistono due sezioni: «rx e immagini» del paziente, con immagini illimitate visibili da tutte le schede, e la sezione immagini della scheda dentale (9–12 posti, poi 24). Le immagini si inseriscono con «nuova» o per trascinamento «nel campo». La copia in un altro programma radiografico (Sopro/AIS, Romexis) avviene trascinando il file in Dento |
-| Consensi e allegati | **N** | I documenti esterni (per esempio esami) si importano nella scheda dentale od ortodontica con «nuovo» (2014). Firme: non documentate |
+| Categoria | `Esporta dati` | Altri percorsi | Evidenza |
+|---|---|---|---|
+| Anagrafiche | **D** | Lista pazienti in Excel **E** nella copia distribuita (2015) | Il forum le cita fra i dati da trasferire |
+| Agenda | **Dg** | — | Nessuna fonte la nomina fra i dati trasferiti |
+| Anamnesi, diario, odontogramma | **D** per scheda dentale e ortodontica e piani di lavoro; anamnesi e diario **Dg** | — | Migrano tra versioni (passo 2); struttura non documentata |
+| Prestazioni, listini, piani, preventivi | **D** (tariffario, piani di lavoro) | — | Dalle versioni 1.0/2.0 la struttura del tariffario è cambiata |
+| Fatture, pagamenti, scadenze | **Dg** | XML FatturaPA, un file per fattura in una cartella sul desktop: **S-std**, file per lo studio **D**. Excel per il 730: **D** (colonne N). Elenco fatture senza anagrafica (forum 2019): **D** parziale | Prima nota citata; scadenze non accertate |
+| Immagini | **N** (inferenza: interne ai file) | — | Vedi P3.4. Due sezioni nel programma, «rx e immagini» del paziente e immagini della scheda dentale: **N·app** per l'export |
+| Consensi e allegati | **N** | — | Documenti esterni importati nella scheda (2014): **N·app**. Firme non documentate |
 
 Esclusione nota: il «MANUALE STUDIO» personalizzato non viene esportato (segnalazione utente, 2017; passo 2) → **E** per quella parte.
+
+**Quattro livelli, tenuti distinti:**
+1. **Contenuto interno:** quello delle categorie sopra, nel programma.
+2. **Ottenimento:** `Esporta dati` è un comando documentato che produce i file `temp*.fmp12` [D, forum].
+3. **Contenuto dei file:** dichiarato solo per le categorie **D**. Tabelle e campi non pubblicati.
+4. **Lettura fuori da Dento:** serve FileMaker Pro con un account e privilegi adeguati. Secondo l'autore i privilegi di amministratore non sono concessi (2015); il resto **non è accertato**.
 
 ### P3.4 Collegamenti fra dati
 

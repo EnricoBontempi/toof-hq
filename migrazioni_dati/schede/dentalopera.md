@@ -84,7 +84,16 @@ Non noti per l'estrazione.
 ## Passo 3 — Formati e contenuti
 
 > **Consultazione:** 2026-12-05 · **Ambito:** DentalOpera / DentalOpera NEXT (cloud), Italia · **Nessuna prova svolta.**
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
 
@@ -119,13 +128,13 @@ Nessun tracciato, schema o campione dei file scaricabili: le colonne di XLS e ta
 
 | Categoria | Codice | Evidenza |
 |---|---|---|
-| Anagrafiche | **D** | «Export analitico pazienti» (pagina attuale), contenuto non descritto. Statistiche pazienti senza download citato |
+| Anagrafiche | **D** (contenuto non descritto) | «Export analitico pazienti — Dati esportabili per analisi e reportistica» (pagina attuale): il percorso è nominato, i campi no. Statistiche pazienti senza download citato. La promessa del blog («export… completo» su richiesta) è **Dg** |
 | Agenda | **D** | Solo una tabella statistica degli appuntamenti; nessun elenco degli appuntamenti |
-| Anamnesi, diario, odontogramma, parodontale | **N** | Nessun export citato. La struttura a video esiste (P3.2) |
+| Anamnesi, diario, odontogramma, parodontale | **N** | Nessun export citato. La struttura a video (P3.2) è **N·app**: dice che cosa cercare, non che cosa esca |
 | Prestazioni, listini, piani, preventivi | **D** parziale | Tabelle statistiche dei piani di cura e costi per categoria di prestazioni. Listino e dettaglio dei piani non citati come export. Il preventivo è una pagina stampabile |
-| Fatture, pagamenti, scadenze | **D** parziale | «File con le specifiche» delle fatture (formato non indicato); XML solo per le fatture **ricevute**; analisi reddituale aggregata; incassi e scadenze non citati come export |
-| Immagini | **N** | Caricate in `MULTIMEDIA`; nessun export citato |
-| Consensi e allegati | **N** | Archiviati nella scheda paziente; nessun export citato |
+| Fatture, pagamenti, scadenze | **D** parziale | «File con le specifiche» delle fatture (formato non indicato); ZIP di XML solo per le fatture **ricevute** (FatturaPA passive, **S-std**); per le fatture emesse è documentato l'invio, non un download dell'XML [N]; analisi reddituale aggregata; incassi e scadenze non citati come export |
+| Immagini | **N** | Caricate in `MULTIMEDIA` (**N·app**); nessun export citato |
+| Consensi e allegati | **N** | Archiviati nella scheda paziente (**N·app**); nessun export citato |
 
 Altro: richiami (XLS) e magazzino (XLS), entrambi **D** con formato dichiarato.
 

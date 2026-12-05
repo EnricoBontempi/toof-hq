@@ -61,17 +61,26 @@ Database locale cifrato [D]; contratti non pubblici [N].
 ## Passo 3 — Formati e contenuti
 
 > **Consultazione:** 2026-12-05 · **Ambito:** Dentina desktop/LAN Windows (.NET 4.8, SQL Server Express), Italia · **Nessuna prova svolta.**
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
 
 | Percorso | Natura | File e struttura | Evidenza |
 |---|---|---|---|
-| Database | Database relazionale | **Microsoft SQL Server Express** (FAQ); «Installazione in rete… (MS SQL-Server)» (brochure) [D]; «archiviazione criptata», «backup dei dati crittografati» [D]. Livello della cifratura (file, backup o singoli campi), chiavi, schema [N] | FAQ (passo 2); brochure `Gestione_Studio_Dentina.pdf` (letta) |
+| Database | Archiviazione interna (database relazionale), **non** di per sé un percorso di estrazione | **Microsoft SQL Server Express** (FAQ); «Installazione in rete… (MS SQL-Server)» (brochure) [D]; «archiviazione criptata», «backup dei dati crittografati» [D]. Livello della cifratura (file, backup o singoli campi), chiavi, schema [N] | FAQ (passo 2); brochure `Gestione_Studio_Dentina.pdf` (letta) |
 | Modulo Collegamenti — sistemi radiografici e imaging | Interfacce di scambio | Invio di «dati del paziente» e «prescrizione radiografica» ai sistemi radiografici; interfacce **DICOM, HL7, GDT, VDDS** [D]. Sono canali verso altri programmi per singolo paziente, non un export dell'archivio [I, passo 2] | Pagina Collegamenti (riletta) |
 | Modulo Collegamenti — contabilità | Flussi contabili | «scambio automatico dei dati di fatture e pagamenti» con Datev, Seac, Sistemi, TeamSystem, Wolters Kluwer, Zucchetti, o tramite FatturaPA [D]; tracciati [N] | Pagina Collegamenti |
-| Documenti firmati (modulo Firma) | Documenti | Firma su signature pad «direttamente nel documento digitale… di solito sotto forma di file PDF»; documenti archiviati nel software [D] | Pagina modulo Firma (letta) |
-| Fatture XML | Documenti fiscali | FatturaPA [D]; vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Pagina Collegamenti |
+| Documenti firmati (modulo Firma) | Archiviazione interna di documenti | Firma su signature pad «direttamente nel documento digitale… di solito sotto forma di file PDF»; documenti archiviati nel software [D]. Un'uscita dei PDF firmati, singola o in blocco, non è documentata [N] | Pagina modulo Firma (letta) |
+| Fatture XML | Documenti fiscali | FatturaPA come canale verso la contabilità [D]; struttura **S-std** (vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md)); salvataggio dei file per lo studio e campi facoltativi valorizzati [N] | Pagina Collegamenti |
 
 ### P3.2 Struttura interna documentata
 
@@ -79,15 +88,24 @@ Nessuna. La presenza di SQL Server non dice nulla dello schema: tabelle e campi 
 
 ### P3.3 Contenuto per categoria
 
-| Categoria | Database / backup (cifrati) | Collegamenti (radiografici) | Collegamenti (contabilità) / XML | Documenti firmati |
+Per il database vanno tenuti separati quattro livelli. Le fonti ne coprono solo il primo:
+
+| Livello | Evidenza |
+|---|---|
+| 1. Contenuto interno dichiarato | Il programma gestisce anagrafiche, agenda, anamnesi, scheda parodontale, prestazioni, piani, fatture, pagamenti, «archiviazione di immagini e documenti», documenti firmati [D, come funzioni] |
+| 2. Possibilità documentata di ottenere file o backup | «backup dei dati crittografati» dichiarato [D]. Chi lo esegua, dove finisca il file e se lo studio possa ottenerlo e conservarlo da sé: **N**. Il modulo Collegamenti dichiara anche «importa/esporta dati pazienti» [D], senza ambito (singolo paziente o archivio) né formato [N] |
+| 3. Contenuto dichiarato o osservato dei file | **N**: nessuna fonte dice che cosa contenga il backup |
+| 4. Lettura fuori da Dentina | **N**: schema non pubblicato, cifratura di livello e chiavi non documentati. Non è una prova di impossibilità: manca solo l'evidenza |
+
+| Categoria | Backup del database | Collegamenti radiografici (per paziente) | Collegamenti contabili / XML | Contesto: dato nel programma |
 |---|---|---|---|---|
-| Anagrafiche | **D** (archivio del programma; leggibilità N) | Dati del paziente verso il sistema esterno **D** | Cessionario **S** (XML) | — |
-| Agenda | **D** | — | — | — |
-| Anamnesi, diario, odontogramma | Anamnesi, scheda parodontale **D**; odontogramma **N** | — | — | Anamnesi firmata **D** (PDF) |
-| Prestazioni, piani, preventivi | **D** | Prescrizione radiografica **D** | Righe XML **S** | Preventivi firmati **D** |
-| Fatture, pagamenti | **D** | — | Flussi **D**; XML **S** | — |
-| Immagini | «archiviazione di immagini e documenti» **D**; le radiografie restano nei sistemi radiografici collegati [I] | — | — | — |
-| Consensi, documenti | **D** | — | — | **D** (PDF; metadati di firma N) |
+| Anagrafiche | **N** | Dati del paziente verso il sistema esterno **D** | Cessionario **S-std** (XML) | **N·app** |
+| Agenda | **N** | — | — | **N·app** |
+| Anamnesi, diario, odontogramma | **N** | — | — | Anamnesi, scheda parodontale **N·app**; anamnesi firmata in PDF **N·app**; odontogramma **N** |
+| Prestazioni, piani, preventivi | **N** | Prescrizione radiografica **D** | Righe XML **S-std** | Preventivi firmati **N·app** |
+| Fatture, pagamenti | **N** | — | «dati di fatture e pagamenti» verso i programmi contabili **D** (tracciati N); XML **S-std** | **N·app** |
+| Immagini | **N** | — | — | «archiviazione di immagini e documenti» **N·app**; radiografie plausibilmente nei sistemi radiografici collegati [I] |
+| Consensi, documenti | **N** | — | — | PDF firmati **N·app** (metadati di firma N) |
 
 ### P3.4 Collegamenti fra dati
 

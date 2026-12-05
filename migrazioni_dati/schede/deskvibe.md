@@ -63,7 +63,16 @@ Nessuna esportazione completa self-service è documentata. Export **parziali** d
 ## Passo 3 — Formati e contenuti
 
 > **Consultazione:** 2026-12-05 · **Ambito:** Deskvibe Dental AI Suite (cloud), Italia; fornitore statunitense · **Nessuna prova svolta.** Host `www.deskvibe.ai` aggiunto all'ambiente di ricerca il 2026-12-05. **Avvertenza sul metodo:** i termini del sito vietano di «Utilizzare sistemi automatizzati (bot, scraper, crawler) per estrarre dati dal sito». Sono state lette con un client automatico una dozzina di pagine pubbliche (home, prezzi, piattaforma, termini, fair use, sette articoli «risorse»), senza aggirare protezioni. Dopo aver letto quella clausola non è stata scaricata altra pagina. Eventuali letture future vanno fatte a mano o chieste al fornitore.
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
 
@@ -104,7 +113,7 @@ Nessun tracciato, schema o campione. Dal sito emerge il modello dei dati (dichia
 | Immagini | **N** | Nel modello interno le immagini sono «associate» con riferimenti DICOM: non è chiaro se le immagini stiano nella piattaforma o restino nell'archivio radiografico dello studio |
 | Consensi e allegati | **N** | Documenti firmati con OTP nell'«Area Documentale»; export N |
 
-Riesportazione assistita (solo nei primi 90 giorni): per **contenuto** il fornitore dichiara «tutti i tuoi dati». Formato e categorie effettive [N].
+Riesportazione assistita (solo nei primi 90 giorni): per **contenuto** il fornitore dichiara «tutti i tuoi dati» → **Dg** per ogni categoria, in quel percorso e in quella finestra. Formato e categorie effettive [N]. Il modello clinico descritto in P3.2 (SOAP, FDI, riferimenti DICOM, firme OTP) è **N·app**.
 
 ### P3.4 Collegamenti fra dati
 

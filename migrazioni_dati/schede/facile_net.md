@@ -71,21 +71,30 @@ Non noti per l'estrazione. Listino documentato solo per licenze e manutenzione (
 ## Passo 3 — Formati e contenuti
 
 > **Consultazione:** 2026-12-05 · **Ambito:** FACILE.net on-premise, Remote App, Windows 365, Italia · **Nessuna prova svolta.**
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
 
 | Percorso | Natura | File e struttura | Evidenza |
 |---|---|---|---|
 | Export Excel di contabilità e magazzino | Dati tabellari | «Bilanci, stampe dei registri e movimenti… esportati in Excel»; «report esportabili in Excel» [D]; colonne [N] | Scheda prodotto (passo 2) |
-| Analisi del controllo di gestione (Pazienti, Attività clinica, Produzione operatori, Pagamenti e scadenze, Richiami, Immagini) e «analisi personalizzate» | Interrogazioni | Export [N] | Scheda prodotto |
+| Analisi del controllo di gestione (Pazienti, Attività clinica, Produzione operatori, Pagamenti e scadenze, Richiami, Immagini) e «analisi personalizzate» | Interrogazioni **nell'applicazione** | Export [N]: le aree esistono a video, non è documentato che escano su file | Scheda prodotto |
 | Fatture XML | Documenti fiscali | FatturaPA, invio al consulente in XML [D]; vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Scheda prodotto |
 | Modulistica | Documenti | Generata in **Microsoft Word** (preventivi, estratti conto, fatture, lettere, consensi) [D] | Scheda prodotto |
-| Archivio documenti MEMORIA ISO | File allegati alla scheda paziente | Documenti generati (anche firmati con firma grafometrica) e file importati nei formati `.doc .docx .rtf .pdf .xls .xlsx .bmp .jpg .png .mp3 .avi .stl` [D]; struttura su disco, nomi, estrazione in blocco [N] | Scheda prodotto |
+| Archivio documenti MEMORIA ISO | Archiviazione **interna** di file nella scheda paziente, non un percorso di estrazione | Accoglie documenti generati (anche firmati con firma grafometrica) e file importati nei formati `.doc .docx .rtf .pdf .xls .xlsx .bmp .jpg .png .mp3 .avi .stl` [D]. Struttura su disco, nomi ed estrazione in blocco [N] | Scheda prodotto |
 | IMAGES.net | Modulo immagini | «esportazione delle immagini archiviate in cartella su CD per la consegna al paziente» [D]; libreria RX LIBRARY con «unica procedura per il backup dei dati» [D]; formato dei file e struttura dell'archivio [N] | Pagina IMAGES.net (letta dopo la consegna) |
-| Invio Sistema TS | Dati fiscali di spesa | Invio «in modalità sincrona» dal programma, con «diagnosi preventiva dei dati» [D]: è il servizio sincrono ufficiale, con i campi del [tracciato ufficiale del Sistema TS](../formati/fatture_xml_e_sistema_ts.md#2-dati-di-spesa-sanitaria-per-il-sistema-tessera-sanitaria-730-precompilato) (**S** per norma). Infomedica offre anche un servizio di invio con verifica dei dati da parte dei tecnici [D] | Pagine prodotto e `info-ts/` (lette dopo la consegna) |
+| Invio Sistema TS | Dati fiscali di spesa | Invio «in modalità sincrona» dal programma, con «diagnosi preventiva dei dati» [D]. Il messaggio inviato segue lo standard del [servizio sincrono del Sistema TS](../formati/fatture_xml_e_sistema_ts.md#2-dati-di-spesa-sanitaria-per-il-sistema-tessera-sanitaria-730-precompilato) (**S-std**), ma l'invio non produce un file per lo studio. Una copia XML scaricabile non è documentata [N], come non lo è quali campi facoltativi il prodotto valorizzi. Infomedica offre anche un servizio di invio con verifica dei dati da parte dei tecnici [D] | Pagine prodotto e `info-ts/` (lette dopo la consegna) |
 | Portale fatture (BlueNext) | Fatture emesse e ricevute | Il commercialista, in sola lettura, può «scaricare tutte le Fatture Emesse e Ricevute in formato xml» [D] | `info-bluenext/` (letta dopo la consegna) |
-| Database del programma | — | Motore [N]; backup configurati dal fornitore nella formula All Inclusive [D] | Passo 2 |
+| Database del programma | Archiviazione interna, **non** un percorso di estrazione | Motore [N]; backup configurati dal fornitore nella formula All Inclusive [D]. Contenuto del backup, sua consegna allo studio e leggibilità fuori dal programma [N] | Passo 2 |
 
 ### P3.2 Struttura interna documentata
 
@@ -93,15 +102,19 @@ Nessuna. L'elenco dei formati accettati da MEMORIA ISO descrive i **file allegat
 
 ### P3.3 Contenuto per categoria
 
-| Categoria | Excel contabilità/magazzino | Analisi controllo di gestione | XML / Word | MEMORIA ISO |
-|---|---|---|---|---|
-| Anagrafiche | — | Area «Pazienti» (anagrafiche e situazioni contabili) **D**, export N | Cessionario **S** (XML) | — |
-| Agenda | — | Richiami **D**, export N | — | — |
-| Anamnesi, diario, odontogramma | — | Attività clinica **D**, export N | — | Anamnesi come documento generato **D** |
-| Prestazioni, piani, preventivi | — | **N** | Preventivi in Word **D**; righe XML **S** | Preventivi come documenti **D** |
-| Fatture, pagamenti, scadenze | Registri, scadenzari **D** | Pagamenti e scadenze **D** | XML **S**; Word **D** | — |
-| Immagini | — | Ricerca immagini **D** | — | Immagini importate (`.bmp .jpg .png`) **D**; IMAGES.net: export in cartella su CD **D**, formato N |
-| Consensi, documenti | — | — | Consensi in Word **D** | Consensi firmati con firma grafometrica **D**; metadati di firma **N** |
+Le colonne sono i **percorsi di uscita documentati**. Le aree di analisi e l'archivio MEMORIA ISO sono nell'ultima colonna, **solo come contesto**: dicono che il dato esiste nel programma, non che esca da un percorso documentato.
+
+| Categoria | Excel contabilità e magazzino | XML FatturaPA (portale BlueNext) | Documenti Word | IMAGES.net, export su CD (per paziente) | Contesto: aree di analisi e MEMORIA ISO |
+|---|---|---|---|---|---|
+| Anagrafiche | Movimenti «raggruppati per… cliente» **D** (anagrafica completa N) | Cessionario **S-std** | — | — | Area «Pazienti» **N·app** |
+| Agenda | — | — | — | — | Richiami **N·app** |
+| Anamnesi, diario, odontogramma | — | — | — | — | Attività clinica **N·app**; anamnesi archiviata come documento **N·app**; odontogramma 3D inseribile nei documenti per il paziente (immagine, non dato) |
+| Prestazioni, piani, preventivi | — | Righe di fattura **S-std** | Preventivi **D** (documento) | — | Preventivi archiviati **N·app** |
+| Fatture, pagamenti, scadenze | Bilanci, registri, movimenti, scadenzari **D** (colonne N) | Fatture emesse e ricevute **S-std** | Fatture, estratti conto **D** (documento) | — | Pagamenti e scadenze **N·app** |
+| Immagini | — | — | — | Immagini archiviate **D** (formato N) | Immagini importate **N·app**; ricerca immagini **N·app** |
+| Consensi, documenti | — | — | Consensi **D** (documento non firmato) | — | Consensi firmati con firma grafometrica **N·app**; metadati di firma **N** |
+
+Nota su FatturaPA: lo standard fissa i campi obbligatori e facoltativi (vedi la [nota](../formati/fatture_xml_e_sistema_ts.md) §1). Il download degli XML è documentato **dal portale BlueNext**, per il commercialista in sola lettura [D]. Quali campi facoltativi FACILE.net valorizzi non è accertato.
 
 ### P3.4 Collegamenti fra dati
 

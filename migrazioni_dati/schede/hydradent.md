@@ -64,7 +64,16 @@ Export «gratuitamente» [D]; tempi [N].
 ## Passo 3 — Formati e contenuti
 
 > **Consultazione:** 2026-12-05 · **Ambito:** Hydradent (cloud: database Convex su AWS Irlanda, file su Backblaze B2 Francoforte), Italia; fornitore in fase di avvio · **Nessuna prova svolta**: la prova di 30 giorni richiede un account. **Termini provvisori:** i Termini (29/09/2026) sono dichiarati dal fornitore stesso «un template iniziale». Tutto ciò che segue vale per quel testo e va riverificato sulla versione definitiva.
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
 
@@ -94,17 +103,17 @@ Nessuno schema pubblico. Lo schema esiste come documento interno citato dalla DP
 
 ### P3.3 Contenuto per categoria
 
-Il codice **D** si basa su «esportazione completa dei dati» (Termini §6) e «Export totale» (FAQ, DPIA). Nessun elenco di entità.
+L'«esportazione completa dei dati» (Termini §6), l'«Export totale» (FAQ, DPIA) e il «JSON dump» non elencano entità. Le categorie che i Termini citano come **dati del Cliente** non sono per questo nominate come contenuto del JSON: sono **Dg**. Sono invece **D** i file che i Termini dicono scaricabili a parte e i PDF della FAQ.
 
-| Categoria | Codice | Evidenza |
-|---|---|---|
-| Anagrafiche | **D** | Termini §6 cita «anagrafiche pazienti» fra i dati del Cliente |
-| Agenda | **D** | Solo tramite l'«export totale» |
-| Anamnesi, diario, odontogramma | **D** | «cartelle cliniche» (Termini §6); PDF delle cartelle (FAQ). Rappresentazione degli eventi per dente nel JSON: N |
-| Prestazioni, listini, piani, preventivi | **D** | Solo tramite l'«export totale» |
-| Fatture, pagamenti, scadenze | **D** + PDF + FatturaPA (solo B2B) | «fatture» (Termini §6); PDF (FAQ) |
-| Immagini | **D** | «radiografie… si scaricano a parte» |
-| Consensi e allegati | **D** per i file (PDF, audio); dati di firma **N** | |
+| Categoria | JSON (export totale) | File a parte / PDF | Evidenza |
+|---|---|---|---|
+| Anagrafiche | **Dg** | — | «anagrafiche pazienti» fra i dati del Cliente (Termini §6) |
+| Agenda | **Dg** | — | Solo tramite l'«export totale» |
+| Anamnesi, diario, odontogramma | **Dg** | PDF delle cartelle **D** (FAQ) | Eventi per dente a video: **N·app**; rappresentazione nel JSON N |
+| Prestazioni, listini, piani, preventivi | **Dg** | — | Solo tramite l'«export totale» |
+| Fatture, pagamenti, scadenze | **Dg** | PDF delle fatture **D** (FAQ); XML FatturaPA **S-std** solo B2B (generazione [D], download N) | |
+| Immagini | **N** (riferimenti ai file nel JSON non descritti) | «radiografie… si scaricano a parte» **D** (formato originale [I]) | DICOM, JPG/PNG/HEIC/TIFF, STL/OBJ/PLY/GLB gestiti dal programma: **N·app** per i formati non nominati nei Termini |
+| Consensi e allegati | **N** | «audio, PDF» **D**; dati di firma **N** | |
 
 ### P3.4 Collegamenti fra dati
 

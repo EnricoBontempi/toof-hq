@@ -89,7 +89,16 @@ Nessun costo documentato per il salvataggio (manuale 2003) né per gli export de
 
 > **Consultazione:** 2026-12-05 · **Nessuna prova svolta.**
 > **Ambiti tenuti distinti:** **[2003]** manuale «HORIZON SQL — Utilità di sistema» (Horizon SQL storico, InterBase), riletto integralmente; **[HB]** documentazione attuale Horizon Blue e pagina download (installer del 26/05/2026, 18/11/2026 e 04/12/2026); **[SD]** documentazione e download di Studio D (installer del 23/11/2026).
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
 
@@ -114,15 +123,19 @@ Nessun costo documentato per il salvataggio (manuale 2003) né per gli export de
 
 ### P3.3 Contenuto per categoria
 
-| Categoria | File di database / backup [2003; HB da verificare] | Riepiloghi HB | XML fatture | Documenti firmati |
-|---|---|---|---|---|
-| Anagrafiche | File pazienti **D** | Elenco clienti/fornitori, elenco cartelle **D** | Cessionario **S** | — |
-| Agenda | File agenda **D** | **N** | — | — |
-| Anamnesi, diario, odontogramma | Cartella clinica nel file pazienti **D**; sondaggi parodontali nel file pazienti **D**; odontogramma: sigle delle prestazioni mostrate sull'odontogramma [D-HB], dato salvato **N** | Statistiche cliniche **D** | — | — |
-| Prestazioni, listini, piani, preventivi | **D** (prestazioni con stato pagato/fatturato; listini in configurazione) | Analisi listini, previsione entrate **D** | Righe **S** | — |
-| Fatture, pagamenti, scadenze | File contabilità **D** | Prima nota, elenco fatture, scadenziario **D** | **S** | — |
-| Immagini | **N**: non elencate tra i file salvati [2003]; la sezione Immagini acquisisce e «collega file esterni» [HB], posizione di archiviazione **N** | — | — | Immagini firmate in cartella dedicata, se configurato **D** |
-| Consensi, documenti | Documenti emessi per paziente **D** (collocazione N) | — | — | Cartella dedicata **D** |
+Per **Horizon SQL storico [2003]** il manuale documenta un backup eseguibile dallo studio e i file che lo compongono: le categorie legate a un file nominato sono **D** per quel percorso. Per **Horizon Blue [HB]** le fonti attuali descrivono dove il programma conserva i dati, non che cosa contenga una copia ottenibile oggi dallo studio: quelle informazioni restano di contesto (**N·app**). Il manuale del 2003 non si estende automaticamente alla versione attuale.
+
+| Categoria | Backup / copia dei file [2003] | Database Horizon Blue [HB] | Riepiloghi HB | XML fatture HB | Documenti firmati HB |
+|---|---|---|---|---|---|
+| Anagrafiche | «tutti i file dei pazienti» **D** | **N·app** | Elenco clienti/fornitori, elenco cartelle **D** | Cessionario **S-std** | — |
+| Agenda | «il file dell'agenda» **D** | **N·app** | **N** | — | — |
+| Anamnesi, diario, odontogramma | Cartella nel file pazienti: **N** (il manuale 2003 non dettaglia il contenuto dei file pazienti) | Cartella e sondaggi «memorizzati direttamente nel file pazienti» **N·app**; odontogramma: sigle a video, dato salvato **N** | Statistiche cliniche **D** (aggregato) | — | — |
+| Prestazioni, listini, piani, preventivi | **N**: il manuale 2003 non dice in quale file stiano prestazioni e listini | Prestazioni con stato pagato/fatturato **N·app** | Analisi listini, previsione entrate **D** | Righe **S-std** | — |
+| Fatture, pagamenti, scadenze | «il file d'archiviazione della contabilità» **D** | **N·app** | Prima nota, elenco fatture, scadenziario **D** | **S-std** (un file per fattura emessa [D]; posizione N) | — |
+| Immagini | **N**: non elencate tra i file salvati | Sezione Immagini che «collega file esterni» **N·app**; posizione **N** | — | — | Immagini firmate in cartella dedicata, se configurato **D** |
+| Consensi, documenti | **N** | Documenti emessi per paziente **N·app** (collocazione N) | — | — | «archiviati in modalità sostitutiva su una cartella dedicata» **D** (formato della firma N) |
+
+Lettura fuori da Horizon: i file `.gbk`/`.gdb` sono InterBase/Firebird, e per i backup compressi il manuale 2003 cita utility di terzi [D-2003]. Credenziali, eventuali ruoli e schema delle tabelle non sono documentati [N]. Il formato generico non garantisce che lo studio sappia leggere e interpretare i dati.
 
 ### P3.4 Collegamenti fra dati
 

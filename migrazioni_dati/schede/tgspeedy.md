@@ -86,7 +86,16 @@ Non noti per l'estrazione.
 ## Passo 3 — Formati e contenuti
 
 > **Consultazione:** 2026-12-05 · **Ambito:** TGSpeedy, verticale studio dentistico: client Windows con dati sui server del fornitore, Italia · **Nessuna prova svolta.** Fonti: schede della «Documentazione tecnica», senza data né versione. Le immagini nelle pagine sono caricate fra il 2019 e il 2020.
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
 
@@ -112,7 +121,7 @@ Questi tracciati descrivono che cosa TGSpeedy **accetta**. Non provano che lo st
 
 ### P3.2 Struttura interna documentata
 
-- **S** solo per i file fiscali (FatturaPA) e per i tracciati di importazione qui sopra.
+- **S-std** solo per i file fiscali (FatturaPA), il cui export è documentato dalla scheda «Esporta fatture elettroniche» e dallo screenshot della maschera. **S-p** solo per i tracciati di importazione qui sopra, che però valgono **in ingresso**.
 - Nessuno schema del database e nessun export delle griglie: le schede sulle griglie descrivono segnalibri e totali di colonna, non un export.
 - Dalle schede emerge il modello dei dati, utile per un campione futuro:
   - una sola entità «persone» per pazienti, clienti e fornitori, distinti dal `RUOLO`, con `SEDE` e «riferimento fiscale» (il pagatore);
@@ -127,10 +136,10 @@ Questi tracciati descrivono che cosa TGSpeedy **accetta**. Non provano che lo st
 |---|---|---|
 | Anagrafiche | **N** | «Elenco completo persone» solo a video, per e-mail, SMS ed etichette. Il CSV `USERS.CSV` documentato è solo **in ingresso** |
 | Agenda | **D** parziale | Google Calendar, solo appuntamenti futuri; stampa del planning |
-| Anamnesi, diario, odontogramma | **N** | Cartelle cliniche citate solo nella conservazione sostitutiva |
+| Anamnesi, diario, odontogramma | **N** | La maschera interventi gestisce anamnesi e piano di terapia: **N·app**. Cartelle cliniche citate nella conservazione sostitutiva, di cui non è documentato il download |
 | Prestazioni, listini, piani, preventivi | **N** | Nessun export citato |
-| Fatture, pagamenti, scadenze | **S** (FatturaPA) + PDF | XML emessi e ricevuti con metadati SdI; PDF dei documenti di incasso e della prima nota; file fiscali (IVA, CU, 770, Ri.Ba.) |
-| Immagini | **N** | Archivio immagini del paziente e dell'intervento; JPG solo dai DVD DICOM |
+| Fatture, pagamenti, scadenze | **S-std** (FatturaPA) + **D** (PDF, file fiscali) | XML emessi e ricevuti con metadati SdI, salvabili dallo studio; PDF dei documenti di incasso e della prima nota; file fiscali (IVA, CU, 770, Ri.Ba.) con tracciati ministeriali non letti in questo passo. L'invio TS è diretto, con ricevuta in PDF: un XML TS per lo studio non è documentato [N] |
+| Immagini | **N** | Archivio immagini del paziente e dell'intervento: **N·app**. JPG solo dai DVD DICOM (utilità in ingresso) |
 | Consensi e allegati | **N** | Fascicoli e modelli firmati nella conservazione sostitutiva (estraibilità N) |
 
 ### P3.4 Collegamenti fra dati

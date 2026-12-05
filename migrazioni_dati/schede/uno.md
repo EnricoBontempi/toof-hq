@@ -64,14 +64,23 @@ Contratto di licenza/assistenza e condizioni su restituzione dati non pubblici (
 ## Passo 3 — Formati e contenuti
 
 > **Consultazione:** 2026-12-05 · **Ambito:** UNO desktop/LAN e modulo My Business Cloud, Italia · **Nessuna prova svolta.**
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
 
 | Percorso | Natura | File e struttura | Evidenza |
 |---|---|---|---|
 | Report di My Business Cloud | Analisi e aggregati (appuntamenti, prestazioni, stato dei preventivi, pazienti; riepilogo per paziente di agenda, cartella clinica, contabilità e prima nota) | «esportati nei principali formati standard» [D]; formati e colonne [N] | Pagina My Business Cloud (passo 2) |
-| Fatture elettroniche / Sistema TS | Documenti fiscali | FatturaPA [I]; vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Funzione dichiarata |
+| Fatture elettroniche / Sistema TS | Documenti fiscali | FatturaPA [I] (**S-std** solo se il file è prodotto); file scaricabili dallo studio [N]; vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Funzione dichiarata |
 | Database del programma | — | Motore, posizione e cifratura [N] (l'ipotesi SQL Server di ricerche precedenti resta non verificata; nessuna fonte trovata il 2026-12-05) | — |
 
 ### P3.2 Struttura interna documentata
@@ -86,7 +95,7 @@ Nessuna. «Principali formati standard» non identifica né formato né tracciat
 | Agenda | **D** (analisi appuntamenti; riepilogo per paziente) | **N** |
 | Anamnesi, diario, odontogramma | Riepilogo «Cartella Clinica» per paziente **D** (contenuto N) | **N** |
 | Prestazioni, piani, preventivi | Prestazioni e stato dei preventivi **D** (aggregati) | **N** |
-| Fatture, pagamenti | Contabilità paziente e prima nota **D** | XML [I] |
+| Fatture, pagamenti | Contabilità paziente e prima nota **D** | XML FatturaPA [I], file per lo studio **N** |
 | Immagini | **N** | **N** |
 | Consensi, documenti | **N** | **N** |
 

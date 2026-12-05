@@ -65,7 +65,16 @@ Account attivo. L'export autonomo vale «finché il contratto è attivo» [D]. R
 ## Passo 3 — Formati e contenuti
 
 > **Consultazione:** 2026-12-05 · **Ambito:** odontia.cloud (cloud), Italia · **Nessuna prova svolta**: la prova di 7 giorni richiede registrazione e carta.
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
 
@@ -81,7 +90,7 @@ Account attivo. L'export autonomo vale «finché il contratto è attivo» [D]. R
 
 ### P3.2 Struttura interna documentata
 
-- **S** solo per i file normati (FatturaPA; tracciato TS non letto in questo passo).
+- **S-std** solo per i file normati: FatturaPA e tracciato TS, quest'ultimo letto dopo la consegna (vedi la [nota](../formati/fatture_xml_e_sistema_ts.md) §2). È l'unico prodotto del censimento che documenta il **download** degli XML inviati al Sistema TS. Quali campi facoltativi valorizzi resta N.
 - Nessuno schema dei dati clinici. Le pagine dei moduli descrivono il modello a video:
   - odontogramma «Schema dentale **SVG** con ogni dente cliccabile», annotazioni «per superficie (mesiale, distale, vestibolare...)», «storico per dente con date e note», denti decidui;
   - scheda parodontale «6 punti per dente»;
@@ -94,15 +103,15 @@ Account attivo. L'export autonomo vale «finché il contratto è attivo» [D]. R
 
 | Categoria | Durante il contratto, in autonomia | Dopo la cessazione, su richiesta |
 |---|---|---|
-| Anagrafiche | **N** | **D** («i dati», formato di uso comune) |
-| Agenda | **N** | **D** |
-| Anamnesi, diario, odontogramma | **D** come PDF dei documenti dei pazienti (quali documenti: N); dati strutturati **N** | **D** (rappresentazione dell'odontogramma N) |
-| Prestazioni, listini, piani, preventivi | **N** | **D** |
-| Fatture, pagamenti, scadenze | **D** fatture (formato N) + **S** FatturaPA + XML TS; pagamenti e scadenze N; «report» D | **D** |
-| Immagini | **N** | **D** (formato N) |
-| Consensi e allegati | **D** («documenti e i PDF dei Pazienti») | **D** |
+| Anagrafiche | **N** | **Dg** («i dati», formato di uso comune) |
+| Agenda | **N** | **Dg** |
+| Anamnesi, diario, odontogramma | **D** come PDF dei documenti dei pazienti (quali documenti: N); dati strutturati **N** | **Dg** (rappresentazione dell'odontogramma N) |
+| Prestazioni, listini, piani, preventivi | **N** | **Dg** |
+| Fatture, pagamenti, scadenze | **D** fatture (formato N); XML FatturaPA **S-std**, generati e conservati dal modulo (download dell'XML non nominato); XML TS scaricabili **S-std**; pagamenti e scadenze N; «report» **D** (contenuto N) | **Dg** |
+| Immagini | **N** | **Dg** (formato N) |
+| Consensi e allegati | **D** («documenti e i PDF dei Pazienti») | **Dg** |
 
-Il codice **D** della colonna «dopo la cessazione» poggia sull'art. 17, che parla di «esportazione dei dati» senza elencare categorie. È una lettura estensiva: il contratto non garantisce espressamente ogni categoria.
+Il codice **Dg** della colonna «dopo la cessazione» poggia sull'art. 17, che parla di «esportazione dei dati» senza elencare categorie: il contratto non garantisce espressamente ogni categoria.
 
 ### P3.4 Collegamenti fra dati
 

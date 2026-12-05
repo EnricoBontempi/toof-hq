@@ -103,7 +103,16 @@ Le evidenze di questa sezione provengono dalle **Condizioni contrattuali italian
 
 > **Consultazione:** 2026-12-05 · **Nessuna prova svolta.**
 > **Ambito delle fonti, tenuto distinto:** **[ZA]** manuale «CGM XDENT Software — Quick Guide» v1.2, **dicembre 2016**, edizione sudafricana (revisione letta nel PDF), e schede di formazione «Dentalwize XDENT training reference sheet» dell'11/05/2022, sempre CGM Sudafrica. **[IT]** Condizioni CGM XDent 02/07/2024 e sito `xdent.it`. Nulla di [ZA] si estende automaticamente all'edizione italiana.
-> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Codici (legenda rivista il 2026-12-05, vedi [`03_formati.md` §2](../03_formati.md#2-metodo)):** ogni codice vale **per il percorso di estrazione** della riga o della colonna, non per l'applicazione.
+> - **S-p**: campi documentati dal prodotto per quel percorso.
+> - **S-std**: file dichiarato conforme a uno standard pubblico (FatturaPA, Sistema TS). Lo standard dice quali campi sono obbligatori o facoltativi, non quali il prodotto valorizza né se lo studio possa scaricare il file.
+> - **C**: campione pubblico (fonte e versione indicate).
+> - **D**: categoria dichiarata inclusa in quel percorso.
+> - **Dg**: percorso dichiarato «completo» o «con tutti i dati» senza elenco; l'inclusione della categoria non è verificata.
+> - **N·app**: dato presente nell'applicazione o nel database interno, contenuto dell'export non accertato.
+> - **A**: assente da una specifica pubblicata.
+> - **E**: esplicitamente esclusa.
+> - **N**: non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
 
@@ -124,15 +133,17 @@ Nessun tracciato pubblico, né per il backup né per i report. Il formato dichia
 
 ### P3.3 Contenuto per categoria
 
-| Categoria | Backup locale [ZA] | Report / elenchi [ZA] | Servizi CGM [IT] | XML fatture [IT] |
+| Categoria | Backup locale [ZA] | Report / elenchi [ZA] | Servizi CGM [IT] | XML fatture [IT] (generazione [I], download N) |
 |---|---|---|---|---|
-| Anagrafiche | **N** (contenuto del backup non elencato) | Export elenco pazienti **D**; report pazienti **D** | **D** generica («i dati presenti sui server CGM») | Dati del cessionario **S** |
-| Agenda | **N** | Report appuntamenti **D** | **D** generica | — |
-| Anamnesi, diario, odontogramma | **N** | Report «Medical History» **D** (aggregato, campi N); odontogramma **N** | **D** generica | — |
-| Prestazioni, piani, preventivi | **N** | **N** | **D** generica | Righe fattura **S** |
-| Fatture, pagamenti | **N** | Elenco ricevute **D**; report contabili **D** | **D** generica | **S** (schema pubblico) |
-| Immagini, radiografie | Ripristino parziale «image» **D** → immagini parte del backup [ZA] | — | **N** | — |
+| Anagrafiche | **N** (contenuto del backup non elencato) | Export elenco pazienti **D**; report pazienti **D** | **Dg** («i dati presenti sui server CGM») | Dati del cessionario **S-std** |
+| Agenda | **N** | Report appuntamenti **D** | **Dg** | — |
+| Anamnesi, diario, odontogramma | **N** | Report «Medical History» **D** (aggregato, campi N); odontogramma **N** | **Dg** | — |
+| Prestazioni, piani, preventivi | **N** | **N** | **Dg** | Righe fattura **S-std** |
+| Fatture, pagamenti | **N** | Elenco ricevute **D**; report contabili **D** | **Dg** | **S-std** |
+| Immagini, radiografie | Ripristino parziale «image» **D** [ZA]: il backup contiene immagini, formato N | — | **N** | — |
 | Consensi, documenti, allegati | Ripristino parziale «documents» **D** [ZA] | — | **N** | — |
+
+«Dg» per i servizi CGM: le Condizioni promettono la consegna dei dati senza elencare categorie. L'inclusione di ciascuna categoria non è verificata. L'XML fatture è uno standard (**S-std**): che l'edizione italiana generi FatturaPA è un'inferenza, e il salvataggio dei file per lo studio non è documentato.
 
 ### P3.4 Collegamenti fra dati
 
