@@ -1,6 +1,6 @@
 # Dentus (jErgoSoft) — scheda di esportazione (Passo 2)
 
-**Blocco:** B · **Variante:** applicazione Java installata (Windows, macOS, Linux), monoutenza o LAN; database sul PC, su un NAS o «sul sito… (in cloud)» · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune ampie, da discutere
+**Blocco:** B · **Variante:** applicazione Java installata (Windows, macOS, Linux), monoutenza o LAN; database sul PC, su un NAS o «sul sito… (in cloud)» · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune ampie, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -55,3 +55,45 @@ Non noti.
 **Verifiche necessarie:**
 1. Domanda a jErgoSoft: «Quale motore SQL usa Dentus? Come si esegue il backup e in quale formato? Lo studio può esportare anagrafiche, appuntamenti, cartelle/odontogramma, preventivi, parcelle, pagamenti, immagini e documenti in CSV/Excel? Quali campi sono cifrati e con quale chiave? Cosa succede ai dati e al programma a fine abbonamento? Costi e tempi di un'estrazione completa?».
 2. Prova con dati fittizi (la pagina «prova-dentus-subito» richiede registrazione: non svolta).
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** Dentus (Java; database su PC, NAS o «in cloud»), Italia · **Nessuna prova svolta.** Il sito `dentus.it` non è tra gli host raggiungibili da questa sessione: le pagine non sono state rilette e si usano i contenuti letti nel passo 2. Una ricerca web del 2026-12-05 su backup, database ed export di Dentus non ha dato risultati pertinenti.
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+| Percorso | Natura | Formato | Evidenza |
+|---|---|---|---|
+| Database | Server SQL descritto come «lo stesso… utilizzato dalle grandi aziende come Facebook e Google» | Motore **[N]**. MySQL o MariaDB è solo un'ipotesi suggerita dalla frase [I], e non va usata come dato | Pagina «Caratteristiche» (passo 2) |
+| «Procedura di backup semplice e rapida» | Copia ripristinabile | Menu, file ed eventuale dump **[N]** | Pagina «Caratteristiche» (passo 2) |
+| Cifratura selettiva | Proprietà dei dati | I dati di chi non ha dato un consenso esplicito «vengono scritti in modo criptato» → una copia grezza del database conterrebbe campi cifrati [I]. Quali campi, con quale algoritmo e quale chiave: [N] | Pagina «Caratteristiche» (passo 2) |
+| Scheda Riepiloghi | Ricerche e grafici su parcelle, pazienti, preventivi, immagini, appuntamenti | Uscita su file **[N]** | Pagina «Gestione studio» (passo 2) |
+| Stampe | Cartella clinica, schede anagrafiche e anamnestiche, agende | Stampa (PDF non dichiarato) | Passo 2 |
+| Fatture elettroniche, modulo MEF730 | Documenti fiscali; invio TS | FatturaPA [I] (vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md)); contenitore [N] | Passo 2 |
+| «Sync. Agenda» (piani Premium ed Elite) | Sincronizzazione | Destinazione [N] | Pagina «Prezzi» (passo 2) |
+
+### P3.2 Struttura interna documentata
+
+Nessuna: nessuno schema, tracciato, campione o manuale pubblico.
+
+### P3.3 Contenuto per categoria
+
+Tutte le categorie: **N** per qualsiasi file in uscita. Gestirle nel programma (anagrafiche, agenda, cartella, preventivi, parcelle, immagini) è dichiarato, ma non è documentato che cosa finisca nel backup o in un export. Fatture: FatturaPA plausibile [I].
+
+### P3.4 Collegamenti fra dati
+
+Non documentati.
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Risposta scritta di jErgoSoft: motore e versione del database, formato del backup (dump SQL o copia dei file), campi cifrati e gestione della chiave, export disponibili da «Riepiloghi».
+2. Installazione di prova con dati fittizi (passo 4): eseguire il backup e osservare i file prodotti.
+3. Rilettura delle pagine `dentus.it` quando l'host sarà disponibile, per controllare che le dichiarazioni del passo 2 siano ancora valide.
+
+**Per dimostrare un limite effettivo:** il punto critico è la cifratura dei dati dei pazienti senza consenso esplicito. Per affermare che una copia del database sia inutilizzabile senza il fornitore serve sapere dove risiede la chiave (punto 1). Oggi è solo un rischio plausibile [I], non un limite accertato.
+
+**Fonti del passo 3:** fonti del passo 2 (non rilette, host non disponibile); ricerca web del 2026-12-05, senza risultati pertinenti.

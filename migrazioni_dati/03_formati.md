@@ -2,7 +2,7 @@
 
 **Missione:** Migrazioni dati ([`roadmap.md`](roadmap.md)) · **Base:** passo 1 [`01_censimento.md`](01_censimento.md) e passo 2 [`02_esportazione.md`](02_esportazione.md), approvati (revisione del passo 2 nel commit `2896be7`)
 **Data di consultazione delle fonti:** 2026-12-05
-**Stato:** IN CORSO — checkpoint 5/8 (vedi §6)
+**Stato:** IN CORSO — checkpoint 6/8 (vedi §6)
 
 ---
 
@@ -70,6 +70,9 @@ Colonne di contenuto: **Anag.** anagrafiche · **Agenda** · **Clin.** anamnesi,
 | Dento — FileMaker (Mac/Windows) | `Esporta dati` per la reimportazione in Dento | 29–34 `temp*.fmp12` (`.fp7` fino a Dento 5); cartella del programma con file FileMaker `.usr`; account FileMaker richiesto, «esporta record» disattivato | Nessuna | D (Excel escluso nella copia distribuita) | D | D | D | D + FatturaPA per fattura + Excel 730 | N (indizi di campi contenitore interni) | N | — | [scheda](schede/dento.md#passo-3--formati-e-contenuti) |
 | DrawDent Desktop | Backup degli archivi; XML; Excel | Backup in formato N; FatturaPA; Excel per ANDI Brain (TS); Excel registro UDI; PDF | Solo campi a video (UDI, odontogramma) | D (backup) | D (backup) | D (backup); PDF | D (backup); PDF | D / S (FatturaPA) | D (estrazione N) | D (estrazione N) | — | [scheda](schede/drawdent.md#passo-3--formati-e-contenuti) |
 | DrawDent Cloud | Export filtrati | CSV agenda, statistiche prestazioni e UDI; Prima Nota in formato Excel; PDF | Solo campi a video (FDI, superfici, stati; UDI con SHA-256) | N | D (CSV) | N (PDF) | D (CSV aggregato) | D (Prima Nota) | D (estrazione N) | D (estrazione N) | Solo nell'interfaccia | idem |
+| TGSpeedy — client Windows, dati presso il fornitore | Esportazioni contabili; stampe; conservazione sostitutiva | XML FatturaPA emessi/ricevuti (+ metadati SdI); file fiscali (IVA, CU, 770, Ri.Ba.); PDF per documento; pacchetto di conservazione firmato (scaricabilità N) | Solo FatturaPA; tracciati CSV documentati soltanto **in ingresso** (`USERS.CSV`, `TEMPLATES.CSV`) | N | D (Google Calendar, futuri) | N | N | S + PDF | N | N | Solo nel modello interno (persone/ruolo, interventi, prescrizioni) | [scheda](schede/tgspeedy.md#passo-3--formati-e-contenuti) |
+| Dentus — Java, database su PC/NAS/cloud | Backup dichiarato | Motore SQL e formato del backup N; campi cifrati per i pazienti senza consenso | Nessuna | N | N | N | N | N (FatturaPA plausibile) | N | N | — | [scheda](schede/dentus.md#passo-3--formati-e-contenuti) |
+| Open Kanino — cloud | Export autonomo da `Impostazioni → Account` (**obbligo nel DPA**) | Tabelle in XML + immagini e documenti in ZIP; struttura, nomi e schema non pubblicati | Nessuna (solo l'elenco dei dati trattati, DPA all. 1) | D | D | D (anamnesi, diario); odontogramma N | D | D + FatturaPA | D | D (documenti); dati di firma N | Immagine → piano/dente nel modello interno; nell'export N | [scheda](schede/open_kanino.md#passo-3--formati-e-contenuti) |
 
 ## 5. Evidenze da acquisire nel passo 4
 
@@ -85,12 +88,12 @@ Ordine e raggruppamento dei checkpoint come al passo 2.
 | 2 | Windent, UNO, ConfiDent | Completato | `aa367d6` |
 | 3 | Horizon Blue/Studio D, FACILE.net, DENTIX | Completato | `b947baa` |
 | 4 | Dentina, MIND, GipoDental | Completato | `11d0f72` |
-| 5 | DentalOpera, Dento, DrawDent | Completato | (questo commit) |
-| 6 | TGSpeedy, Dentus, Open Kanino | Da fare | — |
+| 5 | DentalOpera, Dento, DrawDent | Completato | `764f943` |
+| 6 | TGSpeedy, Dentus, Open Kanino | Completato | (questo commit) |
 | 7 | Deskvibe Dental, Odontia, GestionaleDentale/GesDent | Da fare | — |
 | 8 | DentalManager, Hydradent, Treatbase | Da fare | — |
 
-**Ricerche incomplete aperte:** XDENT — nessuna fonte italiana sul formato; OrisDent — area clienti riservata; Windent — sito non leggibile da client automatico in questo passo, area «Riservato»; UNO e ConfiDent — nessuna documentazione tecnica pubblica; CAES — schema Firebird non pubblicato, Studio D senza motore dichiarato; FACILE.net e DENTIX — siti non inclusi tra gli host di questa sessione (contenuti del passo 2), nessuna fonte tecnica in rete; Dentina — livello della cifratura non documentato; MIND — DPA non pubblico; GipoDental — nessun help center pubblico; DentalOpera — colonne degli XLS e conferma dei pulsanti in NEXT non verificabili senza account; Dento — tabelle FileMaker e privilegi non pubblicati; DrawDent — formato del backup Desktop non dichiarato, pagina di confronto non riscaricata (connessione interrotta); Sistema TS — tracciato ufficiale non letto (portale non raggiunto).
+**Ricerche incomplete aperte:** XDENT — nessuna fonte italiana sul formato; OrisDent — area clienti riservata; Windent — sito non leggibile da client automatico in questo passo, area «Riservato»; UNO e ConfiDent — nessuna documentazione tecnica pubblica; CAES — schema Firebird non pubblicato, Studio D senza motore dichiarato; FACILE.net e DENTIX — siti non inclusi tra gli host di questa sessione (contenuti del passo 2), nessuna fonte tecnica in rete; Dentina — livello della cifratura non documentato; MIND — DPA non pubblico; GipoDental — nessun help center pubblico; DentalOpera — colonne degli XLS e conferma dei pulsanti in NEXT non verificabili senza account; Dento — tabelle FileMaker e privilegi non pubblicati; DrawDent — formato del backup Desktop non dichiarato, pagina di confronto non riscaricata (connessione interrotta); TGSpeedy — scaricabilità del pacchetto di conservazione ed export delle griglie non documentati; Dentus — host `dentus.it` non raggiungibile da questa sessione (contenuti del passo 2), motore e backup non dichiarati; Open Kanino — schema XML e struttura dello ZIP non pubblicati, export non provato senza account; Sistema TS — tracciato ufficiale non letto (portale non raggiunto).
 
 ## 7. Correzioni e segnalazioni sui passi precedenti
 

@@ -1,6 +1,6 @@
 # TGSpeedy — verticale studio dentistico (SIRIO Informatica) — scheda di esportazione (Passo 2)
 
-**Blocco:** B · **Variante:** programma per Windows con dati in una «server farm» del fornitore (client installato + dati ospitati), più il portale web TGSWeb. Un'installazione con dati nello studio non è documentata · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere
+**Blocco:** B · **Variante:** programma per Windows con dati in una «server farm» del fornitore (client installato + dati ospitati), più il portale web TGSWeb. Un'installazione con dati nello studio non è documentata · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -80,3 +80,69 @@ Non noti per l'estrazione.
 1. Domanda a SIRIO Informatica: «Lo studio può esportare l'intero archivio del verticale dentale (anagrafiche, agenda, cartella, odontogramma, piani, preventivi, fatture, incassi, fascicoli e immagini, firme)? Con quali menu e formati? Le "interrogazioni" esportano in CSV/Excel? Alla cessazione consegnate il database, in che formato, con quali costi e tempi?».
 2. Copia del contratto di attivazione (clausole su cessazione e restituzione).
 3. Demo con dati fittizi per verificare le voci della maschera «Esportazioni contabili» e l'eventuale export delle griglie.
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** TGSpeedy, verticale studio dentistico: client Windows con dati sui server del fornitore, Italia · **Nessuna prova svolta.** Fonti: schede della «Documentazione tecnica», senza data né versione. Le immagini nelle pagine sono caricate fra il 2019 e il 2020.
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+Non esiste un pacchetto complessivo documentato: niente backup scaricabile, dump o API. I dati risiedono nella «server farm» del fornitore. Le uscite documentate sono:
+
+| Percorso | Natura | Formato | Evidenza |
+|---|---|---|---|
+| `Orologio > Operazioni > Funzioni contabili > Esportazioni contabili` | Maschera unica di esportazioni **fiscali e contabili** | Lo screenshot della pagina (caricato 12/2019) elenca: «Generazione file Ri. Ba.», «Generazione file IntraStat», «Generazione File Modello IVA», «Modello 770 (NO PAGHE)», «Generazione File Certificazione Unica», «Comunicazioni IVA trimestrali», «Comunicazioni fatture emesse e ricevute», «Fattura Elettronica (Test…)», «Esporta fatture elettroniche». Una scheda successiva aggiunge «Trasmissione Dati Portale Tessera Sanitaria». Pulsanti: «Invia il file tramite e-mail», «Firma File (conversione in "p7m")», «Salva il file» | Schede «Esportazione fatture elettroniche» e «Trasmissione dati portale TS»; screenshot **C** |
+| «Esporta fatture elettroniche» | Documenti fiscali | **XML FatturaPA** emessi e/o ricevuti, per data di emissione o di ricezione. Opzione per includere i file XML dei metadati e delle notifiche SdI. Contenitore del salvataggio (cartella o ZIP) non indicato. Vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Scheda omonima |
+| «Trasmissione Dati Portale Tessera Sanitaria» | Invio telematico, non file per lo studio | Invio diretto con credenziali TS; ricevuta in **PDF** salvata nei fascicoli | Scheda omonima |
+| Stampa da maschere di elenco (documenti di incasso, prima nota) | Documenti | **PDF**, uno per documento o movimento, in una cartella a scelta; oppure stampa dell'elenco a video | Schede «Stampare un documento…» e «Stampa di massa movimenti di prima nota» |
+| `Sistema > Importazione immagini DICOM` | Utilità su DVD esterni | Immagini DICOM da DVD verso **JPG** su disco, oppure acquisizione nell'archivio immagini del paziente o dell'intervento | Scheda omonima |
+| Conservazione sostitutiva | **Archivio legale**, non export | Pacchetto firmato con smart card e marcato temporalmente, che contiene fatture, file, firme, «modelli firmati, cartelle cliniche, file presenti nei fascicoli». Conservato «per un periodo minimo di 20 anni», consultabile «attraverso semplici strumenti di ricerca». Non è documentato se il pacchetto si possa scaricare, né il suo formato | Scheda omonima |
+| Google Calendar | Sincronizzazione | Eventi futuri per agenda e operatore | Passo 2 |
+
+**Fascicoli:** i file restano archiviati nel sistema. All'apertura TGSpeedy crea **copie locali temporanee**, intercetta le modifiche e poi elimina le copie. Con le cartelle «Atomiche» scarica in locale l'intero contenuto della cartella (scheda «Gestire i fascicoli»). È un meccanismo di modifica, non di estrazione: un export in blocco dei fascicoli non è documentato [N].
+
+**Tracciati in ingresso, da non confondere con un export:** le schede «Importazione persone» e «Importazione modelli» documentano due CSV **di importazione** in TGSpeedy (`Orologio > Sistema > Importazione dati`):
+- `USERS.CSV`: separatore `|`, nessun delimitatore di testo, decimali con il punto. Colonne obbligatorie `ID`, `RUOLO`, `SEDE`, `NOMINATIVO`; facoltative `COGNOME`, `NOME`, `SESSO`, `DATA DI NASCITA` (gg/MM/aaaa), `LOCALITA DI NASCITA (CATASTALE)`, `CODICE FISCALE`, `PIVA`, `INDIRIZZO`, `EMAIL`, `RECAPITI`, `RIF. FISCALE`, `PREFISSO` e colonne aggiuntive libere. Abbinamento per codice fiscale, poi per `ID`.
+- `TEMPLATES.CSV`: colonne con prefissi `NOMINATIVO_`, `OPERATORE_`, `MODELLO_`, più `MODELLO_DESCRIZIONE`. Un solo tipo di modello per file; i ritorni a capo vanno sostituiti con il codice `)*%./`.
+
+Questi tracciati descrivono che cosa TGSpeedy **accetta**. Non provano che lo stesso formato si possa ottenere in uscita.
+
+### P3.2 Struttura interna documentata
+
+- **S** solo per i file fiscali (FatturaPA) e per i tracciati di importazione qui sopra.
+- Nessuno schema del database e nessun export delle griglie: le schede sulle griglie descrivono segnalibri e totali di colonna, non un export.
+- Dalle schede emerge il modello dei dati, utile per un campione futuro:
+  - una sola entità «persone» per pazienti, clienti e fornitori, distinti dal `RUOLO`, con `SEDE` e «riferimento fiscale» (il pagatore);
+  - prestazioni come «oggetti» gerarchici (radice, nodi);
+  - la «maschera interventi» fa da cartella clinica, con «piano di terapia, localizzazione delle prestazioni mediche, anamnesi, archiviazione di lastre radiografiche, filmati video, memo vocali»;
+  - prescrizioni odontotecniche collegate alla cartella, con stati (in compilazione, preventivato, accettato, rifiutato, consegnato, respinto) e preventivi;
+  - firme «ad inchiostro elettronico» sui modelli.
+
+### P3.3 Contenuto per categoria
+
+| Categoria | Codice | Evidenza |
+|---|---|---|
+| Anagrafiche | **N** | «Elenco completo persone» solo a video, per e-mail, SMS ed etichette. Il CSV `USERS.CSV` documentato è solo **in ingresso** |
+| Agenda | **D** parziale | Google Calendar, solo appuntamenti futuri; stampa del planning |
+| Anamnesi, diario, odontogramma | **N** | Cartelle cliniche citate solo nella conservazione sostitutiva |
+| Prestazioni, listini, piani, preventivi | **N** | Nessun export citato |
+| Fatture, pagamenti, scadenze | **S** (FatturaPA) + PDF | XML emessi e ricevuti con metadati SdI; PDF dei documenti di incasso e della prima nota; file fiscali (IVA, CU, 770, Ri.Ba.) |
+| Immagini | **N** | Archivio immagini del paziente e dell'intervento; JPG solo dai DVD DICOM |
+| Consensi e allegati | **N** | Fascicoli e modelli firmati nella conservazione sostitutiva (estraibilità N) |
+
+### P3.4 Collegamenti fra dati
+
+Gli identificativi negli export non sono documentati. Il modello interno collega persone (`ID`, codice fiscale, ruolo, riferimento fiscale) → interventi/cartella → prescrizioni → preventivi → fatture, e fascicoli → anagrafiche. Nei file FatturaPA il collegamento al paziente passa solo da codice fiscale e nominativo. Codifica dei denti [N].
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Domanda a SIRIO Informatica: è possibile un'estrazione del database del verticale dentale, e in quale formato? Il pacchetto di conservazione sostitutiva si può scaricare, e in quale struttura? Esiste un export delle griglie (Excel o CSV) dal menu «ruota dentata»?
+2. Demo con dati fittizi (passo 4): voci attuali della maschera «Esportazioni contabili» e menu delle griglie.
+
+**Per dimostrare un limite effettivo:** nessuna categoria clinica è dichiarata esclusa. Le esportazioni documentate sono però tutte fiscali o contabili, e i dati stanno sui server del fornitore. Il dato clinico resta quindi non accertato finché il punto 1 non ha risposta.
+
+**Fonti del passo 3 (lette integralmente il 2026-12-05, prefisso `https://www.tgspeedy.it/documentazione-tecnica/`):** `esportazione-fatture-elettroniche/` (con lo screenshot `wp-content/uploads/2019/12/image-80.png`), `trasmissione-dati-portale-tessera-sanitaria/`, `conservazione-sostitutiva/`, `gestire-i-fascicoli/`, `importare-immagini-dicom/`, `firmare-un-documento-con-inchiostro-elettronico/`, `generare-un-preventivo-da-un-intervento/`, `procedura-di-gestione-della-prescrizione-odontotecnica/`, `gestione-oggetti/`, `importazione-persone/`, `importazione-modelli/`, `ottenere-un-elenco-completo-persone/`, `stampa-di-massa-movimenti-di-prima-nota/`, `impostare-un-segnalibro-nelle-griglie/`, `visualizzare-i-totali-di-colonna/`, `gestione-maschere-configurate/`.

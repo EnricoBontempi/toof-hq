@@ -1,6 +1,6 @@
 # Open Kanino (Lime Time Software) — scheda di esportazione (Passo 2)
 
-**Blocco:** B · **Variante:** 100% cloud (browser, `app.openkanino.it`); piani FREE, PLUS, ENTERPRISE · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere
+**Blocco:** B · **Variante:** 100% cloud (browser, `app.openkanino.it`); piani FREE, PLUS, ENTERPRISE · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -62,3 +62,83 @@
 **Verifiche necessarie:**
 1. Account di prova con dati fittizi: eseguire l'export da `Impostazioni → Account` e documentare l'elenco delle tabelle XML, lo schema, la struttura dello ZIP e la presenza di odontogramma e firme (richiede registrazione: non svolta).
 2. Domanda al fornitore: «Il backup in `Impostazioni → Account` contiene tutte le tabelle o solo i "dati principali"? È disponibile nel piano FREE? Esiste una descrizione dello schema XML?».
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** Open Kanino (cloud, `app.openkanino.it`), piani FREE, PLUS ed ENTERPRISE; fornitore spagnolo, servizio in italiano · **Nessuna prova svolta**: l'export richiede un account, non creato.
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+**Che cosa è promesso.** È l'unico prodotto del censimento con un export completo descritto **nel contratto**. Le formulazioni sono tre, non del tutto coincidenti:
+
+| Fonte | Testo | Portata |
+|---|---|---|
+| DPA v2.1 (24/11/2026) §11.2 | «il Titolare può esportare in autonomia **tutti i propri dati** dall'account principale (Impostazioni → Account): **tabelle in formato XML**, immagini diagnostiche e documenti in **archivio ZIP**» | Obbligo contrattuale: tutto, in XML + ZIP |
+| Termini del servizio (09/10/2026) §2.1 | «la possibilità di scaricare dei propri backup contenenti i **dati principali**… Il **backup completo** è scaricabile in qualsiasi momento dall'account principale…: i dati in formato XML, le immagini diagnostiche e i documenti in un archivio ZIP» | «Dati principali» e «backup completo» nello stesso paragrafo |
+| Home | «Scarica in qualsiasi momento un backup dei tuoi dati, crea archivi personalizzati o esporta istantaneamente **qualsiasi tabella in un formato universale**» | Dichiarazione commerciale; il «formato universale» non è nominato |
+
+**Che cosa è documentato.** Solo questo:
+- percorso di menu: `Impostazioni → Account` dell'account principale;
+- formati: XML per le tabelle, ZIP per immagini e documenti.
+
+**Non** sono documentati:
+- se XML e ZIP siano file separati o uno solo;
+- nomi dei file e struttura delle cartelle;
+- elenco delle tabelle;
+- schema XML, codifica dei caratteri, formati di date e importi;
+- formato delle immagini (originale o convertito; DICOM non citato);
+- nomi dei file nello ZIP e loro collegamento ai record XML.
+
+Non esistono guide operative né campioni pubblici: la sitemap del sito contiene solo home, privacy e termini. Una ricerca web del 2026-12-05 non ha trovato descrizioni di terzi.
+
+**Altri percorsi:**
+- **Fattura elettronica:** «Crea ed esporta… in formato XML» → FatturaPA [I] (vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md)).
+- **Sistema TS:** invio dei dati di spesa «su istruzione dello studio» (DPA, allegato 1); file per lo studio [N].
+- **Backup giornaliero del fornitore** (T&C §2.1): copia di continuità, non consegnata.
+
+### P3.2 Struttura interna documentata
+
+Nessuna. Il contratto fissa i **formati** (XML, ZIP), non la **struttura**. L'allegato 1 del DPA descrive i dati *trattati*, non il contenuto dell'export. È però il riferimento più preciso per verificare un futuro campione:
+- **attività:** «agenda e appuntamenti, cartella clinica e diario clinico, piani di cura, preventivi, fatturazione e pagamenti, archivio di immagini e documenti, comunicazioni ai pazienti (email, SMS, WhatsApp)…, invio dei dati di spesa al Sistema Tessera Sanitaria»;
+- **dati comuni:** «Dati anagrafici e codice fiscale; dati di contatto; appuntamenti; dati amministrativi, di fatturazione e di pagamento; **firme apposte sui documenti**; dati di accesso degli utenti dello studio»;
+- **dati sanitari:** «anamnesi, diario clinico, piani di cura e prestazioni, immagini diagnostiche e documenti clinici»;
+- **dati importati da servizi esterni** collegati dallo studio (per esempio fatture ricevute da Fatture in Cloud), «trattati come gli altri dati del Titolare».
+
+### P3.3 Contenuto per categoria
+
+Il codice **D** indica qui un'inclusione **dichiarata dal contratto** («tutti i propri dati», DPA §11.2), letta insieme all'allegato 1. Non è una struttura verificata.
+
+| Categoria | Codice | Evidenza |
+|---|---|---|
+| Anagrafiche | **D** | Allegato 1; tabelle XML |
+| Agenda | **D** | Allegato 1 («appuntamenti») |
+| Anamnesi, diario, odontogramma | **D** per anamnesi e diario; **N** per l'odontogramma | L'odontogramma («interattivo nei piani di trattamento», home) non è nominato nell'allegato 1. Come venga rappresentato nell'XML non si sa |
+| Prestazioni, listini, piani, preventivi | **D** | Allegato 1 («piani di cura e prestazioni», «preventivi»); listini citati solo in home |
+| Fatture, pagamenti, scadenze | **D** + FatturaPA | Allegato 1; XML fattura elettronica |
+| Immagini | **D** | «immagini diagnostiche… in archivio ZIP» |
+| Consensi e allegati | **D** per i documenti; **N** per i dati di firma | Documenti nello ZIP. La home precisa che con la firma grafometrica «i dati della firma sono cifrati e il documento firmato resta protetto». Non è noto se l'export contenga il PDF firmato, i dati biometrici cifrati o entrambi |
+
+Nessuna categoria è esplicitamente esclusa. La riserva è la formula dei «dati principali» (T&C §2.1).
+
+### P3.4 Collegamenti fra dati
+
+Non documentati nell'export. La home dichiara che immagini e radiografie si associano «ai piani di cura o a denti specifici»: nel modello interno esiste quindi un legame immagine → piano/dente. Se l'export lo conservi (per esempio con un riferimento nell'XML al file dello ZIP) è **[N]**. Lo stesso vale per la codifica dei denti e per gli identificativi.
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Account di prova FREE con dati fittizi, rimandato al passo 4. Eseguire l'export da `Impostazioni → Account` e descrivere:
+   - file prodotti;
+   - elenco delle tabelle XML e schema;
+   - struttura dello ZIP;
+   - riferimenti fra record e file;
+   - rappresentazione dell'odontogramma e delle firme.
+   Il FREE ha moduli ridotti: alcune tabelle potrebbero mancare per limiti del piano e non per limiti dell'export.
+2. Domanda scritta al fornitore: «dati principali» o «tutti i dati»? Esiste uno schema XML pubblicabile? Che cosa si intende con «formato universale» (CSV?) e con «archivi personalizzati»?
+
+**Per dimostrare un limite effettivo:** oggi il contratto impegna il fornitore all'export completo (DPA §11.2). Un limite sarebbe dimostrato solo da un campione in cui una categoria dell'allegato 1 manca, oppure da una risposta del fornitore che restringa i «dati principali». In assenza di entrambi, non va presentato alcun limite.
+
+**Fonti del passo 3 (lette integralmente il 2026-12-05):** https://www.openkanino.it/docs/OpenKanino_AccordoTrattamentoDati_v2.1.pdf (§7, §9.2, §11, allegato 1; il recapito personale del DPO non è riportato); https://www.openkanino.it/terms-and-conditions (§2.1, §7.4, allegati A–C); https://www.openkanino.it/ (sezioni «Backup e archivi», «Immagini diagnostiche», «Firma grafometrica», FAQ); https://www.openkanino.it/sitemap.xml (3 URL).
