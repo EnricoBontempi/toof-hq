@@ -115,3 +115,45 @@ Non documentati.
 
 - La demo indicata dal fornitore come sede della verifica richiede un account: non creato.
 - **Serve:** una decisione interna sull'account, poi menu di export, formati e categorie sul caso fittizio comune. Servono anche contratto SaaS e DPA, per le clausole su export e cessazione. **Sospeso:** tutte le categorie.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (sito, FAQ, prezzi, termini del sito e articoli blog letti integralmente; contratto SaaS e DPA non pubblici; nessuna prova pratica eseguita, R21). Variante unica: **100% cloud SaaS** (con app mobile companion *GesDent*), piani **Base** e **Completo** (durata minima 12 mesi).
+
+### A. Ottenimento dei dati
+
+- **Percorso autonomo:** nessuna procedura di esportazione è documentata pubblicamente. Il fornitore stesso rimanda esplicitamente la verifica alla demo («Durante la demo puoi verificare anche quali dati esportare e in quali formati») [D].
+- **Indizi di piattaforma:** il sistema prevede l'azione `esportazione` nei permessi per ruolo e registra i log delle esportazioni [D], ma non documenta quali entità si esportino né in quale formato [N]. (Gli articoli del blog elencano raccomandazioni generali su cosa *un* gestionale dovrebbe esportare e non descrivono il prodotto.)
+- **Condizioni contrattuali:** contratto SaaS e DPA sono consegnati solo all'onboarding e non sono pubblici [D]. Durata minima 12 mesi; disdetta online con PIN; la disdetta non comporta la cancellazione dei documenti clinici o fiscali, ma finestre di accesso ed estrazione post-disdetta non sono note [N].
+- **Stato verifica:** nessuna prova eseguita (la demo/prova di 14 giorni richiede account, R21).
+
+### B. Possibilità di trasferimento
+
+- **Stato attuale:** **non valutabile** per tutte le categorie (tutto **N** al passo 3; fatture XML FatturaPA e PDF firmati con OTP sono solo ipotesi [I]).
+- **Differenza tra piani:** odontogramma, radiografie, firme OTP e magazzino sono presenti solo nel piano **Completo** (€74,99/mese vs Base €49,99/mese) [D].
+- **Esclusioni vs non verificati:** nessuna categoria è provata esplicitamente esclusa; tutte restano **non verificate** [N].
+- **Condizioni perché funzioni:** osservare la demo/prova su caso fittizio 6.1 (R21) per verificare cosa produca la funzione di esportazione e acquisire contratto SaaS e DPA.
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Valutazione complessiva:** **non valutabile** (lavoro iniziale, manutenzione e lavoro ricorrente) in assenza di qualsiasi evidenza su formati, tracciati o API.
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** nessuna (esiste solo un permesso di ruolo `esportazione`, senza oggetto né formato documentati).
+- **Autonomia verificata operativamente:** **nessuna** (R21).
+- **Percorso plausibile:** **percorso ancora non valutabile** fino alla verifica in demo (R21).
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento dati | Chiarimento di formati, categorie esportabili e condizioni contrattuali di uscita (non pubblici) | Vecchio fornitore (AVSOF) | **Non accertata** (mancanza di documentazione ≠ obbligo) |
+| Interpretazione e caricamento | Dipende integralmente dagli esiti di R21 | Assistenza del nuovo sistema | **Non valutabile** |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** verificare in demo se il permesso `esportazione` copra l'intero archivio (inclusi odontogramma, radiografie e firme OTP del piano Completo) o solo singoli elenchi/documenti, e controllare la coerenza sul caso fittizio 6.1.
+- **Prova decisiva che può cambiare la valutazione (R21):** attivare la demo/prova gratuita di 14 giorni (previa decisione interna) con il caso fittizio 6.1 per ispezionare menu, formati e categorie di export, acquisendo contratto SaaS e DPA consegnati all'onboarding.

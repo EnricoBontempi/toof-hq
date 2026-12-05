@@ -133,3 +133,49 @@ Non documentati negli export. Nel modello interno: paziente → fascicolo (anamn
 
 - La prova di 7 giorni richiede un account: non creato.
 - **Serve:** una decisione interna sull'account, poi sul caso fittizio comune: elenco reale delle funzioni di export, formati di «report» e «fatture» e contenuto dell'XML TS scaricato. Serve anche una risposta scritta di INGENIA sul «formato elettronico di uso comune» dell'export a fine contratto e sulle categorie incluse (odontogramma, immagini, firme). **Sospeso:** tutte le categorie.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (Condizioni generali v1.0 con DPA incorporato e pagine moduli lette integralmente; nessuna guida operativa sui menu né prova pratica eseguita perché la prova di 7 giorni richiede account e carta, R20). Variante unica: **100% cloud SaaS** (server UE/Italia), a moduli opzionali.
+
+### A. Ottenimento dei dati
+
+Le Condizioni generali v1.0 separano nettamente **due percorsi**:
+- **Durante il contratto attivo (autonomo, art. 17, 21-bis, 8j):** possibilità contrattuale di esportare i dati «per cui il Servizio prevede l'esportazione, ad esempio i **documenti e i PDF dei Pazienti, le fatture e i report**» [D], più **download degli XML inviati al Sistema TS** (unico gestionale del censimento che lo documenta [D]) e generazione/conservazione XML FatturaPA (download XML non nominato esplicitamente). Mancano guide operative, menu e formati di «fatture» e «report»; non è accertato se anagrafiche, agenda, cartella clinica strutturata, odontogramma, piani e immagini siano esportabili in autonomia [N].
+- **Dopo la cessazione (tramite fornitore, art. 17):** l'accesso si chiude; i dati restano conservati **90 giorni** e, su richiesta del Cliente, INGENIA fornisce l'esportazione «**in un formato elettronico di uso comune**» (formato esatto, elenco categorie e eventuale costo non specificati; il supporto extra oltre l'export autonomo è «a pagamento secondo preventivo», art. 21-bis) [D]. In caso di sospensione per insoluto (art. 14), su richiesta scritta INGENIA consegna i dati necessari alla continuità delle cure. Disdetta libera con effetto a fine mese pagato.
+- **Condizioni sconosciute:** ruoli abilitati, menu effettivi in-app, formato reale dell'export art. 17, costi eventuali e inclusione di odontogramma, parodontale, immagini e firme.
+
+### B. Possibilità di trasferimento
+
+- **Percorso autonomo durante il contratto:** allo stato documentato risulta **parziale e prevalentemente documentale**:
+  - *Documenti storici consultabili:* «documenti e PDF dei Pazienti» (nei PDF i collegamenti tra paziente, odontogramma e piano sopravvivono solo come testo [I]).
+  - *Dati fiscali parziali:* **XML Sistema TS** scaricabili (**S-std**, ma con codici fiscali cifrati con `SanitelCF.cer` e nessun dato clinico — vedi [`fatture_xml_e_sistema_ts.md`](../formati/fatture_xml_e_sistema_ts.md) — quindi non utilizzabili come anagrafica!), più fatture e report di formato ignoto [N].
+  - *Non verificati in autonomia [N]:* anagrafiche, agenda, cartella strutturata, odontogramma (SVG a video), parodontale 6 punti, piani/preventivi, pagamenti/scadenze, immagini originali e metadati firma grafometrica.
+- **Percorso a fine contratto su richiesta (art. 17):** **non valutabile** oltre la promessa contrattuale generica (`Dg`: «formato elettronico di uso comune» senza elenco categorie né schema).
+- **Esclusioni vs non verificati:** nessuna categoria è esplicitamente esclusa; la verifica R20 serve a chiarire che cosa sia strutturato e che cosa resti solo PDF.
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Valutazione complessiva:** **non valutabile** per l'archivio completo prima di R20 (non essendo noti né i formati di report/fatture né il formato consegnato a fine contratto).
+- **Ostacoli concreti già emersi:** struttura a moduli opzionali a pagamento (cartella clinica, fatturazione/TS, consensi/firme possono differire da studio a studio); odontogramma visualizzato in SVG con modello dati sottostante non pubblico; scheda parodontale a 6 punti; firme grafometriche con metadati non descritti; dipendenza dal fornitore per l'export post-cessazione (con possibili costi a preventivo per richieste extra).
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** prevista contrattualmente (senza guida operativa) solo per documenti/PDF dei pazienti, fatture, report e XML TS mentre il contratto è attivo.
+- **Autonomia verificata operativamente:** **nessuna** (R20).
+- **Percorso plausibile:** per il recupero dell'**intero archivio**, oggi l'unico percorso contrattualmente delineato a copertura potenziale completa è **richiesta al vecchio fornitore (art. 17, entro 90 giorni dalla cessazione)** + eventuale caricamento, la cui automatizzabilità resta **non valutabile** finché non si conosce il «formato elettronico di uso comune» (R20). L'export autonomo durante il contratto appare oggi utile al più come integrazione documentale (PDF) e riscontro fiscale (XML TS).
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento dati dopo cessazione | Accesso chiuso; richiesta export art. 17 entro 90 giorni in «formato elettronico di uso comune» | Vecchio fornitore (INGENIA S.r.l.) | **Necessaria per evidenza** dopo la cessazione (secondo art. 17 [D]) |
+| Ottenimento dati clinici strutturati durante il contratto | Non documentato se siano esportabili in autonomia (supporto extra a preventivo ex art. 21-bis) | Vecchio fornitore (INGENIA S.r.l.) | **Non accertata** (dipende dalle funzioni reali osservate in R20) |
+| Caricamento e controllo | Dipende dal formato reale consegnato da INGENIA | Assistenza del nuovo sistema | **Non valutabile** |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** verificare che l'export consegnato contenga dati strutturati (non solo PDF dei fascicoli), controllare la presenza di odontogramma, parodontale 6 punti, immagini originali e documenti firmati; usare gli XML TS solo per riscontro contabile/fiscale (ricordando che il codice fiscale è cifrato).
+- **Prova decisiva che può cambiare la valutazione (R20):** attivare la prova di 7 giorni (previa decisione interna) con il caso fittizio 6.1 per inventariare tutte le funzioni di export self-service (menu, formati, contenuto di XML TS, fatture e report) e ottenere risposta scritta da INGENIA sul «formato elettronico di uso comune» dell'art. 17, sulle categorie incluse e su eventuali costi.

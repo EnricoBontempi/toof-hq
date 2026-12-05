@@ -135,3 +135,46 @@ Non documentati negli export. Nel modello interno: paziente → odontogramma (FD
 
 - Serve un account, e i termini del servizio vietano l'accesso automatico: nessuna prova.
 - **Serve:** Termini SaaS e DPA (consegnati all'onboarding) e una risposta scritta del fornitore. Domande: nome del «formato aperto e strutturato» ed elenco delle entità; disponibilità dopo i 90 giorni e in autonomia; documentazione delle API; inclusione delle immagini. **Sospeso:** tutte le categorie.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (pagine pubbliche `deskvibe.ai` lette; ToS SaaS e DPA non pubblici, consegnati solo all'onboarding; nessuna prova pratica eseguita per necessità di account e divieto di automazione nei termini del sito, R19). Variante unica: **100% cloud SaaS** (hosting Francoforte, fornitore statunitense *Proactive Lab AI LLC*).
+
+### A. Ottenimento dei dati
+
+- **Archivio completo:** nessun export completo self-service è documentato. L'unico percorso di estrazione completa descritto pubblicamente è la **«riesportazione dati assistita in formato aperto e strutturato»** erogata dal fornitore, ma legata esclusivamente alla **garanzia dei 90 giorni** (recesso nei primi 3 mesi) [D]. Oltre i 90 giorni non è documentato alcun percorso pubblico perché i **Termini di Servizio SaaS e il DPA non sono pubblici** (forniti in dashboard/onboarding).
+- **Export parziali dichiarati (menu e formati [N]):** export contabili in partita doppia (Profis, TeamSystem, Wolters Kluwer), registro radiologico per gli enti (D.Lgs. 101/2020), provvigioni per il consulente del lavoro, sync Google Calendar; integrazioni «via API, Google Sheets e Google Calendar» citate ma **API non documentate pubblicamente**. I report Excel/PDF dell'agente AI *Vibe Mentor* sono estrazioni ad hoc non strutturate né garantite complete [I].
+- **Condizioni sconosciute:** ruoli/permessi, formato reale della riesportazione, disponibilità e costi oltre i 90 giorni, documentazione API, se le immagini siano archiviate nella piattaforma o solo referenziate (DICOM).
+
+### B. Possibilità di trasferimento
+
+- **Archivio completo:** **non valutabile.** Nella garanzia dei 90 giorni la riesportazione è coperta solo da una promessa generica (`Dg`: «tutti i tuoi dati in formato aperto e strutturato», senza nominare il formato né elencare le entità); oltre i 90 giorni manca qualsiasi evidenza.
+- **Export parziali documentati:** riguardano solo contabilità, registro radiologico normativo, provvigioni e Google Calendar (direzione e contenuto N). Nessuna categoria clinica (diario SOAP, odontogramma FDI, piani, firme mediche e FOCA/OTP) ha un export autonomo documentato.
+- **Immagini:** la documentazione parla di associazione tramite «riferimenti DICOM», lasciando non accertato se i file immagine risiedano in Deskvibe o nell'archivio radiografico locale dello studio [N].
+- **Esclusioni vs non verificati:** nessuna categoria risulta tecnicamente esclusa; l'unico limite già visibile nella documentazione pubblica è **temporale** (riesportazione assistita citata solo nei primi 90 giorni). Tutto il resto è **non verificato** [N].
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Valutazione complessiva:** **non valutabile** (lavoro iniziale, manutenzione e lavoro ricorrente) prima di R19.
+- **Ostacoli concreti già emersi:** assenza di specifica sul «formato aperto e strutturato»; API non documentate pubblicamente; incertezza contrattuale (ToS SaaS e DPA non pubblici, fornitore extra-UE); modello clinico ricco (10 moduli clinici, diario SOAP, odontogramma FDI, firme FOCA/OTP) senza tracciati in uscita; ambiguità sulla residenza fisica delle immagini DICOM.
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** limitata a export parziali contabili/normativi e sync calendario; per la riesportazione completa nei primi 90 giorni è previsto esplicitamente un servizio **assistito dal fornitore**.
+- **Autonomia verificata operativamente:** **nessuna** (R19).
+- **Percorso plausibile:** entro i primi 90 giorni, **richiesta al vecchio fornitore (riesportazione assistita)** seguita da un caricamento oggi **non valutabile** (formato ignoto); oltre i 90 giorni, **percorso ancora non valutabile** fino a lettura di ToS/DPA e risposta del fornitore.
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Riesportazione completa (primi 90 giorni) | Estrazione in formato aperto e strutturato prevista dalla garanzia | Vecchio fornitore (Proactive Lab AI) | **Documentata come via prevista** nella garanzia 90 giorni |
+| Ottenimento dati (oltre i 90 giorni) | Assenza di export self-service documentato e ToS SaaS non pubblici | Vecchio fornitore | **Non accertata** (dipende da ToS/DPA e da eventuali API/export in-app, R19) |
+| Caricamento e raccolta DICOM | Gestione del formato consegnato ed eventuale raccolta delle lastre se solo referenziate | Assistenza del nuovo sistema | **Non valutabile / possibile** |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** una volta noto il formato, quadratura completa sul caso 6.1 verificando tutti i moduli clinici (SOAP, odontogramma FDI, firme OTP) e la presenza effettiva dei file immagine (non soli riferimenti DICOM).
+- **Prova decisiva che può cambiare la valutazione (R19):** acquisire i **Termini SaaS e il DPA** (consegnati all'onboarding) e una risposta scritta di Proactive Lab AI su nome/schema del «formato aperto e strutturato», disponibilità e condizioni oltre i 90 giorni, documentazione delle API e inclusione fisica delle immagini.
