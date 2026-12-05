@@ -128,3 +128,52 @@ Non documentati. Le interfacce GDT/VDDS/DICOM servono a passare l'identità del 
 
 - Il `robots.txt` di `www.dental-software.it` esclude `/dentina/` e `/downloads/`. La regola è stata rispettata e nessun installer è stato scaricato.
 - **Serve:** un installer di prova fornito direttamente da CompuNet & Partner, da usare in una macchina virtuale isolata, e una risposta scritta su livello della cifratura, export decifrato, ambito di «importa/esporta dati pazienti» e posizione di immagini e PDF firmati. **Controllo:** cartella dati, cifratura, export del modulo Collegamenti, caso fittizio comune. Se le radiografie stanno nei software radiografici collegati, vanno verificate là. **Sospeso:** leggibilità fuori dal programma.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (FAQ, pagine moduli e brochure `Gestione_Studio_Dentina.pdf` lette; nessuna prova pratica eseguita per `robots.txt` su `/downloads/` e `/dentina/`, R10). Ambiente unico: **desktop/LAN Windows (.NET 4.8 + Microsoft SQL Server Express)** con moduli opzionali.
+
+### A. Ottenimento dei dati
+
+- **Archivio / database locale:** i dati risiedono solo localmente in studio su **Microsoft SQL Server Express / MS SQL Server** [D], ma il fornitore dichiara esplicitamente «archiviazione criptata» e «backup dei dati crittografati» [D]. Non è documentato chi esegua il backup, dove venga salvato, né se lo studio possa ottenere una copia decifrata o un export massivo dell'archivio [N].
+- **Modulo Collegamenti (opzionale, distinto dal modulo base [D]):** documenta interfacce standard (**DICOM, HL7, GDT, VDDS**) verso software radiografici/imaging (per passare anagrafica e prescrizione RX del singolo paziente, non un export massivo) e scambio automatico di fatture e pagamenti verso 6 gestionali contabili o XML FatturaPA (download di copie per lo studio non documentato [N]). La dicitura «importa/esporta dati pazienti» non specifica né ambito (singolo paziente o archivio) né formato [N].
+- **Documenti firmati:** il modulo *Firma* salva PDF firmati internamente (**N·app**); nessuna esportazione singola o in blocco è documentata [N].
+- **Condizioni sconosciute:** livello e chiavi della cifratura (disco/TDE, backup o singoli campi applicativi), contratti, costo del modulo *Collegamenti*, collocazione fisica delle immagini e dei PDF firmati.
+
+### B. Possibilità di trasferimento
+
+- **Archivio completo:** **non valutabile** per tutte le categorie. Sapere che il motore è SQL Server Express **non** garantisce la leggibilità né il trasferimento: lo schema non è pubblico e la cifratura dichiarata potrebbe impedire la lettura dei dati anche accedendo fisicamente al database.
+- **Uscite parziali documentate:** solo flussi contabili verso programmi di contabilità (tracciati N) ed XML FatturaPA (download non confermato), oltre a interfacce per singolo paziente verso sistemi radiografici (non utilizzabili per una migrazione massiva).
+- **Immagini / radiografie:** poiché Dentina si interfaccia via GDT/VDDS/HL7/DICOM con software radiografici terzi (Sidexis, Romexis, VixWin, VistaSoft, Carestream…), le radiografie sono plausibilmente custodite in quegli applicativi esterni [I] e andrebbero quindi estratte da essi separatamente.
+- **Esclusioni vs non verificati:** nessuna categoria risulta provata come esplicitamente esclusa; tutte restano **non verificate** [N].
+- **Condizioni perché funzioni:** accertare il livello della cifratura e la disponibilità di una lettura/export decifrato, verificare l'ambito reale di «importa/esporta dati pazienti» e la posizione fisica di immagini e PDF firmati (R10).
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Valutazione complessiva:** **non valutabile** (lavoro iniziale, manutenzione e lavoro ricorrente) prima di R10.
+- **Ostacoli concreti già emersi:**
+  - **cifratura dichiarata** di archiviazione e backup (potenzialmente bloccante se applicata ai campi/tabelle con chiave del fornitore e senza export in chiaro);
+  - schema SQL Server non documentato;
+  - dipendenza dal modulo opzionale *Collegamenti*;
+  - radiografie plausibilmente residenti in software radiografici esterni;
+  - PDF firmati su signature pad con metadati di firma non documentati.
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** nessuna per l'esportazione dell'intero archivio (solo scambi contabili e interfacce RX se il modulo *Collegamenti* è attivo).
+- **Autonomia verificata operativamente:** **nessuna** (R10).
+- **Percorso plausibile:** **percorso ancora non valutabile.** La fattibilità di un flusso guidato dipende in modo decisivo dalla cifratura: se i dati fossero cifrati con chiavi inaccessibili allo studio, nessuna guida o chat potrebbe risolvere il blocco senza il vecchio fornitore.
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento / decifratura | Chiarimento sul livello di cifratura ed eventuale fornitura di un export decifrato se il DB/backup non è leggibile dallo studio | Vecchio fornitore (CompuNet & Partner) | **Non accertata / condizionata alla cifratura** (se la cifratura è gestita solo dal fornitore senza export in chiaro, l'intervento diventa necessario) |
+| Raccolta allegati esterni e caricamento | Estrazione separata delle radiografie dai software RX collegati (Sidexis, Romexis, ecc.) e raccolta DB/PDF firmati | Assistenza del nuovo sistema / tecnico IT dello studio | **Non valutabile / possibile** |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** verifica di decifratura integrale dei campi anagrafici e clinici, verifica della residenza effettiva di radiografie (Dentina vs software RX terzi) e PDF firmati, quadratura su tutte le categorie del caso fittizio 6.1.
+- **Prova decisiva che può cambiare la valutazione (R10):** ottenere direttamente da CompuNet & Partner l'installer di prova da eseguire in VM Windows isolata e una risposta scritta su livello della cifratura, possibilità di export decifrato, portata reale di «importa/esporta dati pazienti» nel modulo *Collegamenti* e collocazione di immagini e PDF firmati.

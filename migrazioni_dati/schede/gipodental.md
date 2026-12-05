@@ -102,3 +102,44 @@ Non documentati.
 
 - La prova gratuita di un mese e la guida di migrazione passano da un modulo di contatto: non compilato.
 - **Serve:** la prova con dati fittizi, la guida di migrazione, contratto e DPA, e una risposta scritta di Docplanner Italy sul significato operativo della «portabilità» e su eventuali API. **Controllo:** export sul caso fittizio comune (formati, campi, collegamenti). **Sospeso:** tutte le categorie.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (pagine pubbliche `gipo.it` lette integralmente; nessun help center, contratto SaaS o DPA pubblici; guida migrazione e prova gratuita di 1 mese dietro modulo, R12). Variante unica: **100% cloud SaaS** (verticale dentale su piattaforma GipoNext, hosting Azure).
+
+### A. Ottenimento dei dati
+
+- **Percorso autonomo:** nessuna procedura di esportazione è documentata pubblicamente. La pagina GDPR dichiara genericamente che GipoNext supporta la «**portabilità dei dati**» [D], ma non precisa se riguardi il singolo paziente o l'intero archivio, né indica menu, permessi o formati [N]. Il backup quotidiano su Microsoft Azure è un backup infrastrutturale del fornitore, non una copia consegnata allo studio [I].
+- **API e documentazione:** nessuna API pubblica né help center sono accessibili; la guida «Come migrare ad un nuovo software sanitario» richiede la compilazione di un modulo con dati di contatto.
+- **Condizioni sconosciute:** tutte (menu di export, formati, API, clausole contrattuali di cessazione, costi, tempi di conservazione dopo disdetta).
+
+### B. Possibilità di trasferimento
+
+- **Stato attuale:** **non valutabile** per tutte le categorie (anagrafiche, agenda, cartella clinica, odontogramma, piani/preventivi, fatture/pagamenti, immagini, consensi).
+- **Esclusioni vs non verificati:** nessuna categoria risulta esplicitamente esclusa; tutte restano **non verificate** [N].
+- **Condizioni perché funzioni:** verificare su un account di prova (R12) che cosa consenta realmente la funzione di «portabilità dei dati», se esistano export tabellari/completi o API e che cosa preveda il contratto/DPA.
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Valutazione complessiva:** **non valutabile** (lavoro iniziale, manutenzione e lavoro ricorrente) per completa assenza di evidenze tecniche su formati e accesso.
+- **Ostacoli potenziali da verificare:** eventuale separazione fra dati della piattaforma orizzontale GipoNext (inclusa integrazione MioDottore/TuoTempo) e dati specifici del verticale odontoiatrico GipoDental (odontogramma, piani di cura).
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** nessuna (la generica dicitura «portabilità dei dati» non descrive un percorso).
+- **Autonomia verificata operativamente:** **nessuna** (R12).
+- **Percorso plausibile:** **percorso ancora non valutabile.**
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento dati | Chiarimento del significato operativo della «portabilità» e richiesta di consegna archivio se non self-service | Vecchio fornitore (Docplanner Italy) | **Non accertata** (mancanza di documentazione ≠ obbligo) |
+| Interpretazione e caricamento | Dipende integralmente dai formati verificati in R12 | Assistenza del nuovo sistema | **Non valutabile** |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** non definibili finché non è noto il formato; andranno verificati sull'intero caso fittizio 6.1 controllando la presenza sia dei dati generali di GipoNext sia della componente clinico-dentale di GipoDental.
+- **Prova decisiva che può cambiare la valutazione (R12):** attivare la prova gratuita di un mese (previa decisione interna sull'apertura account) con il caso fittizio 6.1 per ispezionare eventuali funzioni di export, acquisire contratto SaaS, DPA e guida di migrazione e ottenere risposta scritta da Docplanner Italy su «portabilità» e API.

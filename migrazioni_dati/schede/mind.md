@@ -113,3 +113,50 @@ Non documentati.
 
 - Servizio riservato ai soci ANDI, con demo su prenotazione: non prenotata, perché nessun account può essere creato senza incarico.
 - **Serve:** il testo del DPA (art. 28: formato e contenuto della restituzione), un account dimostrativo con dati fittizi e una risposta scritta di ANDILAB su formato e contenuto di un'estrazione completa. **Controllo:** funzioni di export sul caso fittizio comune. **Sospeso:** tutte le categorie.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (T&C 09/09/2025 letti integralmente; pagine FAQ, funzionalità, prezzi e news radiografie lette; DPA art. 28 non pubblico; nessuna prova pratica eseguita, R11). Variante unica: **100% cloud SaaS** (AWS SEE + app iOS/Android).
+
+### A. Ottenimento dei dati
+
+- **Percorso autonomo:** nessuna procedura di esportazione dell'archivio né API pubblica è documentata pubblicamente. Fatture elettroniche, invio Sistema TS e «Statistiche e reportistica di studio» esistono come funzioni, ma il download dei file non è documentato [N].
+- **Vincoli contrattuali rilevanti (T&C 09/09/2025):**
+  - **divieto di estrazione automatizzata (§8):** vieta di copiare o estrarre dati con strumenti automatizzati/scraper, escludendo percorsi automatizzati non autorizzati sull'interfaccia web [D];
+  - **restituzione a fine contratto (§13.3):** alla risoluzione ANDILAB «non ha l'obbligo di mantenere, memorizzare o trasferire alcun dato» dell'account e rinvia al **DPA ex art. 28 GDPR** (fornito alla sottoscrizione, **non pubblico**) [D];
+  - **disdetta (§10.2, §13.2):** preavviso di **14 giorni** via email/PEC; nessuna finestra di accesso post-cessazione è documentata pubblicamente;
+  - **costi di assistenza (§2.2):** assistenza ordinaria inclusa (€1.800/anno IVA escl.), ma fino a **€100/ora** per problemi «non imputabili ad ANDILab» (applicabilità a un'estrazione dati non chiarita [N]).
+- **Radiografie su PC locale:** la documentazione ufficiale indica che le immagini radiografiche possono restare archiviate localmente sul computer dello studio, scegliendo quali caricare in cloud [D]. Un'eventuale estrazione dal solo cloud potrebbe quindi non includere tutte le radiografie [I].
+- **Stato verifica:** nessuna prova eseguita (servizio per soci ANDI con demo su prenotazione, R11).
+
+### B. Possibilità di trasferimento
+
+- **Stato attuale:** **non valutabile** per tutte le categorie (anagrafiche, agenda, cartella clinica, scheda dentale/odontogramma, piani/preventivi, fatture/pagamenti, documenti FEA, immagini). Nessun percorso di uscita è documentato e il DPA non è pubblico.
+- **Esclusioni vs non verificati:** nessuna categoria risulta tecnicamente esclusa (la clausola §13.3 riguarda l'obbligo contrattuale post-risoluzione, non la fattibilità tecnica); tutte le categorie sono **non verificate** [N].
+- **Condizioni perché funzioni:** accertare l'esistenza di funzioni di export in-app oppure le modalità/formati di consegna previsti dal DPA art. 28, e raccogliere separatamente eventuali radiografie rimaste solo sui PC locali dello studio.
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Valutazione complessiva:** **non valutabile** (lavoro iniziale, manutenzione e lavoro ricorrente) prima di conoscere DPA ed eventuali formati di export (R11).
+- **Ostacoli concreti già emersi:** assenza di API pubblica; divieto contrattuale di scraping (§8); clausola restrittiva §13.3 con rinvio a DPA non pubblico; potenziale costo fino a €100/h per supporto extra; preavviso di disdetta di soli 14 giorni senza finestra di recupero documentata; possibile doppia collocazione delle radiografie (cloud MIND + PC locale dello studio).
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** nessuna.
+- **Autonomia verificata operativamente:** **nessuna** (R11).
+- **Percorso plausibile:** **percorso ancora non valutabile.** Senza il testo del DPA e senza ispezionare `mind.andi.it` non è possibile dire se il dentista possa esportare autonomamente oppure debba richiedere la restituzione ad ANDILAB prima della disdetta.
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento dati cloud | Richiesta di consegna dati ex DPA art. 28 qualora non esistano funzioni self-service in-app (da chiarire anche eventuale applicabilità della tariffa fino a €100/h) | Vecchio fornitore (ANDILAB) | **Non accertata** (dipende da DPA e funzioni in-app, R11) |
+| Raccolta RX locali e caricamento | Recupero e abbinamento di eventuali radiografie lasciate solo sul PC locale dello studio; gestione del formato consegnato | Assistenza del nuovo sistema / studio | **Non valutabile / condizionata** (se presenti RX solo locali) |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** una volta noto il formato, quadratura completa sul caso 6.1, verificando esplicitamente che non vadano perse le radiografie archiviate solo localmente e controllando la presenza di documenti FEA e scheda dentale.
+- **Rischi operativi noti:** rischio di perdita o impossibilità di trasferimento se la disdetta (14 gg di preavviso) viene inviata prima di aver chiarito i termini del DPA e ottenuto i dati.
+- **Prova decisiva che può cambiare la valutazione (R11):** acquisire il testo del **DPA ex art. 28 GDPR** di MIND, ispezionare un account dimostrativo con il caso fittizio 6.1 (per verificare eventuali export in-app) e ottenere risposta scritta da ANDILAB su formato, costi e tempi di un'estrazione completa.
