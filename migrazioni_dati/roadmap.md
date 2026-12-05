@@ -29,7 +29,7 @@ Si lavora **un passo alla volta**, su `main`, preservando le modifiche altrui. O
 
 | Passo | Attività | Consegna prevista | Stato |
 |---|---|---|---|
-| 1 | Censimento dei principali gestionali e delle fonti | [`01_censimento.md`](01_censimento.md) | Consegnato, da discutere — lacune principali: manuali ed export dietro login per i principali on-premise (XDENT, OrisDent, Windent, UNO, ConfiDent); `orisline.com`, `dentaltrey-uno.it`, `mlsw.com` e `developers.alfadocs.cloud` non leggibili con accesso automatizzato al 2026-12-05; contratti SaaS/DPA non pubblici per vari cloud (eccetto AlfaDocs, Open Kanino e alcuni nuovi entranti); copertura percentuale del mercato non quantificabile. |
+| 1 | Censimento dei principali gestionali e delle fonti | [`01_censimento.md`](01_censimento.md) | Consegnato, da discutere *(rivisto)* — censite 19 voci (18 famiglie + 6 cloud/AI recenti), inclusi DENTIX, Dentina, FACILE.net e Dentus nel perimetro del passo 2. Lacune principali: manuali/export non trovati pubblicamente per vari on-premise e cloud (alcune aree clienti/download documentate come riservate); `orisline.com`, `dentaltrey-uno.it`, `mlsw.com` e `developers.alfadocs.cloud` non letti dal client automatizzato al 2026-12-05 (da verificare via browser); PDF primari individuati ma non ancora letti integralmente; contratti SaaS/DPA non trovati pubblicamente per vari cloud; copertura % di mercato non quantificabile. |
 | 2 | Come ottenere concretamente i dati | `02_esportazione.md` + schede per gestionale | Non avviato |
 | 3 | Formati e contenuti dei dati ottenuti | `03_formati.md` + aggiornamento schede | Non avviato |
 | 4 | Verifica pratica delle evidenze | `04_verifiche.md` + aggiornamento schede | Non avviato |
