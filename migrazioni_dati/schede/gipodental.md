@@ -1,0 +1,45 @@
+# GipoDental / GipoNext (Docplanner Italy) — scheda di esportazione (Passo 2)
+
+**Blocco:** A · **Variante:** 100% cloud (verticale dentale della piattaforma GipoNext) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune ampie, da discutere
+
+> Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
+
+## 1. Identificazione
+| Voce | Valore |
+|---|---|
+| Fornitore | Docplanner Italy S.r.l. (gruppo Docplanner / MioDottore) |
+| Prodotto | GipoDental (piattaforma GipoNext); login applicazione `www.giponext.it/Account/Login` |
+| Hosting | Microsoft Windows Azure; backup quotidiano [D] |
+| Prova | «Prova GipoNext o GipoDental per un mese… Senza vincoli e senza carta di credito» [D] |
+
+## 2. Prerequisiti
+[N]: nessun documento pubblico su ruoli/permessi per export.
+
+## 3. Procedura autonoma
+**Nessuna procedura di esportazione documentata pubblicamente.** La pagina GDPR dichiara che «GipoNext ti supporta nel gestire: consenso al trattamento dati, permessi utenti, **portabilità dei dati**, diritto all'oblio…, backup» [D], senza indicare formato, menu o ambito (singolo paziente vs archivio).
+Ricerche effettuate: sito `gipo.it` (home, prezzi GipoDental, pagina prodotto, GDPR, «Report e analisi dati», sitemap), ricerca web «GipoNext esportare/CSV/Excel/backup»: nessun centro assistenza pubblico, nessun T&C/contratto SaaS pubblico trovato.
+
+## 4. Risultato ottenuto
+[N] per tutte le categorie.
+
+## 5. Procedura tramite fornitore
+Probabile [I]; canali: `gipo.it/contattaci`, area login. Nessun servizio di estrazione descritto.
+
+## 6. Costi e tempi
+Non noti.
+
+## 7. Condizioni pratiche
+Contratto SaaS, DPA e condizioni di uscita non pubblici [N].
+
+## 8. Evidenze e lacune
+**Fonti (2026-12-05):**
+- GDPR e privacy — https://gipo.it/prodotto/funzionalita-piu-amate/gdpr-e-privacy
+- GipoDental — https://gipo.it/prodotto/il-software/gipodental
+- Prezzi GipoDental — https://gipo.it/prezzi-gipodental
+- Report e analisi dati — https://gipo.it/prodotto/funzionalita-piu-amate/report-e-analisi-dati
+- Sitemap — https://gipo.it/sitemap.xml
+
+**Verifiche necessarie:**
+1. Domanda a Docplanner Italy: «Cosa significa operativamente la "portabilità dei dati" in GipoNext? Lo studio può esportare da sé l'intero archivio (anagrafiche, agenda, cartella/odontogramma, piani/preventivi, fatture, pagamenti, documenti, immagini)? In quali formati? Esistono API? Cosa prevede il contratto alla cessazione (formato, tempi, costi)?».
+2. Prova gratuita di un mese con dati fittizi per cercare funzioni di esportazione (richiede registrazione: non svolta in questo passo).
+3. Copia del contratto SaaS e del DPA.

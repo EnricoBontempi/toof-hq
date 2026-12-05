@@ -34,6 +34,9 @@ Fuori perimetro: progettazione di importatori, codice di Toof, business plan. Il
 | [Horizon Blue / Studio D](schede/caes_horizon_studiod.md) — Windows LAN, Firebird | **Sì, file completi:** `File > Utilità di sistema > Manutenzione, Salvataggi e chat` → backup compresso `.gbk` (formato InterBase/Firebird) o copia dei file `.gdb` (pazienti, agenda, contabilità, `config.gdb`); «Avvio Manuale» su disco removibile. Export Excel/testo/XML/HTML da «Riepiloghi contabili e statistiche» | Non necessaria; utile per schema DB/credenziali/immagini | Database Firebird/InterBase + report tabellari | Manuale del 2003 (menu da riverificare); immagini non elencate nel backup; schema non documentato | Manutenzione.pdf; documentazione Horizon; FAQ; pagina download | Schema, credenziali, immagini, Studio D |
 | [FACILE.net](schede/facile_net.md) — on-premise / Remote App / Windows 365 | Parziale: export **Excel** di registri contabili, scadenzari e magazzino; XML fatture; documenti Word; archivio MEMORIA ISO (doc/pdf/xls/jpg/png/stl…) | Probabile per l'archivio; backup configurati dal fornitore | Excel, XML, documenti | Nessun export clinico documentato; motore DB [N] | Scheda prodotto; listino 2026; All Inclusive; brochure | Menu, export clinico, contratti |
 | [DENTIX](schede/dentix.md) — Windows LAN 16.03 | Nessuna documentata (solo XML fatture/SDI, 730) | Sì almeno per utilità riservate (credenziali + assistenza attiva) | [N] | Area download riservata | quartex.it (changelog, scheda) | Tutto: backup, DB, export, «Info-Connect» |
+| [Dentina](schede/dentina.md) — Windows LAN, .NET 4.8 + SQL Server Express | Parziale: modulo «Collegamenti» (interfacce DICOM/HL7/GDT/VDDS verso radiografici e imaging; flussi fatture/pagamenti verso contabilità; XML) | Probabile per l'archivio e per la cifratura | XML fatture, flussi contabili; database SQL Server Express (cifrato) | Backup e archiviazione dichiarati cifrati; «importa/esporta dati pazienti» non dettagliato | FAQ, pagina Collegamenti, Gestione studio | Ambito reale del modulo Collegamenti, cifratura, estrazione completa |
+| [MIND](schede/mind.md) — Cloud | Nessuna documentata | Sì, plausibilmente; restituzione regolata dal DPA art. 28 non pubblico; assistenza extra fino a €100/h | [N] | T&C: nessun obbligo di trasferire dati dopo la risoluzione (§13.3); divieto di scraping/strumenti automatizzati (§8); disdetta con 14 gg | T&C 09/09/2025 (nuova fonte), FAQ, prezzi | Funzioni di export, formato e tempi di consegna, DPA |
+| [GipoDental / GipoNext](schede/gipodental.md) — Cloud | Nessuna documentata (solo «portabilità dei dati» dichiarata) | Probabile | [N] | Nessun T&C/help center pubblico | gipo.it (GDPR, prodotto, prezzi) | Tutto: procedura, formati, contratto |
 
 ## 4. Avanzamento
 
@@ -41,13 +44,13 @@ Fuori perimetro: progettazione di importatori, codice di Toof, business plan. Il
 |---|---|---|---|
 | 1 | AlfaDocs, XDENT, OrisDent | Completato | `31b6545` |
 | 2 | Windent, UNO, ConfiDent | Completato | `2e20251` |
-| 3 | Horizon Blue/Studio D, FACILE.net, DENTIX | Completato | *(questo commit)* |
-| 4 | Dentina, MIND, GipoDental | Da fare | — |
+| 3 | Horizon Blue/Studio D, FACILE.net, DENTIX | Completato | `c16bca6` |
+| 4 | Dentina, MIND, GipoDental | Completato | *(questo commit)* |
 | 5 | DentalOpera, Dento, DrawDent | Da fare | — |
 | 6 | TGSpeedy, Dentus, Open Kanino | Da fare | — |
 | 7 | Deskvibe Dental, Odontia, GestionaleDentale/GesDent | Da fare | — |
 | 8 | DentalManager, Hydradent, Treatbase | Da fare | — |
 
-**Ricerche incomplete aperte:** OrisDent — scheda MedicalExpo (403 anche via browser) e area clienti; XDENT — portale CGM riservato; Windent — area «Riservato» e demo; UNO e ConfiDent — nessuna documentazione operativa pubblica (aree clienti). Nuova variante emersa: «Quaderno Online» (Windent su server del fornitore). CAES — manuale di manutenzione del 2003 da riscontrare sulla versione attuale; DENTIX — area upgrade riservata.
+**Ricerche incomplete aperte:** OrisDent — scheda MedicalExpo (403 anche via browser) e area clienti; XDENT — portale CGM riservato; Windent — area «Riservato» e demo; UNO e ConfiDent — nessuna documentazione operativa pubblica (aree clienti). Nuova variante emersa: «Quaderno Online» (Windent su server del fornitore). CAES — manuale di manutenzione del 2003 da riscontrare sulla versione attuale; DENTIX — area upgrade riservata. MIND — DPA art. 28 non pubblico; GipoDental — nessun help center o contratto pubblico.
 
 **Per riprendere:** leggere questa tabella e le schede in `schede/`; proseguire dal primo checkpoint «Da fare».
