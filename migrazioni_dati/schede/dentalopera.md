@@ -167,3 +167,54 @@ Gli identificativi esposti negli export non sono documentati. Nell'interfaccia i
 
 - La home page `www.dentalopera.it` offre solo «richiedi demo»: non richiesta.
 - **Serve:** una sessione osservata su DentalOpera NEXT con dati fittizi, per verificare se esistono ancora i pulsanti del 2019, le colonne di XLS e tabelle e che cosa produce «Export analitico pazienti». Serve anche una risposta scritta di MedicalOpera su export completo o backup consegnabile, recupero dei pazienti archiviati (`ARCHIVIA`) ed export dei consensi firmati. **Sospeso:** tutte le categorie.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (guide 2019 e pagine prodotto NEXT 2025–2026 lette integralmente; T&C e DPA non pubblici; nessuna prova pratica eseguita, R13). Variante unica: **DentalOpera NEXT** (100% cloud SaaS, hosting SEE).
+
+### A. Ottenimento dei dati
+
+- **Archivio completo:** nessun backup scaricabile, dump o API pubblica è documentato. La dichiarazione sul blog del 2025 («Export dei dati su richiesta… semplice, veloce e completa») è commerciale e riferita alla portabilità GDPR del singolo paziente, senza menu né formato. I termini contrattuali e le modalità di restituzione alla disdetta sono comunicati solo prima dell'attivazione e non sono pubblici [N]; la disdetta è libera senza preavviso [D], ma la sorte dei dati dopo la chiusura è ignota [N].
+- **Download parziali documentati (avvertenza: guide di luglio 2019, permanenza in NEXT non verificata):**
+  - `RICHIAMI` → XLS;
+  - `STATISTICHE` (Appuntamenti, Piani di cura, Analisi reddituale; **non** citato per Pazienti) → tabelle aggregate (formato N);
+  - `AMMINISTRAZIONE – FATTURE` → «file con le specifiche» (formato N);
+  - `AMMINISTRAZIONE – FATTURE ELETTRONICHE RICEVUTE` → ZIP di XML (solo **fatture passive**; per le emesse è documentato solo l'invio);
+  - Magazzino → XLS.
+  - Pagina prodotto attuale: cita «**Export analitico pazienti** — Dati esportabili per analisi e reportistica» (menu, formato e colonne N).
+- **Vincolo operativo documentato sui pazienti archiviati:** la guida avverte che per recuperare i dati archiviati con il tasto `ARCHIVIA` occorre **contattare il servizio Clienti** [D]. Un export effettuato autonomamente dallo studio potrebbe quindi omettere gli archiviati [I].
+- **Condizioni sconosciute:** ruoli/permessi richiesti per i download, conferma dei pulsanti 2019 in NEXT, colonne dei file, condizioni contrattuali/DPA.
+
+### B. Possibilità di trasferimento
+
+- **Archivio completo:** **non valutabile** per le categorie cliniche e gli allegati (anamnesi, diario clinico, odontogramma, parodontale, dettaglio listini/piani, immagini `MULTIMEDIA`, consensi firmati digitalmente sono **N** / **N·app**).
+- **Download parziali documentati:** anche qualora tutti i pulsanti 2019 esistessero ancora in NEXT, permetterebbero al massimo il trasferimento di elenchi parziali (richiami XLS, magazzino XLS, fatture passive XML, elenco fatture di formato N, tabelle statistiche **aggregate** non idonee a ricostruire i singoli appuntamenti/piani e un «Export analitico pazienti» di contenuto ignoto). Non equivalgono alla migrazione dell'archivio.
+- **Collegamenti:** visibili solo nell'interfaccia (paziente → piani → prestazioni su denti o zone `OS`/`AS`/`AI`/`Q1–Q4` → contabilità per piano, più famiglia/pagatori); se siano esportati in un file è **non verificato** [N].
+- **Esclusioni vs non verificati:** nessuna categoria è provata esplicitamente esclusa; tutte le categorie cliniche e allegati restano **non verificate** [N].
+- **Condizioni perché funzioni:** verificare su DentalOpera NEXT (R13) se esista un export strutturato completo (o un servizio di consegna del fornitore) e come si recuperino i pazienti `ARCHIVIA`, `MULTIMEDIA` e i consensi firmati.
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Valutazione complessiva:** **non valutabile** per l'archivio completo prima di R13.
+- **Ostacoli concreti già emersi:** disallineamento temporale tra guide (2019) e prodotto attuale (NEXT); assenza di API e tracciati pubblici; modello clinico ricco ma non documentato in uscita (zone `OS`/`AS`/`AI`/`Q1–Q4`, prestazioni «a fasi» o «a tempo», stati parodontali multipli, legami famiglia/pagatori); blocco sul recupero dei dati `ARCHIVIA` tramite servizio Clienti; consensi firmati digitalmente con formato ignoto.
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** limitata ai download parziali descritti nelle guide del 2019 (non confermati su NEXT).
+- **Autonomia verificata operativamente:** **nessuna** (R13).
+- **Percorso plausibile:** **percorso ancora non valutabile** per l'archivio completo; per i pazienti archiviati con `ARCHIVIA`, la guida già documenta la necessità di rivolgersi al servizio Clienti.
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Recupero pazienti archiviati (`ARCHIVIA`) | Sblocco/recupero dei dati archiviati | Vecchio fornitore (MedicalOpera, servizio Clienti) | **Necessaria per evidenza** (secondo la guida ufficiale [D]) |
+| Ottenimento archivio completo | Chiarimento su export completo in NEXT o consegna a fine contratto | Vecchio fornitore (MedicalOpera) | **Non accertata** (dipende da R13 e condizioni contrattuali non pubbliche) |
+| Interpretazione e caricamento | Dipende dai formati accertati in R13 | Assistenza del nuovo sistema | **Non valutabile** |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** verificare l'inclusione effettiva dei pazienti `ARCHIVIA`, delle fatture **emesse** (non solo passive), delle immagini `MULTIMEDIA` e dei consensi firmati, oltre alla quadratura completa sul caso fittizio 6.1.
+- **Prova decisiva che può cambiare la valutazione (R13):** sessione osservata su **DentalOpera NEXT** popolata con il caso fittizio 6.1 (verifica dei pulsanti 2019, colonne degli XLS e «Export analitico pazienti») + risposta scritta di MedicalOpera su export completo/backup, recupero `ARCHIVIA`, consensi firmati e copia di T&C/DPA.

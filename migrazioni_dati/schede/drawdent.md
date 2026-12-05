@@ -169,3 +169,53 @@ Gli identificativi negli export non sono documentati. Il modello dichiarato (Clo
 
 - `www.il-software.it` risponde con un blocco anti-bot (HTTP 999), che non è stato aggirato. Per DrawDent Cloud serve una prova di 30 giorni con account.
 - **Serve, Desktop:** l'installer dimostrativo, con link diretto fornito da Il-Software, da usare in una macchina virtuale isolata, e la risposta sulla domanda del passo 2 (motore, formato del backup, export CSV/Excel). **Serve, Cloud:** la prova con dati fittizi, per vedere le colonne dei CSV (agenda, statistiche, UDI) e della Prima Nota e l'esistenza di export di anagrafiche, piani e fatture. **Per entrambi:** estrazione in blocco di immagini, allegati e consensi firmati, con nomi e metadati. **Sospeso:** tutte le categorie, per entrambe le varianti.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (pagine Desktop, Cloud e confronto versioni lette; contratto Cloud e DPA non pubblici; nessuna prova pratica eseguita per HTTP 999 sul sito e assenza account Cloud, R15). **DrawDent Desktop** e **DrawDent Cloud** sono due prodotti distinti e vanno valutati separatamente.
+
+### A. Ottenimento dei dati
+
+- **DrawDent Desktop (Windows locale/LAN, licenza perpetua):** lo studio può eseguire autonomamente copie di **backup degli archivi** su disco esterno, unità di rete o cartella sincronizzata (menu e formato [N]), generare **XML FatturaPA** (da caricare manualmente sul portale dello studio), esportare **Excel** per Sistema TS (compatibile ANDI Brain Servizi) e **Excel** del registro UDI, e salvare **PDF** di cartelle, odontogrammi, piani, preventivi, consensi e ricevute [D]. Software e dati restano sul PC dello studio senza vincoli di abbonamento.
+- **DrawDent Cloud (browser, infrastruttura Aruba Italia, disdetta libera senza vincoli):** nessun export completo dell'archivio è documentato (i backup giornalieri su Aruba sono del fornitore). Sono documentati export **parziali** da interfaccia (menu esatti e permessi di ruolo [N]): **CSV** agenda filtrata, **CSV** statistiche prestazioni, **Excel** Prima Nota, **CSV** registro UDI, **PDF** di diario/note/preventivi/ricette e ricevute protocolli TS. Non sono documentati export per anagrafiche, fatture, immagini, allegati laboratorio o consensi firmati. Contratto Cloud, DPA e conservazione dati post-disdetta non sono pubblici [N].
+- **Condizioni sconosciute:** motore DB, formato ed eventuale cifratura del backup Desktop; colonne e chiavi dei CSV/Excel Cloud; esistenza di un export completo o consegna a fine contratto per il Cloud.
+
+### B. Possibilità di trasferimento
+
+- **DrawDent Desktop:**
+  - *Archivio completo dal backup:* **non valutabile** (dichiarato genericamente «archivi del gestionale» **Dg**; motore, file, cifratura e inclusione di immagini/allegati ignoti [N]).
+  - *Export parziali documentati:* trasferibili come dati strutturati solo XML FatturaPA (fiscale), Excel TS (ANDI Brain, colonne N) ed Excel UDI; cartelle cliniche, odontogrammi, piani, preventivi e consensi solo come **documenti PDF storici consultabili**; estrazione massiva di immagini e allegati **non verificata** [N].
+- **DrawDent Cloud:**
+  - *Archivio completo:* **non valutabile.** (Nota: la frase «Non è previsto il trasferimento dello storico clinico…» sulla pagina Cloud riguarda l'**importazione in ingresso**, non l'export in uscita.)
+  - *Export parziali documentati:* trasferibili come **dati strutturati parziali** (colonne e presenza di ID paziente da verificare in R15) solo agenda (CSV), statistiche prestazioni (CSV — verosimilmente aggregato), Prima Nota (Excel) e registro UDI (CSV); come **documenti storici consultabili** solo PDF di diario, note, preventivi e ricette. **Non verificati [N]**: export di anagrafiche, odontogramma FDI strutturato (esiste a video `N·app`), dettaglio piani/fatture, estrazione massiva di immagini, allegati laboratorio (STL/OBJ/PLY con hash SHA-256) e consensi con firma grafica.
+- **Collegamenti:** gli identificativi esposti nei CSV/Excel non sono documentati [N]; non è noto se i CSV del Cloud riportino un ID paziente univoco o solo testo (nominativo).
+- **Condizioni perché funzioni:** per Desktop, ispezionare il backup in VM isolata (R15); per Cloud, verificare i CSV sulla prova di 30 giorni e chiarire con Il-Software se esista un export completo o una consegna strutturata.
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **DrawDent Desktop:** **non valutabile** per l'archivio completo finché non si conoscono motore e formato del backup (R15). Costruire un importatore sui soli export parziali (XML/Excel/PDF) avrebbe difficoltà iniziale **bassa-media**, ma produrrebbe una migrazione **incompleta** (clinica solo in PDF).
+- **DrawDent Cloud:** **non valutabile** per l'archivio completo. Per i soli CSV/Excel parziali documentati:
+  - *Lavoro iniziale:* **basso-medio** (formati aperti CSV/Excel, ma tracciati da ricostruire da campione e possibile assenza di ID paziente che obbligherebbe a riconciliazione per nominativo); tuttavia la copertura sarebbe **gravemente incompleta** (mancano anagrafiche, clinica strutturata, odontogramma FDI, fatture e allegati).
+  - *Manutenzione e lavoro ricorrente:* non valutabili per una migrazione completa; su soli CSV privi di ID, lavoro ricorrente medio per risolvere omonimie/disallineamenti.
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** per **Desktop**, backup locale autonomo + export parziali XML/Excel/PDF; per **Cloud**, export autonomo di CSV/Excel/PDF parziali (senza anagrafiche né clinica strutturata documentate).
+- **Autonomia verificata operativamente:** **nessuna** (R15).
+- **Percorso plausibile:**
+  - *DrawDent Desktop:* **ancora non valutabile** per l'archivio completo (se R15 dimostrasse un backup in formato aperto leggibile senza password, diventerebbe plausibile un flusso «tutorial + backup + caricamento»).
+  - *DrawDent Cloud:* allo stato documentato è plausibile solo un export **parziale** autonomo (agenda, Prima Nota, UDI, PDF), non sufficiente per migrare lo studio; il percorso completo è **ancora non valutabile**.
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento dati completi (Cloud) / chiarimento formato (Desktop) | Consegna dell'archivio completo nel Cloud (se non self-service) o chiarimento su formato/leggibilità del backup Desktop | Vecchio fornitore (Il-Software.it — assistenza gratuita Desktop / inclusa Cloud) | **Non accertata** (mancanza di documentazione ≠ obbligo; dipende da R15) |
+| Riconciliazione e caricamento | Riconciliazione di eventuali CSV privi di ID univoco o raccolta separata di immagini/allegati/consensi | Assistenza del nuovo sistema | **Non valutabile / condizionata** agli esiti di R15 |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** per Desktop, verificare se il backup contenga anche immagini, allegati e consensi della scheda paziente; per Cloud, verificare presenza di chiavi paziente nei CSV, copertura di anagrafiche/fatture e integrità degli allegati (incluse impronte STL/OBJ/PLY e hash SHA-256).
+- **Prova decisiva che può cambiare la valutazione (R15):** per **Desktop**, installare in VM isolata l'installer dimostrativo (da richiedere a Il-Software per aggirare il blocco HTTP 999) con il caso fittizio 6.1 e ispezionare il backup (motore, formato, cifratura, immagini); per **Cloud**, attivare la prova gratuita di 30 giorni sul caso 6.1 per esaminare i CSV/Excel reali e ottenere contratto/DPA e risposta scritta su un export completo.

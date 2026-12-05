@@ -172,3 +172,54 @@ Codifiche dei denti, identificativi dei pazienti e legami fra fatture e piani di
 
 - Il 2026-12-05 la pagina `dento.it/download-dento/` mostra il runtime 6.9.8 per Mac (130,9 MiB) e Windows (138,6 MiB). Per scaricarlo bisogna **essere iscritti al blog, fare login** e accettare le condizioni di utilizzo. Iscrizione e accettazione non sono state fatte, perché equivalgono a creare un account e accettare condizioni per nostro conto.
 - **Serve:** una decisione interna sull'iscrizione. Poi, in una macchina virtuale isolata: `Esporta dati` sul caso fittizio comune, i file `temp*.fmp12` prodotti e FileMaker con privilegi sufficienti per aprirli. Va chiesto all'autore quali privilegi servono. **Sospeso:** contenuto dei file esportati e loro leggibilità fuori da Dento (livelli 3 e 4 del passo 3).
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (licenza PDF, articoli e forum ufficiale `dento.it` letti integralmente; nessuna prova pratica eseguita perché il download 6.9.8 richiede iscrizione e accettazione condizioni, R14). Varianti: **runtime FileMaker monoutente (Mac/Windows)** e **multiutenza LAN (FileMaker Pro / FileMaker Server)**, oltre a versioni storiche pre-6.0 (`.fp7`).
+
+### A. Ottenimento dei dati
+
+- **Percorso autonomo documentato (`Esporta dati`):** da `Impostazioni > Dati studio > Esporta dati`, il programma genera circa **29–34 file `temp<numero>.fmp12`** nella cartella `Documenti` (`.fp7` fino a Dento 5) e si chiude automaticamente [D, forum]. In alternativa gli utenti copiano manualmente l'intera cartella del programma (contenente i file `.usr`, es. `dnt.usr`, `int.usr`) o usano i backup di FileMaker Server in multiutenza.
+- **Export parziali autonomi:** generazione di **XML FatturaPA** (un file per fattura in `Desktop/XML Fatture/`), export **Excel** (e `.txt`/`.csv`) per il 730/Sistema TS, stampa (nemmeno PDF nativo integrato).
+- **Barriera critica di accesso e strumenti:**
+  - nella copia distribuita il comando FileMaker «esporta record» (es. lista pazienti in Excel) è **disattivato** e l'autore ha dichiarato (2015) che **i privilegi di amministratore non vengono concessi all'utente** [D];
+  - i file `temp*.fmp12` e `.usr` sono pensati per la **reimportazione in Dento**, non per lettura da terzi, e richiedono una licenza **FileMaker Pro** (non il runtime gratuito) più un account/password FileMaker con privilegi adeguati (nel forum ricorre l'errore «account e password non possono essere utilizzati per accedere a questo file»).
+  - **Condizione sconosciuta decisiva:** non è accertato se gli account/credenziali disponibili allo studio permettano di leggere ed esportare le tabelle dei `temp*.fmp12` / `.usr` con FileMaker Pro senza l'intervento dell'autore o del programmatore FileMaker terzo [N].
+
+### B. Possibilità di trasferimento
+
+- **Archivio completo da `Esporta dati` (`temp*.fmp12`) o cartella `.usr` — condizionata in modo decisivo ai privilegi di lettura FileMaker (R14):**
+  - *Potenzialmente trasferibili come dati strutturati (solo se leggibili/esportabili tramite FileMaker):* anagrafiche, scheda dentale e ortodontica, piani di lavoro, tariffario (**D** come categorie trasferite tra versioni di Dento), più agenda, anamnesi, diario, fatture e prima nota (**Dg** per lo scopo del comando). Tabelle, campi e relazioni sono però completamente non documentati [N].
+  - *Immagini e allegati:* indizi forti [I] che siano salvati dentro **campi contenitore FileMaker** (da verificare in R14 se entrino nei `temp*.fmp12` e se siano incorporati o archiviati esternamente).
+  - *Esclusioni esplicite documentate [E]:* **«MANUALE STUDIO» personalizzato** (non esportato da `Esporta dati`, segnalazione 2017); lista pazienti in Excel nella copia distribuita (comando disattivo).
+- **Export parziali (XML FatturaPA + Excel 730 + elenco fatture):** coprono solo la parte fiscale parziale (elenco fatture privo persino dell'anagrafica secondo un utente del 2019) e non sostituiscono l'archivio clinico.
+- **Condizioni tassative perché funzioni:** (1) verificare in R14 l'accesso legittimo in lettura ai `temp*.fmp12`/`.usr` con FileMaker Pro; (2) ricostruire lo schema dei ~29–34 file e verificare la gestione dei campi contenitore immagini/documenti; (3) gestire eventuali versioni storiche pre-6.0 (`.fp7`, cambio struttura tariffario dalle 1.0/2.0).
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Lavoro iniziale:** **alto (e condizionato allo sblocco dei privilegi in R14).** Ostacoli concreti: formato proprietario **FileMaker** (`.fmp12`/`.usr`, che richiede licenza/motore FileMaker Pro o Server/ODBC per l'estrazione); barriera di account e privilegi amministrativi non concessi allo studio; 29–34 file separati privi di schema pubblico; campi contenitore binari per immagini/allegati; differenze tra versioni storiche (`.fp7` vs `.fmp12`, tariffario 1.0/2.0, differenze Mac/Windows mai provate dall'autore); assenza di un fornitore commerciale con SLA (progetto autoriale/comunitario).
+- **Manutenzione:** **media** (piattaforma FileMaker 17 / Dento 6.9.x relativamente stabile, ma negli studi possono coesistere versioni datate 4.x/5.x/6.x).
+- **Lavoro ricorrente per studio:** **basso-medio** se i `temp*.fmp12` risultano apribili automaticamente lato server dell'importatore senza intervento terzo; **medio-alto** (con costo esterno) se per ogni studio occorre l'intervento di un programmatore FileMaker per estrarre i dati in formato aperto.
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** alta per **eseguire `Esporta dati`** (3 clic) e raccogliere i `temp*.fmp12` (o copiare la cartella Dento) e per generare XML fatture / Excel 730; **nulla** per aprire o convertire i file `.fmp12` fuori da Dento.
+- **Autonomia verificata operativamente:** **nessuna** (R14).
+- **Autonomia plausibile dopo lo sviluppo (ancora da provare):** **bifronte a seconda dell'esito di R14 sui privilegi.**
+  - *Scenario favorevole (privilegi di lettura sufficienti):* **alta plausibilità di percorso guidato** (tutorial → `Impostazioni > Dati studio > Esporta dati` → caricamento della cartella/ZIP dei `temp*.fmp12`, delegando la lettura FileMaker al backend dell'importatore → controllo e conferma).
+  - *Scenario bloccato (privilegi admin necessari per esportare):* **nessuna autonomia completa** — servirebbe il passaggio tramite programmatore FileMaker / autore per ottenere un export leggibile prima del caricamento.
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Lettura / estrazione dai `.fmp12`/`.usr` | Privilegi FileMaker bloccati nella copia distribuita («esporta record» disattivo, niente diritti admin) | Autore o programmatore FileMaker terzo a pagamento (non esiste un fornitore commerciale) | **Condizionata all'esito di R14** (potenzialmente necessaria se l'account dello studio non consente lettura/estrazione) |
+| Raccolta file e versioni datate | Errori noti di `Esporta dati` (da ripetere), versioni storiche `.fp7` (conversione sconsigliata ai non esperti), passaggio Mac/Windows, eventuale raccolta cartella completa per immagini | Assistenza del nuovo sistema | **Condizionata** (versioni pre-6.0, anomalie export, raccolta file in `Documenti`) |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli di completezza e correttezza:** verificare che siano presenti tutti i `temp*.fmp12` attesi (evitando export interrotti dall'errore account/password citato nel forum); verificare estrazione e leggibilità di immagini/RX e allegati dai campi contenitore; quadratura completa su pazienti, scheda dentale/ortodontica, piani, fatture e prima nota.
+- **Limiti noti:** «MANUALE STUDIO» personalizzato esplicitamente escluso da `Esporta dati`; migrazioni da Dento 1.0/2.0 richiedono interventi manuali per il cambio struttura del tariffario.
+- **Prova decisiva che può cambiare la valutazione (R14):** previa decisione interna sull'iscrizione al blog `dento.it`, installare Dento 6.9.8 in VM isolata con il caso fittizio 6.1, eseguire `Esporta dati`, verificare con FileMaker Pro quali privilegi servono per leggere tabelle e campi contenitore dei `temp*.fmp12`/`.usr` e chiedere conferma scritta all'autore o al programmatore di riferimento.
