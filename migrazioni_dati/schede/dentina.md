@@ -1,6 +1,6 @@
 # Dentina (CompuNet & Partner) — scheda di esportazione (Passo 2)
 
-**Blocco:** A · **Variante:** desktop/LAN Windows (dati solo in locale), con moduli opzionali · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere
+**Blocco:** A · **Variante:** desktop/LAN Windows (dati solo in locale), con moduli opzionali · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -55,3 +55,51 @@ Database locale cifrato [D]; contratti non pubblici [N].
 **Verifiche necessarie:**
 1. Domanda a CompuNet & Partner: «Il modulo Collegamenti consente di esportare in blocco l'archivio pazienti? In quali formati? Il database SQL Server Express è cifrato a livello di campo o di file? Fornite un'estrazione completa (anagrafiche, agenda, trattamenti, odontogramma, preventivi, fatture, pagamenti, immagini, documenti firmati) e con quali costi/tempi?».
 2. Sessione osservata con dati fittizi.
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** Dentina desktop/LAN Windows (.NET 4.8, SQL Server Express), Italia · **Nessuna prova svolta.**
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+| Percorso | Natura | File e struttura | Evidenza |
+|---|---|---|---|
+| Database | Database relazionale | **Microsoft SQL Server Express** (FAQ); «Installazione in rete… (MS SQL-Server)» (brochure) [D]; «archiviazione criptata», «backup dei dati crittografati» [D]. Livello della cifratura (file, backup o singoli campi), chiavi, schema [N] | FAQ (passo 2); brochure `Gestione_Studio_Dentina.pdf` (letta) |
+| Modulo Collegamenti — sistemi radiografici e imaging | Interfacce di scambio | Invio di «dati del paziente» e «prescrizione radiografica» ai sistemi radiografici; interfacce **DICOM, HL7, GDT, VDDS** [D]. Sono canali verso altri programmi per singolo paziente, non un export dell'archivio [I, passo 2] | Pagina Collegamenti (riletta) |
+| Modulo Collegamenti — contabilità | Flussi contabili | «scambio automatico dei dati di fatture e pagamenti» con Datev, Seac, Sistemi, TeamSystem, Wolters Kluwer, Zucchetti, o tramite FatturaPA [D]; tracciati [N] | Pagina Collegamenti |
+| Documenti firmati (modulo Firma) | Documenti | Firma su signature pad «direttamente nel documento digitale… di solito sotto forma di file PDF»; documenti archiviati nel software [D] | Pagina modulo Firma (letta) |
+| Fatture XML | Documenti fiscali | FatturaPA [D]; vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Pagina Collegamenti |
+
+### P3.2 Struttura interna documentata
+
+Nessuna. La presenza di SQL Server non dice nulla dello schema: tabelle e campi non sono pubblicati, e la cifratura dichiarata può rendere illeggibili i dati anche con accesso al database.
+
+### P3.3 Contenuto per categoria
+
+| Categoria | Database / backup (cifrati) | Collegamenti (radiografici) | Collegamenti (contabilità) / XML | Documenti firmati |
+|---|---|---|---|---|
+| Anagrafiche | **D** (archivio del programma; leggibilità N) | Dati del paziente verso il sistema esterno **D** | Cessionario **S** (XML) | — |
+| Agenda | **D** | — | — | — |
+| Anamnesi, diario, odontogramma | Anamnesi, scheda parodontale **D**; odontogramma **N** | — | — | Anamnesi firmata **D** (PDF) |
+| Prestazioni, piani, preventivi | **D** | Prescrizione radiografica **D** | Righe XML **S** | Preventivi firmati **D** |
+| Fatture, pagamenti | **D** | — | Flussi **D**; XML **S** | — |
+| Immagini | «archiviazione di immagini e documenti» **D**; le radiografie restano nei sistemi radiografici collegati [I] | — | — | — |
+| Consensi, documenti | **D** | — | — | **D** (PDF; metadati di firma N) |
+
+### P3.4 Collegamenti fra dati
+
+Non documentati. Le interfacce GDT/VDDS/DICOM servono a passare l'identità del paziente al software radiografico: le immagini acquisite tramite queste interfacce sono custodite dall'applicativo radiografico (Sidexis, Romexis, VixWin…), non necessariamente nel database Dentina [I]. Da verificare.
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Risposta scritta di CompuNet & Partner: livello della cifratura, possibilità di export decifrato, ambito di «importa/esporta dati pazienti».
+2. Sessione osservata con dati fittizi: export del modulo Collegamenti, dove vengono salvati immagini e PDF firmati.
+
+**Per dimostrare un limite effettivo:**
+3. Se le radiografie stanno solo nei software radiografici collegati, vanno estratte da quelli: verificabile su un'installazione di prova.
+
+**Fonti del passo 3:** `www.dental-software.it/it/moduls/interfaces.html`, `…/moduls/management.html`, `…/moduls/signature.html`, `…/news/signature.html`, brochure `www.dental-software.it/images/Gestione_Studio_Dentina.pdf` (lette il 2026-12-05; FAQ non raggiungibile in questo passo, contenuto del passo 2).

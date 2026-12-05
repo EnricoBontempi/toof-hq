@@ -1,6 +1,6 @@
 # GipoDental / GipoNext (Docplanner Italy) — scheda di esportazione (Passo 2)
 
-**Blocco:** A · **Variante:** 100% cloud (verticale dentale della piattaforma GipoNext) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune ampie, da discutere
+**Blocco:** A · **Variante:** 100% cloud (verticale dentale della piattaforma GipoNext) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune ampie, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -47,3 +47,37 @@ Contratto SaaS, DPA e condizioni di uscita non pubblici [N].
 1. Domanda a Docplanner Italy: «Cosa significa operativamente la "portabilità dei dati" in GipoNext? Lo studio può esportare da sé l'intero archivio (anagrafiche, agenda, cartella/odontogramma, piani/preventivi, fatture, pagamenti, documenti, immagini)? In quali formati? Esistono API? Cosa prevede il contratto alla cessazione (formato, tempi, costi)?».
 2. Prova gratuita di un mese con dati fittizi per cercare funzioni di esportazione (richiede registrazione: non svolta in questo passo).
 3. Copia del contratto SaaS e del DPA.
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** GipoDental / GipoNext, cloud, Italia · **Nessuna prova svolta.**
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+Nessun percorso documentato. La «portabilità dei dati» della pagina GDPR non indica formato, ambito (singolo paziente o archivio) né procedura [D generica].
+
+### P3.2 Struttura interna documentata
+
+Nessuna.
+
+### P3.3 Contenuto per categoria
+
+Tutte le categorie: **N**.
+
+### P3.4 Collegamenti fra dati
+
+Non documentati.
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Prova gratuita di un mese con dati fittizi: funzioni di export, formati, campi.
+2. Risposta scritta di Docplanner Italy sul significato operativo della «portabilità» e su eventuali API.
+3. Contratto SaaS e DPA.
+
+**Per dimostrare un limite effettivo:** nessuna fonte esclude categorie.
+
+**Fonti del passo 3:** fonti del passo 2; ricerca web del 2026-12-05 (nessun help center o documentazione di export trovati; schede Capterra solo descrittive).

@@ -2,7 +2,7 @@
 
 **Missione:** Migrazioni dati ([`roadmap.md`](roadmap.md)) · **Base:** passo 1 [`01_censimento.md`](01_censimento.md) e passo 2 [`02_esportazione.md`](02_esportazione.md), approvati (revisione del passo 2 nel commit `2896be7`)
 **Data di consultazione delle fonti:** 2026-12-05
-**Stato:** IN CORSO — checkpoint 3/8 (vedi §6)
+**Stato:** IN CORSO — checkpoint 4/8 (vedi §6)
 
 ---
 
@@ -62,6 +62,10 @@ Colonne di contenuto: **Anag.** anagrafiche · **Agenda** · **Clin.** anamnesi,
 | Studio D | Riepiloghi PDF | PDF; motore del database non dichiarato | Nessuna | N | N | N | N | D (PDF) | N | N | — | idem |
 | FACILE.net — on-premise / Remote App / Windows 365 | Excel, analisi, XML, Word, MEMORIA ISO | Excel contabile; FatturaPA; Word; file allegati in 14 formati elencati | Solo FatturaPA | D | D (richiami) | D (attività clinica; anamnesi come documento) | D | D / S | D (file importati); IMAGES.net N | D (firmati grafometrici; metadati N) | File legati alla scheda nell'app; su disco N | [scheda](schede/facile_net.md#passo-3--formati-e-contenuti) |
 | DENTIX — 16.03 | Solo FatturaPA documentata | Immagini in un modulo distinto (Imagex) | Solo FatturaPA | N | N | N | N | S (FatturaPA) | D (modulo separato) | N | — | [scheda](schede/dentix.md#passo-3--formati-e-contenuti) |
+| Dentina — desktop/LAN | Database SQL Server (dichiarato cifrato) | SQL Server Express / MS SQL Server; archiviazione e backup cifrati | Nessuno schema | D | D | D (anamnesi, parodontale); odontogramma N | D | D | D (radiografie plausibilmente nei software radiografici collegati) | D | — | [scheda](schede/dentina.md#passo-3--formati-e-contenuti) |
+| Dentina | Collegamenti (GDT/VDDS/HL7/DICOM; contabilità), firma, XML | Interfacce per paziente; flussi contabili; PDF firmati; FatturaPA | Solo FatturaPA | D (verso apparecchi) | — | D (anamnesi firmata PDF) | D (prescrizione RX) | D / S | — | D (PDF) | — | idem |
+| MIND — cloud | Nessun percorso documentato | — | Nessuna | N | N | N | N | N (FatturaPA ipotetica) | N | N | — | [scheda](schede/mind.md#passo-3--formati-e-contenuti) |
+| GipoDental / GipoNext — cloud | Nessun percorso documentato («portabilità» generica) | — | Nessuna | N | N | N | N | N | N | N | — | [scheda](schede/gipodental.md#passo-3--formati-e-contenuti) |
 
 ## 5. Evidenze da acquisire nel passo 4
 
@@ -75,14 +79,14 @@ Ordine e raggruppamento dei checkpoint come al passo 2.
 |---|---|---|---|
 | 1 | AlfaDocs, XDENT, OrisDent | Completato | `07e10f7` |
 | 2 | Windent, UNO, ConfiDent | Completato | `aa367d6` |
-| 3 | Horizon Blue/Studio D, FACILE.net, DENTIX | Completato | (questo commit) |
-| 4 | Dentina, MIND, GipoDental | Da fare | — |
+| 3 | Horizon Blue/Studio D, FACILE.net, DENTIX | Completato | `b947baa` |
+| 4 | Dentina, MIND, GipoDental | Completato | (questo commit) |
 | 5 | DentalOpera, Dento, DrawDent | Da fare | — |
 | 6 | TGSpeedy, Dentus, Open Kanino | Da fare | — |
 | 7 | Deskvibe Dental, Odontia, GestionaleDentale/GesDent | Da fare | — |
 | 8 | DentalManager, Hydradent, Treatbase | Da fare | — |
 
-**Ricerche incomplete aperte:** XDENT — nessuna fonte italiana sul formato; OrisDent — area clienti riservata; Windent — sito non leggibile da client automatico in questo passo, area «Riservato»; UNO e ConfiDent — nessuna documentazione tecnica pubblica; CAES — schema Firebird non pubblicato, Studio D senza motore dichiarato; FACILE.net e DENTIX — siti non inclusi tra gli host di questa sessione (contenuti del passo 2), nessuna fonte tecnica in rete; Sistema TS — tracciato ufficiale non letto (portale non raggiunto).
+**Ricerche incomplete aperte:** XDENT — nessuna fonte italiana sul formato; OrisDent — area clienti riservata; Windent — sito non leggibile da client automatico in questo passo, area «Riservato»; UNO e ConfiDent — nessuna documentazione tecnica pubblica; CAES — schema Firebird non pubblicato, Studio D senza motore dichiarato; FACILE.net e DENTIX — siti non inclusi tra gli host di questa sessione (contenuti del passo 2), nessuna fonte tecnica in rete; Dentina — livello della cifratura non documentato; MIND — DPA non pubblico; GipoDental — nessun help center pubblico; Sistema TS — tracciato ufficiale non letto (portale non raggiunto).
 
 ## 7. Correzioni e segnalazioni sui passi precedenti
 

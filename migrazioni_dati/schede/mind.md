@@ -1,6 +1,6 @@
 # MIND (ANDILAB / ANDI) — scheda di esportazione (Passo 2)
 
-**Blocco:** A · **Variante:** 100% cloud (web `mind.andi.it` + app iOS/Android) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune, da discutere
+**Blocco:** A · **Variante:** 100% cloud (web `mind.andi.it` + app iOS/Android) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -50,3 +50,42 @@ Non documentati per l'estrazione (eventuale tariffa oraria massima €100 se con
 1. Domanda ad ANDILAB: «Esiste in MIND una funzione di esportazione (pazienti, agenda, cartelle e schede dentali, piani/preventivi, fatture, pagamenti, documenti FEA, immagini)? Su richiesta consegnate l'intero archivio, in quale formato, con quali costi e tempi, e fino a quando dopo la disdetta?».
 2. Copia del modello di nomina a responsabile ex art. 28 (clausole di restituzione).
 3. Sessione osservata su account di prova (demo prenotabile) con dati fittizi.
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** MIND, cloud, Italia; T&C 09/09/2025 · **Nessuna prova svolta.**
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+| Percorso | Natura | File e struttura | Evidenza |
+|---|---|---|---|
+| Fatture elettroniche e invio Sistema TS | Documenti fiscali | FatturaPA [I]; vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md). Export dal programma non documentato | Funzioni dichiarate (passo 2) |
+| «Statistiche e reportistica di studio» | Report | Export e formato [N] | Pagina funzionalità |
+| Restituzione a fine contratto | Secondo il DPA art. 28, non pubblico | [N] | T&C §13.3 |
+| API | — | Nessuna API pubblica documentata [N]; estrazione automatizzata dall'interfaccia vietata (T&C §8) | T&C |
+
+### P3.2 Struttura interna documentata
+
+Nessuna.
+
+### P3.3 Contenuto per categoria
+
+Tutte le categorie: **N**. Fatture: FatturaPA solo come ipotesi [I].
+
+### P3.4 Collegamenti fra dati
+
+Non documentati.
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Testo del DPA art. 28 (formato e contenuto della restituzione).
+2. Account di prova con dati fittizi (demo prenotabile): funzioni di export e formati.
+3. Risposta scritta di ANDILAB su formato e contenuto di un'estrazione completa.
+
+**Per dimostrare un limite effettivo:** la clausola §13.3 («nessun obbligo di… trasferire») riguarda l'obbligo contrattuale, non il formato. Nessuna categoria risulta esclusa dalle fonti.
+
+**Fonti del passo 3:** fonti del passo 2; ricerca web del 2026-12-05 (nessuna documentazione tecnica di export).
