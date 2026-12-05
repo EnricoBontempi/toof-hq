@@ -230,4 +230,5 @@ Formato: **domanda aperta** · **che cosa serve** · **chi e con quale richiesta
 | 3 | Horizon Blue / Studio D, FACILE.net, DENTIX | checkpoint 3 `dc7550e` |
 | 4 | Dentina, MIND, GipoDental | checkpoint 4 `740d149` |
 | 5 | DentalOpera, Dento, DrawDent | checkpoint 5 `bac1fff` |
-| 6 | TGSpeedy, Dentus, Open Kanino | checkpoint 6 |
+| 6 | TGSpeedy, Dentus, Open Kanino | checkpoint 6 `2c59762` |
+| 7 | Deskvibe, Odontia, GestionaleDentale | checkpoint 7 |

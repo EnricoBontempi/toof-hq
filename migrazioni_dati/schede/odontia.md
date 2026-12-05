@@ -126,3 +126,10 @@ Non documentati negli export. Nel modello interno: paziente → fascicolo (anamn
 **Per dimostrare un limite effettivo:** il contratto stesso delimita l'export autonomo ai dati «per cui il Servizio prevede l'esportazione» e porta esempi documentali (PDF, fatture, report). Per affermare che anagrafiche, agenda e cartella strutturata **non** sono esportabili in autonomia serve la verifica 1. Oggi sono non accertate, non escluse.
 
 **Fonti del passo 3 (lette integralmente il 2026-12-05):** https://www.odontia.cloud/condizioni ; https://www.odontia.cloud/ ; https://www.odontia.cloud/faq ; https://www.odontia.cloud/funzionalita ; https://www.odontia.cloud/moduli/odontogramma ; …/moduli/cartella-clinica ; …/moduli/fatturazione-elettronica ; …/moduli/sistema-tessera-sanitaria ; …/moduli/agenda ; articoli del blog su firma grafometrica, consenso informato e sicurezza dei dati (contenuto generale, nessun dettaglio sull'export); `sitemap.xml` (191 URL).
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R20). Le evidenze dei passi 2 e 3 restano valide.
+
+- La prova di 7 giorni richiede un account: non creato.
+- **Serve:** una decisione interna sull'account, poi sul caso fittizio comune: elenco reale delle funzioni di export, formati di «report» e «fatture» e contenuto dell'XML TS scaricato. Serve anche una risposta scritta di INGENIA sul «formato elettronico di uso comune» dell'export a fine contratto e sulle categorie incluse (odontogramma, immagini, firme). **Sospeso:** tutte le categorie.

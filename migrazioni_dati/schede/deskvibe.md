@@ -128,3 +128,10 @@ Non documentati negli export. Nel modello interno: paziente → odontogramma (FD
 **Per dimostrare un limite effettivo:** l'unico limite che si può già formulare è temporale. Il solo export completo descritto (la riesportazione assistita) è legato alla garanzia dei 90 giorni, e oltre quel periodo non è descritto alcun percorso. Il punto 1 serve a confermare o smentire questo limite: oggi è un'**assenza di documentazione**, non un'esclusione.
 
 **Fonti del passo 3 (2026-12-05):** https://www.deskvibe.ai/ ; https://www.deskvibe.ai/prezzi ; https://www.deskvibe.ai/piattaforma ; https://www.deskvibe.ai/terms ; https://www.deskvibe.ai/risorse/cambiare-gestionale-dentale-migrazione-dati ; …/risorse/cartella-clinica-odontoiatrica-digitale ; …/risorse/consensi-anamnesi-digitali-firma ; …/risorse/odontogramma-digitale ; …/risorse/registro-radiografico-art-168-studi-dentistici ; …/risorse/contabilita-studio-dentistico ; …/risorse/piano-di-cura-digitale-preventivi.
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R19). Le evidenze dei passi 2 e 3 restano valide.
+
+- Serve un account, e i termini del servizio vietano l'accesso automatico: nessuna prova.
+- **Serve:** Termini SaaS e DPA (consegnati all'onboarding) e una risposta scritta del fornitore. Domande: nome del «formato aperto e strutturato» ed elenco delle entità; disponibilità dopo i 90 giorni e in autonomia; documentazione delle API; inclusione delle immagini. **Sospeso:** tutte le categorie.

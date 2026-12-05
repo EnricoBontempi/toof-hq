@@ -108,3 +108,10 @@ Non documentati.
 **Per dimostrare un limite effettivo:** nessun elemento disponibile. Servono i punti 1 e 2.
 
 **Fonti del passo 3 (lette integralmente il 2026-12-05):** https://gestionaledentale.it/ ; https://gestionaledentale.it/faq ; https://gestionaledentale.it/prezzi ; https://gestionaledentale.it/software-gestionale-dentale/termini-condizioni ; https://gestionaledentale.it/software-gestionale-dentale/blog/migrazione-dati-nuovo-gestionale-dentale ; …/blog/odontogramma-digitale-interattivo ; …/blog/firma-otp-consensi-contratti-studio-dentistico ; …/blog/anamnesi-consenso-informato-digitale-dentista ; https://gestionaledentale.it/sitemap.xml.
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R21). Le evidenze dei passi 2 e 3 restano valide.
+
+- La demo indicata dal fornitore come sede della verifica richiede un account: non creato.
+- **Serve:** una decisione interna sull'account, poi menu di export, formati e categorie sul caso fittizio comune. Servono anche contratto SaaS e DPA, per le clausole su export e cessazione. **Sospeso:** tutte le categorie.
