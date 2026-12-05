@@ -1,6 +1,6 @@
 # OrisDent (OrisLine) — scheda di esportazione (Passo 2)
 
-**Blocco:** A · **Varianti:** OrisDent Q (desktop/LAN), OrisDent Air (cloud), OrisDent Evo (legacy) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune ampie, da discutere
+**Blocco:** A · **Varianti:** OrisDent Q (desktop/LAN), OrisDent Air (cloud), OrisDent Evo (legacy) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune ampie, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato da fonte del fornitore, non provato; **[P]** provato (nessuna prova in questo passo); **[I]** inferenza motivata; **[N]** non noto.
 
@@ -58,3 +58,46 @@ Non documentate (password, cifratura del DB, scadenze dopo disdetta). La cifratu
 2. Contratto di licenza Q, contratto SaaS Air e DPA (clausole di restituzione/Data Act) → richiesta documentale o copia da studio cliente.
 3. Sessione osservata su OrisDent Q/Air con archivio di prova per cercare export da elenchi/report.
 4. Accertare se OrisDent Evo sia ancora installato negli studi e se esistano percorsi diversi.
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** OrisDent Q (desktop/LAN), Air (cloud), Evo (legacy), Italia · **Nessuna prova svolta.**
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+Nessun percorso di estrazione è documentato pubblicamente (passo 2), quindi non c'è un pacchetto da descrivere per nessuna variante.
+
+| Percorso | Natura | File e struttura | Evidenza |
+|---|---|---|---|
+| «Backup automatico remoto» / «Remote Backup» | Copia di continuità presso il fornitore | [N]: nessuna indicazione che lo studio riceva file | Pagine prodotto e brochure 2026 (passo 2) |
+| «Trasferimento dati» tra i servizi di assistenza | Servizio | [N] | Pagina supporto (passo 2) |
+| Fatture elettroniche / Sistema TS | Documenti fiscali | FatturaPA [I] (vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md)); export dal programma non documentato | Funzione dichiarata (passo 2) |
+| Database di OrisDent Q | — | Motore e cifratura [N]. «DB SQL crittografato» resta uno snippet di MedicalExpo non verificato (pagina con HTTP 403); una ricerca del 2026-12-05 ha trovato un'altra scheda MedicalExpo di OrisDent Q (`medicalexpo.com/prod/orisline-group/product-72610-1082049.html`), **solo come risultato**, senza contenuto letto | Snippet |
+
+### P3.2 Struttura interna documentata
+
+Nessuna. Nessuno schema, tracciato o campione pubblico.
+
+### P3.3 Contenuto per categoria
+
+Tutte le categorie, per tutte le varianti: **N**. Unica eccezione plausibile ma non documentata come export: fatture in FatturaPA [I].
+
+### P3.4 Collegamenti fra dati
+
+Non documentati.
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Risposta scritta di Henry Schein One Italia, separata per Q e Air: formati ottenibili, motore e cifratura del database di Q, eventuale dizionario dati o tracciato di export.
+2. Sessione osservata con dati fittizi su Q e su Air: menu di stampa ed export di elenchi e report, file prodotti.
+3. Documenti dell'area clienti («Useful Documents») se resi disponibili dallo studio.
+
+**Per dimostrare un limite effettivo:** nessuna fonte permette oggi di dire che una categoria sia esclusa. Servono gli stessi elementi dei punti 1–2.
+
+**Fonte non letta, da valutare:** confronto Infodent sui gestionali (`infodent.it/sites/default/files/2024-09/confronti/INFO_gest_dastudio.pdf`), emerso come risultato di ricerca e non letto perché l'host non era raggiungibile da questa sessione. I confronti Infodent riportano dati dichiarati dai fornitori (es. «Database SQL» Sì/No): sarebbero dichiarazioni commerciali, non specifiche.
+
+**Fonti del passo 3:** ricerche web del 2026-12-05 su database e formati di OrisDent (nessuna fonte tecnica pertinente); fonti del passo 2.

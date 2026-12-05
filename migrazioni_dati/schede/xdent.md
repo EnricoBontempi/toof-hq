@@ -1,6 +1,6 @@
 # XDENT — scheda di esportazione (Passo 2)
 
-**Blocco:** A · **Varianti:** Locale LAN (64-bit post-2019 e 32-bit precedenti), XDENT Cloud, ibrida Xsync · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere
+**Blocco:** A · **Varianti:** Locale LAN (64-bit post-2019 e 32-bit precedenti), XDENT Cloud, ibrida Xsync · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato da fonte del fornitore, non provato; **[P]** provato (nessuna prova in questo passo); **[I]** inferenza motivata; **[N]** non noto.
 
@@ -96,3 +96,62 @@ Le evidenze di questa sezione provengono dalle **Condizioni contrattuali italian
 3. Formato della consegna cloud ex art. 8.5 e natura dell'applicazione di lettura → stessa domanda + richiesta di specifica.
 4. Menu italiani corrispondenti al manuale dell'edizione sudafricana (backup, ricevute, report) → sessione osservata su XDENT italiano.
 5. Differenze 32-bit/64-bit e Xsync → [N].
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Nessuna prova svolta.**
+> **Ambito delle fonti, tenuto distinto:** **[ZA]** manuale «CGM XDENT Software — Quick Guide» v1.2, **dicembre 2016**, edizione sudafricana (revisione letta nel PDF), e schede di formazione «Dentalwize XDENT training reference sheet» dell'11/05/2022, sempre CGM Sudafrica. **[IT]** Condizioni CGM XDent 02/07/2024 e sito `xdent.it`. Nulla di [ZA] si estende automaticamente all'edizione italiana.
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+| Percorso | Natura | File e struttura | Cifratura e strumenti | Evidenza |
+|---|---|---|---|---|
+| Backup `Operation > Backup` (locale) | **Backup ripristinabile** in XDENT (`Operations > Restore from Backup`, completo o parziale «on some log, image, documents») | Una cartella con data e ora nella destinazione scelta [D-ZA]; file, nomi e formato [N] | [N] | [ZA] 2016, §6.8; applicabilità all'Italia da verificare |
+| Elenco ricevute (`Accounting > Documents to be Issued > Receipts List`) | Dati tabellari | HTML, Text, CSV, Excel [D-ZA]; colonne [N] | — | [ZA] §14.2 |
+| Report (contabilità, acquisti, anamnesi, appuntamenti, pazienti, magazzino) | Aggregati/statistiche su intervallo di date | «exported to Excel data sheets» [D-ZA]; il capitolo 16 è marcato **«Pending»**: nessun report descritto campo per campo | — | [ZA] §16; schede 2022 (stesso testo) |
+| Elenco pazienti | Dati tabellari | La lista pazienti consente di «find, add, delete, browse, duplicate, print and **export** patients' data» [D-ZA 2022]; formato e campi [N] | — | Scheda «Reception and admin» 2022, che rimanda a una guida completa non pubblica («Full Guide_XDENT_English_Clinical», pp. 38–42) |
+| Tabella patologie/condizioni | Tabella di configurazione | HTML, Text, Excel [D-ZA] | — | [ZA] |
+| XML fatture | Documenti fiscali | FatturaPA [I, fonte IT]; vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | — | `xdent.it/fatturazione-elettronica-xdent/` |
+| Copia dati Cloud (art. 8.5) | Consegna del fornitore | File via «sistema di interscambio elettronico» + a fine contratto **applicazione CGM di sola lettura** [D-IT]; formato [N] | [N] | [IT] Condizioni 02/07/2024 |
+| Copie di backup inviate da CGM (locale, art. 8.4) | Backup | Anche su supporto ottico [D-IT]; formato [N] | [N] | [IT] |
+
+### P3.2 Struttura interna documentata
+
+Nessun tracciato pubblico, né per il backup né per i report. Il formato dichiarato (HTML/Text/CSV/Excel) non dice nulla di colonne, codifica o separatori. Il motore di database dell'edizione italiana non è documentato da fonti primarie (la pista «4D» di ricerche precedenti resta non confermata; una ricerca del 2026-12-05 non ha trovato fonti).
+
+### P3.3 Contenuto per categoria
+
+| Categoria | Backup locale [ZA] | Report / elenchi [ZA] | Servizi CGM [IT] | XML fatture [IT] |
+|---|---|---|---|---|
+| Anagrafiche | **N** (contenuto del backup non elencato) | Export elenco pazienti **D**; report pazienti **D** | **D** generica («i dati presenti sui server CGM») | Dati del cessionario **S** |
+| Agenda | **N** | Report appuntamenti **D** | **D** generica | — |
+| Anamnesi, diario, odontogramma | **N** | Report «Medical History» **D** (aggregato, campi N); odontogramma **N** | **D** generica | — |
+| Prestazioni, piani, preventivi | **N** | **N** | **D** generica | Righe fattura **S** |
+| Fatture, pagamenti | **N** | Elenco ricevute **D**; report contabili **D** | **D** generica | **S** (schema pubblico) |
+| Immagini, radiografie | Ripristino parziale «image» **D** → immagini parte del backup [ZA] | — | **N** | — |
+| Consensi, documenti, allegati | Ripristino parziale «documents» **D** [ZA] | — | **N** | — |
+
+### P3.4 Collegamenti fra dati
+
+Non documentati in nessuna fonte. Due elementi del manuale [ZA] contano per l'associazione degli allegati:
+- Radiografie da PACS: dopo l'acquisizione «the patient multimedia archive will contain a **reference** to the scan acquired», ma poco dopo il testo aggiunge che, salvata, l'immagine «will be **copied** in Patient Multimedia Record». Se l'archivio contenga l'immagine o solo un riferimento al PACS esterno **non è chiaro** [N].
+- Archivio documenti: «Document archive is managed in **local server**» perché i file sono troppo pesanti per il cloud; con XSync sono sincronizzati tra sedi. Per le installazioni ibride o Cloud, se documenti e immagini stiano sul server CGM, e quindi nella copia dell'art. 8.5, **non è accertato** [N].
+
+Codifiche di denti e superfici: il manuale descrive l'odontogramma grafico (simboli trascinati sul dente), non il dato salvato [N].
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Backup di prova da **XDENT italiano** con dati fittizi: struttura della cartella, motore, cifratura, possibilità di leggerla senza XDENT.
+2. File di esempio dell'elenco ricevute e dell'elenco pazienti (edizione italiana): colonne e codifica.
+3. Specifica del formato consegnato con il servizio art. 8.5 e natura dell'applicazione di sola lettura (domanda a CGM Italia).
+4. Corrispondenza dei menu [ZA] nell'edizione italiana (sessione osservata).
+
+**Per dimostrare un limite effettivo:**
+5. Se l'edizione italiana non offre export strutturati di cartella, odontogramma e piani: verificabile solo con sessione osservata o risposta scritta di CGM. L'assenza nel manuale ZA non lo prova.
+6. Inclusione delle immagini PACS e dei documenti su server locale nella copia Cloud (art. 8.5): domanda a CGM o confronto su un caso di prova.
+
+**Fonti del passo 3:** manuale ZA v1.2 (PDF servito da `cgm.com/zaf_en/data/downloads/xdent-training/xdent-user-guide-v1-2.html`, rilettura mirata di §6.8, §7.1.4, §7.1.8, §14.2, §16–18 e della tabella revisioni); schede «Dentalwize XDENT training reference sheet» (dentist and oral hygienist; reception and admin), 11/05/2022, stesso percorso `cgm.com/zaf_en/…`; ricerca web del 2026-12-05 su backup/database XDENT (nessuna fonte pertinente).
