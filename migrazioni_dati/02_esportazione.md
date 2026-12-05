@@ -31,20 +31,23 @@ Fuori perimetro: progettazione di importatori, codice di Toof, business plan. Il
 | [Windent](schede/windent.md) — Desktop/LAN e «Quaderno Online» | Parziale, tramite add-on: Export RX/dati clinici per singolo paziente su USB/DVD; sync agenda e rubrica (Google/smartphone); XML fatture; Backup Immagini e Documenti; programma di Manutenzione (backup ripristinabile) | Export Commercialista configurato dall'assistenza (tracciati per 13 gestionali contabili o CSV/XLS personalizzati); estrazioni/stampe ad hoc plausibili via consulenza | XML FatturaPA; CSV/XLS contabili; supporti per paziente; backup (formato [N]) | Nessun export massivo dell'archivio clinico documentato; build storiche Visual FoxPro (VFP3/VFP6) | quadernoelettronico.it (servizi, aggiornamenti) via browser | Formato archivi/backup, export completo, costi add-on |
 | [UNO](schede/uno.md) — Desktop/LAN | Solo report/statistiche di My Business Cloud «esportabili nei principali formati standard» | Probabile per l'archivio (Customer Care 800-213730 opz. 2, teleassistenza) | Report (formati [N]); XML fatture [I] | Nessun export clinico documentato; motore DB [N] | dentaltrey-uno.it (ora leggibile via browser) | Menu, formati, servizio di estrazione, contratto |
 | [ConfiDent](schede/confident.md) — Basic/Pro/Full e ConfiDent X (Cloud) | Nessuna documentata (solo XML fatture, statistiche) | Probabile; nessun servizio descritto | [N] | Database dichiarato **cifrato**; supporto solo con contratto annuo (desktop) | mlsw.com FAQ e pagine edizioni (via browser) | Tutto: procedura, formati, contratto Cloud |
+| [Horizon Blue / Studio D](schede/caes_horizon_studiod.md) — Windows LAN, Firebird | **Sì, file completi:** `File > Utilità di sistema > Manutenzione, Salvataggi e chat` → backup compresso `.gbk` (formato InterBase/Firebird) o copia dei file `.gdb` (pazienti, agenda, contabilità, `config.gdb`); «Avvio Manuale» su disco removibile. Export Excel/testo/XML/HTML da «Riepiloghi contabili e statistiche» | Non necessaria; utile per schema DB/credenziali/immagini | Database Firebird/InterBase + report tabellari | Manuale del 2003 (menu da riverificare); immagini non elencate nel backup; schema non documentato | Manutenzione.pdf; documentazione Horizon; FAQ; pagina download | Schema, credenziali, immagini, Studio D |
+| [FACILE.net](schede/facile_net.md) — on-premise / Remote App / Windows 365 | Parziale: export **Excel** di registri contabili, scadenzari e magazzino; XML fatture; documenti Word; archivio MEMORIA ISO (doc/pdf/xls/jpg/png/stl…) | Probabile per l'archivio; backup configurati dal fornitore | Excel, XML, documenti | Nessun export clinico documentato; motore DB [N] | Scheda prodotto; listino 2026; All Inclusive; brochure | Menu, export clinico, contratti |
+| [DENTIX](schede/dentix.md) — Windows LAN 16.03 | Nessuna documentata (solo XML fatture/SDI, 730) | Sì almeno per utilità riservate (credenziali + assistenza attiva) | [N] | Area download riservata | quartex.it (changelog, scheda) | Tutto: backup, DB, export, «Info-Connect» |
 
 ## 4. Avanzamento
 
 | Checkpoint | Prodotti | Stato | Commit |
 |---|---|---|---|
 | 1 | AlfaDocs, XDENT, OrisDent | Completato | `31b6545` |
-| 2 | Windent, UNO, ConfiDent | Completato | *(questo commit)* |
-| 3 | Horizon Blue/Studio D, FACILE.net, DENTIX | Da fare | — |
+| 2 | Windent, UNO, ConfiDent | Completato | `2e20251` |
+| 3 | Horizon Blue/Studio D, FACILE.net, DENTIX | Completato | *(questo commit)* |
 | 4 | Dentina, MIND, GipoDental | Da fare | — |
 | 5 | DentalOpera, Dento, DrawDent | Da fare | — |
 | 6 | TGSpeedy, Dentus, Open Kanino | Da fare | — |
 | 7 | Deskvibe Dental, Odontia, GestionaleDentale/GesDent | Da fare | — |
 | 8 | DentalManager, Hydradent, Treatbase | Da fare | — |
 
-**Ricerche incomplete aperte:** OrisDent — scheda MedicalExpo (403 anche via browser) e area clienti; XDENT — portale CGM riservato; Windent — area «Riservato» e demo; UNO e ConfiDent — nessuna documentazione operativa pubblica (aree clienti). Nuova variante emersa: «Quaderno Online» (Windent su server del fornitore).
+**Ricerche incomplete aperte:** OrisDent — scheda MedicalExpo (403 anche via browser) e area clienti; XDENT — portale CGM riservato; Windent — area «Riservato» e demo; UNO e ConfiDent — nessuna documentazione operativa pubblica (aree clienti). Nuova variante emersa: «Quaderno Online» (Windent su server del fornitore). CAES — manuale di manutenzione del 2003 da riscontrare sulla versione attuale; DENTIX — area upgrade riservata.
 
 **Per riprendere:** leggere questa tabella e le schede in `schede/`; proseguire dal primo checkpoint «Da fare».
