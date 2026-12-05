@@ -30,7 +30,7 @@ Si lavora **un passo alla volta**, su `main`, preservando le modifiche altrui. O
 | Passo | Attività | Consegna prevista | Stato |
 |---|---|---|---|
 | 1 | Censimento dei principali gestionali e delle fonti | [`01_censimento.md`](01_censimento.md) | **Completato** *(approvato; rivisto nel commit `44d206e`)* — 19 voci (18 famiglie + 6 cloud/AI recenti). Lacune residue riprese nel passo 2. |
-| 2 | Come ottenere concretamente i dati | [`02_esportazione.md`](02_esportazione.md) + [`schede/`](schede/) | **In corso** — checkpoint 6/8: da AlfaDocs a Open Kanino (blocchi A e B completi, 18 prodotti). Avanzamento e prodotti rimanenti in `02_esportazione.md` §4. |
+| 2 | Come ottenere concretamente i dati | [`02_esportazione.md`](02_esportazione.md) + [`schede/`](schede/) | **In corso** — checkpoint 7/8: da AlfaDocs a GestionaleDentale/GesDent (blocchi A e B + 3 prodotti del blocco C, 21 prodotti). Avanzamento e prodotti rimanenti in `02_esportazione.md` §4. |
 | 3 | Formati e contenuti dei dati ottenuti | `03_formati.md` + aggiornamento schede | Non avviato |
 | 4 | Verifica pratica delle evidenze | `04_verifiche.md` + aggiornamento schede | Non avviato |
 | 5 | Fattibilità del trasferimento e autonomia del dentista | `05_fattibilita.md` + aggiornamento schede | Non avviato |
