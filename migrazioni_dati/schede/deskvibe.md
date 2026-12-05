@@ -1,6 +1,6 @@
 # Deskvibe Dental AI Suite (Proactive Lab AI) — scheda di esportazione (Passo 2)
 
-**Blocco:** C · **Variante:** 100% cloud (web + App Studio + App Pazienti) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune, da discutere
+**Blocco:** C · **Variante:** 100% cloud (web + App Studio + App Pazienti) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -57,3 +57,65 @@ Nessuna esportazione completa self-service è documentata. Export **parziali** d
 1. Copia dei Termini di Servizio SaaS e del DPA (clausole su export, cessazione, cancellazione).
 2. Domanda a Proactive Lab AI: «Esiste un export self-service completo (anagrafiche, agenda, cartella/odontogramma, piani/preventivi, fatture, incassi, documenti firmati, immagini)? Quale "formato aperto e strutturato" usate per la riesportazione? Vale anche dopo i 90 giorni? Le API sono documentate e quali entità espongono?».
 3. Prova di 7 giorni (attivata «previa verifica del nostro team»): non svolta.
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** Deskvibe Dental AI Suite (cloud), Italia; fornitore statunitense · **Nessuna prova svolta.** Host `www.deskvibe.ai` aggiunto all'ambiente di ricerca il 2026-12-05. **Avvertenza sul metodo:** i termini del sito vietano di «Utilizzare sistemi automatizzati (bot, scraper, crawler) per estrarre dati dal sito». Sono state lette con un client automatico una dozzina di pagine pubbliche (home, prezzi, piattaforma, termini, fair use, sette articoli «risorse»), senza aggirare protezioni. Dopo aver letto quella clausola non è stata scaricata altra pagina. Eventuali letture future vanno fatte a mano o chieste al fornitore.
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+Non è documentato un pacchetto complessivo self-service. I percorsi dichiarati sono:
+
+| Percorso | Natura | Formato dichiarato | Evidenza |
+|---|---|---|---|
+| «Riesportazione dati assistita» | Servizio del fornitore, legato alla **garanzia dei 90 giorni** | «formato aperto» / «formato aperto e strutturato», senza nome (CSV, XML, JSON…) | Home, prezzi, piattaforma |
+| «1 Click: Export in partita doppia per il commercialista»; «export per Profis, TeamSystem e Wolters Kluwer» | Contabilità | Tracciati per software contabili, non descritti | Home |
+| Provvigioni | Export per il consulente del lavoro | Non indicato | Home |
+| «Export radiologico per gli Enti» | Registro radiografico (art. 168 D.Lgs. 101/2020) | Non indicato | Prezzi; articolo sul registro radiografico |
+| Vibe Mentor (agente conversazionale) | Report generati su richiesta | «report Excel sui tuoi dati», «Report PDF mensile», esempio: «report Excel dei top 20 clienti per fatturato» | Piattaforma |
+| «Integrazioni esterne via API, Google Sheets e Google Calendar» | Integrazioni | API non documentate pubblicamente | Piattaforma |
+| «Export tracciato flussi dati» | Report per il registro dei trattamenti (art. 30 GDPR) | Mappa dei flussi, **non dati dei pazienti** | Home |
+| App Pazienti | Download per il paziente | Fatture e riepilogo spese sanitarie del singolo paziente | Home |
+
+I report di un agente AI sono estrazioni ad hoc. Non sono un tracciato stabile né un export completo, e non vanno considerati un percorso di migrazione senza verificare completezza e ripetibilità [I].
+
+### P3.2 Struttura interna documentata
+
+Nessun tracciato, schema o campione. Dal sito emerge il modello dei dati (dichiarazioni commerciali):
+- 10 moduli clinici: anamnesi, «diario clinico strutturato in formato SOAP», odontogramma grafico, parodontale, impianti e protesi, ortodonzia, prevenzione e igiene, registro anestesie e altri;
+- «Odontogramma FDI Interattivo», con le sigle delle prestazioni;
+- cure eseguite «con firma automatica del medico attivo»; bozze bloccate fino all'approvazione;
+- «ogni lastra endorale, panoramica o CBCT viene associata al paziente con i **riferimenti DICOM**»;
+- firma elettronica «FOCA/OTP» di anamnesi, consensi e piani di cura;
+- prescrizioni al laboratorio in PDF con arcata FDI.
+
+### P3.3 Contenuto per categoria
+
+| Categoria | Codice | Evidenza |
+|---|---|---|
+| Anagrafiche | **N** | Nessun export self-service citato; riesportazione assistita solo in garanzia |
+| Agenda | **D** parziale | Sincronizzazione con Google Calendar dichiarata nella piattaforma (contenuto e direzione N) |
+| Anamnesi, diario, odontogramma | **N** | Nessun export citato |
+| Prestazioni, listini, piani, preventivi | **N** | Nessun export citato |
+| Fatture, pagamenti, scadenze | **D** | Export contabili (partita doppia, Profis, TeamSystem, Wolters Kluwer), formato N; fatture fornitori acquisite da XML (ingresso) |
+| Immagini | **N** | Nel modello interno le immagini sono «associate» con riferimenti DICOM: non è chiaro se le immagini stiano nella piattaforma o restino nell'archivio radiografico dello studio |
+| Consensi e allegati | **N** | Documenti firmati con OTP nell'«Area Documentale»; export N |
+
+Riesportazione assistita (solo nei primi 90 giorni): per **contenuto** il fornitore dichiara «tutti i tuoi dati». Formato e categorie effettive [N].
+
+### P3.4 Collegamenti fra dati
+
+Non documentati negli export. Nel modello interno: paziente → odontogramma (FDI) → piano di cura → cure eseguite (firma del medico) → fattura e magazzino; lastre → paziente tramite riferimenti DICOM.
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Termini di Servizio SaaS e DPA (consegnati all'onboarding): clausole su export e restituzione dopo i 90 giorni.
+2. Risposta scritta del fornitore: che cosa è il «formato aperto e strutturato» (nome del formato, elenco delle entità)? È disponibile anche dopo i 90 giorni e da soli? Le API sono documentate? Le immagini sono archiviate nella piattaforma o solo referenziate?
+
+**Per dimostrare un limite effettivo:** l'unico limite che si può già formulare è temporale. Il solo export completo descritto (la riesportazione assistita) è legato alla garanzia dei 90 giorni, e oltre quel periodo non è descritto alcun percorso. Il punto 1 serve a confermare o smentire questo limite: oggi è un'**assenza di documentazione**, non un'esclusione.
+
+**Fonti del passo 3 (2026-12-05):** https://www.deskvibe.ai/ ; https://www.deskvibe.ai/prezzi ; https://www.deskvibe.ai/piattaforma ; https://www.deskvibe.ai/terms ; https://www.deskvibe.ai/risorse/cambiare-gestionale-dentale-migrazione-dati ; …/risorse/cartella-clinica-odontoiatrica-digitale ; …/risorse/consensi-anamnesi-digitali-firma ; …/risorse/odontogramma-digitale ; …/risorse/registro-radiografico-art-168-studi-dentistici ; …/risorse/contabilita-studio-dentistico ; …/risorse/piano-di-cura-digitale-preventivi.

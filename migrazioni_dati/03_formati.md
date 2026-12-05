@@ -2,7 +2,7 @@
 
 **Missione:** Migrazioni dati ([`roadmap.md`](roadmap.md)) · **Base:** passo 1 [`01_censimento.md`](01_censimento.md) e passo 2 [`02_esportazione.md`](02_esportazione.md), approvati (revisione del passo 2 nel commit `2896be7`)
 **Data di consultazione delle fonti:** 2026-12-05
-**Stato:** IN CORSO — checkpoint 6/8 (vedi §6)
+**Stato:** IN CORSO — checkpoint 7/8 (vedi §6)
 
 ---
 
@@ -17,6 +17,7 @@ Fuori perimetro: prove operative (passo 4), fattibilità e difficoltà del trasf
 - **Partenza dalle lacune del passo 2**, senza ripetere ricerche concluse. Per ogni prodotto si cercano specifiche, manuali, documentazione per sviluppatori, schermate e campioni pubblici del fornitore.
 - **Strumenti:** `curl` e `pdftotext` su un insieme di host autorizzato per questa sessione (fonti del passo 2 con contenuti tecnici, portale FatturaPA, Sistema TS, poi `infodent.it` per i confronti di settore); ricerca web per gli altri prodotti, dove il passo 2 aveva trovato solo siti commerciali. Le immagini delle guide sono state scaricate e osservate quando mostrano file o tracciati.
 - **Siti che respingono i client automatici** (es. `quadernoelettronico.it`, HTTP 999): il blocco non è stato aggirato; valgono i contenuti letti con il browser al passo 2.
+- **Host aggiunti al checkpoint 7** (con approvazione dell'utente): `www.deskvibe.ai`, `gestionaledentale.it`, `www.dentus.it`, `www.treatbase.com`. I termini del sito Deskvibe vietano l'estrazione con bot o crawler: dopo aver letto la clausola non sono state scaricate altre pagine (vedi la scheda).
 - **Confronti Infodent 8-9/2024 e 8-9/2025** (dichiarazioni dei fornitori, letti): non hanno righe su formati di export o backup. I simboli sì/no non si leggono in modo affidabile dal PDF e non sono stati usati.
 - **Nessuna prova pratica:** nessun account, demo, migrazione, contatto con fornitori o studi. Un campione pubblico (es. uno screenshot del fornitore) mostra un formato, non prova l'export.
 - **Tipi di fonte, sempre distinti:** letta integralmente · snippet di ricerca · dichiarazione commerciale · inferenza.
@@ -73,6 +74,9 @@ Colonne di contenuto: **Anag.** anagrafiche · **Agenda** · **Clin.** anamnesi,
 | TGSpeedy — client Windows, dati presso il fornitore | Esportazioni contabili; stampe; conservazione sostitutiva | XML FatturaPA emessi/ricevuti (+ metadati SdI); file fiscali (IVA, CU, 770, Ri.Ba.); PDF per documento; pacchetto di conservazione firmato (scaricabilità N) | Solo FatturaPA; tracciati CSV documentati soltanto **in ingresso** (`USERS.CSV`, `TEMPLATES.CSV`) | N | D (Google Calendar, futuri) | N | N | S + PDF | N | N | Solo nel modello interno (persone/ruolo, interventi, prescrizioni) | [scheda](schede/tgspeedy.md#passo-3--formati-e-contenuti) |
 | Dentus — Java, database su PC/NAS/cloud | Backup dichiarato | Motore SQL e formato del backup N; campi cifrati per i pazienti senza consenso | Nessuna | N | N | N | N | N (FatturaPA plausibile) | N | N | — | [scheda](schede/dentus.md#passo-3--formati-e-contenuti) |
 | Open Kanino — cloud | Export autonomo da `Impostazioni → Account` (**obbligo nel DPA**) | Tabelle in XML + immagini e documenti in ZIP; struttura, nomi e schema non pubblicati | Nessuna (solo l'elenco dei dati trattati, DPA all. 1) | D | D | D (anamnesi, diario); odontogramma N | D | D + FatturaPA | D | D (documenti); dati di firma N | Immagine → piano/dente nel modello interno; nell'export N | [scheda](schede/open_kanino.md#passo-3--formati-e-contenuti) |
+| Deskvibe Dental AI Suite — cloud | Riesportazione assistita (solo garanzia 90 gg); export contabili e radiologico; report Excel/PDF generati dall'agente AI | «Formato aperto e strutturato» non nominato; tracciati contabili non descritti | Nessuna (modello a video: FDI, diario SOAP, lastre con riferimenti DICOM) | N | D (Google Calendar) | N | N | D (export contabili) | N (riferimenti DICOM: incluse o referenziate N) | N | Solo nel modello interno | [scheda](schede/deskvibe.md#passo-3--formati-e-contenuti) |
+| odontia.cloud — cloud | Export autonomo di documenti, fatture e report (contratto); export su richiesta entro 90 gg dalla cessazione | PDF dei documenti dei pazienti; XML FatturaPA; XML dei dati inviati al Sistema TS; «formato elettronico di uso comune» a fine contratto | Solo file normati | N / D a fine contratto | N / D a fine contratto | D (PDF) / D a fine contratto | N / D a fine contratto | D + S (FatturaPA, TS) | N / D a fine contratto | D (PDF) | Solo nel modello interno (dente, superficie, storico) | [scheda](schede/odontia.md#passo-3--formati-e-contenuti) |
+| GestionaleDentale.it / GesDent — cloud | Nessun percorso documentato (rinvio alla demo) | — | Nessuna | N | N | N | N | N (FatturaPA plausibile) | N | N (PDF plausibile) | — | [scheda](schede/gestionaledentale_gesdent.md#passo-3--formati-e-contenuti) |
 
 ## 5. Evidenze da acquisire nel passo 4
 
@@ -89,11 +93,11 @@ Ordine e raggruppamento dei checkpoint come al passo 2.
 | 3 | Horizon Blue/Studio D, FACILE.net, DENTIX | Completato | `b947baa` |
 | 4 | Dentina, MIND, GipoDental | Completato | `11d0f72` |
 | 5 | DentalOpera, Dento, DrawDent | Completato | `764f943` |
-| 6 | TGSpeedy, Dentus, Open Kanino | Completato | (questo commit) |
-| 7 | Deskvibe Dental, Odontia, GestionaleDentale/GesDent | Da fare | — |
+| 6 | TGSpeedy, Dentus, Open Kanino | Completato | `314e3af` |
+| 7 | Deskvibe Dental, Odontia, GestionaleDentale/GesDent | Completato | (questo commit) |
 | 8 | DentalManager, Hydradent, Treatbase | Da fare | — |
 
-**Ricerche incomplete aperte:** XDENT — nessuna fonte italiana sul formato; OrisDent — area clienti riservata; Windent — sito non leggibile da client automatico in questo passo, area «Riservato»; UNO e ConfiDent — nessuna documentazione tecnica pubblica; CAES — schema Firebird non pubblicato, Studio D senza motore dichiarato; FACILE.net e DENTIX — siti non inclusi tra gli host di questa sessione (contenuti del passo 2), nessuna fonte tecnica in rete; Dentina — livello della cifratura non documentato; MIND — DPA non pubblico; GipoDental — nessun help center pubblico; DentalOpera — colonne degli XLS e conferma dei pulsanti in NEXT non verificabili senza account; Dento — tabelle FileMaker e privilegi non pubblicati; DrawDent — formato del backup Desktop non dichiarato, pagina di confronto non riscaricata (connessione interrotta); TGSpeedy — scaricabilità del pacchetto di conservazione ed export delle griglie non documentati; Dentus — host `dentus.it` non raggiungibile da questa sessione (contenuti del passo 2), motore e backup non dichiarati; Open Kanino — schema XML e struttura dello ZIP non pubblicati, export non provato senza account; Sistema TS — tracciato ufficiale non letto (portale non raggiunto).
+**Ricerche incomplete aperte:** XDENT — nessuna fonte italiana sul formato; OrisDent — area clienti riservata; Windent — sito non leggibile da client automatico in questo passo, area «Riservato»; UNO e ConfiDent — nessuna documentazione tecnica pubblica; CAES — schema Firebird non pubblicato, Studio D senza motore dichiarato; FACILE.net e DENTIX — siti non inclusi tra gli host di questa sessione (contenuti del passo 2), nessuna fonte tecnica in rete; Dentina — livello della cifratura non documentato; MIND — DPA non pubblico; GipoDental — nessun help center pubblico; DentalOpera — colonne degli XLS e conferma dei pulsanti in NEXT non verificabili senza account; Dento — tabelle FileMaker e privilegi non pubblicati; DrawDent — formato del backup Desktop non dichiarato, pagina di confronto non riscaricata (connessione interrotta); TGSpeedy — scaricabilità del pacchetto di conservazione ed export delle griglie non documentati; Dentus — motore e backup non dichiarati (pagine rilette dopo l'aggiunta dell'host); Open Kanino — schema XML e struttura dello ZIP non pubblicati, export non provato senza account; Deskvibe — ToS SaaS non pubblici, letture automatiche interrotte per la clausola anti-bot del sito; Odontia — formati di «report» e dell'export a fine contratto non nominati; GestionaleDentale — il fornitore rimanda alla demo; Sistema TS — tracciato ufficiale non letto (portale non raggiunto).
 
 ## 7. Correzioni e segnalazioni sui passi precedenti
 

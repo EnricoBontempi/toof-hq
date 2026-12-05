@@ -60,7 +60,7 @@ Non noti.
 
 ## Passo 3 — Formati e contenuti
 
-> **Consultazione:** 2026-12-05 · **Ambito:** Dentus (Java; database su PC, NAS o «in cloud»), Italia · **Nessuna prova svolta.** Il sito `dentus.it` non è tra gli host raggiungibili da questa sessione: le pagine non sono state rilette e si usano i contenuti letti nel passo 2. Una ricerca web del 2026-12-05 su backup, database ed export di Dentus non ha dato risultati pertinenti.
+> **Consultazione:** 2026-12-05 · **Ambito:** Dentus (Java; database su PC, NAS o «in cloud»), Italia · **Nessuna prova svolta.** Durante il checkpoint 6 il sito `dentus.it` non era raggiungibile e la sezione è stata scritta sui contenuti del passo 2. Dopo l'aggiunta dell'host all'ambiente di ricerca (checkpoint 7) sono state rilette le pagine «Caratteristiche» e «Gestione studio»: le frasi citate sotto sono confermate e non contengono informazioni nuove sui formati. Una ricerca web del 2026-12-05 su backup, database ed export di Dentus non ha dato risultati pertinenti.
 > **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
 
 ### P3.1 Pacchetto e formato effettivo
@@ -92,8 +92,7 @@ Non documentati.
 **Per conoscere il formato:**
 1. Risposta scritta di jErgoSoft: motore e versione del database, formato del backup (dump SQL o copia dei file), campi cifrati e gestione della chiave, export disponibili da «Riepiloghi».
 2. Installazione di prova con dati fittizi (passo 4): eseguire il backup e osservare i file prodotti.
-3. Rilettura delle pagine `dentus.it` quando l'host sarà disponibile, per controllare che le dichiarazioni del passo 2 siano ancora valide.
 
 **Per dimostrare un limite effettivo:** il punto critico è la cifratura dei dati dei pazienti senza consenso esplicito. Per affermare che una copia del database sia inutilizzabile senza il fornitore serve sapere dove risiede la chiave (punto 1). Oggi è solo un rischio plausibile [I], non un limite accertato.
 
-**Fonti del passo 3:** fonti del passo 2 (non rilette, host non disponibile); ricerca web del 2026-12-05, senza risultati pertinenti.
+**Fonti del passo 3:** https://www.dentus.it/it/caratteristiche-software-dentale/ e https://www.dentus.it/it/software-gestionale-dentale/gestione-studio/ (rilette il 2026-12-05); altre fonti del passo 2; ricerca web del 2026-12-05, senza risultati pertinenti.

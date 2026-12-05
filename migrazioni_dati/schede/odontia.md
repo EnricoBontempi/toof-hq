@@ -1,6 +1,6 @@
 # odontia.cloud (INGENIA S.r.l.) — scheda di esportazione (Passo 2)
 
-**Blocco:** C · **Variante:** 100% cloud (browser) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere
+**Blocco:** C · **Variante:** 100% cloud (browser) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -59,3 +59,61 @@ Account attivo. L'export autonomo vale «finché il contratto è attivo» [D]. R
 **Verifiche necessarie:**
 1. Prova di 7 giorni con dati fittizi: elencare le funzioni di export (menu, formati: PDF, CSV, XML?) per pazienti, agenda, cartella, odontogramma, preventivi, fatture e report (richiede registrazione e carta: non svolta).
 2. Domanda a INGENIA: «Qual è il "formato elettronico di uso comune" dell'export a fine contratto e quali categorie include (odontogramma, immagini, firme)? Ha un costo?».
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** odontia.cloud (cloud), Italia · **Nessuna prova svolta**: la prova di 7 giorni richiede registrazione e carta.
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+| Percorso | Natura | Formato | Evidenza |
+|---|---|---|---|
+| Export autonomo durante il contratto (Condizioni art. 17, 21-bis) | Funzioni del servizio, «ad esempio i documenti e i PDF dei Pazienti, le fatture e i report» | **PDF** per i documenti dei pazienti; formati di fatture e report non indicati | Condizioni v1.0 |
+| Modulo Sistema TS → «Export XML» | Copia dei file inviati | «Scarica i file **XML** inviati per archiviazione» → tracciato di spesa sanitaria del Sistema TS (vedi [nota](../formati/fatture_xml_e_sistema_ts.md) §2) | Pagina modulo Sistema TS |
+| Modulo fatturazione elettronica | Documenti fiscali | «file XML in formato **FatturaPA**», con ricevute SdI, notifiche di consegna e scarti conservati | Pagina modulo fatturazione |
+| Export su richiesta dopo la cessazione (art. 17) | Servizio del fornitore entro 90 giorni | «un formato elettronico di uso comune», non nominato | Condizioni v1.0 |
+| Export durante una sospensione per insoluto (art. 14) | Servizio del fornitore | «dati necessari alla continuità delle cure», formato non indicato | Condizioni v1.0 |
+| Home | Dichiarazione commerciale | «I dati restano scaricabili in formato standard», formato non nominato | Home (passo 2) |
+| Backup giornaliero | Copia di continuità del fornitore | Non consegnata | Passo 2 |
+
+### P3.2 Struttura interna documentata
+
+- **S** solo per i file normati (FatturaPA; tracciato TS non letto in questo passo).
+- Nessuno schema dei dati clinici. Le pagine dei moduli descrivono il modello a video:
+  - odontogramma «Schema dentale **SVG** con ogni dente cliccabile», annotazioni «per superficie (mesiale, distale, vestibolare...)», «storico per dente con date e note», denti decidui;
+  - scheda parodontale «6 punti per dente»;
+  - cartella con anagrafica, anamnesi, fotografie, documenti, piani di trattamento e fatture in un «fascicolo», allegati illimitati (radiografie, foto, referti, documenti firmati);
+  - amministrazione con scadenziario, prima nota, cashflow, pratiche assicurative con allegati.
+
+  La notazione dei denti (FDI o altra) non è nominata [N]. Che l'odontogramma sia disegnato in SVG riguarda la visualizzazione e non dice come il dato è conservato [I].
+
+### P3.3 Contenuto per categoria
+
+| Categoria | Durante il contratto, in autonomia | Dopo la cessazione, su richiesta |
+|---|---|---|
+| Anagrafiche | **N** | **D** («i dati», formato di uso comune) |
+| Agenda | **N** | **D** |
+| Anamnesi, diario, odontogramma | **D** come PDF dei documenti dei pazienti (quali documenti: N); dati strutturati **N** | **D** (rappresentazione dell'odontogramma N) |
+| Prestazioni, listini, piani, preventivi | **N** | **D** |
+| Fatture, pagamenti, scadenze | **D** fatture (formato N) + **S** FatturaPA + XML TS; pagamenti e scadenze N; «report» D | **D** |
+| Immagini | **N** | **D** (formato N) |
+| Consensi e allegati | **D** («documenti e i PDF dei Pazienti») | **D** |
+
+Il codice **D** della colonna «dopo la cessazione» poggia sull'art. 17, che parla di «esportazione dei dati» senza elencare categorie. È una lettura estensiva: il contratto non garantisce espressamente ogni categoria.
+
+### P3.4 Collegamenti fra dati
+
+Non documentati negli export. Nel modello interno: paziente → fascicolo (anamnesi, documenti, piani, fatture) → odontogramma (dente, superficie, storico) collegato al piano di cura («il dente si aggiorna da solo»). Nei PDF esportati questi collegamenti sopravvivono solo come testo [I].
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Prova di 7 giorni con dati fittizi (passo 4): elenco reale delle funzioni di export, formati di «report» e «fatture», contenuto dell'XML TS scaricato.
+2. Risposta scritta di INGENIA: qual è il «formato elettronico di uso comune» dell'export a fine contratto e quali categorie include (odontogramma, immagini, firme)? Esiste un export strutturato di anagrafiche, agenda e piani **durante** il contratto?
+
+**Per dimostrare un limite effettivo:** il contratto stesso delimita l'export autonomo ai dati «per cui il Servizio prevede l'esportazione» e porta esempi documentali (PDF, fatture, report). Per affermare che anagrafiche, agenda e cartella strutturata **non** sono esportabili in autonomia serve la verifica 1. Oggi sono non accertate, non escluse.
+
+**Fonti del passo 3 (lette integralmente il 2026-12-05):** https://www.odontia.cloud/condizioni ; https://www.odontia.cloud/ ; https://www.odontia.cloud/faq ; https://www.odontia.cloud/funzionalita ; https://www.odontia.cloud/moduli/odontogramma ; …/moduli/cartella-clinica ; …/moduli/fatturazione-elettronica ; …/moduli/sistema-tessera-sanitaria ; …/moduli/agenda ; articoli del blog su firma grafometrica, consenso informato e sicurezza dei dati (contenuto generale, nessun dettaglio sull'export); `sitemap.xml` (191 URL).
