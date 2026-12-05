@@ -160,3 +160,10 @@ Gli identificativi esposti negli export non sono documentati. Nell'interfaccia i
 - https://www.dentalopera.it/come-impostare-od-archiviare-i-dati-del-tuo-studio-dentistico/ (senza data visibile)
 - https://www.dentalopera.it/agenda-governata/, https://www.dentalopera.it/percorso-paziente-completo/, https://www.dentalopera.it/controllo-e-sicurezza/ (pagine prodotto NEXT)
 - https://www.dentalopera.it/diario-clinico-digitale-odontoiatrico/ (27/11/2026: nessun riferimento all'export)
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R13). Le evidenze dei passi 2 e 3 restano valide.
+
+- La home page `www.dentalopera.it` offre solo «richiedi demo»: non richiesta.
+- **Serve:** una sessione osservata su DentalOpera NEXT con dati fittizi, per verificare se esistono ancora i pulsanti del 2019, le colonne di XLS e tabelle e che cosa produce «Export analitico pazienti». Serve anche una risposta scritta di MedicalOpera su export completo o backup consegnabile, recupero dei pazienti archiviati (`ARCHIVIA`) ed export dei consensi firmati. **Sospeso:** tutte le categorie.

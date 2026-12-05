@@ -162,3 +162,10 @@ Gli identificativi negli export non sono documentati. Il modello dichiarato (Clo
 - Per sostenere che i dati clinici del Cloud non escono in forma strutturata servono la verifica 2 o una dichiarazione del fornitore.
 
 **Fonti del passo 3 (rilette integralmente il 2026-12-05):** https://www.il-software.it/gestionale-studio-dentistico-DrawDent-Cloud.html; https://www.il-software.it/software_dentisti.htm. Ricerca web sul formato di backup: nessun risultato pertinente.
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R15). Le evidenze dei passi 2 e 3 restano valide.
+
+- `www.il-software.it` risponde con un blocco anti-bot (HTTP 999), che non è stato aggirato. Per DrawDent Cloud serve una prova di 30 giorni con account.
+- **Serve, Desktop:** l'installer dimostrativo, con link diretto fornito da Il-Software, da usare in una macchina virtuale isolata, e la risposta sulla domanda del passo 2 (motore, formato del backup, export CSV/Excel). **Serve, Cloud:** la prova con dati fittizi, per vedere le colonne dei CSV (agenda, statistiche, UDI) e della Prima Nota e l'esistenza di export di anagrafiche, piani e fatture. **Per entrambi:** estrazione in blocco di immagini, allegati e consensi firmati, con nomi e metadati. **Sospeso:** tutte le categorie, per entrambe le varianti.

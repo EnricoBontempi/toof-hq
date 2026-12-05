@@ -165,3 +165,10 @@ Codifiche dei denti, identificativi dei pazienti e legami fra fatture e piani di
 - Nessuna categoria clinica è esplicitamente esclusa dal pacchetto `Esporta dati`. Fa eccezione il manuale studio personalizzato.
 
 **Fonti del passo 3 (forum di dento.it, lette il 2026-12-05):** topic `documenti-generati-dal-sistema-in-pdf`, `esportare-dati`, `esportare-dati-dalla-v4-0-alla-v6-0`, `esportazione-fatture`, `esportazione-importazione-cartelle-pz`, `estrarre-file-fatture-e-convertire-in-csv`, `foto-paziente`, `immagini-status`, `importazione-documenti-esterni-in-dento`, `inserimento-rx`, `problema-esportazione-dati-dento`, `problema-inserimento-immagini` (prefisso `https://dento.it/topic/`, dalla sitemap); https://dento.it/dento-6-0-0/; https://dento.it/backup/; https://dento.it/assistenza-dento/; https://dento.it/trasferimento-dati-da-vecchie-versioni/.
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R14). Le evidenze dei passi 2 e 3 restano valide.
+
+- Il 2026-12-05 la pagina `dento.it/download-dento/` mostra il runtime 6.9.8 per Mac (130,9 MiB) e Windows (138,6 MiB). Per scaricarlo bisogna **essere iscritti al blog, fare login** e accettare le condizioni di utilizzo. Iscrizione e accettazione non sono state fatte, perché equivalgono a creare un account e accettare condizioni per nostro conto.
+- **Serve:** una decisione interna sull'iscrizione. Poi, in una macchina virtuale isolata: `Esporta dati` sul caso fittizio comune, i file `temp*.fmp12` prodotti e FileMaker con privilegi sufficienti per aprirli. Va chiesto all'autore quali privilegi servono. **Sospeso:** contenuto dei file esportati e loro leggibilità fuori da Dento (livelli 3 e 4 del passo 3).
