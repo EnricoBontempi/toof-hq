@@ -162,3 +162,50 @@ Gli identificativi negli export non sono documentati. Il modello interno collega
 
 - Servizio nella server farm del fornitore, senza demo pubblica.
 - **Serve:** una risposta scritta di SIRIO Informatica (estrazione del database del verticale dentale e suo formato; download e struttura del pacchetto di conservazione sostitutiva; export delle griglie) e una demo con dati fittizi, per vedere le voci della maschera «Esportazioni contabili». **Sospeso:** tutte le categorie. La conservazione sostitutiva resta un archivio legale, non un export.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (documentazione tecnica pubblica letta integralmente, con screenshot 2019–2020; contratto di attivazione non pubblico; nessuna demo pubblica né prova eseguita, R16). Modello architetturale unico: **client Windows con dati ospitati nella server farm del fornitore** (+ portale web TGSWeb).
+
+### A. Ottenimento dei dati
+
+- **Archivio completo:** nessun backup scaricabile, dump o API pubblica è documentato. I dati risiedono **esclusivamente sui server del fornitore** (anche i Fascicoli creano solo copie locali temporanee eliminate alla chiusura) [D]; il contratto di attivazione e le clausole di cessazione non sono pubblici [N].
+- **Uscite parziali documentate (menu dalla documentazione tecnica):**
+  - `Orologio > Operazioni > Funzioni contabili > Esportazioni contabili`: **XML FatturaPA** emessi e ricevuti (con opzione metadati/notifiche SdI), più file fiscali ministeriali (IVA, CU, 770, Ri.Ba., IntraStat) e invio diretto al Sistema TS (ricevuta PDF nei fascicoli, nessun file XML TS per lo studio);
+  - **PDF massivi** di documenti di incasso e movimenti di prima nota;
+  - sincronizzazione del planning con **Google Calendar** (solo appuntamenti **futuri**);
+  - utilità DICOM → JPG solo su DVD esterni in ingresso (non esporta l'archivio immagini del paziente).
+- **Avvertenze:** i tracciati CSV documentati (`USERS.CSV`, `TEMPLATES.CSV`) riguardano esclusivamente l'**importazione in ingresso** in TGSpeedy, non un'uscita; la *Conservazione sostitutiva* produce pacchetti legali (che includono cartelle cliniche, modelli firmati e fascicoli), ma la possibilità di scaricarli e il loro formato non sono documentati [N].
+- **Condizioni sconosciute:** permessi utente, eventuale export CSV/Excel delle griglie o delle «interrogazioni», scaricabilità dei pacchetti di conservazione sostitutiva, consegna del database alla cessazione (tempi e costi).
+
+### B. Possibilità di trasferimento
+
+- **Archivio completo:** **non valutabile** per anagrafiche, cartella clinica («maschera interventi»), odontogramma, piani di terapia, preventivi, prescrizioni odontotecniche, immagini/video/audio e fascicoli/consensi firmati (tutto **N** / **N·app**).
+- **Uscite parziali documentate:** trasferibili come dati strutturati solo **XML FatturaPA** (emesse e ricevute, con dati fiscali del cessionario e righe, non la clinica) ed eventi **futuri** di Google Calendar; come **documenti storici consultabili** solo PDF di documenti di incasso e prima nota. Nessun dato clinico né anagrafica completa esce dai percorsi documentati.
+- **Esclusioni vs non verificati:** nessuna categoria clinica risulta esplicitamente esclusa; tutte restano **non verificate** [N].
+- **Condizioni perché funzioni:** accertare tramite SIRIO Informatica (R16) se esista un export completo delle griglie/interrogazioni o una consegna del database del verticale dentale, e chiarire l'estraibilità di Fascicoli e Conservazione sostitutiva.
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Valutazione complessiva:** **non valutabile** (lavoro iniziale, manutenzione e lavoro ricorrente) prima di R16.
+- **Ostacoli concreti già emersi:** dati ospitati solo presso la server farm del fornitore (nessun accesso locale ai file); assenza di API e tracciati in uscita; modello interno articolato di suite multi-settore (entità unica «persone» con `RUOLO`/`SEDE`/`RIF. FISCALE`, prestazioni come «oggetti» gerarchici, «maschera interventi» con lastre/filmati/memo vocali, firme «ad inchiostro elettronico», fascicoli e conservazione sostitutiva).
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** solo per export fiscali/contabili (XML FatturaPA, PDF prima nota e incassi) e sincronizzazione Google Calendar degli appuntamenti futuri.
+- **Autonomia verificata operativamente:** **nessuna** (R16).
+- **Percorso plausibile:** **percorso ancora non valutabile** per l'archivio completo (data l'architettura su server farm del fornitore senza backup scaricabile documentato, un'estrazione completa dipenderà verosimilmente da SIRIO Informatica, salvo funzioni non documentate da verificare in R16).
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento dati clinici e fascicoli | I dati stanno nella server farm del fornitore e nessun export clinico/fascicoli è documentato | Vecchio fornitore (SIRIO Informatica) | **Non accertata** (mancanza di documentazione ≠ obbligo, ma l'architettura ospitata rende verosimile la dipendenza dal fornitore se non esistono export completi da UI) |
+| Interpretazione e caricamento | Dipende integralmente dai formati verificati in R16 | Assistenza del nuovo sistema | **Non valutabile** |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** una volta noto il formato, quadratura completa sul caso fittizio 6.1 verificando la copertura distinta di persone (filtrando solo pazienti per `RUOLO`), interventi/cartella clinica, prescrizioni, preventivi, fascicoli allegati e modelli firmati.
+- **Prova decisiva che può cambiare la valutazione (R16):** risposta scritta di SIRIO Informatica (possibilità e formato di estrazione del database del verticale dentale, download e struttura del pacchetto di conservazione sostitutiva, eventuale export CSV/Excel delle griglie/interrogazioni, copia del contratto di attivazione) e demo popolata con il caso fittizio 6.1.

@@ -112,3 +112,45 @@ Non documentati.
 
 - La prova («Prova Dentus subito») si richiede con un modulo che chiede nome, email, telefono, ragione sociale e partita IVA. Non è stato compilato.
 - **Serve:** che un soggetto autorizzato chieda la prova. Poi un backup del caso fittizio comune, per osservarne i file, e una risposta scritta di jErgoSoft su motore e versione del database, formato del backup (dump SQL o copia dei file), campi cifrati e gestione della chiave, export dei «Riepiloghi». **Sospeso:** tutte le categorie.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (pagine commerciali `dentus.it` lette; nessun manuale né contratto pubblico; nessuna prova pratica eseguita perché il modulo richiede P.IVA/ragione sociale, R17). Applicazione Java multipiattaforma (Windows, macOS, Linux) con tre collocazioni del database: **PC locale**, **NAS** o **«in cloud» presso il fornitore**.
+
+### A. Ottenimento dei dati
+
+- **Percorso autonomo:** nessuna procedura di esportazione è documentata pubblicamente. Le pagine dichiarano solo «una procedura di backup semplice e rapida» (menu, file e formato [N]), una «Scheda Riepiloghi» (export su file [N]), stampe cartacee, invio Sistema TS / fatture elettroniche (download XML [N]) e «Sync. Agenda» nei piani Premium ed Elite (destinazione [N]).
+- **Differenza fra collocazioni:** su **PC locale / NAS** lo studio ha accesso fisico all'hardware che ospita il database SQL (motore esatto non confermato; MySQL/MariaDB è solo un'ipotesi [I]), mentre nella variante **«in cloud»** i file risiedono sui server del fornitore [I].
+- **Ostacolo dichiarato di cifratura selettiva:** il fornitore dichiara che i dati delle persone che non hanno dato consenso esplicito «vengono scritti in modo criptato» [D]; di conseguenza una copia grezza del database o del backup potrebbe contenere campi illeggibili senza la chiave [I].
+- **Condizioni sconosciute:** contratto di abbonamento, comportamento del software alla scadenza dell'abbonamento (se resti in sola lettura o si blocchi), motore SQL esatto, formato del backup e gestione delle chiavi di cifratura.
+
+### B. Possibilità di trasferimento
+
+- **Stato attuale:** **non valutabile** per tutte le categorie (tutto **N** al passo 3; R17 non eseguibile).
+- **Esclusioni vs non verificati:** nessuna categoria è provata esplicitamente esclusa; tutte restano **non verificate** [N]. La cifratura selettiva dei pazienti senza consenso esplicito rappresenta un rischio concreto da verificare (non ancora un limite dimostrato).
+- **Condizioni perché funzioni:** accertare motore SQL, formato del backup, schema, meccanismo/chiave di decifratura dei campi cifrati e disponibilità di export tabellari da «Riepiloghi» (R17).
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Valutazione complessiva:** **non valutabile** (lavoro iniziale, manutenzione e lavoro ricorrente) prima di R17.
+- **Ostacoli concreti già emersi:** cifratura selettiva applicativa dei campi privi di consenso esplicito (algoritmo e chiavi ignoti); assenza di manuale, API o schema pubblici; tre modalità di hosting del database (PC, NAS, cloud del fornitore); incertezza sull'accesso al programma dopo la cessazione dell'abbonamento.
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** nessuna (solo menzione generica di una «procedura di backup» senza passaggi né formato).
+- **Autonomia verificata operativamente:** **nessuna** (R17).
+- **Percorso plausibile:** **percorso ancora non valutabile.** (Anche se il backup locale fosse eseguibile dallo studio, senza chiarire la cifratura selettiva e il formato non è valutabile un percorso guidato autonomo.)
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento / decifratura | Consegna del database (variante «in cloud») o gestione/decifratura dei campi cifrati per i pazienti senza consenso esplicito | Vecchio fornitore (jErgoSoft) | **Non accertata / condizionata** (alla collocazione cloud e al meccanismo di cifratura selettiva, R17) |
+| Interpretazione e caricamento | Dipende integralmente dai formati verificati in R17 | Assistenza del nuovo sistema | **Non valutabile** |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** verifica esplicita della leggibilità sia dei pazienti con consenso sia di quelli senza consenso esplicito (rischio silenzioso di campi cifrati/illeggibili); quadratura su tutte le categorie del caso fittizio 6.1.
+- **Prova decisiva che può cambiare la valutazione (R17):** attivazione autorizzata della prova di Dentus con il caso fittizio 6.1 (includendo un paziente con consenso e uno senza), esecuzione e ispezione del backup e risposta scritta di jErgoSoft su motore SQL, formato del backup, gestione delle chiavi di cifratura ed eventuali export da «Riepiloghi».

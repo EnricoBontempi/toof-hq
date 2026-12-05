@@ -158,3 +158,52 @@ Non documentati nell'export. La home dichiara che immagini e radiografie si asso
 
 - L'account FREE richiede una registrazione: non creato.
 - **Serve:** una decisione interna sull'account, poi l'export da `Impostazioni → Account` sul caso fittizio comune (file, formato, entità, collegamenti). Serve anche la risposta del fornitore: «dati principali» o «tutti i dati»; esistenza di uno schema XML; significato di «formato universale» e «archivi personalizzati». **Sospeso:** completezza dell'export dichiarato.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (DPA v2.1 del 24/11/2026 e T&C del 09/10/2026 letti integralmente; nessuna guida operativa pubblica né campione osservato; nessuna prova eseguita, R18). Variante unica: **100% cloud SaaS** (`app.openkanino.it`), piani **FREE**, **PLUS** ed **ENTERPRISE**.
+
+### A. Ottenimento dei dati
+
+- **Percorso contrattuale autonomo documentato:** Open Kanino è l'unico gestionale del censimento in cui il **DPA ex art. 28 GDPR (§11.2)** e i **T&C (§2.1)** prevedono esplicitamente un export self-service dell'intero archivio: dall'**account principale**, menu `Impostazioni → Account`, lo studio può scaricare in autonomia **tabelle in formato XML** + **immagini diagnostiche e documenti in archivio ZIP**, senza costi aggiuntivi indicati [D]. Sono inoltre dichiarati l'export di singole tabelle «in un formato universale» (non specificato) e l'export delle fatture elettroniche in **XML FatturaPA** [D].
+- **Condizioni operative e riserve da verificare:**
+  - nessuna guida illustrata passo-passo né schermate pubbliche (è una **possibilità contrattuale con percorso di menu indicato**, mai provata operativamente, R18);
+  - incoerenza testuale tra «tutti i propri dati» (DPA §11.2) / «backup completo» e «dati principali» (T&C §2.1 nello stesso paragrafo);
+  - disponibilità completa del backup sul piano **FREE** non esplicitata nei T&C (la FAQ afferma però che tutti gli utenti possono fare backup e download);
+  - **tempistiche di disdetta:** nel piano PLUS la disdetta ha effetto immediato → **esportare prima di disdire** [I]; in caso di insoluto l'accesso può essere bloccato; in caso di cessazione senza richiesta (mancato rinnovo), i dati sono conservati **90 giorni** per consentire l'export (DPA §11.4); nel piano ENTERPRISE preavviso di 60 giorni.
+
+### B. Possibilità di trasferimento
+
+- **Archivio completo (XML + ZIP) — potenzialmente ampio, ma condizionato all'ispezione di un campione reale (R18):**
+  - *Potenzialmente trasferibili come dati strutturati (promessa generica `Dg`, schema e tabelle `N`):* le tabelle XML promesse dal DPA §11.2 rispetto ai dati trattati dell'Allegato 1 (anagrafiche, agenda, anamnesi, diario clinico, piani di cura, prestazioni, preventivi, fatture, pagamenti, comunicazioni, inclusi eventuali dati importati da servizi esterni come Fatture in Cloud). Le fatture elettroniche escono anche separatamente come **XML FatturaPA** (**S-std**, download documentato).
+  - *Come documenti storici consultabili / allegati (`D`):* «immagini diagnostiche e documenti in archivio ZIP» (DPA §11.2).
+  - *Punti critici non verificati:* elenco esatto delle tabelle, schema XML, se XML e ZIP siano uno o più file, codifica e formati date/importi, formato delle immagini (originale/DICOM o convertito), **collegamento fra record XML e file dello ZIP** (in-app le immagini si legano a piani o denti specifici: va verificato se l'export conservi questo riferimento), rappresentazione dell'**odontogramma** (non citato neppure nell'Allegato 1 del DPA) e natura dei documenti con **firma grafometrica** (PDF firmato, dati biometrici cifrati o entrambi).
+  - *Esclusioni:* nessuna categoria è esplicitamente esclusa; l'assenza di campione mantiene il contenuto strutturale come **non verificato** oltre la promessa contrattuale (`Dg`).
+  - *Condizioni perché funzioni:* acquisire un export reale sul caso fittizio 6.1 (R18) per ricavare schema XML, chiavi di collegamento e struttura dello ZIP e confermare che «dati principali» non restringa la portata di «tutti i propri dati».
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Lavoro iniziale:** **medio (non definitivo prima di R18).** I formati sono aperti (XML + ZIP, senza cifratura proprietaria dichiarata nell'export), eliminando le barriere di motori legacy o chiavi di cifratura; gli ostacoli concreti da affrontare sono la ricostruzione completa dello schema XML non pubblicato, la mappatura dei riferimenti tra record XML e file nello ZIP, l'eventuale decodifica di odontogramma e firme grafometriche e la verifica di eventuali differenze tra piani (FREE/PLUS/ENTERPRISE).
+- **Manutenzione:** **media** (SaaS senza schema XML contrattualmente versionato; aggiornamenti della piattaforma potrebbero introdurre o rinominare tag XML).
+- **Lavoro ricorrente per studio:** **basso** una volta costruito l'importatore, salvo ZIP molto pesanti o anomalie di dati nei singoli archivi.
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** alta sul piano contrattuale (DPA §11.2 e T&C §2.1 prevedono download autonomo dall'account principale in `Impostazioni → Account`), pur senza una guida operativa illustrata.
+- **Autonomia verificata operativamente:** **nessuna** (R18).
+- **Autonomia plausibile dopo lo sviluppo (ancora da provare):** **molto plausibile per un utente poco esperto (tutorial + esportazione + caricamento).** Azioni reali: accedere con l'account principale prima della disdetta (o entro i 90 giorni di grazia in caso di mancato rinnovo) → `Impostazioni → Account` → scaricare XML e ZIP → caricare i file sul nuovo sistema → controllare il riepilogo e confermare. Punti in cui può servire aiuto: confusione tra account principale e utenti secondari, cancellazione accidentale del piano PLUS prima del download, caricamento di archivi ZIP molto grandi.
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento export | Download ordinario dall'account principale attivo | Studio (non serve il fornitore secondo il contratto) | Non necessaria (documentata contrattualmente) |
+| Ottenimento export (eccezioni) | Dati eventualmente mancanti («dati principali» vs «tutti»), account bloccato per insoluto o richieste non soddisfacibili in autonomia (DPA §9.2) | Vecchio fornitore (Lime Time Software, risposta entro 24h lavorative su PLUS) | **Condizionata** al verificarsi dell'eccezione |
+| Caricamento e controllo | Archivi ZIP molto pesanti, eventuali cambi di schema XML, riconciliazione di immagini/firme se mancasse un indice esplicito | Assistenza del nuovo sistema | **Condizionata** a questi casi specifici |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli di completezza e correttezza:** confronto dell'export con l'elenco delle categorie dell'Allegato 1 del DPA; verifica del collegamento di ogni file nello ZIP al rispettivo paziente/piano/dente; controllo sulla presenza di odontogramma e leggibilità dei documenti con firma grafometrica; quadratura di anagrafiche, appuntamenti, piani, fatture e pagamenti.
+- **Prova decisiva che può cambiare la valutazione (R18):** previa decisione interna sull'apertura di un account FREE, popolarlo con il caso fittizio 6.1, eseguire l'export da `Impostazioni → Account` e ispezionare schema XML, struttura ZIP, collegamenti, odontogramma e firme; affiancare una domanda scritta al fornitore su «dati principali» vs «tutti i dati», differenze tra piano FREE e piani a pagamento ed esistenza di una specifica XML.
