@@ -134,3 +134,10 @@ Non documentati nell'export. Nel modello interno foto e radiografie sono «legat
 **Per dimostrare un limite effettivo:** nessuna esclusione dichiarata. I limiti oggi riguardano la **stabilità delle garanzie** (testo contrattuale provvisorio, fornitore in costituzione) e la **modalità** («richiedere» contro «self-service»), non i contenuti.
 
 **Fonti del passo 3 (lette integralmente il 2026-12-05):** https://hydradent.com/ ; https://hydradent.com/faq ; https://hydradent.com/termini (29/09/2026) ; https://hydradent.com/sicurezza ; https://hydradent.com/sicurezza/dpia (v1.0, 19/05/2026; nomi di persone non riportati) ; https://hydradent.com/sicurezza/sub-processori ; https://hydradent.com/sitemap.xml ; https://hydradent.com/robots.txt ; https://hydradent.com/blog/passare-da-orisdent-a-gestionale-cloud (vedi la segnalazione su OrisDent in [`03_formati.md`](../03_formati.md) §7).
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R23). Le evidenze dei passi 2 e 3 restano valide.
+
+- La prova di 30 giorni richiede un account: non creato.
+- **Serve:** una decisione interna sull'account, poi export totale ed export per paziente sul caso fittizio comune. Vanno chiesti al fornitore `docs/PROJECT_OVERVIEW.md` o uno schema pubblico, la documentazione delle API, la versione definitiva di Termini e DPA e la «procedura di emergency export». **Sospeso:** completezza dell'export dichiarato.

@@ -97,3 +97,10 @@ Non documentati.
 **Per dimostrare un limite effettivo:** nessun elemento disponibile.
 
 **Fonti del passo 3 (lette integralmente il 2026-12-05):** https://www.treatbase.com/ ; https://www.treatbase.com/sitemap_it.xml ; https://www.treatbase.com/blog/api-gestionale-odontoiatrico ; https://www.treatbase.com/blog/backup-dati-studio-dentistico ; https://www.treatbase.com/blog/migrazione-dati-gestionale-dentistico ; https://www.treatbase.com/blog/importare-dati-da-alfadocs ; https://www.treatbase.com/blog/parodontogramma-digitale ; https://www.treatbase.com/blog/sicurezza-dati-studio-dentistico.
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R24). Le evidenze dei passi 2 e 3 restano valide.
+
+- La demo richiede un account: non creato.
+- **Serve:** una risposta scritta di Treatbase S.r.l. su export disponibili allo studio (formati, entità), API accessibili al cliente con la loro specifica e clausole contrattuali di uscita. Poi una demo con il caso fittizio comune e il testo di contratto e DPA. **Sospeso:** tutte le categorie.

@@ -109,3 +109,10 @@ Non documentati negli export. Nel modello interno: paziente → cartella (storic
 **Per dimostrare un limite effettivo:** nessuna categoria è esclusa. Un limite andrebbe dimostrato sull'export reale (punto 1).
 
 **Fonti del passo 3 (2026-12-05):** https://www.dentalmanager.it/ ; https://www.dentalmanager.it/terms.html.
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R22). Le evidenze dei passi 2 e 3 restano valide.
+
+- La prova di 30 giorni richiede un account. Il 2026-12-05, inoltre, il sito `www.dentalmanager.it` ha chiuso la connessione.
+- **Serve:** una decisione interna sull'account, poi sui dati dimostrativi precaricati o sul caso fittizio comune: menu di export, nomi dei «formati universali», entità, immagini DICOM e consensi firmati. Serve anche una risposta di THINKATIVE: export self-service o prodotto dal fornitore, formati e schema, accessibilità dei dati dopo la cessazione. **Sospeso:** tutte le categorie.
