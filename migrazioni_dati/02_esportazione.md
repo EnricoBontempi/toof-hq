@@ -2,7 +2,7 @@
 
 **Missione:** Migrazioni dati ([`roadmap.md`](roadmap.md)) · **Base:** censimento approvato [`01_censimento.md`](01_censimento.md) (commit `44d206e`)
 **Data di consultazione delle fonti:** 2026-12-05
-**Stato:** IN CORSO — vedi §4 «Avanzamento»
+**Stato:** CONSEGNATO, DA DISCUTERE — 24 prodotti dei blocchi A, B e C, 24 schede in [`schede/`](schede/); sintesi in §5
 
 ---
 
@@ -62,8 +62,31 @@ Fuori perimetro: progettazione di importatori, codice di Toof, business plan. Il
 | 5 | DentalOpera, Dento, DrawDent | Completato | `e1cb187` |
 | 6 | TGSpeedy, Dentus, Open Kanino | Completato | `c44b974` |
 | 7 | Deskvibe Dental, Odontia, GestionaleDentale/GesDent | Completato | `42c263c` |
-| 8 | DentalManager, Hydradent, Treatbase | Completato | *(questo commit)* |
+| 8 | DentalManager, Hydradent, Treatbase | Completato | `44ac240` |
 
 **Ricerche incomplete aperte:** OrisDent — scheda MedicalExpo (403 anche via browser) e area clienti; XDENT — portale CGM riservato; Windent — area «Riservato» e demo; UNO e ConfiDent — nessuna documentazione operativa pubblica (aree clienti). Nuova variante emersa: «Quaderno Online» (Windent su server del fornitore). CAES — manuale di manutenzione del 2003 da riscontrare sulla versione attuale; DENTIX — area upgrade riservata. MIND — DPA art. 28 non pubblico; GipoDental — nessun help center o contratto pubblico; DentalOpera — guide del 2019 da riallineare a NEXT, T&C/DPA non pubblici; Dento — contenuto dei file temp*.fmp12 da verificare; DrawDent — motore DB e formato del backup Desktop, contratto Cloud; TGSpeedy — contratto e voci di «Esportazioni contabili»; Dentus — nessun manuale o contratto pubblico; Open Kanino — export documentato ma non provato, schema XML non pubblico; Deskvibe — ToS SaaS e DPA non pubblici; Odontia — menu e formati di export; GestionaleDentale — documenti contrattuali non pubblici; DentalManager — formati «universali» non specificati; Hydradent — termini provvisori, schema JSON; Treatbase — nessun documento contrattuale o tecnico pubblico.
 
-**Per riprendere:** leggere questa tabella e le schede in `schede/`; proseguire dal primo checkpoint «Da fare».
+## 5. Sintesi dei risultati (consegna del Passo 2)
+
+**Copertura effettiva.** Ci sono 24 schede per 24 prodotti: blocco A (12), blocco B (6) e blocco C (6), con le varianti cloud, locali e legacy separate nelle schede (per esempio XDENT locale/Cloud, DrawDent Desktop/Cloud, Windent desktop/«Quaderno Online»). Tutte le procedure sono **documentate e non provate**: non sono stati creati account, scaricate demo, contattati fornitori o studi. Per diversi prodotti le fonti pubbliche si limitano al sito commerciale.
+
+**Classificazione per tipo di percorso documentato** (ogni gruppo vale solo per ciò che è scritto nelle schede):
+
+| Percorso | Prodotti | Nota |
+|---|---|---|
+| Export completo **self-service** dichiarato in documenti del fornitore, in formati nominati | AlfaDocs (ZIP cifrato con `data.xml` + documenti), Open Kanino (XML + ZIP), Hydradent (JSON + file) | Nessuno provato. AlfaDocs e Open Kanino parlano anche di «dati principali». Hydradent ha termini provvisori |
+| Export self-service dichiarato **senza formato** | DentalManager («formati file universali»), Odontia (solo per alcune categorie: documenti/PDF, fatture, report) | Formati e completezza da verificare |
+| **File del database o backup** che lo studio può copiare da solo (prodotti locali) | Horizon Blue/Studio D (Firebird `.gbk`/`.gdb`), Dento (`temp*.fmp12`), XDENT locale (backup da `Operation > Backup`), Windent (Manutenzione), DrawDent Desktop (backup) | Copie in formati proprietari o di motore DB: leggerle fuori dal programma richiede competenze tecniche, a volte credenziali o licenze (FileMaker, Firebird). Per Dentina e Dentus il database è dichiarato cifrato |
+| Solo **export parziali** (fatture, report, elenchi, PDF) | XDENT, Windent, UNO, FACILE.net, DentalOpera, DrawDent Cloud, TGSpeedy, Deskvibe | Nessun percorso documentato per cartella clinica, odontogramma e piani strutturati |
+| Restituzione **tramite il fornitore** prevista dal contratto | XDENT Cloud (copia €30+IVA; a fine contratto dati + app di sola lettura €80+IVA), Odontia (export a fine contratto su richiesta entro 90 giorni), Deskvibe (riesportazione assistita nella garanzia dei 90 giorni) | MIND, al contrario: «nessun obbligo di… trasferire» dopo la risoluzione, con rinvio al DPA non pubblico |
+| **Nulla di documentato** pubblicamente | OrisDent, ConfiDent, DENTIX, GipoDental, Dentus, GestionaleDentale/GesDent, Treatbase | Documenti in aree riservate, consegnati all'onboarding o assenti |
+
+**Costi e tempi documentati** (tutto il resto è «non noto»):
+- Costi: XDENT Cloud €30+IVA / €80+IVA; MIND fino a €100/h per assistenza non imputabile al fornitore (applicabilità all'estrazione [N]); Odontia supporto extra a preventivo; export gratuito dichiarato da Open Kanino, Hydradent e DentalManager.
+- Finestre temporali: Open Kanino, Odontia e Hydradent conservano i dati 90 giorni dopo la cessazione; XDENT/CGM cancella entro 30 giorni; preavvisi di disdetta: AlfaDocs 90 giorni, Open Kanino Enterprise 60, DentalManager 30 (FAQ discordante), MIND 14.
+- Nessuna fonte documenta la durata di un'estrazione (attesa del fornitore, elaborazione, lavoro umano).
+
+**Nuove fonti primarie rispetto al censimento:** specifica OpenAPI AlfaDocs; Condizioni CGM XDent (art. 8.5); T&C MIND 09/09/2025; licenza Dento (letta); DPA Open Kanino v2.1 e T&C; Condizioni Odontia v1.0; Termini Hydradent e DentalManager; ragioni sociali di Deskvibe (Proactive Lab AI LLC, USA) e Treatbase (Treatbase S.r.l.).
+
+**Lacune principali** (dettaglio in §4 e nella sezione 8 di ogni scheda): nessuna verifica pratica; contratti SaaS e DPA non pubblici per gran parte dei prodotti cloud; formati e schemi dei file non pubblicati, nemmeno dove l'export è dichiarato (XML di AlfaDocs e Open Kanino, JSON di Hydradent, «formati universali» di DentalManager); documentazione dei prodotti desktop chiusa in aree clienti (OrisDent, XDENT, Windent, DENTIX).
+
