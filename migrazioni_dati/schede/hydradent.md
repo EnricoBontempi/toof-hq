@@ -141,3 +141,52 @@ Non documentati nell'export. Nel modello interno foto e radiografie sono «legat
 
 - La prova di 30 giorni richiede un account: non creato.
 - **Serve:** una decisione interna sull'account, poi export totale ed export per paziente sul caso fittizio comune. Vanno chiesti al fornitore `docs/PROJECT_OVERVIEW.md` o uno schema pubblico, la documentazione delle API, la versione definitiva di Termini e DPA e la «procedura di emergency export». **Sospeso:** completezza dell'export dichiarato.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (Termini 29/09/2026 **dichiaratamente provvisori**, DPIA v1.0 19/05/2026, pagine sicurezza/FAQ lette integralmente; nessuna prova su account di prova eseguita, R23). Variante unica: **100% cloud SaaS** (Convex su AWS Irlanda + Backblaze B2 Francoforte), fornitore in costituzione (*MindBitLabs*).
+
+### A. Ottenimento dei dati
+
+- **Export JSON + file dichiarato gratuitamente, con modalità non accertata e garanzie provvisorie:**
+  - *Termini §6 (29/09/2026):* «Il Cliente può **richiedere** in qualsiasi momento, gratuitamente, l'esportazione completa dei dati in formato strutturato (**JSON**); i file (radiografie, audio, PDF) si scaricano a parte» [D]. **Avvertenza cruciale:** i Termini riportano la nota «Queste informative sono un **template iniziale**. Verranno aggiornate prima del primo cliente pagante» [D].
+  - *DPIA v1.0 e FAQ:* la DPIA parla di «Export + cancellazione **self-service**» e «JSON dump», la FAQ di «formato scaricabile» e «PDF per cartelle e fatture», ma **nessun menu né procedura operativa** è documentato e c'è una discrepanza interna (la FAQ cita una «procedura di emergency export documentata nei termini di servizio» che nei Termini del 29/09/2026 non è presente).
+  - *Altri percorsi dichiarati:* export JSON per **singolo paziente** (dichiarato attivo nella pagina Sicurezza); **API & webhook pubblici** dichiarati nel piano Studio, ma senza documentazione pubblica (`/api/` escluso in `robots.txt`); fatture XML FatturaPA 1.2.2 solo B2B (download non descritto).
+  - *Finestra post-cessazione:* secondo i Termini provvisori, i dati restano disponibili per l'export per **90 giorni** anche dopo la cessazione (app in modalità sola lettura a scadenza), con avvisi a 30 e 7 giorni prima della cancellazione automatica [D].
+- **Condizioni sconosciute:** modalità effettiva (pulsante self-service in blocco vs richiesta via email), ruoli abilitati, schema JSON (citato solo come documento interno `docs/PROJECT_OVERVIEW.md`), struttura del download dei file a parte, testo definitivo di Termini e DPA.
+
+### B. Possibilità di trasferimento
+
+- **Archivio completo (JSON + file a parte) — potenzialmente favorevole, ma oggi non verificato e soggetto a termini provvisori (R23):**
+  - *Potenzialmente trasferibili come dati strutturati (promessa generica `Dg`, schema `N`):* il «JSON dump» totale promesso da Termini/DPIA/FAQ (nel modello a video: anagrafiche, agenda, cartella clinica FDI, parodontogramma a 6 siti, eventi per dente con storico, piani, fatture B2C/B2B, anamnesi).
+  - *Come documenti storici consultabili / allegati (`D`):* «radiografie, audio, PDF» scaricabili a parte, più PDF di cartelle e fatture (FAQ). In-app sono gestiti anche DICOM (`.dcm`), JPG/PNG/HEIC/TIFF, MP4, STL/OBJ/PLY/GLB, Word: che escano nel formato originale è plausibile [I], non dichiarato.
+  - *Collegamenti e punti critici non verificati:* come il JSON colleghi i record (paziente, dente, visita) ai file scaricati a parte (chiavi, nomi file, percorsi), se i file si scarichino in un unico archivio o singolarmente, codifica di odontogramma FDI e parodontogramma 6 siti nel JSON, metadati di firma elettronica.
+  - *Esclusioni:* nessuna categoria è dichiarata esclusa.
+  - *Condizioni perché funzioni:* ispezionare l'export totale reale sul caso fittizio 6.1 (R23) e verificare stabilità dello schema e testo definitivo di Termini/DPA.
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Lavoro iniziale:** **medio (non definitivo prima di R23).** Formato aperto JSON senza cifratura proprietaria dichiarata e modello dati moderno (FDI); gli ostacoli concreti sono l'assenza di schema pubblico e di documentazione API, la verifica dei riferimenti JSON ↔ file a parte (DICOM, STL, audio, PDF) e il fatto che il fornitore è in fase di avvio con termini provvisori.
+- **Manutenzione:** **media-alta** (prodotto giovane in evoluzione rapida, con termini provvisori e probabili cambi di schema JSON prima di una stabilizzazione).
+- **Lavoro ricorrente per studio:** **basso** se confermato il download self-service in blocco (JSON + archivio file); **medio** se i file andassero scaricati separatamente o richiesti ogni volta al supporto.
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** non accertata — la DPIA dichiara «self-service», i Termini usano «richiedere», e manca una procedura passo-passo pubblica.
+- **Autonomia verificata operativamente:** **nessuna** (R23).
+- **Autonomia plausibile dopo lo sviluppo (ancora da provare):** **potenzialmente alta (tutorial + export + caricamento)** qualora R23 confermi che l'export totale JSON + file è scaricabile in blocco in autonomia (con il vantaggio dei 90 giorni in sola lettura post-cessazione), oppure **collegamento autorizzato** se venissero pubblicate le API del piano Studio. Se invece l'export totale richiedesse un ticket email, il percorso diventerebbe «richiesta al vecchio fornitore + caricamento».
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento export | Ambiguità tra «richiedere» (Termini provvisori §6) e «self-service» (DPIA); assenza di procedura documentata | Vecchio fornitore (MindBitLabs) | **Non accertata** (non dichiarabile superflua prima di R23 e dei Termini definitivi) |
+| Caricamento e controllo | File pesanti separati (DICOM/STL/video/audio), verifica chiavi JSON ↔ file, eventuali cambi rapidi di schema | Assistenza del nuovo sistema | **Condizionata** (se confermato self-service) |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli di completezza e correttezza:** verifica della copertura di tutte le categorie del caso fittizio 6.1 nel JSON dump (inclusi odontogramma FDI, parodontogramma 6 siti, agenda, pagamenti, consensi); controllo 1:1 che ogni file scaricato a parte (DICOM, STL, audio, PDF) sia integro e correttamente collegato al record paziente/dente nel JSON.
+- **Limiti/rischi noti:** instabilità giuridico-contrattuale (Termini dichiarati «template iniziale», società in costituzione) e discrepanza interna sulla «procedura di emergency export».
+- **Prova decisiva che può cambiare la valutazione (R23):** previa decisione interna, attivare la prova gratuita di 30 giorni senza carta con il caso fittizio 6.1, verificare se l'export totale e per paziente siano self-service, ispezionare JSON + archivio file + chiavi di collegamento e chiedere al fornitore `docs/PROJECT_OVERVIEW.md` (o schema pubblico), documentazione API e versione definitiva di Termini e DPA.

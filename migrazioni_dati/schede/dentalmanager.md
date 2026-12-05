@@ -116,3 +116,46 @@ Non documentati negli export. Nel modello interno: paziente → cartella (storic
 
 - La prova di 30 giorni richiede un account. Il 2026-12-05, inoltre, il sito `www.dentalmanager.it` ha chiuso la connessione.
 - **Serve:** una decisione interna sull'account, poi sui dati dimostrativi precaricati o sul caso fittizio comune: menu di export, nomi dei «formati universali», entità, immagini DICOM e consensi firmati. Serve anche una risposta di THINKATIVE: export self-service o prodotto dal fornitore, formati e schema, accessibilità dei dati dopo la cessazione. **Sospeso:** tutte le categorie.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (Termini e Condizioni di dicembre 2024 e pagine `dentalmanager.it` letti integralmente; nessuna guida operativa sui menu né prova pratica eseguita, R22). Variante unica: **100% cloud SaaS** (`manager.dental`, hosting Francoforte).
+
+### A. Ottenimento dei dati
+
+- **Possibilità contrattuale con modalità non chiarita:** i Termini §2.1 prevedono che il fornitore offra «la possibilità di esportare i propri dati durante tutta la durata del contratto. Tali export vengono forniti in **formati file universali**» [D], ma non precisano se si tratti di una funzione self-service da interfaccia o di un export prodotto dal fornitore su richiesta. La FAQ («Prima della cancellazione, potrai esportare tutti i tuoi dati in formati standard») suggerisce un'operazione dell'utente, ma senza menu né procedura documentata [N].
+- **Export specifici dichiarati:** piani di cura e preventivi in **PDF** [D]; fatture in **XML FatturaPA** («Formato ufficiale per SDI», download dei file per lo studio non descritto [N]).
+- **Tempistiche e incongruenze contrattuali:** i Termini §4.3 fissano contratto annuale con rinnovo automatico e **preavviso di disdetta di 30 giorni**, in contrasto con la FAQ («puoi disdire in qualsiasi momento»). Inoltre, la conservazione di 30 giorni è documentata solo per la prova gratuita (All. B), mentre sorte e accessibilità dei dati dopo la cessazione di un abbonamento pagato sono ignote [N]. In caso di insoluto l'accesso può essere sospeso (§3.3).
+- **Condizioni sconosciute:** ruoli abilitati (admin, dentista, assistente, receptionist), modalità reale (self-service o su richiesta), nomi dei «formati universali», schema, tempi e finestra post-cessazione.
+
+### B. Possibilità di trasferimento
+
+- **Archivio completo:** **non valutabile** oltre la promessa generica (`Dg`: «formati file universali / standard» senza nomi di formato né elenco di entità).
+- **Documenti consultabili certi:** solo PDF di piani di cura e preventivi (non dati strutturati).
+- **Punti non verificati (`N·app`):** rappresentazione in uscita dell'odontogramma 2D/3D FDI, esportabilità dei file DICOM originali dal viewer integrato, formato e metadati della firma digitale dei consensi, download XML FatturaPA, pagamenti e collegamenti fra record.
+- **Esclusioni vs non verificati:** nessuna categoria risulta esplicitamente esclusa; tutte le categorie dell'export «universale» restano **non verificate** (coperte solo da `Dg`).
+- **Condizioni perché funzioni:** ispezionare l'export reale nella prova di 30 giorni (R22) per conoscere formati, entità e collegamenti.
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Valutazione complessiva:** **non valutabile** (lavoro iniziale, manutenzione e lavoro ricorrente) finché non sono noti nemmeno i nomi dei «formati file universali», la modalità di estrazione e l'inclusione di DICOM e consensi (R22).
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** ambigua — la FAQ lascia intendere un export dell'utente prima della cancellazione, ma i Termini usano la forma «vengono forniti» e non esiste alcuna guida operativa.
+- **Autonomia verificata operativamente:** **nessuna** (R22).
+- **Percorso plausibile:** **percorso ancora non valutabile** prima di R22 (se la prova confermasse un export self-service completo in formati aperti standard, sarebbe plausibile un flusso guidato; oggi non è dimostrato).
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento export | Modalità non chiarita nei Termini §2.1 (self-service o export fornito dal fornitore); incertezza su accesso post-cessazione | Vecchio fornitore (THINKATIVE) | **Non accertata** (dipende da R22) |
+| Interpretazione e caricamento | Dipende integralmente dai formati verificati in R22 | Assistenza del nuovo sistema | **Non valutabile** |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** verificare i formati reali, la copertura di tutte le categorie del caso fittizio 6.1 (in particolare odontogramma 2D/3D FDI, DICOM originali e consensi firmati digitalmente) e i collegamenti fra record e file.
+- **Prova decisiva che può cambiare la valutazione (R22):** previa decisione interna, attivare la prova gratuita di 30 giorni per verificare menu, formati reali e contenuto dell'export sui dati precaricati / caso fittizio 6.1, insieme a una risposta scritta di THINKATIVE su self-service vs fornitore, schema e finestra di accesso dopo la cessazione di un abbonamento pagato.

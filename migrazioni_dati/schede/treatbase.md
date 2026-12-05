@@ -104,3 +104,43 @@ Non documentati.
 
 - La demo richiede un account: non creato.
 - **Serve:** una risposta scritta di Treatbase S.r.l. su export disponibili allo studio (formati, entità), API accessibili al cliente con la loro specifica e clausole contrattuali di uscita. Poi una demo con il caso fittizio comune e il testo di contratto e DPA. **Sospeso:** tutte le categorie.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (home e articoli blog letti integralmente; prezzi, contratto SaaS, DPA e dettagli API non pubblici; nessuna demo o prova eseguita, R24). Variante unica: **100% cloud SaaS** con AI vocale («Delphi»).
+
+### A. Ottenimento dei dati
+
+- **Percorso autonomo:** nessuna procedura di esportazione, backup scaricabile o API è pubblicamente documentata. Il fornitore dichiara esplicitamente che «Le informazioni su disponibilità e dettagli tecnici delle integrazioni API **non sono pubblicamente elencate** sul nostro sito» [D]. (Gli articoli del blog su FHIR R4, backup e importazione da altri gestionali espongono buone pratiche generali o migrazioni in ingresso, non funzioni di uscita da Treatbase.)
+- **Condizioni contrattuali:** contratto SaaS, DPA, prezzi e clausole di uscita non sono pubblici [N].
+- **Stato verifica:** nessuna prova eseguita (accesso solo su prenotazione demo, R24).
+
+### B. Possibilità di trasferimento
+
+- **Stato attuale:** **non valutabile** per tutte le categorie (anagrafiche, agenda, cartella clinica, charting parodontale vocale, piani/preventivi, fatture/pagamenti, consensi, eventuali registrazioni/trascrizioni vocali: tutto **N**).
+- **Esclusioni vs non verificati:** nessuna categoria è provata esclusa; tutte restano **non verificate** [N].
+- **Condizioni perché funzioni:** ottenere risposta da Treatbase S.r.l. e ispezionare una demo con dati fittizi (R24) per sapere se esistano export strutturati o API accessibili allo studio.
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Valutazione complessiva:** **non valutabile** (lavoro iniziale, manutenzione e lavoro ricorrente) in assenza di qualsiasi evidenza tecnica su formati, export o API.
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** nessuna.
+- **Autonomia verificata operativamente:** **nessuna** (R24).
+- **Percorso plausibile:** **percorso ancora non valutabile.**
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento dati | Assenza di documentazione pubblica su export, API e condizioni di uscita | Vecchio fornitore (Treatbase S.r.l.) | **Non accertata** (mancanza di documentazione ≠ obbligo) |
+| Interpretazione e caricamento | Dipende integralmente dagli esiti di R24 | Assistenza del nuovo sistema | **Non valutabile** |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** non definibili finché non è noto il formato; andranno verificati sull'intero caso fittizio 6.1, includendo il charting parodontale vocale (BOP e soglie), i consensi digitali e le eventuali trascrizioni/registrazioni AI.
+- **Prova decisiva che può cambiare la valutazione (R24):** risposta scritta di Treatbase S.r.l. su export disponibili allo studio (formati ed entità), eventuali API accessibili al cliente con relativa specifica e copia di contratto/DPA, seguita da una demo sul caso fittizio 6.1.
