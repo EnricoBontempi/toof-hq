@@ -1,0 +1,118 @@
+# ConfiDent Full 9 - installer CONFIDENT-FULL-9.EXE (sha256 039320cf8bfe5f46bcca883b7effa1715a02d609890c009dabc49c639aa9e18c)
+# Estrazione statica con wise_extract.py (1244 file, CRC verificato); lettura con mdbtools 1.0 (Ubuntu). Solo struttura e conteggi: nessun valore dei record.
+
+## Database Access (Jet) trovati nell'installer
+f00189_86015026.bin	3477504 byte	JET4	tabelle: 161	AFFEZ AGENDA ANABAN ANAMNESI ANANOTE ANANOTE2 ANANOTE3 ARMADI ASSICURA BRANCA BRUTENTI CASSETTI CATEGOR CATESAMI CATFARM
+f00190_86162949.bin	102400 byte	JET4	tabelle: 1	EVENTS 
+f00205_87156816.bin	339968 byte	JET4	tabelle: 11	COLLAB DIARIO MOVCONT RIGPREV RIGPREV2 SALDIBAN SALDICAS SKCONT SKLABORAT TESTPREV VERDB 
+f00242_90628009.bin	112640 byte	JET3	tabelle: 5	Immagini RadioType Status StatusObj VisStatus 
+f00243_90644328.bin	163840 byte	JET4	tabelle: 5	Immagini RadioType Status StatusObj VisStatus 
+f00244_90650116.bin	112640 byte	JET3	tabelle: 5	Immagini RadioType Status StatusObj VisStatus 
+f00245_90666305.bin	83968 byte	JET3	tabelle: 5	Status StatusObj Immagini RadioType VisStatus 
+f00246_90670315.bin	83968 byte	JET3	tabelle: 5	Immagini VisStatus Status StatusObj RadioType 
+f00255_91736033.bin	86016 byte	JET3	tabelle: 4	Immagini VisStatus Status StatusObj 
+f00256_91745932.bin	151552 byte	JET4	tabelle: 4	Immagini Status StatusObj VisStatus 
+f00257_91750305.bin	86016 byte	JET3	tabelle: 4	Immagini VisStatus Status StatusObj 
+f00262_91918001.bin	460800 byte	JET3	tabelle: 2	COMUNI STATI 
+
+## Archivio principale (f00189, 161 tabelle utente): righe per tabella nel database dimostrativo
+AFFEZ 10;AGENDA 63;ANABAN 6;ANAMNESI 30;ANANOTE 0;ANANOTE2 0;ANANOTE3 0;ARMADI 0;ASSICURA 1;BRANCA 1;BRUTENTI 0;CASSETTI 0;CATEGOR 16;CATESAMI 1;CATFARMA 2;CATMAG 5;CERTIFICATI 0;CHCASSA 0;CODIVA 2;CODSPESE 12;COLCAT 16;COLLAB 0;COMPOP 75;CONTFATT 4;DENTI 53;DESCRD_C 3;DIAGNO 2;DIARDIAGNO 0;DIARGNAT 0;DIARIA 0;DIARIO 33;DIARIO_C 2;DIARPARO 1;DISEGNI 22;DISPLACCA 0;DISPOP 14;DISTRETTI 0;DOC_PAZ 0;DROPTBL 0;ELLIQOP 0;ENDO 0;ESAMI 2;ETICHE 1;FARMACI 2;FATT_ELE 2;FATTURE 26;FISDIS 0;FISIDES 0;FORM 0;GNATDES 1;GRMACCHINARI 0;LABORAT 3;LIQOPER 0;LIQOPT2 0;LISTANA 10;LISTINOLAB 62;LISTINOOP 0;LISTNOTE 0;LISTNOTE2 0;LISTNOTE3 0;LOGEXPORT 0;LOGUTENTI 2;MACCHINARI 0;MAGAZZ 3;MANGEN 2;MEDICIPRES 0;MOVCONT 44;MOVMAG 1;NATIVA 7;NewSKDent 5;NONINCAS 0;NOTEIT 0;NOWORK 2;OLDLG 0;OPERAT 3;OPFATT 8;ORTODES 3;ORTOGNAT 3;PAGAME 37;MESSAGGIRETE 0;PARODONT 128;PASSSTOR 2;PAZIENTI 9;PAZLISTINOLAB 0;PAZRADIO 0;PAZRICETTE 0;PC 0;PLACSANG 0;PREVRAGR 0;PROFESS 10;PROVPAZ 3;PSRPARO 1;RADITYPE 0;REGPASSIVO 22;RICCONT 0;RICCURE 0;RICETTA 1;RICHCATEG 0;RICHIAMI 1;RICSITPAZ 0;RIFNORM 0;RIGFATT 0;RIGHEDG 32;RIGHELG 0;RIGHEOP 0;RIGORD 1;RIGPREV 55;RIGPREV2 40;RUBRICA 0;SALDIBAN 17;SALDICAS 73;SALDILG 0;SALDIPB 0;SEDI 0;SEDIUTENTI 0;SITPAZ 0;SKCONT 52;SKEDA 8;SKEDA2 11;SKEDA3 0;SKEDA4 0;SKLABORAT 0;SKPAGAME 0;SMSDESCR 1;SMSLISTA 1;SPESETS 20;STATOPAZ 5;STATOPOLT 19;STATPR 0;STORCASS 1;STUDISETTORE 0;TABCAURIT 27;TABCPAGELE 3;TABPAGELE 22;TABPREPARAZIONI 0;TABREGFIS 18;TABTERAPIE 0;TABTESTI 13;TESTI 0;TESTORD 1;TESTPREV 17;TIPOCOLL 0;TIPOLOG 140;TIPOPAG 5;TMPSKLAB 0;TMPSTATI 0;TOTALLG 0;UserMenu 745;UTENTI 2;UTENTIRETE 0;VERDB 3;WIDGET 6;WIDGETUT 8;Zone 0;CCOSTO 7;PAZRICERCA 9;SANGUINA 0;FORNIT 4;TABPAR 4;PAZPAR 6;TIPDOC 18;
+
+## Colonne che collegano al paziente (per nome; nessun vincolo FOREIGN KEY dichiarato: mdb-schema riporta 0 relazioni)
+AGENDA	37 col	Cod_Paz
+ANAMNESI	7 col	CodPaz
+ANANOTE	5 col	CodPaz
+ANANOTE2	5 col	CodPaz
+ANANOTE3	5 col	CodPaz
+CASSETTI	5 col	CodPaz
+DIAGNO	4 col	CodPaz
+DIARDIAGNO	15 col	CodPaz
+DIARGNAT	6 col	CodPaz
+DIARIA	6 col	Cod_Paz
+DIARIO	12 col	Cod_Cli
+DIARIO_C	8 col	Cod_Cli
+DIARPARO	6 col	CodPaz
+DISEGNI	6 col	Cod_Paz
+DISPLACCA	5 col	Cod_Paz
+DOC_PAZ	11 col	Cod_Paz
+ELLIQOP	8 col	Cod_Paz
+ENDO	18 col	Cod_Paz
+FATT_ELE	23 col	CodPaz
+FATTURE	52 col	CodPaz
+FISDIS	6 col	Cod_Paz
+FISIDES	32 col	Cod_Paz
+FORM	6 col	CodPaz
+GNATDES	64 col	Cod_Paz
+LIQOPER	7 col	Cod_Paz
+MANGEN	8 col	Cod_Paz
+MOVCONT	27 col	Cod_PazF
+NewSKDent	5 col	Cod_Paz
+NONINCAS	4 col	Cod_Paz
+OLDLG	10 col	CodPaz
+ORTODES	21 col	Cod_Paz
+ORTOGNAT	23 col	Cod_Paz
+PAGAME	17 col	CodPazFor
+PARODONT	12 col	Cod_Paz
+PAZIENTI	121 col	CodPazSeq
+PAZLISTINOLAB	7 col	CodPaz
+PAZRICETTE	20 col	Cod_paz
+PLACSANG	8 col	Cod_Paz
+PSRPARO	10 col	Cod_Paz
+REGPASSIVO	24 col	CodPazFor
+RICCONT	10 col	CodPaz
+RICCURE	10 col	CodPaz
+RICHCATEG	11 col	CodPaz
+RICHIAMI	17 col	CodPaz
+RICSITPAZ	8 col	CodPaz
+RIGHELG	10 col	CodPaz
+RIGHEOP	10 col	CodPaz
+RIGPREV	20 col	Cod_Paz
+RIGPREV2	19 col	Cod_Paz
+SITPAZ	7 col	CodPaz
+SKCONT	32 col	Cod_Paz
+SKEDA	8 col	Cod_Cli
+SKEDA2	8 col	Cod_Cli
+SKEDA3	6 col	Cod_Cli
+SKEDA4	5 col	Cod_Cli
+SKLABORAT	78 col	CodPaz
+SKPAGAME	12 col	CodPaz
+SMSLISTA	15 col	CodPazFor
+SPESETS	18 col	CodPaz
+STATPR	12 col	CodPaz
+TESTPREV	28 col	Cod_Paz
+SANGUINA	5 col	Cod_Paz
+
+## Colonne di tabelle chiave
+AGENDA (37): CodAuto StartOre StartMin EndOre EndMin Data Polt Col DesPolt Cod_Paz Cat Abilita ListaAtt CodAttesa AutoDiario CodOPerat InviatoSMS WaitPaz DESCR RifPresc StartWait EndWait dataIns rifAuto Stato ENDAPP EVENTID NomePaz MANCATO USERNAME Branca Assegnato Confermato NoteMD C Pvis AppAnn
+ANAMNESI (7): CodAuto CodPaz CodAn SiNo Descr Ordine BRANCA
+DIARIO (12): CodAuto Cod_Cli Data_Reg Descr Rif_Dente Importante RifPrev RifArc T Operat ColoreRiga BRANCA
+DISEGNI (6): CodAuto Cod_Paz Data CordX CordY Tipo
+DOC_PAZ (11): CodAuto Cod_Paz Data Operat Annotaz Richiamo DataRic OpRic AnnRic Firma Nom_File
+FATT_ELE (23): CodAuto CodPaz Numero Data opfatt CAUPR CODIVA CIG CUP ORDINE DTORDINE Testo Mpag Cpag RifRF Nativa Progr DTCrea DTEsporta RifAmm RifNorm PercRit tipodoc
+FATTURE (52): CodAuto CodPaz Numero Data Tipo FtSaldo DtFtSaldo Importo Riferim Pagata RifCCont Iva1 Iva2 Iva3 Iva4 ImpIva1 ImpIva2 ImpIva3 ImpIva4 DataPag FattPag RespEconom OpFattura Categoria AutoCCosto CodStContoOpera CodicePagOpera AutoTipoPag DataReg Imponibile ImpRitenuta ImpBollo OperaRead ContAss ContoEnt ModoF DataIncasso CodPrev NonIncassato SEDE BolloNonIncassato Costo COUPON Finanziamento RifRimborso EsportaTs Branca FE EXP_FE Protocollo Natura OpposizioneTS
+LOGEXPORT (10): CodAuto Codice Nominativo Computer Software Data Ora Data1 Data2 OpFattura
+MOVCONT (27): CodAuto Data Causale N_Doc Data_Doc ConTAss Cod_PazF Tipo Importo ContoEnt ContoUsc CCosto Annotaz SpuntaD SpuntaA SpuntaDPR SpuntaAPR Storico T DelStor OpFattura Cronologico OperaRead BolloOpera Sede BRANCA FE
+NewSKDent (5): CodAuto Cod_Paz Data Immagine Nota
+PAGAME (17): CodAuto Tipo DataScad CodPazFor Fattura DataFatt ImpFattura ImpScad Pagato DataPag T OpFattura Categoria CCosto BRANCA PROTOCOLLO Descrizione
+PAZIENTI (121): Codice Indirizzo Citta Prov CF_PIVA Tel_Ab Tel_Uff Tel_Cell Tel_Fax DataNas LuogoNas Prov_Nasc MedCur Tel_MedCur Data1Vis DataUVis DataPVis Sconti Assicuraz RifAss Sex AdultoBamb Profess CodRegSsn USL Operatore Qualifica StCivile Inviato_Da Da_Ric Period Cod_Re SN Listino Temporaneo Internet DispApp1 OraIn1 OraFine1 DispApp2 OraIn2 OraFine2 DataUltInc Data1Ric Risp1 Data2Ric Risp2 Data3Ric Risp3 DataRich Nazione NoteDtFissa ChiusoRicPer ChiusoDtFissa RichAna PeriodAna DtAnaAgg DentalCard InvioSmsAp Ticket CodEsenzione CodIstat Distretto PerTicket EseRedd EsePato PartitaIva InvioSmsRic InvioSmsPeriodo InviaSmsRespEconom CodPazSeq NotePeriodico NOME Sede AttivaAPP AttivaAPPAgenda AttivaAPPPreventivo AttivaAPPContabile DataApp ANNOTAZ STATO DispApp3 OraIn3 OraFine3 DispApp4 OraIn4 OraFine4 DispApp5 OraIn5 OraFine5 SistemaTS DataTS CheckTS DataCheckTS CAP NoteDisp COgNOME1 NOME1 CanaleProv Promemoria UpdatedAt ID_MIODENTISTA Email_MIODENTISTA Pwd_MIODENTISTA ExpVCF C FE PA CodDest pec Tipo CIG CUP CN EB RIFAMM PercRit PercImp cf OpposizioneTS NonInviareTS
+RIGPREV (20): CodAuto Cod_Prev Cod_Paz Cod_Dent Cod_Sez Cod_Int Importo Raggrupp Stato Operatore Data DataEsec T Accettato TipologColl DurataLav impStSettore Sede BRANCA ImportoL
+SKEDA (8): CodAuto DataScheda Cod_Cli Cod_Dent Cod_Sez Cod_Aff DataIns Operatore
+SPESETS (18): CodAuto CodPaz TipoOperaz NDoc ImportoFatt DtFatt DtPag RifRegF OpFatt Sede Importo CodiceSpesa Inviato DtInvio RifRimborso pagTrac Natura Aliquota
+TESTPREV (28): Progr Cod_Paz DataPrev Sconto ListPr ListLib Accettato Rifiutato DataAcc ImportoTot ImpConcord ImpAttuale Concluso DataVar RifAss Annotaz Sospeso NumRicetta CodMedicoPres ImportoTicket SEDE ImportoSconto NumPrev Branca OPERATORE LISTOP NOTEPAG ALTERN
+
+## Database immagini (tabella Immagini)
+ [CodAuto] Long Integer, 
+ [CodPaz] Long Integer, 
+ [Data] DateTime, 
+ [CasoInteressante] Boolean NOT NULL, 
+ [TipoImmagine] Long Integer, 
+ [RifDenti] Text (250), 
+ [Immagine] Text (250), 
+ [Annotazioni] Memo/Hyperlink (255), 
+ [Norm] Double, 
+ [Motivo] Text (250), 
+ [Tempo] Text (20), 
+ [Dose] Text (20), 
+ [InsRx] Boolean NOT NULL, 
+ [DataStor] DateTime, 
+ [T] Long Integer

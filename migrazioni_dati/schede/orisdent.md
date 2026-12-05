@@ -114,3 +114,10 @@ Non documentati.
 **Aggiornamento dopo la consegna (2026-12-05):** dopo l'aggiunta di `orisline.com` all'ambiente, il sito ha risposto quasi sempre HTTP 520 (errore lato server, anche su `robots.txt` e sulle mappe del sito), con una sola risposta positiva isolata. Nessuna pagina è stata letta. Non si è insistito oltre tre tentativi distanziati. L'area clienti `customersarea.orisline.com` resta fuori ambito (richiede credenziali).
 
 **Fonti del passo 3:** ricerche web del 2026-12-05 su database e formati di OrisDent (nessuna fonte tecnica pertinente); fonti del passo 2.
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R3). Le evidenze dei passi 2 e 3 restano valide.
+
+- La home page `orisline.com` (2026-12-05) non ha link a demo o download pubblici. L'area clienti («Useful Documents») è riservata.
+- **Serve:** una sessione osservata su Q e su Air con dati fittizi, e una risposta scritta di Henry Schein One Italia, separata per le due edizioni, su formati, motore, cifratura e tracciati. **Controllo:** menu di export ed elenchi, caso fittizio comune. **Sospeso:** tutte le categorie.

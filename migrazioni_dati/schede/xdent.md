@@ -166,3 +166,10 @@ Codifiche di denti e superfici: il manuale descrive l'odontogramma grafico (simb
 6. Inclusione delle immagini PACS e dei documenti su server locale nella copia Cloud (art. 8.5): domanda a CGM o confronto su un caso di prova.
 
 **Fonti del passo 3:** manuale ZA v1.2 (PDF servito da `cgm.com/zaf_en/data/downloads/xdent-training/xdent-user-guide-v1-2.html`, rilettura mirata di §6.8, §7.1.4, §7.1.8, §14.2, §16–18 e della tabella revisioni); schede «Dentalwize XDENT training reference sheet» (dentist and oral hygienist; reception and admin), 11/05/2022, stesso percorso `cgm.com/zaf_en/…`; ricerca web del 2026-12-05 su backup/database XDENT (nessuna fonte pertinente).
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R2). Le evidenze dei passi 2 e 3 restano valide.
+
+- Nessuna demo pubblica dell'edizione italiana: la home page `www.xdent.it` non ha link di download. Il manuale sudafricano (passo 3) resta l'unica fonte sul backup, e vale per l'edizione ZA.
+- **Serve:** un backup di prova dell'edizione italiana con dati fittizi, e la specifica del formato consegnato con il servizio dell'art. 8.5. **Richiesta:** a CGM Italia, testo in R2. **Controllo:** motore, cifratura, apertura senza XDENT, caso fittizio comune. **Sospeso:** ottenibilità e leggibilità per l'edizione italiana.

@@ -184,3 +184,16 @@ La dichiarazione «Il backup contiene tutti i dati inseriti in AlfaDocs» resta 
 7. Fatture importate da un altro software: già escluse dall'XML secondo la guida [D]; se restino nel backup va verificato sul campione del punto 1.
 
 **Fonti del passo 3:** specifica OpenAPI 1.1.1 (`app.alfadocs.com/api.html`, estratta e letta integralmente); guide `scaricare-un-backup-da-alfadocs` (testo e screenshot), `scaricare-fatture-formato-csv`, `scaricare-fattura-elettronica-xml`, `export-dati-per-teamsystem`, `aprire-software-radiografico`, tutte su `tutorial.alfadocs.com` (lette integralmente il 2026-12-05).
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **parziale** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (V4, R1). Le evidenze dei passi 2 e 3 restano valide.
+
+- **Svolto:** la specifica OpenAPI (`app.alfadocs.com/api.html`, v1.1.1) è stata riscaricata. È **identica** a quella del passo 3. È stata analizzata con lo script riproducibile [`openapi_graph.py`](../verifiche/scripts/openapi_graph.py): [output](../verifiche/output/alfadocs_openapi_graph.txt).
+- **Osservato nello schema API** (documentazione, non risposte reali):
+  - `patientId` esplicito solo in appuntamenti e piani di cura.
+  - Fatture, transazioni, voci di piano e scadenze **non hanno un campo paziente**. La fattura si collega via `carePlanId` o tramite il codice fiscale della controparte, che non è necessariamente il paziente.
+  - I documenti sono legati al paziente solo dal percorso dell'endpoint. Il loro tipo distingue `xray`, `image`, `identification` e firme.
+  - **Nessun campo dente**, nessun endpoint per anamnesi, diario od odontogramma.
+- **Conclusione limitata:** l'API copre anagrafica, agenda, piani, fatture, transazioni e documenti. Le categorie cliniche assenti dall'API **non** sono per questo assenti dal backup `data.xml`: schema API ≠ schema del backup.
+- **Non eseguito:** nessun backup né chiamata API, perché serve un account. Prova residua: R1 (backup di un archivio di prova con il caso fittizio comune, dizionario di `data.xml`).

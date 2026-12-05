@@ -1,0 +1,116 @@
+# AlfaDocs API pubblica - specifica OpenAPI incorporata in https://app.alfadocs.com/api.html (scaricata 2026-12-05 18:17 UTC; identica alla copia del passo 3)
+openapi: 3.0.0  info.version: 1.1.1
+paths: 61  schemas: 88
+
+## Endpoint GET
+GET /api/v1/archives/current  params: -
+GET /api/v1/archives/current/id  params: -
+GET /api/v1/me  params: -
+GET /api/v1/practices/{practiceId}  params: practiceId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/accounts  params: practiceId, archiveId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/appointment-booking-reasons  params: practiceId, archiveId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/appointments  params: practiceId, archiveId, dateStart, dateEnd, state, patientId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/appointments/{appointmentId}  params: practiceId, archiveId, appointmentId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/appointments/{appointmentId}/entries  params: practiceId, archiveId, appointmentId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/bills  params: practiceId, archiveId, dateStart, dateEnd, type, direction, carePlanId, createdByUserId, createdByUserEmail
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/bills/{billId}  params: practiceId, archiveId, billId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/bills/{billId}/liabilities  params: practiceId, archiveId, billId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/care-plans/{carePlanId}  params: practiceId, archiveId, carePlanId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/care-plans/{carePlanId}/entries/{sortMode}  params: practiceId, archiveId, carePlanId, sortMode, excludeDone, extended
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/care-plans/{carePlanId}/entry/{carePlanEntryId}  params: practiceId, archiveId, carePlanId, carePlanEntryId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/care-plans/{carePlanId}/signature-status  params: practiceId, archiveId, carePlanId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/chairs  params: practiceId, archiveId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/colors  params: practiceId, archiveId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/custom-object-fields  params: practiceId, archiveId, objectType
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/free-slots/{startDate}  params: practiceId, archiveId, startDate, endDate, duration, operatorIds, chairIds
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/operators  params: practiceId, archiveId, ignoreDeleted, italianFiscalCode
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/operators/{operatorId}  params: practiceId, archiveId, operatorId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/patients  params: practiceId, archiveId, phoneNumberPrefix, phoneNumber, italianFiscalCode, offset, limit, firstName, lastName, email, dateBirth, createdAtFrom, createdAtTo
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/patients/{patientId}  params: patientId, practiceId, archiveId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/patients/{patientId}/calls  params: practiceId, archiveId, patientId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/patients/{patientId}/care-plans  params: practiceId, archiveId, patientId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/patients/{patientId}/documents  params: practiceId, archiveId, patientId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/patients/{patientId}/documents/{documentId}  params: practiceId, archiveId, patientId, documentId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/patients/{patientId}/documents/{documentId}/content  params: practiceId, archiveId, patientId, documentId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/patients/{patientId}/electronicSignatureTermsAndConditions  params: practiceId, archiveId, patientId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/patients/{patientId}/identificationDetails  params: practiceId, archiveId, patientId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/patients/{patientId}/phoneNumbers  params: practiceId, archiveId, patientId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/patients/{patientId}/phoneNumbers/{phoneNumberId}  params: practiceId, archiveId, patientId, phoneNumberId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/patients/{patientId}/reminder/setting  params: practiceId, archiveId, patientId, selectedAppointmentDate
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/patients/{patientId}/stream  params: practiceId, archiveId, patientId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/paymentTypes  params: practiceId, archiveId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/specialties  params: practiceId, archiveId
+GET /api/v1/practices/{practiceId}/archives/{archiveId}/transactions  params: dateStart, dateEnd, direction, billId, createdByUserId, createdByUserEmail, practiceId, archiveId
+GET /api/v1/practices/{practiceId}/carePlans/{carePlanId}/entries/{sortMode}  params: practiceId, carePlanId, sortMode, excludeDone, extended
+GET /oauth2/authorize  params: client_id, redirect_uri, response_type, scope
+
+## Schemi: riferimenti e campi «patient»
+AccessTokenItem (5 campi): refs[] patient[] file/url[]
+AccountItem (4 campi): refs[] patient[] file/url[]
+AccountListResponse (4 campi): refs[data->AccountItem] patient[] file/url[]
+AppointmentBookingReasonItem (11 campi): refs[] patient[] file/url[]
+AppointmentBookingReasonListResponse (4 campi): refs[data->AppointmentBookingReasonItem] patient[] file/url[]
+AppointmentItem (17 campi): refs[] patient[patientId] file/url[]
+AppointmentListResponse (4 campi): refs[data->AppointmentItem] patient[] file/url[]
+AppointmentRequestBodyItem (13 campi): refs[] patient[patientId] file/url[]
+AppointmentResponse (3 campi): refs[data->AppointmentItem] patient[] file/url[]
+AppointmentUpdateBodyItem (13 campi): refs[] patient[patientId] file/url[]
+AppointmentUpdateResponseBodyItem (2 campi): refs[] patient[] file/url[]
+BillItem (17 campi): refs[] patient[] file/url[]
+BillLiabilityItem (8 campi): refs[] patient[] file/url[]
+BillLiabilityListResponse (4 campi): refs[data->BillLiabilityItem] patient[] file/url[]
+BillListResponse (4 campi): refs[data->BillItem] patient[] file/url[]
+BillPaymentRequestItem (17 campi): refs[] patient[] file/url[]
+BillPaymentRequestResponse (3 campi): refs[data->BillPaymentRequestItem] patient[] file/url[]
+BinaryFileResponse (3 campi): refs[] patient[] file/url[file]
+CallItem (7 campi): refs[] patient[] file/url[]
+CallNewItem (5 campi): refs[] patient[] file/url[]
+CallResponse (3 campi): refs[data->CallItem] patient[] file/url[]
+CallStreamItem (11 campi): refs[] patient[] file/url[]
+CallUpdateItem (5 campi): refs[] patient[] file/url[]
+CarePlanEntryItem (29 campi): refs[] patient[] file/url[]
+CarePlanEntryListResponse (4 campi): refs[data->CarePlanEntryItem] patient[] file/url[]
+CarePlanEntryResponse (3 campi): refs[data->CarePlanEntryItem] patient[] file/url[]
+CarePlanItem (29 campi): refs[liabilities->LiabilityItem] patient[patientId] file/url[]
+CarePlanResponse (3 campi): refs[data->CarePlanItem] patient[] file/url[]
+ChairItem (7 campi): refs[] patient[] file/url[]
+ChairListResponse (4 campi): refs[data->ChairItem] patient[] file/url[]
+ColorItem (3 campi): refs[] patient[] file/url[]
+ColorListResponse (3 campi): refs[data->ColorItem] patient[] file/url[]
+ContextItem (6 campi): refs[] patient[] file/url[]
+ContextResponse (3 campi): refs[data->ContextItem] patient[] file/url[]
+CustomObjectFieldItem (10 campi): refs[] patient[] file/url[]
+CustomObjectFieldListResponse (4 campi): refs[data->CustomObjectFieldItem] patient[] file/url[]
+CustomObjectFieldResponse (3 campi): refs[data->CustomObjectFieldItem] patient[] file/url[]
+DocumentItem (7 campi): refs[] patient[] file/url[downloadUrl]
+DocumentListResponse (4 campi): refs[data->DocumentItem] patient[] file/url[]
+DocumentResponse (3 campi): refs[data->DocumentItem] patient[] file/url[]
+FreeSlotItem (5 campi): refs[] patient[] file/url[]
+FreeSlotListResponse (4 campi): refs[data->FreeSlotItem] patient[] file/url[]
+LiabilityItem (5 campi): refs[] patient[] file/url[]
+OperatorItem (7 campi): refs[] patient[] file/url[]
+OperatorListResponse (4 campi): refs[data->OperatorItem] patient[] file/url[]
+PaginatedListResponse (6 campi): refs[results->PatientItem] patient[] file/url[]
+PatientCallStreamResponse (3 campi): refs[data->CallStreamItem] patient[] file/url[]
+PatientCustomFieldBody (2 campi): refs[data->PatientCustomFieldItem] patient[] file/url[]
+PatientCustomFieldItem (3 campi): refs[] patient[] file/url[]
+PatientItem (29 campi): refs[phoneNumbers->PhoneNumberItem] patient[] file/url[]
+PatientNewItem (26 campi): refs[phoneNumbers->PhoneNumberNewItem] patient[] file/url[]
+PatientResponse (3 campi): refs[data->PatientItem] patient[] file/url[]
+PaymentTypeItem (4 campi): refs[] patient[] file/url[]
+PaymentTypeListResponse (4 campi): refs[data->PaymentTypeItem] patient[] file/url[]
+PhoneNumberItem (6 campi): refs[] patient[] file/url[]
+PhoneNumberListResponse (4 campi): refs[data->PhoneNumberItem] patient[] file/url[]
+PhoneNumberNewItem (5 campi): refs[] patient[] file/url[]
+PhoneNumberResponse (3 campi): refs[data->PhoneNumberItem] patient[] file/url[]
+PracticeItem (5 campi): refs[] patient[] file/url[]
+SpecialtyItem (7 campi): refs[] patient[] file/url[]
+SpecialtyListResponse (4 campi): refs[data->SpecialtyItem] patient[] file/url[]
+TransactionItem (15 campi): refs[] patient[] file/url[]
+TransactionListResponse (4 campi): refs[data->TransactionItem] patient[] file/url[]
+TransactionRequestBodyItem (9 campi): refs[] patient[] file/url[]
+TransactionRequestByBillIdBodyItem (8 campi): refs[] patient[] file/url[]
+TransactionResponse (3 campi): refs[data->TransactionItem] patient[] file/url[]
+UIElementItemResponse (3 campi): refs[data->UIElementRequestBodyItem] patient[] file/url[]
+UIElementRequestBody (2 campi): refs[data->UIElementRequestBodyItem] patient[] file/url[]
+UIElementRequestBodyItem (3 campi): refs[] patient[] file/url[]

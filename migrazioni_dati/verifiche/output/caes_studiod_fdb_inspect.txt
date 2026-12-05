@@ -1,0 +1,88 @@
+file: database/PAZIENTI.FDB
+size_bytes: 1458176  page_size: 4096  ods_raw: 0x800b  ods_major: 11
+user_relations_with_data_pages: 14
+relation_id	name(euristico)	data_pages	primary_records~
+128	ANAGRAFICA	1	3
+129	ANAMNESI	1	1
+130	CARTELLE	1	4
+131	CLINICA	1	29
+132	CONTAB	2	36
+133	DETTAGLIOFAT	1	17
+135	IMMAGINI	1	1
+136	IMPOSTAZIONI	1	1
+137	LICENZE	1	2
+138	SCLINICA	1	6
+140	NOTE	1	2
+145	QUEST	1	1
+146	QUEST_DETT	1	40
+147	PRESCRIZIONE	1	1
+user_relations_without_data_pages: 7
+  DOCUMENTI, LOCKREC, IMMAGINI_DET, CONTAB_AN, CARTEL_AN, CLINICA_AN, PRESCR_DETT
+
+file: database/PAZIENTI1.FDB
+size_bytes: 1093632  page_size: 4096  ods_raw: 0x000a  ods_major: 10
+user_relations_with_data_pages: 3
+relation_id	name(euristico)	data_pages	primary_records~
+128	ANAGRAFICA	1	1
+130	CARTELLE	1	1
+137	IMPOSTAZIONI	1	1
+user_relations_without_data_pages: 14
+  ANAMNESI, CLINICA, CONTAB, DETTAGLIOFAT, DOCUMENTI, IMMAGINI, IMMAGINI_DET, LICENZE, SCLINICA, LOCKREC, NOTE, CONTAB_AN, CARTEL_AN, CLINICA_AN
+
+file: database/AGENDA.FDB
+size_bytes: 716800  page_size: 4096  ods_raw: 0x000a  ods_major: 10
+user_relations_with_data_pages: 3
+relation_id	name(euristico)	data_pages	primary_records~
+128	IMPOSTAZIONI	1	1
+131	AGENDA1	1	8
+132	AGENDA2	1	1
+user_relations_without_data_pages: 3
+  NOTE, LICENZE, AGENDA3
+
+file: database/CONFIG.FDB
+size_bytes: 3649536  page_size: 4096  ods_raw: 0x000a  ods_major: 10
+user_relations_with_data_pages: 32
+relation_id	name(euristico)	data_pages	primary_records~
+128	CASSA_BANCHE	1	4
+129	COMUNI	302	8364
+130	DB	1	3
+131	OP_VAR_DEFINE	1	28
+132	IMP_CLINICA	3	1
+133	IMP_CONTAB	1	1
+134	IMP_IMMAGINI	1	1
+135	INTESTAZIONI	1	1
+137	OPERATORI	1	10
+138	OP_VAR	1	10
+139	POSTAZIONI	1	5
+140	PWD	1	14
+142	RICORRENZE	1	1
+143	SALDI	1	3
+145	STAMPE	22	32
+146	TIPICARTELLE	1	7
+147	TIPOLOGIE	1	9
+148	FTACCONTO	1	6
+149	LABORATORI	1	1
+150	SUFFISSIAN	1	5
+151	CODICI2	3	104
+152	CODICI	8	290
+153	CODICI_ORTO	2	69
+154	DOCUMENTI	5	6
+155	IMP_MODULE	1	2
+156	IVA	1	10
+157	QUESTIONARI	1	5
+158	QUESTIONARI_DETT	2	120
+159	QUESTIONARI_DOMANDA	4	92
+160	ISTRUZIONI	1	1
+161	QUESTIONARI_CAT	1	4
+163	POSOLOGIE	1	5
+user_relations_without_data_pages: 5
+  LICENZE, REGISTRATIONCODE, SFONDI, FARM_PREF, RICETTA_PREF
+
+file: file.fdb
+size_bytes: 638976  page_size: 4096  ods_raw: 0x000a  ods_major: 10
+user_relations_with_data_pages: 1
+relation_id	name(euristico)	data_pages	primary_records~
+128	DB	1	3
+user_relations_without_data_pages: 0
+  
+
