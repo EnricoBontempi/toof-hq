@@ -98,6 +98,6 @@ Non documentati.
 
 **Per dimostrare un limite effettivo:** nessuna fonte permette oggi di dire che una categoria sia esclusa. Servono gli stessi elementi dei punti 1–2.
 
-**Fonte non letta, da valutare:** confronto Infodent sui gestionali (`infodent.it/sites/default/files/2024-09/confronti/INFO_gest_dastudio.pdf`), emerso come risultato di ricerca e non letto perché l'host non era raggiungibile da questa sessione. I confronti Infodent riportano dati dichiarati dai fornitori (es. «Database SQL» Sì/No): sarebbero dichiarazioni commerciali, non specifiche.
+**Confronti Infodent (letti dopo il checkpoint 1):** 8-9/2024 (`infodent.it/sites/default/files/2024-09/confronti/INFO_gest_dastudio.pdf`) e 8-9/2025 (`dev.infodent.it/sites/default/files/2025-09/confronti/…`), dichiarazioni del fornitore. Nessuna riga su formati di export o backup. Per le immagini dichiarano «Acquisizione delle immagini, foto RX nella cartella del paziente» (Air) e «Acquisizione diretta delle immagini, foto, RX, nell'album del paziente» (Q): le immagini sono gestite nel programma, ma come e se si esportino resta [N].
 
 **Fonti del passo 3:** ricerche web del 2026-12-05 su database e formati di OrisDent (nessuna fonte tecnica pertinente); fonti del passo 2.

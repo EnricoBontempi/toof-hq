@@ -1,6 +1,6 @@
 # Windent (Quaderno Elettronico / Zucchetti) — scheda di esportazione (Passo 2)
 
-**Blocco:** A · **Varianti:** Desktop/LAN Windows; servizio **«Quaderno Online»** (lo stesso programma su server remoti del fornitore — non emerso nel censimento) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere
+**Blocco:** A · **Varianti:** Desktop/LAN Windows; servizio **«Quaderno Online»** (lo stesso programma su server remoti del fornitore — non emerso nel censimento) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -78,3 +78,55 @@ Ricerche web su export/manuale/backup Windent: nessun risultato pertinente.
 1. Domanda al fornitore: «Esiste una funzione o un servizio per esportare l'intero archivio Windent (anagrafiche, agenda, diario clinico, odontogramma, piani/preventivi, fatture, pagamenti, immagini, documenti) in formati aperti? Il programma di Manutenzione produce un backup leggibile (es. tabelle DBF) o un formato proprietario? Costi e tempi?».
 2. Ispezione di un'installazione dimostrativa (`Info/Dimostrativo/?link=windent`) con dati fittizi: cartella dati, formato tabelle, menu di stampa/esportazione.
 3. Per Quaderno Online: modalità di consegna dei dati alla cessazione.
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** Windent desktop/LAN (release `settembre 2026.08`) e «Quaderno Online», Italia · **Nessuna prova svolta.**
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+> **Nota di metodo:** `quadernoelettronico.it` risponde ai client automatici con HTTP 999 o con il reset della connessione. Al passo 2 le pagine erano state lette con il browser; in questo passo non si è aggirato il blocco e si usano i contenuti già registrati nelle sezioni 3–4 di questa scheda, più ricerche web.
+
+### P3.1 Pacchetto e formato effettivo
+
+| Percorso | Natura | File e struttura | Evidenza |
+|---|---|---|---|
+| Programma di Manutenzione («Backup, Riparazione e Ripristino») | Backup ripristinabile | [N]. Le sigle «VFP3»/«VFP6» delle build 2003 indicano Visual FoxPro [I, passo 2]. Che gli archivi attuali siano tabelle leggibili con strumenti generici (es. DBF) **non è documentato**: è un'ipotesi da verificare, non un formato | Scheda prodotto e tabella aggiornamenti (passo 2) |
+| Export RX su USB/DVD | Supporto per il **singolo paziente**, con layout grafici | «immagini RX, appuntamenti e dati clinici del paziente» scelti da menu [D]; file e formato [N] | Pagina servizio (passo 2) |
+| Esportazione Calendar / Smartphone | Sincronizzazione | Appuntamenti verso Google Calendar o smartphone; contatti dei pazienti verso la rubrica [D]; campi trasferiti [N] | Pagina servizio |
+| Export Commercialista | Flussi contabili | Tracciati per 13 programmi contabili nominati e «file CSV e XLS» personalizzati, configurati dall'assistenza [D]; nessun tracciato pubblicato | Pagina servizio |
+| Fatturazione elettronica | Documenti fiscali | XML di fatture attive e passive [D]; vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Pagina prodotto |
+| Backup Immagini e Documenti | Copia di file | Copia incrementale di documenti e immagini dei pazienti [D]; struttura delle cartelle e nomi dei file [N] | Pagina servizio |
+| Sistema Documentale | Archivio di documenti | Documenti stampati da Quaderno (preventivi, consensi, ricette) e importati, archiviati nella cartella del paziente [D]; formato [N] | Pagina servizio |
+
+### P3.2 Struttura interna documentata
+
+Nessuna. Nessun tracciato dei flussi contabili, del backup o dei supporti per paziente. Il confronto Infodent del 2025 (dichiarazioni del fornitore) indica per le immagini «Refertazione foto da smartphone, immagini, DICOM»: dice che il programma gestisce immagini DICOM, non come le esporti.
+
+### P3.3 Contenuto per categoria
+
+| Categoria | Backup di Manutenzione | Export RX (per paziente) | Sync calendario/rubrica | Export commercialista / XML | Backup Immagini e Documenti |
+|---|---|---|---|---|---|
+| Anagrafiche | **N** | **D** (dati del paziente) | Contatti **D** | Dati del cliente nelle fatture **S** (FatturaPA) | — |
+| Agenda | **N** | Appuntamenti **D** | **D** | — | — |
+| Anamnesi, diario, odontogramma | **N** | «Dati clinici» **D** (quali, N) | — | — | — |
+| Prestazioni, piani, preventivi | **N** | **N** | — | Righe di fattura **S** | Preventivi come documenti **D** (Sistema Documentale) |
+| Fatture, pagamenti | **N** | — | — | **D** (flussi, tracciato N); XML **S** | — |
+| Immagini, radiografie | **N** | Immagini RX **D** | — | — | **D** |
+| Consensi, documenti, allegati | **N** | — | — | — | **D** |
+
+### P3.4 Collegamenti fra dati
+
+Non documentati. Per la copia di immagini e documenti non è indicato come un file resti associato al paziente (cartella per paziente, nome del file o indice) [N].
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Installazione dimostrativa con dati fittizi: cartella dati, formato e leggibilità degli archivi (tabelle aperte o formato proprietario), presenza di password.
+2. Output di prova del Backup Immagini e Documenti: struttura delle cartelle e associazione al paziente.
+3. Esempio di file dell'Export RX e di un flusso «CSV e XLS personalizzato».
+
+**Per dimostrare un limite effettivo:**
+4. Risposta scritta del fornitore sull'esistenza di un export massivo dell'archivio clinico. Le fonti pubbliche non lo escludono né lo descrivono.
+
+**Fonti del passo 3:** fonti del passo 2 (§8); confronto Infodent «Software gestionali da studio» n. 8-9/2025 (`dev.infodent.it/sites/default/files/2025-09/confronti/…`, letto; dichiarazioni dei fornitori; i simboli sì/no della tabella non si leggono in modo affidabile dal PDF e non sono stati usati); ricerca web del 2026-12-05 (nessuna fonte tecnica su archivi Windent).

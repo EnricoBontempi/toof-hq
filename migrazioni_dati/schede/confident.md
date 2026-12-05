@@ -1,6 +1,6 @@
 # ConfiDent (Media Lab S.p.A.) — scheda di esportazione (Passo 2)
 
-**Blocco:** A · **Varianti:** Desktop *Basic*, *Pro*, *Full* (Windows) · Cloud *ConfiDent X* (= «ConfiDent Cloud») · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune ampie, da discutere
+**Blocco:** A · **Varianti:** Desktop *Basic*, *Pro*, *Full* (Windows) · Cloud *ConfiDent X* (= «ConfiDent Cloud») · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune ampie, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -54,3 +54,41 @@ Non noti.
 **Verifiche necessarie:**
 1. Domanda a Media Lab, distinta per desktop e ConfiDent X: «Come può lo studio esportare l'archivio completo (anagrafiche, agenda, scheda dentale, schede parodontale/ortodontica/gnatologica, piani/preventivi, fatture, pagamenti, immagini, documenti)? Il database cifrato può essere consegnato decifrato o in tracciati aperti? Con quali costi e tempi? Cosa prevede il contratto Cloud alla cessazione?».
 2. Prova sulla demo desktop di 30 giorni (download pubblico) con dati fittizi: menu di stampa/esportazione, file del database.
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** ConfiDent Basic/Pro/Full (desktop) e ConfiDent X (cloud), Italia · **Nessuna prova svolta.**
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+| Percorso | Natura | File e struttura | Evidenza |
+|---|---|---|---|
+| Fatture elettroniche (MiaFatturaElettronica) | Documenti fiscali | FatturaPA [D]; vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Pagina servizio (passo 2) |
+| Database desktop | — | Dichiarato **cifrato** [D]; motore, file e chiavi [N] | FAQ GDPR (passo 2) |
+| «Statistiche» (Full), «Storicizzazione dei dati» | — | Export e formato [N] | Elenco funzioni (passo 2) |
+| ConfiDent X (cloud) | — | Nessun percorso di estrazione documentato [N] | — |
+
+### P3.2 Struttura interna documentata
+
+Nessuna.
+
+### P3.3 Contenuto per categoria
+
+Tutte le categorie: **N**, per entrambe le edizioni. Fatture: **S** solo come FatturaPA (dati del cliente e righe), non come registro completo di fatture e incassi.
+
+### P3.4 Collegamenti fra dati
+
+Non documentati. La cifratura dichiarata del database desktop implica che una copia dei file, anche ottenuta, non garantirebbe dati leggibili senza chiavi o strumenti del fornitore [I].
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Demo desktop di 30 giorni (download pubblico) con dati fittizi: menu di stampa/esportazione, file prodotti, file del database e loro cifratura.
+2. Risposta scritta di Media Lab: export decifrato o tracciati aperti, separatamente per desktop e ConfiDent X.
+
+**Per dimostrare un limite effettivo:** nessuna fonte esclude categorie; servono gli elementi 1–2.
+
+**Fonti del passo 3:** fonti del passo 2; ricerca web del 2026-12-05 su backup e formati di ConfiDent (nessuna fonte pertinente).

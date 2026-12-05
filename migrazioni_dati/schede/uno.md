@@ -1,6 +1,6 @@
 # UNO — UNO Gestione Studio (Dental Trey) — scheda di esportazione (Passo 2)
 
-**Blocco:** A · **Varianti:** UNO desktop/LAN Windows; app *UNO Segreteria Digitale*; modulo cloud *My Business Cloud* (KPI) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune ampie, da discutere
+**Blocco:** A · **Varianti:** UNO desktop/LAN Windows; app *UNO Segreteria Digitale*; modulo cloud *My Business Cloud* (KPI) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune ampie, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -58,3 +58,50 @@ Contratto di licenza/assistenza e condizioni su restituzione dati non pubblici (
 1. Domanda a Dental Trey: «Lo studio può esportare da UNO anagrafiche, agenda, diario clinico, odontogramma, piani/preventivi, fatture, pagamenti, immagini e documenti? Da quali menu e in quali formati? In alternativa fornite l'archivio completo (database o tracciati) su richiesta, con quali costi e tempi? Quale motore di database usa UNO?».
 2. Sessione osservata su UNO con dati fittizi: menu report/stampe, formati dei report MBC.
 3. Contratto di licenza e assistenza: clausole su restituzione dei dati e cessazione.
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** UNO desktop/LAN e modulo My Business Cloud, Italia · **Nessuna prova svolta.**
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+| Percorso | Natura | File e struttura | Evidenza |
+|---|---|---|---|
+| Report di My Business Cloud | Analisi e aggregati (appuntamenti, prestazioni, stato dei preventivi, pazienti; riepilogo per paziente di agenda, cartella clinica, contabilità e prima nota) | «esportati nei principali formati standard» [D]; formati e colonne [N] | Pagina My Business Cloud (passo 2) |
+| Fatture elettroniche / Sistema TS | Documenti fiscali | FatturaPA [I]; vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Funzione dichiarata |
+| Database del programma | — | Motore, posizione e cifratura [N] (l'ipotesi SQL Server di ricerche precedenti resta non verificata; nessuna fonte trovata il 2026-12-05) | — |
+
+### P3.2 Struttura interna documentata
+
+Nessuna. «Principali formati standard» non identifica né formato né tracciato.
+
+### P3.3 Contenuto per categoria
+
+| Categoria | Report My Business Cloud | Altri percorsi |
+|---|---|---|
+| Anagrafiche | **D** (analisi pazienti) | **N** |
+| Agenda | **D** (analisi appuntamenti; riepilogo per paziente) | **N** |
+| Anamnesi, diario, odontogramma | Riepilogo «Cartella Clinica» per paziente **D** (contenuto N) | **N** |
+| Prestazioni, piani, preventivi | Prestazioni e stato dei preventivi **D** (aggregati) | **N** |
+| Fatture, pagamenti | Contabilità paziente e prima nota **D** | XML [I] |
+| Immagini | **N** | **N** |
+| Consensi, documenti | **N** | **N** |
+
+Sono analisi e riepiloghi, non l'archivio: anche dove la categoria è «dichiarata», non è dichiarato che il report contenga i singoli record.
+
+### P3.4 Collegamenti fra dati
+
+Non documentati.
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Sessione osservata con dati fittizi: report MBC esportati (formato, colonne, livello di dettaglio: aggregato o per record).
+2. Risposta scritta di Dental Trey: motore del database, eventuale export completo o tracciato, consegna dell'archivio su richiesta.
+
+**Per dimostrare un limite effettivo:** nessuna fonte esclude categorie; servono gli elementi 1–2.
+
+**Fonti del passo 3:** fonti del passo 2; ricerche web del 2026-12-05 su database e formati di UNO (nessuna fonte pertinente); confronto Infodent 8-9/2024 (`infodent.it/sites/default/files/2024-09/confronti/INFO_gest_dastudio.pdf`, letto: UNO è tra i prodotti, ma la tabella non ha righe su export o formati).

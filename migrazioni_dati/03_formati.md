@@ -2,7 +2,7 @@
 
 **Missione:** Migrazioni dati ([`roadmap.md`](roadmap.md)) · **Base:** passo 1 [`01_censimento.md`](01_censimento.md) e passo 2 [`02_esportazione.md`](02_esportazione.md), approvati (revisione del passo 2 nel commit `2896be7`)
 **Data di consultazione delle fonti:** 2026-12-05
-**Stato:** IN CORSO — checkpoint 1/8 (vedi §6)
+**Stato:** IN CORSO — checkpoint 2/8 (vedi §6)
 
 ---
 
@@ -15,7 +15,9 @@ Fuori perimetro: prove operative (passo 4), fattibilità e difficoltà del trasf
 ## 2. Metodo
 
 - **Partenza dalle lacune del passo 2**, senza ripetere ricerche concluse. Per ogni prodotto si cercano specifiche, manuali, documentazione per sviluppatori, schermate e campioni pubblici del fornitore.
-- **Strumenti:** `curl` e `pdftotext` su un insieme di host autorizzato per questa sessione (20 host: fonti del passo 2 con contenuti tecnici, portale FatturaPA, Sistema TS); ricerca web per gli altri prodotti, dove il passo 2 aveva trovato solo siti commerciali. Le immagini delle guide sono state scaricate e osservate quando mostrano file o tracciati.
+- **Strumenti:** `curl` e `pdftotext` su un insieme di host autorizzato per questa sessione (fonti del passo 2 con contenuti tecnici, portale FatturaPA, Sistema TS, poi `infodent.it` per i confronti di settore); ricerca web per gli altri prodotti, dove il passo 2 aveva trovato solo siti commerciali. Le immagini delle guide sono state scaricate e osservate quando mostrano file o tracciati.
+- **Siti che respingono i client automatici** (es. `quadernoelettronico.it`, HTTP 999): il blocco non è stato aggirato; valgono i contenuti letti con il browser al passo 2.
+- **Confronti Infodent 8-9/2024 e 8-9/2025** (dichiarazioni dei fornitori, letti): non hanno righe su formati di export o backup. I simboli sì/no non si leggono in modo affidabile dal PDF e non sono stati usati.
 - **Nessuna prova pratica:** nessun account, demo, migrazione, contatto con fornitori o studi. Un campione pubblico (es. uno screenshot del fornitore) mostra un formato, non prova l'export.
 - **Tipi di fonte, sempre distinti:** letta integralmente · snippet di ricerca · dichiarazione commerciale · inferenza.
 - **Codici di contenuto per categoria:**
@@ -49,6 +51,11 @@ Colonne di contenuto: **Anag.** anagrafiche · **Agenda** · **Clin.** anamnesi,
 | XDENT — Cloud / Locale [IT] | Servizio CGM (art. 8.4–8.5) | File via interscambio + app di sola lettura (Cloud); copie di backup (Locale); formato N | Nessuna | D generica | D generica | D generica | D generica | D generica | N | N | — | idem |
 | XDENT — [IT] | XML fatture | FatturaPA [I] | Schema pubblico | S parziale | — | — | S (righe) | S | — | — | Solo codice fiscale/nominativo | idem |
 | OrisDent — Q / Air / Evo | Nessun percorso documentato | — | Nessuna | N | N | N | N | N | N | N | — | [scheda](schede/orisdent.md#passo-3--formati-e-contenuti) |
+| Windent — Desktop/LAN, Quaderno Online | Backup di Manutenzione | Backup ripristinabile; formato N (build storiche Visual FoxPro: tabelle leggibili non accertate) | Nessuna | N | N | N | N | N | N | N | — | [scheda](schede/windent.md#passo-3--formati-e-contenuti) |
+| Windent | Export RX (singolo paziente), sync calendario/rubrica | Supporto per paziente; eventi e contatti sincronizzati; file N | Nessuna | D | D | D («dati clinici») | N | — | D | — | — | idem |
+| Windent | Export commercialista, XML, Backup Immagini e Documenti | Tracciati per 13 programmi contabili, CSV/XLS su misura; FatturaPA; copia di file | Solo FatturaPA (schema pubblico) | S parziale | — | — | S (righe) / D (preventivi come documenti) | D / S | D | D | Associazione file–paziente N | idem |
+| UNO — Desktop/LAN | Report My Business Cloud | «Principali formati standard», N | Nessuna | D | D | D (riepilogo cartella) | D (aggregati) | D | N | N | — | [scheda](schede/uno.md#passo-3--formati-e-contenuti) |
+| ConfiDent — desktop e X (cloud) | Nessun percorso documentato salvo FatturaPA | Database desktop dichiarato cifrato | Nessuna | N | N | N | N | S (solo FatturaPA) | N | N | — | [scheda](schede/confident.md#passo-3--formati-e-contenuti) |
 
 ## 5. Evidenze da acquisire nel passo 4
 
@@ -60,8 +67,8 @@ Ordine e raggruppamento dei checkpoint come al passo 2.
 
 | Checkpoint | Prodotti | Stato | Commit |
 |---|---|---|---|
-| 1 | AlfaDocs, XDENT, OrisDent | Completato | (questo commit) |
-| 2 | Windent, UNO, ConfiDent | Da fare | — |
+| 1 | AlfaDocs, XDENT, OrisDent | Completato | `07e10f7` |
+| 2 | Windent, UNO, ConfiDent | Completato | (questo commit) |
 | 3 | Horizon Blue/Studio D, FACILE.net, DENTIX | Da fare | — |
 | 4 | Dentina, MIND, GipoDental | Da fare | — |
 | 5 | DentalOpera, Dento, DrawDent | Da fare | — |
@@ -69,7 +76,7 @@ Ordine e raggruppamento dei checkpoint come al passo 2.
 | 7 | Deskvibe Dental, Odontia, GestionaleDentale/GesDent | Da fare | — |
 | 8 | DentalManager, Hydradent, Treatbase | Da fare | — |
 
-**Ricerche incomplete aperte:** XDENT — nessuna fonte italiana sul formato; OrisDent — confronto Infodent 2024 individuato ma non letto (host non raggiungibile da questa sessione), area clienti riservata; Sistema TS — tracciato ufficiale non letto (portale non raggiunto).
+**Ricerche incomplete aperte:** XDENT — nessuna fonte italiana sul formato; OrisDent — area clienti riservata; Windent — sito non leggibile da client automatico in questo passo, area «Riservato»; UNO e ConfiDent — nessuna documentazione tecnica pubblica; Sistema TS — tracciato ufficiale non letto (portale non raggiunto).
 
 ## 7. Correzioni e segnalazioni sui passi precedenti
 
