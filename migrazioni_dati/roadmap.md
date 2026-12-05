@@ -1,6 +1,6 @@
 # Migrazioni dati — Roadmap di ricerca
 
-**Stato:** passo 1 consegnato, da discutere.  
+**Stato:** passo 1 completato; passo 2 in corso.  
 **Repository:** `EnricoBontempi/toof-hq`, branch `main`.  
 **Ambito:** principali gestionali odontoiatrici usati in Italia, distinguendo prodotti, versioni ed edizioni cloud/locali.
 
@@ -29,8 +29,8 @@ Si lavora **un passo alla volta**, su `main`, preservando le modifiche altrui. O
 
 | Passo | Attività | Consegna prevista | Stato |
 |---|---|---|---|
-| 1 | Censimento dei principali gestionali e delle fonti | [`01_censimento.md`](01_censimento.md) | Consegnato, da discutere *(rivisto)* — censite 19 voci (18 famiglie + 6 cloud/AI recenti), inclusi DENTIX, Dentina, FACILE.net e Dentus nel perimetro del passo 2. Lacune principali: manuali/export non trovati pubblicamente per vari on-premise e cloud (alcune aree clienti/download documentate come riservate); `orisline.com`, `dentaltrey-uno.it`, `mlsw.com` e `developers.alfadocs.cloud` non letti dal client automatizzato al 2026-12-05 (da verificare via browser); PDF primari individuati ma non ancora letti integralmente; contratti SaaS/DPA non trovati pubblicamente per vari cloud; copertura % di mercato non quantificabile. |
-| 2 | Come ottenere concretamente i dati | `02_esportazione.md` + schede per gestionale | Non avviato |
+| 1 | Censimento dei principali gestionali e delle fonti | [`01_censimento.md`](01_censimento.md) | **Completato** *(approvato; rivisto nel commit `44d206e`)* — 19 voci (18 famiglie + 6 cloud/AI recenti). Lacune residue riprese nel passo 2. |
+| 2 | Come ottenere concretamente i dati | [`02_esportazione.md`](02_esportazione.md) + [`schede/`](schede/) | **In corso** — checkpoint 1/8: AlfaDocs, XDENT, OrisDent. Avanzamento e prodotti rimanenti in `02_esportazione.md` §4. |
 | 3 | Formati e contenuti dei dati ottenuti | `03_formati.md` + aggiornamento schede | Non avviato |
 | 4 | Verifica pratica delle evidenze | `04_verifiche.md` + aggiornamento schede | Non avviato |
 | 5 | Fattibilità del trasferimento e autonomia del dentista | `05_fattibilita.md` + aggiornamento schede | Non avviato |
