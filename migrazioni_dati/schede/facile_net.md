@@ -138,3 +138,10 @@ Altre dichiarazioni della pagina prodotto [D]:
 Nessuna pagina descrive il motore del database, un export completo o un tracciato: i codici N restano.
 
 **Fonti del passo 3:** https://imedica.it/software-dentisti/software-gestionale-dentisti/, https://imedica.it/software-dentisti/software-gestione-immagini-odontoiatriche/, https://imedica.it/info-ts/, https://imedica.it/sistema-ts/, https://imedica.it/info-bluenext/ (lette il 2026-12-05 dopo la consegna); fonti del passo 2; ricerca web del 2026-12-05 (nessuna fonte tecnica pertinente).
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R8). Le evidenze dei passi 2 e 3 restano valide.
+
+- Il sito `imedica.it` (2026-12-05) non ha link a demo o installer pubblici, solo listini e brochure, già letti nel passo 3.
+- **Serve:** una sessione osservata con dati fittizi, per vedere l'export Excel delle aree «Pazienti» e «Attività clinica» e la struttura su disco di MEMORIA ISO e IMAGES.net. Serve anche una risposta scritta di Infomedica su motore, export completo o tracciato e consegna su richiesta. **Sospeso:** tutte le categorie. Il portale BlueNext resta l'unica fonte documentata per gli XML delle fatture.

@@ -154,3 +154,40 @@ Non documentati a livello di tabelle. Le sole indicazioni sono descrittive [D-HB
 6. Lettura con strumenti Firebird generici: possibile o impedita da credenziali/cifratura. Questo stabilisce se copiare i file basta per leggerli.
 
 **Fonti del passo 3:** `ftp.caes.it/Horizon/help/Manutenzione.pdf` (riletto integralmente); `caes.it/horizon/documentazione`, `caes.it/studiod/documentazione`, `caes.it/home/downloads` (lette integralmente il 2026-12-05).
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **svolta** per **Studio D 4.0** (file ispezionato, nessun export) · **parziale** per **Horizon Blue** (installer scaricato, contenuto non estratto) · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (V1, V2, R7). Le evidenze dei passi 2 e 3, compreso il manuale Horizon SQL 2003, restano valide per il loro ambito.
+
+### Studio D (installer `StudioD_Setup_locale.exe`, 2026-12-05, sha256 `d8f6d059…a1960`)
+
+L'installer è un Inno Setup 5.5.7 ed è stato estratto con `innoextract`, senza eseguirlo. I file Firebird sono stati letti a livello di pagina con [`fdb_inspect.py`](../verifiche/scripts/fdb_inspect.py) e gli script DDL inclusi riassunti con [`ddl_summary.py`](../verifiche/scripts/ddl_summary.py). Output: [FDB](../verifiche/output/caes_studiod_fdb_inspect.txt), [DDL pazienti](../verifiche/output/caes_studiod_ddl_newGdbFile.txt), [DDL agenda](../verifiche/output/caes_studiod_ddl_newGdbAgenda.txt).
+
+| Aspetto | Osservazione |
+|---|---|
+| Motore | **Firebird.** `PAZIENTI.FDB` è in formato ODS 11 (Firebird 2.x); `PAZIENTI1.FDB`, `AGENDA.FDB`, `CONFIG.FDB` e `file.fdb` in ODS 10. L'installer Firebird 2.5.1 è incluso. **Corregge il passo 3**, dove il motore di Studio D era «non dichiarato» |
+| File | Più database separati: **pazienti** (clinica e contabilità), **agenda**, **configurazione** (operatori, listini e codici, modelli di documento, questionari, comuni), più il file `file.fdb`. Estensione `.FDB` |
+| Immagini | **Fuori dal database**, in `database\immagini\<iniziale>\<abbreviazione cognome+nome>\<file>.jpg`. La tabella `IMMAGINI` conserva il percorso relativo (`EXTFILE`) e il codice paziente |
+| Relazioni | 13 chiavi esterne dichiarate. Tutto è collegato a `ANAGRAFICA.CODICE_CLIENTE`, direttamente (anamnesi, cartelle, note, documenti, immagini, questionari, prescrizioni) o attraverso la cartella clinica (prestazioni per dente, movimenti contabili con campi `TS_*`, simboli grafici). Le righe fattura dipendono dal movimento contabile |
+| Agenda | Database separato; tabelle `AGENDA1..3` con chiave `(DATA, ORA)` e appuntamento `APPUNT VARCHAR(40)`. **Nessuna colonna paziente nel DDL**: il legame con il paziente non risulta strutturato |
+| Cifratura e password | Nei modelli, le pagine si leggono in chiaro. Esistono una password applicativa (`IMPOSTAZIONI.PASSWD`) e una tabella `PWD` nella configurazione, il cui contenuto non è stato letto |
+| Schema dichiarato e schema reale | Lo script DDL incluso non coincide del tutto con il database distribuito (`PRESCRIZIONI` nel DDL, `PRESCRIZIONE` nel file) |
+| Lettura completa | Per decodificare i record serve **Firebird 2.5**: Firebird 3 e versioni successive non aprono ODS 10/11. Nell'ambiente di ricerca non è stato eseguito, perché manca un ambiente isolato |
+| Indizio sul backup | Le stringhe di `HOExtract.exe` indicano un estrattore di backup **ZIP**, forse con password. È un'inferenza, non una verifica |
+
+**Conclusioni non consentite:**
+- che un salvataggio dello studio contenga questi file e la cartella immagini;
+- che sia leggibile senza password;
+- che lo schema valga per Horizon Blue o per altre versioni.
+
+### Horizon Blue (installer `HOSetup2.exe`, 2026-12-05, 212,8 MB, sha256 `241f95d5…58e6f`)
+
+- Scaricato, ma **non estratto**. Il formato è Inno Setup 6.7.0, più recente di quello supportato da `innoextract` 1.9.
+- La pagina download indica «4,9 MB»: il dato non corrisponde al file servito.
+- Che Horizon Blue condivida lo schema di Studio D è solo un indizio: hanno in comune i nomi `HOExtract` e `HOSms` e il percorso `C:\applicazioni\Horizon\` citato nel DDL di Studio D.
+
+**Residuo (R7):**
+- estrarre Horizon Blue con uno strumento aggiornato, oppure in una macchina virtuale isolata;
+- leggere i record con Firebird 2.5 in ambiente isolato;
+- eseguire un salvataggio sul caso fittizio comune, per vedere il formato dello ZIP, le password e se include le immagini;
+- chiedere a CAES lo schema o il tracciato di export.

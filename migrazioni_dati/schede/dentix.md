@@ -100,3 +100,10 @@ Non documentati. Il collegamento fra DENTIX e il modulo immagini (Imagex / softw
 - Nessuna pagina descrive database, backup o export. I codici N restano. Per i dati TS lo standard ufficiale è ora noto (**S-std**), ma un file per lo studio non è documentato: l'invio passa dal servizio.
 
 **Fonti del passo 3:** https://www.quartex.it/software-odontoiatria/dentix.html, https://www.quartex.it/software-odontoiatria/webservice-730-precompilato.html, https://www.quartex.it/software-odontoiatria/webservice-730-precompilato-info.html, https://www.quartex.it/assistenza-software.html, https://www.quartex.it/software-odontoiatria/imagex.html (lette il 2026-12-05 dopo la consegna); confronto Infodent 8-9/2025 (letto); fonti del passo 2; ricerca web del 2026-12-05 (nessuna fonte su backup o export).
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R9). Le evidenze dei passi 2 e 3 restano valide.
+
+- Le pagine riservate di `quartex.it` sono protette da password e non sono state aperte. Non risultano demo pubbliche.
+- **Serve:** una risposta scritta di Quartex su motore, backup, funzione «Info-Connect», export completo o tracciato e immagini del modulo Imagex, poi una sessione osservata con il caso fittizio comune. **Sospeso:** tutte le categorie.
