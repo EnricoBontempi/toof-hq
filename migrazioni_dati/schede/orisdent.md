@@ -102,4 +102,6 @@ Non documentati.
 
 **Dichiarazione di terzi trovata al checkpoint 8 (non verificata):** un articolo del blog di Hydradent, concorrente, del 07/05/2026 (https://hydradent.com/blog/passare-da-orisdent-a-gestionale-cloud) afferma: «OrisDent permette l'export dei dati in vari formati. La procedura standard: Da menu OrisDent → Strumenti → Esportazione dati → Formato CSV (consigliato) o XML», con selezione di «anagrafica + storico cure + fatture» e intervallo temporale. Non indica la variante (Q, Air, Evo) né la versione e non mostra schermate. Henry Schein One non documenta pubblicamente questo menu. La frase va trattata come **indizio da verificare** (sessione osservata, domanda al fornitore), non come procedura documentata: non cambia i codici N di questa sezione né il passo 2.
 
+**Aggiornamento dopo la consegna (2026-12-05):** dopo l'aggiunta di `orisline.com` all'ambiente, il sito ha risposto quasi sempre HTTP 520 (errore lato server, anche su `robots.txt` e sulle mappe del sito), con una sola risposta positiva isolata. Nessuna pagina è stata letta. Non si è insistito oltre tre tentativi distanziati. L'area clienti `customersarea.orisline.com` resta fuori ambito (richiede credenziali).
+
 **Fonti del passo 3:** ricerche web del 2026-12-05 su database e formati di OrisDent (nessuna fonte tecnica pertinente); fonti del passo 2.

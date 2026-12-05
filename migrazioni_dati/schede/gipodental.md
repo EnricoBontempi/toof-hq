@@ -57,7 +57,7 @@ Contratto SaaS, DPA e condizioni di uscita non pubblici [N].
 
 ### P3.1 Pacchetto e formato effettivo
 
-Nessun percorso documentato. La «portabilità dei dati» della pagina GDPR non indica formato, ambito (singolo paziente o archivio) né procedura [D generica].
+Nessun percorso documentato. La «portabilità dei dati» della pagina GDPR non indica formato, ambito (singolo paziente o archivio) né procedura [D generica]. La stessa pagina dichiara l'hosting su Microsoft Azure e che «i dati conservati in GipoNext sono sottoposti a backup quotidiano» [D]: è un backup del fornitore, non una copia consegnata allo studio [I]. La pagina «Report e analisi dati» descrive grafici, tabelle e dashboard, senza export su file [N].
 
 ### P3.2 Struttura interna documentata
 
@@ -80,4 +80,9 @@ Non documentati.
 
 **Per dimostrare un limite effettivo:** nessuna fonte esclude categorie.
 
-**Fonti del passo 3:** fonti del passo 2; ricerca web del 2026-12-05 (nessun help center o documentazione di export trovati; schede Capterra solo descrittive).
+**Aggiornamento dopo la consegna (2026-12-05):**
+- Dopo l'aggiunta di `gipo.it` all'ambiente sono state lette la pagina GipoDental, i prezzi, le funzionalità (GDPR, report, documenti digitali, elenco completo) e quattro articoli del blog (cloud, backup, business continuity, confronto con altri software). Nessuna descrive un export o un formato.
+- La guida «Come migrare ad un nuovo software sanitario» si scarica solo lasciando i propri dati in un modulo: non è stata acquisita, perché richiederebbe un contatto con il fornitore.
+- I codici N restano.
+
+**Fonti del passo 3:** https://gipo.it/prodotto/il-software/gipodental, https://gipo.it/prodotto/funzionalita-piu-amate/gdpr-e-privacy, https://gipo.it/prodotto/funzionalita-piu-amate/report-e-analisi-dati, https://gipo.it/prodotto/funzionalita-piu-amate/documenti-digitali, https://gipo.it/blog/novita-eventi/il-31-marzo-e-la-giornata-mondiale-del-backup-tutti-pronti (lette il 2026-12-05 dopo la consegna); fonti del passo 2; ricerca web del 2026-12-05 (nessun help center trovato; schede Capterra solo descrittive).

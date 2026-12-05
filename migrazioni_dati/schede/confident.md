@@ -69,7 +69,8 @@ Non noti.
 | Fatture elettroniche (MiaFatturaElettronica) | Documenti fiscali | FatturaPA [D]; vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Pagina servizio (passo 2) |
 | Database desktop | — | Dichiarato **cifrato** [D]; motore, file e chiavi [N] | FAQ GDPR (passo 2) |
 | «Statistiche» (Full), «Storicizzazione dei dati» | — | Export e formato [N] | Elenco funzioni (passo 2) |
-| ConfiDent X (cloud) | — | Nessun percorso di estrazione documentato [N] | — |
+| ConfiDent X (cloud) | — | Nessun percorso di estrazione documentato [N]; dati «su Server criptati all'interno dell'Unione Europea… una copia in Francia e una in Germania» [D] | FAQ (riletta dopo la consegna) |
+| Conversione database (modulo M-DTBS) | Servizio del fornitore **in entrata** | Lettera con cui lo studio autorizza Media Lab a visionare il database «di un precedente gestionale» per convertirlo nel database di ConfiDent [D]. Non è un percorso di uscita da ConfiDent | `mlsw.com/documenti/` (letto dopo la consegna) |
 
 ### P3.2 Struttura interna documentata
 
@@ -91,4 +92,11 @@ Non documentati. La cifratura dichiarata del database desktop implica che una co
 
 **Per dimostrare un limite effettivo:** nessuna fonte esclude categorie; servono gli elementi 1–2.
 
-**Fonti del passo 3:** fonti del passo 2; ricerca web del 2026-12-05 su backup e formati di ConfiDent (nessuna fonte pertinente).
+**Aggiornamento dopo la consegna (2026-12-05):** dopo l'aggiunta di `mlsw.com` all'ambiente sono state lette la FAQ, le pagine delle quattro edizioni e la pagina dei moduli scaricabili, con i PDF.
+- La FAQ conferma il «database criptato» e dichiara, fra le misure GDPR, il «diritto alla portabilità dei dati» per il paziente [D], senza formato né procedura.
+- Il modulo di disdetta dell'assistenza (M-DSA) dice che dopo la disdetta non si ricevono aggiornamenti né supporto, e che Media Lab fornisce i codici di accesso alla licenza «solo in caso di smarrimento o sostituzione del PC» [D]. Inferenza [I]: con la licenza perpetua il programma e il database restano sul PC dello studio anche senza assistenza; resta non documentato come se ne estraggano i dati.
+- La conversione del database (M-DTBS) è un servizio **in entrata** verso ConfiDent (vedi [03_formati](../03_formati.md) §3, punto 5: specifiche di import scambiate per export).
+
+I codici N restano.
+
+**Fonti del passo 3:** https://mlsw.com/en/faq/, https://mlsw.com/confident/confident-basic/ (e `-pro/`, `-full/`, `-cloud/`), https://mlsw.com/documenti/ con i moduli `M-DTBS_Lettera_Visione-database.pdf`, `M-DSA_Disdetta_Servizio_Assistenza.pdf`, `M-TLUS_Rev3_Trasferimento_Licenza_d_uso_software.pdf` (letti il 2026-12-05 dopo la consegna); fonti del passo 2; ricerca web del 2026-12-05 su backup e formati di ConfiDent (nessuna fonte pertinente).

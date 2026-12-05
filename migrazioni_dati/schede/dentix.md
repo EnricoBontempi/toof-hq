@@ -60,10 +60,10 @@ Senza contratto di assistenza attivo non si scaricano aggiornamenti/utilità [D]
 | Percorso | Natura | File e struttura | Evidenza |
 |---|---|---|---|
 | Fatture elettroniche | Documenti fiscali | FatturaPA generata dal programma; ricezione, invio e conservazione tramite servizio web accessorio [D]; vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Pagina versioni (passo 2) |
-| Invio 730 / Sistema TS | Dati fiscali di spesa | Formato del file in uscita [N] | Pagina versioni |
+| Invio 730 / Sistema TS | Dati fiscali di spesa | Servizio accessorio «Cloud WEB SERVICE» a canone annuo: invio «asincrono» al Sistema TS e all'SDI «a partire dal 01/04/2025»; il commercialista può «scaricare tutte le fatture emesse dallo Studio» via web [D]. Il file inviato al Sistema TS segue il [tracciato ufficiale del Sistema TS](../formati/fatture_xml_e_sistema_ts.md#2-dati-di-spesa-sanitaria-per-il-sistema-tessera-sanitaria-730-precompilato) (**S** per norma). Il formato con cui DENTIX passa i dati al Web-Service («con un semplice click») [N] | Pagine `webservice-730-precompilato` e scheda DENTIX (lette dopo la consegna) |
 | Gipsoteca STL (DentixUnikue) | File di impronte | File STL archiviati [D]; organizzazione [N] | Scheda prodotto |
 | Immagini | Modulo separato | Gestione immagini «attraverso modulo **Imagex**» [D, confronto Infodent 2025, dichiarazione del fornitore]; software immagini `Vers. 1.32` (passo 2). Se le immagini stiano nel database DENTIX o nell'archivio del modulo [N] | Infodent 8-9/2025; pagina versioni |
-| Database, backup, «Info-Connect» | — | [N] | — |
+| Database, backup, «Info-Connect» | — | [N]. Il registro versioni cita «Nuova funzione Info-Connect e storici paziente», «Manuale interno di conservazione», «Upgrade DentixInterface per fatture elettroniche» [D], senza descriverli. Programma Windows, in rete con una chiavetta USB di licenza per postazione [D] | Pagine `assistenza-software` e scheda DENTIX |
 
 ### P3.2 Struttura interna documentata
 
@@ -71,7 +71,7 @@ Nessuna.
 
 ### P3.3 Contenuto per categoria
 
-Tutte le categorie: **N**, salvo fatture (**S** come FatturaPA) e immagini, gestite da un modulo distinto (**D**, collocazione N).
+Tutte le categorie: **N**, salvo fatture (**S** come FatturaPA e come dati di spesa TS) e immagini, gestite da un modulo distinto (**D**, collocazione N).
 
 ### P3.4 Collegamenti fra dati
 
@@ -85,4 +85,9 @@ Non documentati. Il collegamento fra DENTIX e il modulo immagini (Imagex / softw
 
 **Per dimostrare un limite effettivo:** nessuna fonte esclude categorie; servono gli elementi 1–2.
 
-**Fonti del passo 3:** fonti del passo 2 (`quartex.it`, non incluso tra gli host di questa sessione); confronto Infodent 8-9/2025 (letto); ricerca web del 2026-12-05 (nessuna fonte su backup o export).
+**Aggiornamento dopo la consegna (2026-12-05):**
+- Dopo l'aggiunta di `www.quartex.it` all'ambiente sono state lette la scheda DENTIX, le pagine del Web-Service 730, la pagina di assistenza (registro versioni), IMAGEX e la pagina cloud (che riguarda ODIX, il prodotto per laboratori).
+- Le pagine «Upgrade Dentix» e «Assistenza Quartex 4d» sono protette da password: non sono state lette né aggirate. Il titolo «Quartex 4d» non basta a stabilire su quale piattaforma sia costruito DENTIX.
+- Nessuna pagina descrive database, backup o export. I codici N restano, salvo i dati TS, ora legati al tracciato ufficiale.
+
+**Fonti del passo 3:** https://www.quartex.it/software-odontoiatria/dentix.html, https://www.quartex.it/software-odontoiatria/webservice-730-precompilato.html, https://www.quartex.it/software-odontoiatria/webservice-730-precompilato-info.html, https://www.quartex.it/assistenza-software.html, https://www.quartex.it/software-odontoiatria/imagex.html (lette il 2026-12-05 dopo la consegna); confronto Infodent 8-9/2025 (letto); fonti del passo 2; ricerca web del 2026-12-05 (nessuna fonte su backup o export).

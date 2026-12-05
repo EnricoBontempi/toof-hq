@@ -66,6 +66,8 @@ Non documentati per l'estrazione (eventuale tariffa oraria massima €100 se con
 | «Statistiche e reportistica di studio» | Report | Export e formato [N] | Pagina funzionalità |
 | Restituzione a fine contratto | Secondo il DPA art. 28, non pubblico | [N] | T&C §13.3 |
 | API | — | Nessuna API pubblica documentata [N]; estrazione automatizzata dall'interfaccia vietata (T&C §8) | T&C |
+| Radiografie | Immagini | Le immagini possono restare «archiviate localmente sul computer dello studio»; si può «selezionare quali immagini caricare in cloud» [D]. Inferenza [I]: un'estrazione dal solo cloud potrebbe non comprendere tutte le radiografie | News «gestione radiografie» (letta dopo la consegna) |
+| Import da altro gestionale | Servizio del fornitore **in entrata** | Lo studio esporta dal vecchio gestionale, poi il team MIND fa un «controllo preventivo di importabilità» e carica «anagrafiche dei pazienti, piani di cura e storico clinico»; primo import incluso nel canone [D]. Non è un percorso di uscita da MIND | FAQ e pagina funzionalità (lette dopo la consegna) |
 
 ### P3.2 Struttura interna documentata
 
@@ -88,4 +90,10 @@ Non documentati.
 
 **Per dimostrare un limite effettivo:** la clausola §13.3 («nessun obbligo di… trasferire») riguarda l'obbligo contrattuale, non il formato. Nessuna categoria risulta esclusa dalle fonti.
 
-**Fonti del passo 3:** fonti del passo 2; ricerca web del 2026-12-05 (nessuna documentazione tecnica di export).
+**Aggiornamento dopo la consegna (2026-12-05):**
+- Dopo l'aggiunta degli host `*.andi.it` di MIND sono state lette la FAQ, le funzionalità, i prezzi e tre notizie (radiografie, app MINDrive, scanner intraorali).
+- La FAQ dichiara «backup automatici quotidiani» e «crittografia avanzata» [D]. Non contiene domande sull'export dei dati da MIND né sulla restituzione a fine contratto.
+- `mind.andi.it` è l'applicazione, con accesso: non è stata usata. `mindresources.andi.it` risponde HTTP 403.
+- I codici N restano. Le categorie che il servizio di import in entrata dichiara di trattare (anagrafiche, piani, storico clinico) indicano come MIND organizza i dati, non che cosa lo studio possa esportare.
+
+**Fonti del passo 3:** https://mindgestionaleodontoiatrico.andi.it/faq/, https://mindgestionaleodontoiatrico.andi.it/funzionalita/, https://mindgestionaleodontoiatrico.andi.it/piani-e-prezzi/, https://mindgestionaleodontoiatrico.andi.it/news/gestione-radiografie-scheda-rx-digitale-studio-odontoiatrico-mind/ (lette il 2026-12-05 dopo la consegna); fonti del passo 2; ricerca web del 2026-12-05 (nessuna documentazione tecnica di export).

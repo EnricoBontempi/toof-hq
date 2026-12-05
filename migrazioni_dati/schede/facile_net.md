@@ -82,7 +82,9 @@ Non noti per l'estrazione. Listino documentato solo per licenze e manutenzione (
 | Fatture XML | Documenti fiscali | FatturaPA, invio al consulente in XML [D]; vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Scheda prodotto |
 | Modulistica | Documenti | Generata in **Microsoft Word** (preventivi, estratti conto, fatture, lettere, consensi) [D] | Scheda prodotto |
 | Archivio documenti MEMORIA ISO | File allegati alla scheda paziente | Documenti generati (anche firmati con firma grafometrica) e file importati nei formati `.doc .docx .rtf .pdf .xls .xlsx .bmp .jpg .png .mp3 .avi .stl` [D]; struttura su disco, nomi, estrazione in blocco [N] | Scheda prodotto |
-| IMAGES.net | Modulo immagini | Formato e archivio [N] | Scheda prodotto |
+| IMAGES.net | Modulo immagini | «esportazione delle immagini archiviate in cartella su CD per la consegna al paziente» [D]; libreria RX LIBRARY con «unica procedura per il backup dei dati» [D]; formato dei file e struttura dell'archivio [N] | Pagina IMAGES.net (letta dopo la consegna) |
+| Invio Sistema TS | Dati fiscali di spesa | Invio «in modalità sincrona» dal programma, con «diagnosi preventiva dei dati» [D]: è il servizio sincrono ufficiale, con i campi del [tracciato ufficiale del Sistema TS](../formati/fatture_xml_e_sistema_ts.md#2-dati-di-spesa-sanitaria-per-il-sistema-tessera-sanitaria-730-precompilato) (**S** per norma). Infomedica offre anche un servizio di invio con verifica dei dati da parte dei tecnici [D] | Pagine prodotto e `info-ts/` (lette dopo la consegna) |
+| Portale fatture (BlueNext) | Fatture emesse e ricevute | Il commercialista, in sola lettura, può «scaricare tutte le Fatture Emesse e Ricevute in formato xml» [D] | `info-bluenext/` (letta dopo la consegna) |
 | Database del programma | — | Motore [N]; backup configurati dal fornitore nella formula All Inclusive [D] | Passo 2 |
 
 ### P3.2 Struttura interna documentata
@@ -98,7 +100,7 @@ Nessuna. L'elenco dei formati accettati da MEMORIA ISO descrive i **file allegat
 | Anamnesi, diario, odontogramma | — | Attività clinica **D**, export N | — | Anamnesi come documento generato **D** |
 | Prestazioni, piani, preventivi | — | **N** | Preventivi in Word **D**; righe XML **S** | Preventivi come documenti **D** |
 | Fatture, pagamenti, scadenze | Registri, scadenzari **D** | Pagamenti e scadenze **D** | XML **S**; Word **D** | — |
-| Immagini | — | Ricerca immagini **D** | — | Immagini importate (`.bmp .jpg .png`) **D**; IMAGES.net **N** |
+| Immagini | — | Ricerca immagini **D** | — | Immagini importate (`.bmp .jpg .png`) **D**; IMAGES.net: export in cartella su CD **D**, formato N |
 | Consensi, documenti | — | — | Consensi in Word **D** | Consensi firmati con firma grafometrica **D**; metadati di firma **N** |
 
 ### P3.4 Collegamenti fra dati
@@ -113,4 +115,13 @@ Non documentati. MEMORIA ISO lega i file alla scheda del paziente nell'applicazi
 
 **Per dimostrare un limite effettivo:** nessuna fonte esclude categorie; servono gli elementi 1–2.
 
-**Fonti del passo 3:** fonti del passo 2 (`imedica.it`, non incluso tra gli host di questa sessione); ricerca web del 2026-12-05 (nessuna fonte tecnica pertinente).
+**Aggiornamento dopo la consegna (2026-12-05):** dopo l'aggiunta di `imedica.it` all'ambiente di ricerca sono state lette le pagine del gestionale, di IMAGES.net, del servizio TS e del portale BlueNext. Confermano l'elenco dei formati di MEMORIA ISO e l'export Excel della contabilità già riportati. Aggiungono l'export delle immagini su CD, l'invio sincrono al Sistema TS e il download XML delle fatture dal portale.
+
+Altre dichiarazioni della pagina prodotto [D]:
+- La gestione dei profili registra «chi ha inserito o modificato un appuntamento», «chi ha creato o modificato lo stato del Ciclo di Cura»: esiste quindi un registro delle attività, di cui non è documentato alcun export [N].
+- Nei documenti per il laboratorio i dati anagrafici possono essere sostituiti da un codice univoco.
+- L'odontogramma 3D si può inserire nei documenti per il paziente, come immagine in un documento e non come dato strutturato [I].
+
+Nessuna pagina descrive il motore del database, un export completo o un tracciato: i codici N restano.
+
+**Fonti del passo 3:** https://imedica.it/software-dentisti/software-gestionale-dentisti/, https://imedica.it/software-dentisti/software-gestione-immagini-odontoiatriche/, https://imedica.it/info-ts/, https://imedica.it/sistema-ts/, https://imedica.it/info-bluenext/ (lette il 2026-12-05 dopo la consegna); fonti del passo 2; ricerca web del 2026-12-05 (nessuna fonte tecnica pertinente).

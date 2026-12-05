@@ -19,14 +19,52 @@ Struttura rilevante per una migrazione (nomi esatti dello schema):
 
 ## 2. Dati di spesa sanitaria per il Sistema Tessera Sanitaria (730 precompilato)
 
-**Fonti non lette integralmente in questo passo.** Il portale ufficiale non è stato raggiunto (l'URL provato su `sistemats1.sanita.finanze.it` ha restituito HTTP 404). Riferimenti trovati come risultati di ricerca: D.M. 31/07/2015, allegato A, sulle modalità tecniche e il tracciato; specifiche dei servizi web sincroni (versione del 20/12/2020) e asincroni per la trasmissione dei dati di spesa.
+**Fonti primarie lette (2026-12-05, aggiornamento dopo la consegna):**
+- Specifica «730 Spese Sanitarie — WS Asincrono — Invio dati di spesa sanitaria», versione 2.5 del 20/12/2020, 22 pagine, letta integralmente. Link dalla pagina https://sistemats1.sanita.finanze.it/portale/spese-sanitarie/documenti-e-specifiche-tecniche-strumenti-per-lo-sviluppo
+- Kit di sviluppo ufficiale `kit730P_ver_20240214.zip`, dalla stessa pagina. Letti: `LEGGIMI.txt`, `changeLog.txt`, lo schema del file inviato `ValidatoreXml/730_precompilata.xsd` (identico a `TracciatiWS/WS_AsincronoInvioDati730/schemaFileAllegatoInvio/730_precompilata.xsd`), gli schemi dei servizi di interrogazione (`WS_Interrogazioni/*_schema.xsd`), la specifica delle ricevute del 16/11/2015 (§3.5, CSV degli errori) e l'esempio ufficiale `EsempiFileXmlInvioAsincrono/medico.xml`.
+- I progetti SoapUI e i file `UtenzeTest*.txt` del kit contengono utenze per l'ambiente di test: non sono stati riportati.
+- «Istruzioni operative medici e odontoiatri» (ver. 2.0, 18/12/2015), dalla pagina `…/documenti-e-specifiche-tecniche-utilizzo-dei-servizi`. È un documento procedurale (accreditamento, applicazione web, delega) e non aggiunge campi.
+- Il testo del D.M. 31/07/2015 non è stato riletto: il tracciato viene dalle specifiche e dall'XSD.
 
-Ciò che si può dire senza ricostruire il tracciato:
-- I dati inviati al Sistema TS sono dati **fiscali per documento di spesa** (cittadino, documento, importi e tipo di spesa), non dati clinici.
-- I codici di tipo spesa compaiono anche nell'API di AlfaDocs (`sistemaTsExpenseType`: `tk`, `tk2`, `fc`, `fv`, `sp`, `ad`, `as`, `sr`, `sr2`, `ct`, `pi`, `ic`, `aa`, `nn`), quindi alcuni gestionali li conservano accanto a fatture e incassi.
-- Gli export «TS» citati nelle schede (es. Dento: `.txt` per XDENT, `.csv` per AlfaDocs, `.xlsx`; DrawDent: Excel per ANDI Brain) sono **tracciati di scambio verso altri programmi o intermediari**, non il tracciato ufficiale. Nessuno è documentato colonna per colonna.
+**Modalità di invio (specifica §1, §4.5):** il file XML si invia in uno zip di massimo 5 MB tramite SOAP/MTOM (servizio asincrono). In alternativa si invia un documento per chiamata (servizio sincrono) o si inseriscono i dati nella pagina web del Sistema TS.
 
-**Verifica residua:** tracciato ufficiale vigente (XSD e disciplinare) dal portale Sistema TS, se servirà al passo 5. Per il passo 3 basta il punto essenziale: questi file non trasportano diario clinico, odontogramma, piani o immagini.
+**Struttura del file inviato (nomi esatti dell'XSD `730_precompilata.xsd`):**
+- Radice `precompilata`, con `opzionale1-3` riservati a usi futuri, un `proprietario` e `documentoSpesa` ripetibile (`maxOccurs="unbounded"`).
+- `proprietario`:
+  - per una struttura: `codiceRegione`, `codiceAsl`, `codiceSSA`, `cfProprietario`;
+  - per un professionista, odontoiatra compreso: solo `cfProprietario`, cifrato.
+- `documentoSpesa` contiene:
+  - `idSpesa`, cioè `idDocumentoFiscale`: `pIva`, `dataEmissione`, `numDocumentoFiscale` (`dispositivo`, `numDocumento`);
+  - `dataPagamento`, `flagPagamentoAnticipato`;
+  - `flagOperazione` (`I` inserimento, `V` variazione, `R` rimborso, `C` cancellazione);
+  - `cfCittadino`, cifrato: secondo la specifica deve essere assente se `flagOpposizione` vale `1`;
+  - `pagamentoTracciato` (`SI`/`NO`) e `tipoDocumento` (`F` fattura, `D` documento commerciale);
+  - `flagOpposizione` (`0`/`1`);
+  - una o più `voceSpesa`, ciascuna con `tipoSpesa`, `flagTipoSpesa` (`1` per ticket di pronto soccorso con TK, `2` per visita intramoenia con SR), `importo` e, in alternativa fra loro, `aliquotaIVA` o `naturaIVA`;
+  - `idRimborso`, obbligatorio solo con l'operazione `R`.
+- Valori ammessi per `tipoSpesa` nell'XSD: `TK`, `FC`, `FV`, `AS`, `AD`, `SR`, `CT`, `PI`, `IC`, `AA`, `SV`, `SP`.
+- Il `changeLog.txt` del kit data al 18/12/2020 l'aggiunta di `pagamentoTracciato`, `tipoDocumento`, `flagOpposizione`, `aliquotaIVA` e `naturaIVA`.
+
+**Cifratura:** secondo `LEGGIMI.txt` e la specifica, i codici fiscali (`cfProprietario`, `cfCittadino`) e il pincode si cifrano con il certificato pubblico `SanitelCF.cer` fornito nel kit. Inferenza [I]: un file TS conservato dal gestionale così come è stato inviato non permette di risalire al codice fiscale del paziente senza la chiave privata del Sistema TS. Come fonte di anagrafiche è quindi inutilizzabile. Lo è solo l'eventuale copia in chiaro tenuta dal gestionale, da verificare prodotto per prodotto.
+
+**Che cosa il tracciato non contiene (per schema):**
+- nessun nome, indirizzo o recapito del paziente;
+- nessuna descrizione della prestazione, solo il codice `tipoSpesa` (per l'odontoiatria di norma `SR`, [I]);
+- nessun dente, piano, diagnosi, appuntamento, immagine o identificativo interno del gestionale;
+- un documento di spesa si ricollega a una fattura solo tramite `pIva` + `dataEmissione` + `numDocumento`.
+
+**Servizi di ritorno verso chi invia (dagli XSD del kit):**
+- `InterrogazionePuntuale730`: restituisce, per un singolo documento, protocollo, date, totali per `tipoSpesa` ed errori.
+- `ReportMensile730`: restituisce un `fileCSV` per `annoMese` e `tipoEstrazione`. Le colonne di questo CSV e i valori di `tipoEstrazione` **non sono descritti** nei file del kit letti [N].
+- Il CSV di dettaglio errori ha colonne documentate (specifica ricevute §3.5): CF proprietario, codici struttura, partita IVA, data emissione, dispositivo, numero documento, tipo spesa, codice e descrizione errore.
+
+**Confronto con l'API di AlfaDocs:**
+- I codici `sistemaTsExpenseType` (`tk`, `tk2`, `fc`, `fv`, `sp`, `ad`, `as`, `sr`, `sr2`, `ct`, `pi`, `ic`, `aa`, `nn`) coincidono con i `tipoSpesa` dell'XSD. Inferenza [I]: `tk2` e `sr2` sembrano codificare il `flagTipoSpesa`, e `nn` non ha corrispondenti nell'XSD (forse «non inviare»). Il significato va confermato sulla documentazione AlfaDocs.
+- `SV` (spese veterinarie) non compare fra i codici AlfaDocs. È coerente con un gestionale dentale [I].
+
+**Export «TS» citati nelle schede:** quelli di Dento (`.txt` per XDENT, `.csv` per AlfaDocs, `.xlsx`) e DrawDent (Excel per ANDI Brain) restano **tracciati di scambio verso altri programmi o intermediari**. Non coincidono con il tracciato ufficiale e nessuno è documentato colonna per colonna.
+
+**Esito per il passo 3:** il tracciato ufficiale è ora documentato a livello di schema (**S**). Conferma il punto essenziale: i file TS trasportano solo dati fiscali per documento di spesa, con codici fiscali cifrati. Non trasportano diario clinico, odontogramma, piani, immagini o anagrafiche in chiaro.
 
 ## 3. Uso nelle schede
 

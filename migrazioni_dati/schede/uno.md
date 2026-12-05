@@ -104,4 +104,9 @@ Non documentati.
 
 **Per dimostrare un limite effettivo:** nessuna fonte esclude categorie; servono gli elementi 1–2.
 
-**Fonti del passo 3:** fonti del passo 2; ricerche web del 2026-12-05 su database e formati di UNO (nessuna fonte pertinente); confronto Infodent 8-9/2024 (`infodent.it/sites/default/files/2024-09/confronti/INFO_gest_dastudio.pdf`, letto: UNO è tra i prodotti, ma la tabella non ha righe su export o formati).
+**Aggiornamento dopo la consegna (2026-12-05):**
+- Gli host di Dental Trey sono stati aggiunti all'ambiente, ma il `robots.txt` di `www.dentaltrey-uno.it` vieta la lettura a tutti i client tranne Googlebot e Bingbot (`User-agent: *` / `Disallow: /`). Il sito non è stato letto, nemmeno la pagina `conversione-dati/` (servizio di import in UNO, vedi passo 2).
+- Sul blog `unoblog.dentaltrey.it`, che il robots.txt consente, l'articolo sul backup 3-2-1 è una guida generica: dice che anagrafiche, agenda, cartelle, radiografie, preventivi, consensi e contabilità «possono dipendere dai sistemi informatici», ma non descrive il backup né i formati di UNO.
+- I codici restano invariati.
+
+**Fonti del passo 3:** https://unoblog.dentaltrey.it/backup-3-2-1-nello-studio-dentistico-una-difesa-concreta-contro-il-ransomware (letta il 2026-12-05 dopo la consegna); `https://www.dentaltrey-uno.it/robots.txt` (letto); fonti del passo 2; ricerche web del 2026-12-05 su database e formati di UNO (nessuna fonte pertinente); confronto Infodent 8-9/2024 (`infodent.it/sites/default/files/2024-09/confronti/INFO_gest_dastudio.pdf`, letto: UNO è tra i prodotti, ma la tabella non ha righe su export o formati).
