@@ -191,3 +191,57 @@ L'installer è un Inno Setup 5.5.7 ed è stato estratto con `innoextract`, senza
 - leggere i record con Firebird 2.5 in ambiente isolato;
 - eseguire un salvataggio sul caso fittizio comune, per vedere il formato dello ZIP, le password e se include le immagini;
 - chiedere a CAES lo schema o il tracciato di export.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4: ispezione statica dell'installer **Studio D 4.0** (V1 svolta: 5 file `.FDB` Firebird ODS 10/11 + 2 script DDL, nessun export eseguito), download non estratto di **Horizon Blue** (V2 parziale, Inno Setup 6.7), documentazione attuale CAES e manuale storico **Horizon SQL 2003**. Le tre varianti/fonti vanno tenute separate.
+
+### A. Ottenimento dei dati
+
+- **Studio D 4.0 (Windows locale/LAN):** il software gira in locale e, secondo la FAQ CAES, anche dopo la scadenza dell'abbonamento **la lettura dei dati inseriti è sempre possibile** [D] (nessun blocco lettura alla disdetta). L'ispezione statica V1 individua i file fisici sul PC/server (`database\PAZIENTI.FDB`, `PAZIENTI1.FDB`, `AGENDA.FDB`, `CONFIG.FDB`, `file.fdb` e cartella `database\immagini\…`). Tuttavia, la documentazione Studio D descrive solo l'export PDF dei riepiloghi contabili e non documenta la procedura di backup (le stringhe di `HOExtract.exe` suggeriscono solo come inferenza [I] un backup ZIP forse con password). **Condizioni sconosciute:** se esista un backup unico da menu, se includa le immagini e se i database o lo ZIP di uno studio reale abbiano password o credenziali Firebird non standard (`IMPOSTAZIONI.PASSWD`, `CONFIG.PWD`).
+- **Horizon Blue attuale (Windows locale/LAN):** motore dichiarato **Firebird 2.5 o Firebird 5** (pagina download [D]). Export autonomi documentati sulla documentazione attuale: **Riepiloghi contabili e statistiche** (Excel, testo, XML, HTML), modulo export contatti CRM (formato N), generazione di un XML per ogni fattura emessa (posizione N), cartella dedicata per documenti/immagini firmati digitalmente. La procedura di backup (`File > Utilità di sistema > Manutenzione, Salvataggi e chat` → `.gbk` o copia `.gdb`) è documentata solo nel **manuale 2003 di Horizon SQL**: la sua validità attuale su Horizon Blue non è verificata (V2 non estratto, R7).
+- **Stato verifica:** nessuna procedura di backup o export è stata eseguita (V1 è lettura statica dei file dimostrativi nell'installer; database dimostrativo leggibile ≠ backup dello studio ottenibile e completo).
+
+### B. Possibilità di trasferimento
+
+- **Studio D 4.0 — condizionata alla lettura completa con Firebird 2.5 e alla verifica su backup/archivio reale (R7):**
+  - *Potenzialmente trasferibili come dati strutturati* (19 tabelle core in `PAZIENTI.FDB` + tabelle di configurazione/listini/operatori in `CONFIG.FDB`, con **13/14 chiavi esterne dichiarate** verso `ANAGRAFICA.CODICE_CLIENTE`): anagrafiche (`ANAGRAFICA`, 78 colonne), anamnesi (`ANAMNESI`, 45 colonne), cartelle/piani/preventivi (`CARTELLE`), prestazioni per dente (`CLINICA`, con `DENTE`, `TERAPIA`, `STATO`, `DATAFATTO`, `IDFATT`, `IDPAG`), movimenti contabili/fatture/TS/SDI (`CONTAB`, 83 colonne, + `DETTAGLIOFAT`), note (`NOTE`), questionari (`QUEST`/`QUEST_DETT`), prescrizioni (`PRESCRIZIONE`/`PRESCR_DETT`), listini e operatori (`CONFIG.FDB`).
+  - *Come documenti storici consultabili / allegati:* immagini esterne al database in `database\immagini\<iniziale>\<abbreviazione>\*.jpg` (collegate da `IMMAGINI.EXTFILE`, percorso relativo, + `IMMAGINI_DET`) e documenti riferiti da `DOCUMENTI` (`RTF`, `SCANDOC`, `LINK`).
+  - *Limiti e anomalie strutturali osservati in V1:*
+    - **Agenda (`AGENDA.FDB`):** nel DDL ispezionato, le tabelle `AGENDA1..3` hanno `(DATA, ORA, APPUNT VARCHAR(40), …)` e **nessuna colonna paziente**. Gli appuntamenti risultano quindi testi liberi senza collegamento strutturato all'anagrafica (da verificare sui record reali in R7; in mancanza di una chiave, sarebbero trasferibili solo come eventi non collegati o con abbinamento euristico da confermare).
+    - **Simboli clinici/odontogramma grafico (`SCLINICA`):** oltre alle prestazioni per dente in `CLINICA`, `SCLINICA` memorizza simboli grafici con coordinate (`X`, `Y`, `ANGLE`, `OPACITY`, `SCALE`, `IMMAGINE`): la resa grafica richiede la decodifica della libreria simboli di Studio D.
+    - **Discrepanza DDL vs DB reale:** lo script `newGdbFile.txt` dichiara `PRESCRIZIONI`, ma `PRESCR_DETT` e il file `PAZIENTI.FDB` reale usano `PRESCRIZIONE`. Lo schema effettivo va quindi letto sempre dai metadati del database reale, non dagli script DDL.
+  - *Condizioni perché funzioni:* (1) motore **Firebird 2.5** (o `gbak` 2.5) nell'ambiente di importazione, perché Firebird 3+ **non apre** file ODS 10/11; (2) conferma che i `.FDB` di uno studio reale non siano bloccati da credenziali/cifratura; (3) raccolta congiunta di tutti i file `.FDB` (inclusi eventuali `PAZIENTI1.FDB` multipli) e della cartella `database\immagini\`.
+- **Horizon Blue attuale:** **non valutabile per l'archivio completo** finché non si ispeziona `HOSetup2.exe` (R7). Non è consentito estendere automaticamente lo schema di Studio D a Horizon Blue (i nomi comuni `HOExtract`/`HOSms` e il percorso `C:\applicazioni\Horizon\` sono solo indizi). I soli **Riepiloghi** (Excel/testo/XML/HTML) e gli XML fatture coprono solo contabilità e statistiche, non l'archivio clinico completo; la cartella dedicata di documenti/immagini firmati copre solo documenti storici (metadati firma N).
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Studio D 4.0 (condizionata a R7):**
+  - *Lavoro iniziale:* **medio-alto.** Il formato Firebird è aperto e le relazioni in `PAZIENTI.FDB` sono relativamente ordinate e vincolate da chiavi esterne (a differenza di altri DB locali), ma restano ostacoli concreti: dipendenza dal motore legacy **Firebird 2.5** per leggere ODS 10/11 (oltre a eventuale Firebird 5 su installazioni recenti); archivio distribuito su più file `.FDB` (pazienti multipli, agenda, configurazione) + immagini su filesystem esterno con percorsi relativi; agenda priva di chiave paziente nel DDL; simboli grafici `SCLINICA` da decodificare; discrepanze DDL/DB reale; eventuale gestione del backup ZIP di `HOExtract.exe`.
+  - *Manutenzione:* **media** (gestione combinata di ODS 10/11 Firebird 2.5 e possibili future/parallele installazioni Firebird 5; differenze fra release).
+  - *Lavoro ricorrente per studio:* **basso-medio** una volta costruito l'importatore (condizionato alla raccolta completa di tutti i `.FDB` e della cartella immagini su LAN e all'eventuale gestione manuale degli appuntamenti a testo libero).
+- **Horizon Blue attuale:** **non valutabile** prima di R7 (se condividesse base Firebird 2.5/5 e struttura affine a Studio D, la complessità iniziale sarebbe simile o superiore per via di più moduli, file magazzino/pazienti multipli e supporto congiunto Firebird 2.5 e 5).
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** per Horizon SQL 2003, backup/copia autonoma da menu; per Horizon Blue attuale, solo export Riepiloghi; per Studio D, solo riepiloghi PDF.
+- **Autonomia verificata operativamente:** **nessuna** (V1 è estrazione statica dell'installer; «nessuna operazione manuale» nell'ispezione automatica ≠ migrazione autonoma dello studio).
+- **Autonomia plausibile dopo lo sviluppo (ancora da provare):**
+  - *Studio D 4.0:* **parzialmente plausibile con tutorial + caricamento guidato**, condizionata all'esito di R7 sul backup. La complessità di Firebird 2.5 / lettura ODS 10–11 può essere interamente automatizzata sul server dell'importatore (non grava sul dentista). Il punto critico per un utente poco esperto è la **raccolta completa dei file**: se il backup interno producesse un unico archivio ZIP (con database e immagini) e password nota allo studio, il flusso «esegui backup → carica ZIP → controlla e conferma» sarebbe semplice; se invece servisse copiare/comprimere manualmente più `.FDB` + la cartella `database\immagini\` su un server LAN (con il servizio Firebird fermo per evitare file inconsistenti), è plausibile che serva assistenza tecnica o un piccolo strumento guidato di raccolta.
+  - *Horizon Blue attuale:* **percorso ancora non valutabile** fino al completamento di R7.
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento / leggibilità — Studio D e Horizon Blue | Eventuali password di backup ZIP (`HOExtract.exe`) o credenziali Firebird non standard; conferma dello schema/backup di Horizon Blue | Vecchio fornitore (CAES) | **Condizionata / non accertata** (la sola lettura resta attiva anche ad abbonamento scaduto; non necessaria se i file/backup sono leggibili senza chiavi CAES) |
+| Raccolta file su PC/LAN — Studio D | Individuazione di tutti i file `.FDB` (inclusi più archivi pazienti), arresto pulito o uso backup coerente e inclusione della cartella `database\immagini\` | Assistenza del nuovo sistema o tecnico IT dello studio | **Condizionata** (dipende da se il backup includa tutto in un solo pacchetto, R7, e dalla configurazione LAN) |
+| Controllo e riconciliazione — Studio D | Gestione degli appuntamenti in `AGENDA.FDB` privi di chiave paziente nel DDL e verifica simboli `SCLINICA` | Assistenza del nuovo sistema / studio | **Condizionata** alla presenza dell'agenda e al livello di recupero desiderato |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli di completezza e correttezza:** ispezione dello schema direttamente dai file `.FDB` (non dal DDL); verifica di apertura su versione ODS corretta (Firebird 2.5 vs 5); conteggio e quadratura di `ANAGRAFICA`, `CARTELLE`, `CLINICA`, `CONTAB`, `DETTAGLIOFAT` e di eventuali file `PAZIENTI*.FDB` multipli; verifica che ogni `IMMAGINI.EXTFILE` trovi il corrispondente file fisico caricato; controllo esplicito sugli appuntamenti di `AGENDA.FDB` (segnalati come non collegati al paziente se manca una chiave); verifica a campione su 5–10 cartelle complete.
+- **Limiti e perdite probabili:** in Studio D 4.0, legame agenda ↔ paziente assente nel DDL; simboli grafici `SCLINICA` dipendenti dal rendering proprietario; in Horizon Blue, i soli Riepiloghi non coprono la cartella clinica.
+- **Prova decisiva che può cambiare la valutazione (R7):** (1) aprire i `.FDB` di Studio D con **Firebird 2.5** in VM isolata, popolare il caso fittizio 6.1 ed eseguire un backup reale (verificando formato ZIP, eventuale password di `HOExtract.exe`, inclusione della cartella `immagini` e struttura reale di `AGENDA.FDB`); (2) estrarre `HOSetup2.exe` (Inno Setup 6.7) in VM isolata per confrontare struttura, file e backup di **Horizon Blue** con Studio D.

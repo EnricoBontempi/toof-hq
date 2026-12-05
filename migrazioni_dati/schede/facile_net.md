@@ -145,3 +145,53 @@ Nessuna pagina descrive il motore del database, un export completo o un tracciat
 
 - Il sito `imedica.it` (2026-12-05) non ha link a demo o installer pubblici, solo listini e brochure, già letti nel passo 3.
 - **Serve:** una sessione osservata con dati fittizi, per vedere l'export Excel delle aree «Pazienti» e «Attività clinica» e la struttura su disco di MEMORIA ISO e IMAGES.net. Serve anche una risposta scritta di Infomedica su motore, export completo o tracciato e consegna su richiesta. **Sospeso:** tutte le categorie. Il portale BlueNext resta l'unica fonte documentata per gli XML delle fatture.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (pagine prodotto, listino 2026, All Inclusive, IMAGES.net, info-ts e info-bluenext lette integralmente; nessuna demo pubblica né prova pratica eseguita, R8). Riguarda il medesimo programma Windows nelle tre infrastrutture documentate: **on-premise LAN**, **Remote App ibrida** e **Windows 365**.
+
+### A. Ottenimento dei dati
+
+- **Archivio completo:** nessun percorso autonomo di esportazione dell'intero archivio clinico è documentato pubblicamente; i contratti di licenza d'uso e manutenzione non sono pubblici e il motore di database non è noto [N]. Nella formula *All Inclusive* la configurazione dei backup è gestita da Infomedica; nella variante *Windows 365* la gestione dei backup è definita per studio. Non è accertato se lo studio possa accedere in autonomia ai file del database o ai backup.
+- **Export parziali documentati:**
+  - *Contabilità e magazzino:* export **Excel** di bilanci, registri, movimenti per cliente/fornitore, scadenzari e report magazzino (menu esatti e colonne [N]).
+  - *Fatture elettroniche:* download degli **XML FatturaPA** (emesse e ricevute) dal portale **BlueNext** da parte del commercialista in sola lettura [D].
+  - *Documenti e immagini:* modulistica generata in **Microsoft Word** (preventivi, fatture, estratti conto, consensi non firmati); in **IMAGES.net**, export delle immagini di un **singolo paziente** in cartella su CD (formato [N]).
+- **Contesto non verificato come export (`N·app`):** le aree di analisi del controllo di gestione (Pazienti, Attività clinica, Pagamenti, Richiami) esistono a video ma non è documentato che escano su file; **MEMORIA ISO** archivia documenti e allegati in 14 formati (inclusi consensi con firma grafometrica), ma la struttura su disco e l'estrazione massiva non sono documentate. L'invio al Sistema TS è sincrono e non produce un file XML per lo studio.
+- **Condizioni sconosciute:** permessi utente necessari per gli export, motore DB, eventuale cifratura («Criptazione e wiping» è tra i servizi IT della brochure), struttura su disco di MEMORIA ISO e RX LIBRARY (IMAGES.net).
+
+### B. Possibilità di trasferimento
+
+- **Archivio completo:** **non valutabile** per tutte le categorie (motore DB, backup ed estrazione in blocco di MEMORIA ISO e IMAGES.net ignoti).
+- **Percorsi parziali documentati:**
+  - *Dati strutturati parziali:* soli dati contabili e di magazzino (Excel con colonne non note) e dati fiscali delle fatture XML dal portale BlueNext (cessionario e righe, senza clinica né incassi effettivi).
+  - *Documenti storici consultabili:* documenti Word generati e immagini esportate su CD per singolo paziente (non praticabile per una migrazione massiva dell'archivio). L'odontogramma 3D, quando inserito nei documenti per il paziente, esce come immagine e non come dato strutturato [I].
+- **Collegamenti:** non documentati su disco; MEMORIA ISO collega i file alla scheda paziente dentro l'app, ma la persistenza su filesystem è ignota [N].
+- **Esclusioni vs non verificati:** nessuna categoria risulta provata come esplicitamente esclusa; agenda, cartella clinica strutturata, odontogramma, piani di cura, estrazione massiva di MEMORIA ISO (incluse firme grafometriche) e IMAGES.net restano **non verificate** [N].
+- **Condizioni perché funzioni:** individuare il motore DB e l'eventuale leggibilità dei backup/archivi locali, oltre alla struttura fisica di MEMORIA ISO e IMAGES.net (R8).
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Valutazione complessiva:** **non valutabile** (lavoro iniziale, manutenzione e lavoro ricorrente) prima di R8.
+- **Ostacoli concreti già visibili dalle fonti:** architettura multi-modulo (FACILE.net + IMAGES.net + IMCEPH.net + MEMORIA ISO), firme grafometriche con metadati non descritti, servizi IT di cifratura gestiti dal fornitore, tre infrastrutture operative diverse (on-premise LAN, Remote App, Windows 365) che possono cambiare l'accesso ai file fisici, assenza di API o tracciati pubblici.
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** limitata a export parziali (Excel contabilità/magazzino, documenti Word, export CD immagini per singolo paziente; XML fatture tramite accesso commercialista su BlueNext).
+- **Autonomia verificata operativamente:** **nessuna** (R8).
+- **Percorso plausibile:** **percorso ancora non valutabile** per l'archivio completo (in particolare per l'ambiente *Windows 365* e la formula *All Inclusive* dove la configurazione dei backup è in mano a Infomedica).
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento dati | Accesso ai backup configurati dal fornitore (All Inclusive / Windows 365), chiarimento su motore DB ed eventuale estrazione di archivio, MEMORIA ISO e IMAGES.net | Vecchio fornitore (Infomedica) | **Non accertata** (la mancanza di documentazione pubblica non dimostra l'obbligo, ma nella formula All Inclusive i backup sono configurati dal fornitore) |
+| Recupero XML fatture | Download massivo XML emesse/ricevute dal portale BlueNext | Commercialista / studio (accesso sola lettura) | **Documentata** per il solo percorso BlueNext |
+| Interpretazione e caricamento | Dipende integralmente dai formati accertati in R8 | Assistenza del nuovo sistema | **Non valutabile** |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** una volta noto il formato, quadratura su tutte le categorie del caso 6.1, verificando esplicitamente la riconciliazione tra DB gestionale, file archiviati in MEMORIA ISO (con integrità dei documenti firmati grafometricamente) e immagini in IMAGES.net.
+- **Prova decisiva che può cambiare la valutazione (R8):** una sessione osservata su FACILE.net con il caso fittizio 6.1 (per verificare se le aree di analisi «Pazienti» e «Attività clinica» si esportano in Excel e com'è strutturata su disco la cartella dati + MEMORIA ISO + IMAGES.net) e una risposta scritta di Infomedica su motore DB, accesso ai backup e condizioni di restituzione.

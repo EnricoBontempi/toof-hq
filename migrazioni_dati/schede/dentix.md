@@ -107,3 +107,47 @@ Non documentati. Il collegamento fra DENTIX e il modulo immagini (Imagex / softw
 
 - Le pagine riservate di `quartex.it` sono protette da password e non sono state aperte. Non risultano demo pubbliche.
 - **Serve:** una risposta scritta di Quartex su motore, backup, funzione «Info-Connect», export completo o tracciato e immagini del modulo Imagex, poi una sessione osservata con il caso fittizio comune. **Sospeso:** tutte le categorie.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (pagine pubbliche `quartex.it` lette integralmente; aree tecniche protette da password non aperte; nessuna demo pubblica né prova eseguita, R9). Riguarda **DENTIX `Vers. 16.03`** (desktop/LAN Windows) e l'estensione **DentixUnikue** (CAD/CAM e Gipsoteca STL).
+
+### A. Ottenimento dei dati
+
+- **Archivio completo:** nessuna procedura di esportazione o di backup è pubblicamente documentata. Il programma ha licenza perpetua con chiavetta USB di licenza per postazione [D] (quindi software e archivi restano sui PC dello studio), ma l'accesso alle aree download di aggiornamenti e utilità richiede **credenziali e contratto di assistenza attivo** [D]. Motore di database (il titolo della pagina protetta «Assistenza Quartex 4d» non basta a provarlo), posizione dei file, cifratura e ruolo della funzione «Info-Connect e storici paziente» sono ignoti [N].
+- **Uscite parziali documentate:** generazione automatica di **XML FatturaPA** gestiti tramite il servizio accessorio *Cloud Web-Service* a canone annuo, dal quale il commercialista può scaricare tutte le fatture emesse (download diretto dallo studio non descritto [N]). L'invio al Sistema TS avviene in modo asincrono tramite lo stesso servizio, senza copia XML documentata per lo studio. In *DentixUnikue* esiste la Gipsoteca STL (organizzazione su disco [N]).
+- **Stato verifica:** nessuna prova eseguita (R9).
+
+### B. Possibilità di trasferimento
+
+- **Archivio completo:** **non valutabile** per tutte le categorie (anagrafiche, agenda, cartella clinica, odontogramma, piani/preventivi, pagamenti, documenti/consensi, immagini).
+- **Uscite fiscali:** gli XML FatturaPA scaricabili dal commercialista coprono al massimo dati fiscali parziali (cessionario e righe fattura), **non** la cartella clinica, l'odontogramma o gli incassi effettivi.
+- **Immagini e impronte 3D:** le immagini sono gestite tramite il modulo separato **Imagex** (`Vers. 1.32`); il collegamento tra DENTIX e Imagex non è documentato, quindi un'eventuale estrazione dal solo gestionale potrebbe non contenere le immagini [I]. Analogamente, per *DentixUnikue* vanno verificati i file STL della Gipsoteca.
+- **Esclusioni vs non verificati:** nessuna categoria risulta esplicitamente esclusa; tutte restano **non verificate** [N].
+- **Condizioni perché funzioni:** conoscere motore DB, procedura/formato del backup, funzione «Info-Connect» e organizzazione di Imagex/Gipsoteca STL (R9).
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Valutazione complessiva:** **non valutabile** (lavoro iniziale, manutenzione e lavoro ricorrente) in assenza di qualsiasi evidenza tecnica su formato e schema.
+- **Ostacoli potenziali da verificare:** possibile piattaforma proprietaria (indizio «4d» non confermato), protezione hardware con chiavetta USB per postazione, separazione tra archivio DENTIX, modulo immagini Imagex e Gipsoteca STL, dipendenza da contratto di assistenza attivo per scaricare utilità riservate.
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** nessuna per l'archivio (solo scarico XML fatture dal Web-Service tramite commercialista).
+- **Autonomia verificata operativamente:** **nessuna** (R9).
+- **Percorso plausibile:** **percorso ancora non valutabile.**
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Accesso utilità / aggiornamenti riservati | Download di utilità dall'area riservata `quartex.it` | Vecchio fornitore (Quartex, richiede contratto di assistenza attivo) | **Necessaria per evidenza** per accedere all'area riservata (non accertato se serva per esportare i dati) |
+| Estrazione archivio completo | Chiarimento su DB, backup, «Info-Connect» ed eventuale estrazione | Vecchio fornitore (Quartex) | **Non accertata** (mancanza di documentazione ≠ obbligo) |
+| Interpretazione e caricamento | Dipende integralmente dagli esiti di R9 | Assistenza del nuovo sistema | **Non valutabile** |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** una volta individuato il formato, quadratura completa sul caso 6.1 verificando esplicitamente la coerenza tra database DENTIX, modulo immagini Imagex ed eventuali file STL di DentixUnikue.
+- **Prova decisiva che può cambiare la valutazione (R9):** risposta scritta di Quartex su motore di database, backup, funzione «Info-Connect», export completo e archiviazione Imagex, seguita da una sessione osservata su un'installazione popolata con il caso fittizio 6.1.
