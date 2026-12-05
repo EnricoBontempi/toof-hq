@@ -1,6 +1,6 @@
 # Migrazioni dati — Roadmap di ricerca
 
-**Stato:** passi 1 e 2 completati; passo 3 in corso; passi 4–6 non avviati.  
+**Stato:** passi 1 e 2 completati; passo 3 consegnato, da discutere; passi 4–6 non avviati.  
 **Repository:** `EnricoBontempi/toof-hq`, branch `main`.  
 **Ambito:** principali gestionali odontoiatrici usati in Italia, distinguendo prodotti, versioni ed edizioni cloud/locali.
 
@@ -31,7 +31,7 @@ Si lavora **un passo alla volta**, su `main`, preservando le modifiche altrui. O
 |---|---|---|---|
 | 1 | Censimento dei principali gestionali e delle fonti | [`01_censimento.md`](01_censimento.md) | **Completato** *(approvato; rivisto nel commit `44d206e`)* — 19 voci (18 famiglie + 6 cloud/AI recenti). Lacune residue riprese nel passo 2. |
 | 2 | Come ottenere concretamente i dati | [`02_esportazione.md`](02_esportazione.md) + [`schede/`](schede/) | **Completato** *(approvato; revisione nel commit `2896be7`)* — 24 schede (blocchi A, B, C), tabella comparativa e sintesi in `02_esportazione.md` §3 e §5. Tutte le procedure sono documentate, nessuna provata. Lacune principali: contratti e DPA cloud non pubblici, formati e schemi dei file non pubblicati, aree clienti riservate dei prodotti desktop. Revisione mirata (2026-12-05): eliminate le conclusioni più forti delle evidenze. Hydradent: modalità dell'export non accertata. XDENT: separata l'edizione sudafricana del manuale da quella italiana. CAES: manuale 2003 limitato a Horizon SQL, copia distinta da lettura. Necessità dell'assistenza: «non accertata» dove manca documentazione. |
-| 3 | Formati e contenuti dei dati ottenuti | [`03_formati.md`](03_formati.md) + sezione «Passo 3» nelle [`schede/`](schede/) + dettagli in [`formati/`](formati/) | **In corso** — avanzamento in `03_formati.md` §6 |
+| 3 | Formati e contenuti dei dati ottenuti | [`03_formati.md`](03_formati.md) + sezione «Passo 3» nelle [`schede/`](schede/) + dettagli in [`formati/`](formati/) | **Consegnato, da discutere** — 24 schede con sezione «Passo 3», matrice e sintesi in `03_formati.md` §3–§4, evidenze per il passo 4 in §5, segnalazioni in §7. Nessun export provato. Unico schema pubblico: API AlfaDocs; per gli altri solo FatturaPA è normato. Lacune principali: schemi degli export dichiarati (Open Kanino, Hydradent, AlfaDocs backup, DentalManager), leggibilità dei database locali (cifratura, credenziali), rappresentazione di odontogramma e metadati di firma, contratti e DPA cloud non pubblici. |
 | 4 | Verifica pratica delle evidenze | `04_verifiche.md` + aggiornamento schede | Non avviato |
 | 5 | Fattibilità del trasferimento e autonomia del dentista | `05_fattibilita.md` + aggiornamento schede | Non avviato |
 | 6 | Quadro comparativo finale | `06_quadro_comparativo.md` | Non avviato |

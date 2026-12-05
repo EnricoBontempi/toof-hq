@@ -1,6 +1,6 @@
 # Hydradent (MindBitLabs) — scheda di esportazione (Passo 2)
 
-**Blocco:** C · **Variante:** 100% cloud (web) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere
+**Blocco:** C · **Variante:** 100% cloud (web) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -58,3 +58,70 @@ Export «gratuitamente» [D]; tempi [N].
 1. Prova di 30 giorni con dati fittizi: eseguire l'export JSON e documentare schema, entità (agenda, odontogramma, piani, preventivi, pagamenti, consensi) e modalità di download dei file (non svolta).
 2. Testo definitivo dei Termini e DPA, quando pubblicati.
 3. Documentazione delle API pubbliche.
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** Hydradent (cloud: database Convex su AWS Irlanda, file su Backblaze B2 Francoforte), Italia; fornitore in fase di avvio · **Nessuna prova svolta**: la prova di 30 giorni richiede un account. **Termini provvisori:** i Termini (29/09/2026) sono dichiarati dal fornitore stesso «un template iniziale». Tutto ciò che segue vale per quel testo e va riverificato sulla versione definitiva.
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+| Fonte | Testo | Che cosa aggiunge |
+|---|---|---|
+| Termini §6 | «Il Cliente può **richiedere** in qualsiasi momento, gratuitamente, l'esportazione completa dei dati in formato strutturato (**JSON**); i file (radiografie, audio, PDF) si scaricano a parte» | Formato JSON per i dati; file separati. Il verbo «richiedere» non dice chi esegue l'export |
+| FAQ | «Export totale in formato JSON strutturato… **o PDF per cartelle e fatture**. L'export è disponibile anche dopo la fine del piano per almeno 90 giorni **in formato scaricabile**» | Seconda forma di uscita: PDF di cartelle e fatture |
+| FAQ («se Hydradent chiude») | «Procedura di emergency export documentata nei termini di servizio»; «Repository codice cliente disponibile come escrow per i piani Enterprise» | **Discrepanza:** i Termini del 29/09/2026 non contengono una procedura di emergency export, solo la frase del §6 |
+| DPIA v1.0 (19/05/2026), pagina «Sicurezza» | Fra le misure: «Export + cancellazione **self-service**»; per il rischio di lock-in: «Export totale art. 20 disponibile sempre (**JSON dump**)» e «Schema dati documentato in `docs/PROJECT_OVERVIEW.md`» | Indica un export eseguito dallo studio, ma senza menu né passaggi. Lo schema è citato come documento **interno al repository** del fornitore, non pubblicato |
+| Pagina «Sicurezza», tabella GDPR | «Esportazione completa dei dati **del paziente** (JSON, file a parte) — ✓ Attivo» | Export per singolo paziente (art. 15 e 20) |
+| Home | «API & webhook pubblici» (piano Studio: «API + webhook») | Nessuna documentazione delle API nella sitemap (17 URL); `/api/` è escluso in `robots.txt` |
+| FatturaPA | «generazione XML FatturaPA 1.2.2 per B2B»; per le spese sanitarie ai privati fatturazione senza SdI e invio al Sistema TS | Vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) |
+
+**Modalità dell'export: ancora non accertata, ma con indizi più forti che al passo 2.** La DPIA parla di export «self-service» e la FAQ di «formato scaricabile». I Termini usano invece «richiedere». Nessuna fonte indica menu, nomi dei file, struttura del JSON (un file o più file, un archivio unico o più archivi) o modalità di download dei file.
+
+**File gestiti, quindi potenzialmente presenti fra i «file a parte»:** DICOM (`.dcm`), JPG/PNG/HEIC/TIFF, video MP4, modelli 3D STL/OBJ/PLY/GLB, referti PDF e Word, audio delle visite (FAQ e home). Che si scarichino nel formato originale è plausibile [I], ma non è dichiarato.
+
+### P3.2 Struttura interna documentata
+
+Nessuno schema pubblico. Lo schema esiste come documento interno citato dalla DPIA (`docs/PROJECT_OVERVIEW.md`), non accessibile. Dal sito emerge il modello:
+- «cartella clinica FDI», «Schema dentale interattivo, parodontogramma a 6 siti, eventi per dente con storico, foto e RX legate al dente»;
+- dettatura vocale trascritta e proposta sullo schema dei denti («otturazione sul 46»);
+- agenda multi-operatore sincronizzata con Google Calendar;
+- fatturazione B2C sanitaria con bollo virtuale e opposizione al 730; anamnesi digitale; firma elettronica.
+
+**Tracciati in ingresso, da non confondere con l'export:** Hydradent importa CSV «con i formati di Esagono, Easy Dental, OrisDental, Dentista.it e generici» (FAQ). Le colonne non sono pubblicate.
+
+### P3.3 Contenuto per categoria
+
+Il codice **D** si basa su «esportazione completa dei dati» (Termini §6) e «Export totale» (FAQ, DPIA). Nessun elenco di entità.
+
+| Categoria | Codice | Evidenza |
+|---|---|---|
+| Anagrafiche | **D** | Termini §6 cita «anagrafiche pazienti» fra i dati del Cliente |
+| Agenda | **D** | Solo tramite l'«export totale» |
+| Anamnesi, diario, odontogramma | **D** | «cartelle cliniche» (Termini §6); PDF delle cartelle (FAQ). Rappresentazione degli eventi per dente nel JSON: N |
+| Prestazioni, listini, piani, preventivi | **D** | Solo tramite l'«export totale» |
+| Fatture, pagamenti, scadenze | **D** + PDF + FatturaPA (solo B2B) | «fatture» (Termini §6); PDF (FAQ) |
+| Immagini | **D** | «radiografie… si scaricano a parte» |
+| Consensi e allegati | **D** per i file (PDF, audio); dati di firma **N** | |
+
+### P3.4 Collegamenti fra dati
+
+Non documentati nell'export. Nel modello interno foto e radiografie sono «legate al dente». Come il JSON colleghi i record ai file scaricati a parte (nomi, percorsi, chiavi) è **[N]**, ed è la verifica più importante per un export con dati e file separati.
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Prova di 30 giorni con dati fittizi (passo 4). Eseguire l'export totale e quello per paziente e descrivere:
+   - menu;
+   - file JSON e loro schema;
+   - archivio dei file;
+   - chiavi di collegamento;
+   - presenza di agenda, odontogramma, piani, pagamenti, consensi e audio.
+2. Richiesta al fornitore di `docs/PROJECT_OVERVIEW.md` o di uno schema pubblico, e della documentazione delle API.
+3. Versione definitiva dei Termini e del DPA, con la «procedura di emergency export» citata nella FAQ.
+
+**Per dimostrare un limite effettivo:** nessuna esclusione dichiarata. I limiti oggi riguardano la **stabilità delle garanzie** (testo contrattuale provvisorio, fornitore in costituzione) e la **modalità** («richiedere» contro «self-service»), non i contenuti.
+
+**Fonti del passo 3 (lette integralmente il 2026-12-05):** https://hydradent.com/ ; https://hydradent.com/faq ; https://hydradent.com/termini (29/09/2026) ; https://hydradent.com/sicurezza ; https://hydradent.com/sicurezza/dpia (v1.0, 19/05/2026; nomi di persone non riportati) ; https://hydradent.com/sicurezza/sub-processori ; https://hydradent.com/sitemap.xml ; https://hydradent.com/robots.txt ; https://hydradent.com/blog/passare-da-orisdent-a-gestionale-cloud (vedi la segnalazione su OrisDent in [`03_formati.md`](../03_formati.md) §7).

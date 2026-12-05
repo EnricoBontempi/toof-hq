@@ -2,7 +2,7 @@
 
 **Missione:** Migrazioni dati ([`roadmap.md`](roadmap.md)) · **Base:** passo 1 [`01_censimento.md`](01_censimento.md) e passo 2 [`02_esportazione.md`](02_esportazione.md), approvati (revisione del passo 2 nel commit `2896be7`)
 **Data di consultazione delle fonti:** 2026-12-05
-**Stato:** IN CORSO — checkpoint 7/8 (vedi §6)
+**Stato:** CONSEGNATO, DA DISCUTERE — 24 schede, 8 checkpoint (vedi §6)
 
 ---
 
@@ -36,7 +36,58 @@ Fuori perimetro: prove operative (passo 4), fattibilità e difficoltà del trasf
 
 ## 3. Sintesi
 
-*(Da completare alla consegna.)*
+Sintesi delle 24 schede. Ogni affermazione rimanda alla matrice (§4) e alle sezioni «Passo 3» delle schede. **Nessun export è stato provato**: i risultati descrivono che cosa è documentato, non che cosa funziona.
+
+**1. Un solo schema pubblico.** Fra i gestionali censiti, l'unica struttura dati pubblicata è l'API di **AlfaDocs** (OpenAPI 3.0.0, versione 1.1.1), con identificativi e legami fra entità: `patientId`, `carePlanId`, `billId`. Anche lì mancano entità cliniche (anamnesi, odontogramma, parodontale, note) e le righe di fattura. Il **backup** di AlfaDocs (`data.xml` più file allegati) è un tracciato distinto dall'API. Se ne vede un campione pubblico parziale (uno screenshot), non uno schema. Per tutti gli altri prodotti, l'unico tracciato normato è **FatturaPA**.
+
+**2. Che cosa è documentato, in quattro gruppi** (alcuni prodotti stanno in più gruppi, per variante o percorso):
+- **Export completo dichiarato, con il formato nominato ma senza schema:**
+  - Open Kanino: XML + ZIP, obbligo nel DPA;
+  - Hydradent: JSON + file a parte, termini provvisori;
+  - AlfaDocs: backup `data.xml` + file;
+  - DentalManager: «formati universali»;
+  - Odontia: PDF dei documenti, fatture e report durante il contratto, formato di uso comune a fine contratto;
+  - Deskvibe: «formato aperto», legato alla garanzia dei 90 giorni.
+
+  In ognuno manca l'elenco delle entità. La formula contrattuale va letta con attenzione: Open Kanino e AlfaDocs parlano anche di «dati principali».
+- **Backup o database proprietario, ripristinabile nel programma d'origine:**
+  - XDENT;
+  - Windent;
+  - Horizon (InterBase/Firebird `.gdb`/`.gbk`);
+  - Dentina (SQL Server, dichiarato cifrato);
+  - ConfiDent (dichiarato cifrato);
+  - Dento (file FileMaker `temp*.fmp12`, accesso legato all'account);
+  - DrawDent Desktop;
+  - Dentus (SQL, cifratura dei pazienti senza consenso).
+
+  Non è documentato che altri programmi possano leggerli. Cifratura, credenziali e privilegi decidono la leggibilità prima ancora del formato.
+- **Solo export parziali, fiscali o statistici:**
+  - DentalOpera (XLS, tabelle statistiche);
+  - DrawDent Cloud (CSV di agenda, statistiche, UDI; Prima Nota);
+  - TGSpeedy (esportazioni contabili e PDF);
+  - i report di XDENT, UNO, Horizon Blue, FACILE.net;
+  - gli export per il commercialista di Windent.
+- **Nessun percorso documentato:** OrisDent, MIND, GipoDental, GestionaleDentale, Treatbase. DENTIX e ConfiDent hanno soltanto FatturaPA.
+
+**3. Copertura per categoria.**
+- **Fatture:** la categoria meglio descritta, quasi sempre solo come FatturaPA. Un file FatturaPA non contiene identificativi interni, denti, stato delle prestazioni né incassi effettivi. Per le prestazioni sanitarie ai privati non transita dallo SdI (vedi la [nota](formati/fatture_xml_e_sistema_ts.md)). Gli export per il Sistema TS (Dento, DrawDent, Odontia, TGSpeedy) sono dati fiscali per documento.
+- **Odontogramma:** nessun export documentato ne descrive la rappresentazione. Nell'API AlfaDocs è assente (A). La notazione FDI è dichiarata **a video** da DrawDent Cloud, Deskvibe, DentalManager e Hydradent; DentalOpera usa anche zone `OS`/`AS`/`AI`/`Q1–Q4`. In nessun file in uscita è documentata.
+- **Immagini:** i casi sono tre e vanno tenuti distinti.
+  - **dentro l'export:** AlfaDocs (`file_document_N`), Open Kanino (ZIP), Hydradent (file a parte); dichiarato, mai descritto il collegamento ai record;
+  - **riferimenti a file o archivi esterni:** Deskvibe (riferimenti DICOM), Horizon Blue («collegare file esterni»), XDENT (PACS «reference» o «copied»);
+  - **software radiografico separato:** Dentina, DENTIX (Imagex), FACILE.net (IMAGES.net).
+
+  Dento conserva probabilmente le immagini dentro i file FileMaker (inferenza).
+- **Consensi firmati:** quando sono inclusi compaiono come documenti (AlfaDocs `file_signed_document_N`; PDF in Dentina, Odontia, Hydradent). I **metadati di firma** (firma grafometrica cifrata, OTP, FEA) non sono documentati in nessun export.
+
+**4. Collegamenti fra dati.** A parte l'API AlfaDocs, nessun export documenta identificativi o chiavi fra paziente, piano, prestazione, fattura e file. Dove dati e file escono separati (AlfaDocs, Open Kanino, Hydradent), l'indice che lega i record ai file è la prima cosa da osservare in un campione.
+
+**5. Tre confusioni da evitare.**
+- **Tracciati di importazione:** quelli pubblicati da TGSpeedy (`USERS.CSV`, `TEMPLATES.CSV`), Hydradent e DrawDent descrivono che cosa il prodotto **accetta** in ingresso, non che cosa restituisce.
+- **Blog dei concorrenti:** sono pieni di indicazioni sugli export *altrui* (Hydradent su OrisDent, Treatbase su AlfaDocs). Restano indizi da verificare (§7).
+- **Clausole contrattuali:** «esportare tutti i dati» in un contratto (Open Kanino, Odontia, DentalManager, Hydradent) è una promessa, non una specifica.
+
+**6. Che cosa serve per andare avanti.** Le lacune sono di due tipi. Le prime richiedono un **campione con dati fittizi**: trasformerebbe molti D in S/C, in particolare per Open Kanino, Hydradent, AlfaDocs (backup), DentalManager, Dento e DrawDent Cloud. Le seconde richiedono **documenti o risposte del fornitore**: contratti e DPA non pubblici, schemi interni, chiavi di cifratura. L'elenco è al §5.
 
 ## 4. Matrice comparativa
 
@@ -77,10 +128,44 @@ Colonne di contenuto: **Anag.** anagrafiche · **Agenda** · **Clin.** anamnesi,
 | Deskvibe Dental AI Suite — cloud | Riesportazione assistita (solo garanzia 90 gg); export contabili e radiologico; report Excel/PDF generati dall'agente AI | «Formato aperto e strutturato» non nominato; tracciati contabili non descritti | Nessuna (modello a video: FDI, diario SOAP, lastre con riferimenti DICOM) | N | D (Google Calendar) | N | N | D (export contabili) | N (riferimenti DICOM: incluse o referenziate N) | N | Solo nel modello interno | [scheda](schede/deskvibe.md#passo-3--formati-e-contenuti) |
 | odontia.cloud — cloud | Export autonomo di documenti, fatture e report (contratto); export su richiesta entro 90 gg dalla cessazione | PDF dei documenti dei pazienti; XML FatturaPA; XML dei dati inviati al Sistema TS; «formato elettronico di uso comune» a fine contratto | Solo file normati | N / D a fine contratto | N / D a fine contratto | D (PDF) / D a fine contratto | N / D a fine contratto | D + S (FatturaPA, TS) | N / D a fine contratto | D (PDF) | Solo nel modello interno (dente, superficie, storico) | [scheda](schede/odontia.md#passo-3--formati-e-contenuti) |
 | GestionaleDentale.it / GesDent — cloud | Nessun percorso documentato (rinvio alla demo) | — | Nessuna | N | N | N | N | N (FatturaPA plausibile) | N | N (PDF plausibile) | — | [scheda](schede/gestionaledentale_gesdent.md#passo-3--formati-e-contenuti) |
+| DentalManager — cloud | Export previsto dal contratto (§2.1) e dalla FAQ | «Formati file universali / standard» non nominati; PDF di piani e preventivi; XML FatturaPA | Solo FatturaPA (modello a video: FDI, odontogramma 2D/3D, viewer DICOM) | D | D | D | D + PDF | S + D | D (DICOM originali N) | D | Solo nel modello interno | [scheda](schede/dentalmanager.md#passo-3--formati-e-contenuti) |
+| Hydradent — cloud (termini provvisori) | Export totale (Termini §6: «richiedere»; DPIA: «self-service»); export per paziente | **JSON** («JSON dump») + file a parte (DICOM, immagini, STL/OBJ/PLY/GLB, MP4, PDF, Word, audio); PDF di cartelle e fatture; FatturaPA solo B2B | Schema citato come documento interno (`docs/PROJECT_OVERVIEW.md`), non pubblico; CSV documentati solo in ingresso | D | D | D (eventi per dente nel JSON N) | D | D + PDF + S (B2B) | D | D (file); dati di firma N | Foto e RX «legate al dente» nel modello interno; collegamento JSON → file N | [scheda](schede/hydradent.md#passo-3--formati-e-contenuti) |
+| Treatbase — cloud | Nessun percorso documentato (API «non pubblicamente elencate») | — | Nessuna | N | N | N | N | N | N | N | — | [scheda](schede/treatbase.md#passo-3--formati-e-contenuti) |
 
 ## 5. Evidenze da acquisire nel passo 4
 
-*(Elenco consolidato alla consegna; per ora vedi le sezioni P3.5 delle schede trattate.)*
+Elenco consolidato dalle sezioni P3.5 delle schede. Nessuna di queste attività è stata svolta: spettano al passo 4. Vincoli da mantenere: solo **dati fittizi**, nessun archivio reale di pazienti, nessuna credenziale pubblicata. Le priorità indicano quanto ciascuna evidenza ridurrebbe l'incertezza sul formato, non un giudizio sui prodotti.
+
+**A. Export da account o prova cloud con dati fittizi.** Un caso di prova uguale per tutti: un paziente con anamnesi, odontogramma, piano accettato, fattura, incasso, radiografia, consenso firmato.
+
+| Priorità | Prodotto | Che cosa osservare | Requisito |
+|---|---|---|---|
+| Alta | Open Kanino (FREE) | Export da `Impostazioni → Account`: tabelle XML e schema, struttura dello ZIP, riferimenti record → file, odontogramma, firme; «dati principali» o tutto | Registrazione gratuita |
+| Alta | Hydradent | Export totale e per paziente: file JSON e schema, archivio dei file, chiavi di collegamento, modalità (self-service o a richiesta) | Prova di 30 giorni senza carta |
+| Alta | AlfaDocs | Backup: le 23 sezioni di `data.xml`, `data.zip`, tipo reale degli allegati; confronto app/backup per odontogramma, immagini e firme; separatore e codifica del CSV fatture; risposte API mancanti (`bills/{billId}`, `stream`) | Account di prova |
+| Media | DentalManager | Nomi dei «formati universali», entità, DICOM originali, consensi | Prova di 30 giorni |
+| Media | DrawDent Cloud | Colonne dei CSV (agenda, statistiche, UDI) e della Prima Nota; esistenza di export di anagrafiche e piani | Prova di 30 giorni |
+| Media | Odontia | Funzioni di export reali, formati di report e fatture, XML TS | Prova di 7 giorni con carta |
+| Media | GipoDental, GestionaleDentale | Funzioni di export e formati (GestionaleDentale rimanda esplicitamente alla demo) | Prova o demo |
+| Bassa | DentalOpera NEXT, Deskvibe, MIND, Treatbase | Pulsanti attuali e colonne (DentalOpera); export oltre la garanzia (Deskvibe); funzioni di export (MIND, Treatbase) | Demo su richiesta o con verifica del fornitore |
+
+**B. Installazioni locali con dati fittizi.**
+
+| Priorità | Prodotto | Che cosa osservare |
+|---|---|---|
+| Alta | Dento (download gratuito) | `Esporta dati`: elenco dei `temp*.fmp12`, tabelle e campi con FileMaker Pro, privilegi dell'account dello studio, immagini nei campi contenitore |
+| Alta | Horizon Blue (demo pubblica) | File Firebird attuali, utility di salvataggio, leggibilità con strumenti Firebird generici, posizione di immagini e firmati; Studio D a parte |
+| Media | ConfiDent (demo di 30 giorni) | File del database e cifratura, menu di stampa ed export |
+| Media | DrawDent Desktop, XDENT (edizione italiana), Windent, Dentus, FACILE.net, Dentina, UNO | Formato del backup, motore e cifratura, export di report ed elenchi, dove stanno le immagini (dentro il backup, file esterni, software radiografico) |
+
+**C. Documenti e risposte scritte dei fornitori** (da chiedere nel passo 4 o 5, secondo la roadmap):
+- **Contratti SaaS e DPA non pubblici:** Deskvibe, GestionaleDentale, Treatbase, DentalOpera, MIND, GipoDental, OrisDent (licenza Q, SaaS Air), TGSpeedy, Dentus.
+- **Schemi e dizionari dati:** `data.xml` di AlfaDocs; schema XML di Open Kanino; `docs/PROJECT_OVERVIEW.md` di Hydradent; tracciato del servizio art. 8.5 di XDENT; schema Firebird di Horizon.
+- **API:** documentazione di Hydradent, Deskvibe, Treatbase, GipoDental.
+- **Cifratura e accesso:** chiavi e possibilità di export decifrato per Dentina, ConfiDent, Dentus; credenziali FileMaker per Dento.
+- **Verifica di affermazioni di terzi:** menu di export di OrisDent citato da Hydradent (§7).
+
+**D. Fonte normativa:** tracciato ufficiale vigente del Sistema TS (portale non raggiunto in questo passo), se servirà al passo 5.
 
 ## 6. Avanzamento
 
@@ -94,11 +179,16 @@ Ordine e raggruppamento dei checkpoint come al passo 2.
 | 4 | Dentina, MIND, GipoDental | Completato | `11d0f72` |
 | 5 | DentalOpera, Dento, DrawDent | Completato | `764f943` |
 | 6 | TGSpeedy, Dentus, Open Kanino | Completato | `314e3af` |
-| 7 | Deskvibe Dental, Odontia, GestionaleDentale/GesDent | Completato | (questo commit) |
-| 8 | DentalManager, Hydradent, Treatbase | Da fare | — |
+| 7 | Deskvibe Dental, Odontia, GestionaleDentale/GesDent | Completato | `ca30c03` |
+| 8 | DentalManager, Hydradent, Treatbase + chiusura (sintesi, evidenze per il passo 4) | Completato | (commit di consegna) |
 
-**Ricerche incomplete aperte:** XDENT — nessuna fonte italiana sul formato; OrisDent — area clienti riservata; Windent — sito non leggibile da client automatico in questo passo, area «Riservato»; UNO e ConfiDent — nessuna documentazione tecnica pubblica; CAES — schema Firebird non pubblicato, Studio D senza motore dichiarato; FACILE.net e DENTIX — siti non inclusi tra gli host di questa sessione (contenuti del passo 2), nessuna fonte tecnica in rete; Dentina — livello della cifratura non documentato; MIND — DPA non pubblico; GipoDental — nessun help center pubblico; DentalOpera — colonne degli XLS e conferma dei pulsanti in NEXT non verificabili senza account; Dento — tabelle FileMaker e privilegi non pubblicati; DrawDent — formato del backup Desktop non dichiarato, pagina di confronto non riscaricata (connessione interrotta); TGSpeedy — scaricabilità del pacchetto di conservazione ed export delle griglie non documentati; Dentus — motore e backup non dichiarati (pagine rilette dopo l'aggiunta dell'host); Open Kanino — schema XML e struttura dello ZIP non pubblicati, export non provato senza account; Deskvibe — ToS SaaS non pubblici, letture automatiche interrotte per la clausola anti-bot del sito; Odontia — formati di «report» e dell'export a fine contratto non nominati; GestionaleDentale — il fornitore rimanda alla demo; Sistema TS — tracciato ufficiale non letto (portale non raggiunto).
+**Ricerche incomplete aperte:** XDENT — nessuna fonte italiana sul formato; OrisDent — area clienti riservata; Windent — sito non leggibile da client automatico in questo passo, area «Riservato»; UNO e ConfiDent — nessuna documentazione tecnica pubblica; CAES — schema Firebird non pubblicato, Studio D senza motore dichiarato; FACILE.net e DENTIX — siti non inclusi tra gli host di questa sessione (contenuti del passo 2), nessuna fonte tecnica in rete; Dentina — livello della cifratura non documentato; MIND — DPA non pubblico; GipoDental — nessun help center pubblico; DentalOpera — colonne degli XLS e conferma dei pulsanti in NEXT non verificabili senza account; Dento — tabelle FileMaker e privilegi non pubblicati; DrawDent — formato del backup Desktop non dichiarato, pagina di confronto non riscaricata (connessione interrotta); TGSpeedy — scaricabilità del pacchetto di conservazione ed export delle griglie non documentati; Dentus — motore e backup non dichiarati (pagine rilette dopo l'aggiunta dell'host); Open Kanino — schema XML e struttura dello ZIP non pubblicati, export non provato senza account; Deskvibe — ToS SaaS non pubblici, letture automatiche interrotte per la clausola anti-bot del sito; Odontia — formati di «report» e dell'export a fine contratto non nominati; GestionaleDentale — il fornitore rimanda alla demo; DentalManager — «formati universali» non nominati; Hydradent — schema solo interno, API non documentate, termini provvisori; Treatbase — nessun documento tecnico o contrattuale pubblico; Sistema TS — tracciato ufficiale non letto (portale non raggiunto).
 
 ## 7. Correzioni e segnalazioni sui passi precedenti
 
-Nessuna finora.
+Nessun errore dei passi 1 e 2 è stato trovato in modo da richiedere una correzione. Segnalazioni (il censimento approvato e il passo 2 non sono stati modificati):
+
+1. **OrisDent, indizio di terzi.** Il blog di Hydradent (07/05/2026) descrive un menu `Strumenti → Esportazione dati → CSV o XML` di OrisDent. Non indica variante e versione e non è confermato dal fornitore. Il passo 2 («nessuna procedura pubblicamente documentata» dal fornitore) resta corretto. L'indizio è annotato nella scheda e va verificato nel passo 4.
+2. **Hydradent, discrepanza interna del fornitore.** La FAQ cita una «procedura di emergency export documentata nei termini di servizio», ma i Termini del 29/09/2026 contengono solo la frase del §6. La DPIA parla di export «self-service», i Termini di «richiedere». Il passo 2 aveva già segnato la modalità come non accertata.
+3. **TGSpeedy, completamento.** Le voci della maschera «Esportazioni contabili», indicate come non note al passo 2, risultano da uno screenshot del fornitore e sono tutte fiscali o contabili. È un'aggiunta, non una correzione.
+4. **Dentus, metodo.** Nel checkpoint 6 la sezione è stata scritta senza poter rileggere `dentus.it`. Nel checkpoint 7, dopo l'aggiunta dell'host, le frasi citate sono state confermate.

@@ -1,6 +1,6 @@
 # Treatbase (Treatbase S.r.l.) — scheda di esportazione (Passo 2)
 
-**Blocco:** C · **Variante:** 100% cloud con AI vocale («Delphi») · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune ampie, da discutere
+**Blocco:** C · **Variante:** 100% cloud con AI vocale («Delphi») · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune ampie, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -47,3 +47,44 @@ Non noti.
 1. Domanda a Treatbase S.r.l.: «Lo studio può esportare da sé l'intero archivio (anagrafiche, agenda, cartella e charting parodontale, piani, preventivi, fatture, incassi, consensi, documenti, registrazioni o trascrizioni vocali)? In quale formato? Esistono API (FHIR?) accessibili al cliente? Cosa prevede il contratto alla cessazione?».
 2. Copia del contratto e del DPA.
 3. Demo con dati fittizi.
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** Treatbase (cloud con AI vocale), Italia · **Nessuna prova svolta**: solo demo su prenotazione. Host `www.treatbase.com` aggiunto all'ambiente di ricerca il 2026-12-05. Riletti: home, sitemap italiana e sei articoli del blog.
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+Nessun percorso di export di Treatbase è documentato: niente backup scaricabile, export, API pubblica o contratto. Il fornitore dichiara: «Le informazioni su disponibilità e dettagli tecnici delle integrazioni API **non sono pubblicamente elencate** sul nostro sito» (articolo «API gestionale odontoiatrico»).
+
+**Il blog non descrive il prodotto.** Gli articoli raccontano come esportare **dagli altri** gestionali e come valutare un'API in generale:
+- l'articolo su AlfaDocs (10/11/2026) attribuisce formati «tipici» di esportazione (CSV, Excel, PDF, XML, file originali) per famiglia di dati;
+- l'articolo sulle API elenca requisiti generali (FHIR R4, SMART-on-FHIR, OAuth2, webhook HMAC, specifica OpenAPI, sandbox);
+- l'articolo sul backup (14/11/2026) cita come buona pratica che «l'igienista vede le cartelle, non l'export completo del database».
+
+Nessuna di queste frasi dice che Treatbase offra quei formati o quelle interfacce: non sono contate come evidenze. Quanto ai formati attribuiti ad AlfaDocs, si tratta di indicazioni generiche di un concorrente, meno precise di quanto documentato nella [scheda AlfaDocs](alfadocs.md#passo-3--formati-e-contenuti). Non correggono quella scheda.
+
+### P3.2 Struttura interna documentata
+
+Nessuna. Dal sito emergono solo le aree funzionali: cartella clinica, charting parodontale dettato a voce (con BOP e soglie), calendario, fatturazione, promemoria, consensi archiviati «in forma digitale insieme alla cartella del paziente».
+
+### P3.3 Contenuto per categoria
+
+Tutte le categorie: **N**.
+
+### P3.4 Collegamenti fra dati
+
+Non documentati.
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Domanda scritta a Treatbase S.r.l.: export disponibili allo studio (formati, entità), API accessibili al cliente e loro specifica, clausole contrattuali di uscita.
+2. Demo con dati fittizi (passo 4).
+3. Contratto e DPA.
+
+**Per dimostrare un limite effettivo:** nessun elemento disponibile.
+
+**Fonti del passo 3 (lette integralmente il 2026-12-05):** https://www.treatbase.com/ ; https://www.treatbase.com/sitemap_it.xml ; https://www.treatbase.com/blog/api-gestionale-odontoiatrico ; https://www.treatbase.com/blog/backup-dati-studio-dentistico ; https://www.treatbase.com/blog/migrazione-dati-gestionale-dentistico ; https://www.treatbase.com/blog/importare-dati-da-alfadocs ; https://www.treatbase.com/blog/parodontogramma-digitale ; https://www.treatbase.com/blog/sicurezza-dati-studio-dentistico.

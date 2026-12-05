@@ -1,6 +1,6 @@
 # DentalManager (THINKATIVE) — scheda di esportazione (Passo 2)
 
-**Blocco:** C · **Variante:** 100% cloud (web `manager.dental`) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere
+**Blocco:** C · **Variante:** 100% cloud (web `manager.dental`) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -50,3 +50,53 @@ Export incluso nel servizio secondo i Termini [D]; tempi [N].
 **Verifiche necessarie:**
 1. Prova di 30 giorni con i dati di prova precaricati: verificare menu, formati e completezza degli export (non svolta, richiede registrazione).
 2. Domanda a THINKATIVE: «Quali "formati universali" usa l'export e quali entità copre (odontogramma, immagini DICOM, consensi firmati)? Per quanto tempo restano accessibili i dati dopo la cessazione?».
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** DentalManager (cloud, `manager.dental`), Italia · **Nessuna prova svolta**: la prova di 30 giorni richiede registrazione. Home e termini riletti il 2026-12-05; la sitemap non risponde.
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+| Percorso | Natura | Formato | Evidenza |
+|---|---|---|---|
+| Export previsto dal contratto (Termini §2.1) | «possibilità di esportare i propri dati durante tutta la durata del contratto» | «formati file universali», non nominati | Termini (dicembre 2024) |
+| Export prima della cancellazione | Dichiarazione FAQ | «tutti i tuoi dati in formati standard», non nominati | Home, FAQ |
+| Piani di cura e preventivi | Documenti | **PDF** («Piani di cura con preventivi automatici e export PDF») | Home; Termini, allegato A |
+| Fatture | Documenti fiscali | **XML FatturaPA** («Formato ufficiale per SDI»); integrazione Sistema TS. Vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Home; Termini, allegato A |
+| Backup giornaliero del fornitore | Copia di continuità | Non consegnata | Termini §2.1 |
+
+### P3.2 Struttura interna documentata
+
+- **S** solo per FatturaPA.
+- Nessuno schema degli export «universali». Dal sito emerge il modello a video: «Odontogramma FDI con stato ogni dente», odontogramma 2D e 3D, «DICOM Viewer integrato» per panoramiche e immagini diagnostiche, cartelle «con storico, immagini diagnostiche, pianificazioni e firma digitale dei consensi», farmaci e terapie, ricerca per tessera sanitaria.
+
+### P3.3 Contenuto per categoria
+
+| Categoria | Codice | Evidenza |
+|---|---|---|
+| Anagrafiche | **D** | «tutti i tuoi dati in formati standard» (FAQ), formato N |
+| Agenda | **D** | Idem |
+| Anamnesi, diario, odontogramma | **D** | Idem. Rappresentazione dell'odontogramma 2D/3D nell'export: N |
+| Prestazioni, listini, piani, preventivi | **D** + PDF | PDF dei piani e preventivi; dati strutturati secondo la FAQ |
+| Fatture, pagamenti, scadenze | **S** (FatturaPA) + **D** | |
+| Immagini | **D** | Generico «tutti i tuoi dati». Non è noto se i file DICOM originali siano inclusi |
+| Consensi e allegati | **D** | Idem. Formato della firma digitale dei consensi: N |
+
+Il codice **D** discende da una frase generica del contratto e della FAQ. Non ci sono elenchi di entità.
+
+### P3.4 Collegamenti fra dati
+
+Non documentati negli export. Nel modello interno: paziente → cartella (storico, immagini, piani, consensi) → odontogramma FDI per dente → preventivo → fattura.
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Prova di 30 giorni con i dati dimostrativi precaricati (passo 4): menu di export, nomi dei «formati universali», entità, presenza di immagini DICOM e consensi firmati.
+2. Domanda a THINKATIVE: l'export è self-service o lo produce il fornitore? Con quali formati e quale schema? Per quanto tempo restano accessibili i dati dopo la cessazione di un abbonamento pagato?
+
+**Per dimostrare un limite effettivo:** nessuna categoria è esclusa. Un limite andrebbe dimostrato sull'export reale (punto 1).
+
+**Fonti del passo 3 (2026-12-05):** https://www.dentalmanager.it/ ; https://www.dentalmanager.it/terms.html.
