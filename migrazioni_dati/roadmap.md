@@ -1,6 +1,6 @@
 # Migrazioni dati — Roadmap di ricerca
 
-**Stato:** roadmap definita; ricerca non avviata.  
+**Stato:** passo 1 consegnato, da discutere.  
 **Repository:** `EnricoBontempi/toof-hq`, branch `main`.  
 **Ambito:** principali gestionali odontoiatrici usati in Italia, distinguendo prodotti, versioni ed edizioni cloud/locali.
 
@@ -29,7 +29,7 @@ Si lavora **un passo alla volta**, su `main`, preservando le modifiche altrui. O
 
 | Passo | Attività | Consegna prevista | Stato |
 |---|---|---|---|
-| 1 | Censimento dei principali gestionali e delle fonti | `01_censimento.md` | Non avviato |
+| 1 | Censimento dei principali gestionali e delle fonti | [`01_censimento.md`](01_censimento.md) | Consegnato, da discutere — lacune principali: manuali ed export dietro login per i principali on-premise (XDENT, OrisDent, Windent, UNO, ConfiDent); `orisline.com`, `dentaltrey-uno.it`, `mlsw.com` e `developers.alfadocs.cloud` non leggibili con accesso automatizzato al 2026-12-05; contratti SaaS/DPA non pubblici per vari cloud (eccetto AlfaDocs, Open Kanino e alcuni nuovi entranti); copertura percentuale del mercato non quantificabile. |
 | 2 | Come ottenere concretamente i dati | `02_esportazione.md` + schede per gestionale | Non avviato |
 | 3 | Formati e contenuti dei dati ottenuti | `03_formati.md` + aggiornamento schede | Non avviato |
 | 4 | Verifica pratica delle evidenze | `04_verifiche.md` + aggiornamento schede | Non avviato |
