@@ -41,6 +41,9 @@ Fuori perimetro: progettazione di importatori, codice di Toof, business plan. Il
 | [Dento](schede/dento.md) — FileMaker locale/LAN | **Sì, parziale/proprietaria:** `Impostazioni > Dati studio > Esporta dati` → circa 29–34 file `temp*.fmp12` in Documenti; XML fatture; tracciati TS txt/csv/xlsx | Nessun fornitore (licenza gratuita senza manutenzione); programmatori terzi a pagamento | File FileMaker `.fmp12`, pensati per la reimportazione in Dento | Leggibili solo con FileMaker e forse protetti da password; il manuale studio personalizzato non viene esportato | Forum assistenza-dento, blog, licenza PDF (letta) | Contenuto dei file, credenziali, immagini/documenti |
 | [DrawDent Desktop](schede/drawdent.md) — Windows locale | Backup degli archivi (menu/formato [N]); XML fatture; Excel TS (ANDI Brain); Excel UDI; PDF di cartelle/odontogrammi/piani | Assistenza gratuita; estrazione non descritta | Backup proprietario [I]; XML/Excel/PDF parziali | Nessun export completo in formato aperto | il-software.it (pagina Desktop, confronto versioni) | Motore DB, formato backup |
 | [DrawDent Cloud](schede/drawdent.md) — Cloud | Parziale: CSV agenda filtrata, CSV statistiche prestazioni, Prima Nota in Excel, CSV UDI, PDF | Non descritta in uscita | CSV/Excel/PDF parziali | Clinica e allegati non esportabili in modo documentato; contratto non pubblico; disdetta libera | il-software.it (pagina Cloud, FAQ) | Export completo, sorte dei dati dopo la disdetta |
+| [TGSpeedy](schede/tgspeedy.md) — client Windows con dati presso il fornitore | Parziale: XML fatture emesse e ricevute (`Orologio > Operazioni > Funzioni contabili > Esportazioni contabili`); PDF massivi dei documenti di incasso; sincronizzazione dell'agenda futura con Google Calendar; JPG da DVD DICOM | Probabilmente necessaria per l'archivio (dati sui server del fornitore); servizio documentato solo per il recupero in ingresso, su offerta | XML/PDF parziali | Nessun export di anagrafiche, cartella o immagini documentato; contratto non pubblico | Documentazione tecnica pubblica tgspeedy.it, pagine attivazione e prezzi | Export completo, condizioni di uscita, contratto |
+| [Dentus](schede/dentus.md) — Java locale/NAS/cloud | Nessuna documentata (solo backup «semplice e rapido» dichiarato) | Probabile | [N] | Database SQL con campi cifrati; nessun manuale o contratto pubblico | dentus.it (caratteristiche, prezzi, moduli) | Tutto: formato del backup, export, contratto |
+| [Open Kanino](schede/open_kanino.md) — Cloud | **Sì, documentata contrattualmente:** `Impostazioni → Account` (account principale) → tabelle in XML + immagini e documenti in ZIP; export delle tabelle in un «formato universale» | Non necessaria; assistenza per ciò che non si può fare da soli | XML + ZIP | Non provata; i T&C parlano anche di «dati principali»; schema XML non pubblico; dati conservati 90 giorni dopo una cessazione non richiesta | DPA v2.1 (24/11/2026) e T&C (09/10/2026) letti integralmente | Schema XML, completezza (odontogramma, firme), disponibilità nel piano FREE |
 
 ## 4. Avanzamento
 
@@ -50,8 +53,8 @@ Fuori perimetro: progettazione di importatori, codice di Toof, business plan. Il
 | 2 | Windent, UNO, ConfiDent | Completato | `2e20251` |
 | 3 | Horizon Blue/Studio D, FACILE.net, DENTIX | Completato | `c16bca6` |
 | 4 | Dentina, MIND, GipoDental | Completato | `89441d2` |
-| 5 | DentalOpera, Dento, DrawDent | Completato | *(questo commit)* |
-| 6 | TGSpeedy, Dentus, Open Kanino | Da fare | — |
+| 5 | DentalOpera, Dento, DrawDent | Completato | `e1cb187` |
+| 6 | TGSpeedy, Dentus, Open Kanino | Completato | *(questo commit)* |
 | 7 | Deskvibe Dental, Odontia, GestionaleDentale/GesDent | Da fare | — |
 | 8 | DentalManager, Hydradent, Treatbase | Da fare | — |
 
