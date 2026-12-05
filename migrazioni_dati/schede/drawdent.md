@@ -1,6 +1,6 @@
 # DrawDent Desktop / DrawDent Cloud (Il-Software.it) — scheda di esportazione (Passo 2)
 
-**Blocco:** B · **Varianti (tenute separate):** **Desktop** (Windows, licenza perpetua, dati in locale) e **Cloud** (browser, Aruba Italia) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere
+**Blocco:** B · **Varianti (tenute separate):** **Desktop** (Windows, licenza perpetua, dati in locale) e **Cloud** (browser, Aruba Italia) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -81,3 +81,75 @@ Non noti per l'estrazione.
 1. Domanda a Il-Software: «Per Desktop: quale motore di database e in quale formato è il backup? Esiste un export completo in CSV/Excel? Per Cloud: lo studio può scaricare l'intero archivio (pazienti, agenda, diario, odontogramma, piani, preventivi, fatture, incassi, allegati, consensi firmati)? Cosa accade ai dati dopo la disdetta e con quali tempi e costi li consegnate?».
 2. Prova gratuita Cloud di 30 giorni con dati fittizi, per verificare gli export CSV (richiede registrazione: non svolta).
 3. Copia del contratto Cloud e del DPA.
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** DrawDent Desktop (Windows, licenza perpetua) e DrawDent Cloud, Italia. Le due varianti sono tenute separate · **Nessuna prova svolta.** Le pagine prodotto sono state rilette il 2026-12-05. La pagina di confronto delle versioni (letta con il browser nel passo 2) non è stata riscaricata: connessione interrotta.
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+**Desktop**
+
+| Percorso | Natura | Formato | Evidenza |
+|---|---|---|---|
+| Backup | **Copia ripristinabile** degli «archivi del gestionale», conservabile su disco esterno, rete o cartella sincronizzata | Motore, file e cifratura **[N]**. Una ricerca web del 2026-12-05 non ha trovato fonti tecniche | FAQ pagina Desktop |
+| Fatturazione elettronica | Documento fiscale | **XML FatturaPA** da caricare sul portale dello studio («Nei casi in cui è prevista la fattura elettronica») | Pagina Desktop |
+| Sistema TS | Tracciato di scambio | «file **Excel** compatibile con la piattaforma ANDI "Brain Servizi"» | Pagina Desktop |
+| Registro UDI | Elenco | «Export automatico **Excel**» | Pagina Desktop |
+| Stampe | Documenti | PDF di cartelle, odontogrammi, piani, preventivi, consensi, ricevute (passo 2) | Pagina Desktop |
+
+**Cloud**
+
+| Percorso | Natura | Formato | Evidenza |
+|---|---|---|---|
+| Agenda → ricerca | Elenco filtrato (paziente, periodo, operatore, sala, stato; futuri, passati, disdette, no-show) | **CSV** | Pagina Cloud |
+| Statistiche prestazioni | Aggregato per categoria, paziente, operatore, stato, periodo | **CSV** | Pagina Cloud |
+| Prima Nota (movimenti) | Elenco | «formato compatibile con Excel» | Pagina Cloud |
+| Registro UDI | Singolo record o lista filtrata | **CSV** | Pagina Cloud |
+| Ricette, note, diario/timeline, preventivi | Documenti | PDF | Pagina Cloud |
+| Sistema TS | Trasmissione diretta; ricevute dei protocolli scaricabili | Non indicato | Pagina Cloud (passo 2) |
+| Backup giornalieri del database | Copia di continuità presso il fornitore (Aruba) | Nessuna indicazione che lo studio riceva file | Pagina Cloud |
+
+### P3.2 Struttura interna documentata
+
+Nessun tracciato e nessuna colonna degli export CSV o Excel. Le pagine descrivono però **campi a video**, utili per sapere che cosa cercare in un campione:
+- **Registro UDI (Desktop):** nome e cognome del paziente, tipo di dispositivo, codice UDI completo, data di acquisto, data dell'intervento. **(Cloud):** UDI-DI, UDI-PI, lotto, seriale, scadenza, paziente, operatore, data di utilizzo, zona clinica, consegna della tessera impianto, etichetta o QR allegati (immagine o PDF) con **hash SHA-256**.
+- **Odontogramma (Cloud):** registrazioni collegate all'«elemento **FDI** o alla zona clinica»; dentizione permanente, decidua o mista; superfici, radici, canali, impianti; stati «preesistenti, cure da fare, in corso, eseguite o annullate»; collegamento automatico al Piano di cura. Esempio del fornitore: «carie MOD sul dente 26», con superfici mesiale, occlusale e distale. **(Desktop):** «codici personalizzabili» e storico per dente.
+- **Prestazioni (Cloud):** archivio filtrabile per stato, categoria, operatore, «origine clinica», ambito, periodo; prezzi dedicati o sconti memorizzati nel preventivo.
+- **Laboratorio (Cloud):** allegati STL, OBJ, PLY, ZIP, fotografie, PDF, dichiarazioni di conformità, ciascuno con hash SHA-256.
+- **Consensi (Cloud):** firma grafica con dito o pennino, in studio o tramite link; il fornitore precisa che non è presentata come firma elettronica avanzata o digitale. **(Desktop):** documento firmato salvato «con data e ora» nella cartella del paziente.
+- **Documenti (Desktop):** radiografie «con data e descrizione», PDF, Word, JPEG collegati al paziente.
+
+### P3.3 Contenuto per categoria
+
+| Categoria | Desktop | Cloud |
+|---|---|---|
+| Anagrafiche | **D** nel backup (formato N) | **N**: nessun export di anagrafiche citato |
+| Agenda | **D** nel backup | **D** CSV degli elenchi filtrati (colonne N) |
+| Anamnesi, diario, odontogramma | **D** nel backup; PDF per la stampa | **N** come dati strutturati; PDF di diario e note |
+| Prestazioni, listini, piani, preventivi | **D** nel backup; PDF | **D** CSV delle statistiche prestazioni (aggregato); preventivi in PDF |
+| Fatture, pagamenti, scadenze | **D** XML FatturaPA; Excel per il TS; backup | **D** Prima Nota in formato Excel; fatture N |
+| Immagini | **D** archiviate nella scheda; estrazione N | **D** archiviate nella scheda; estrazione N |
+| Consensi e allegati | **D** archiviati con data e ora; estrazione N | **D** archiviati; estrazione N |
+
+Per il Desktop, «**D** nel backup» significa soltanto che il backup copia «gli archivi del gestionale». Non è documentato che cosa contengano, né che un altro programma possa leggerli.
+
+### P3.4 Collegamenti fra dati
+
+Gli identificativi negli export non sono documentati. Il modello dichiarato (Cloud) collega paziente → odontogramma (elemento FDI, superfici) → Piano di cura → preventivo; prestazioni → operatore; dispositivo UDI → paziente, operatore, data e zona clinica; allegati → hash SHA-256. Non è noto se i CSV riportino codici del paziente o della prestazione, o solo testi [N].
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Desktop: menu e file del backup (motore di database, estensione, cifratura). Si può chiedere al fornitore oppure osservare un'installazione di prova con dati fittizi.
+2. Cloud: colonne dei CSV (agenda, statistiche, UDI) e della Prima Nota; esistenza di un export di anagrafiche, piani e fatture. Serve una prova di 30 giorni con dati fittizi, rimandata al passo 4.
+3. Per entrambi: come si estraggono in blocco immagini, allegati e consensi firmati, e con quali nomi e metadati.
+
+**Per dimostrare un limite effettivo:**
+- Nessuna categoria è dichiarata esclusa dall'export. L'esclusione esplicita della pagina Cloud («Non è previsto il trasferimento dello storico clinico, degli appuntamenti, dei documenti o delle fatture») riguarda l'**importazione in ingresso**, non l'uscita, e non va letta come limite dell'export.
+- Per sostenere che i dati clinici del Cloud non escono in forma strutturata servono la verifica 2 o una dichiarazione del fornitore.
+
+**Fonti del passo 3 (rilette integralmente il 2026-12-05):** https://www.il-software.it/gestionale-studio-dentistico-DrawDent-Cloud.html; https://www.il-software.it/software_dentisti.htm. Ricerca web sul formato di backup: nessun risultato pertinente.

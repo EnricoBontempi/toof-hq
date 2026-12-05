@@ -1,6 +1,6 @@
 # Dento (progetto di Germano Usoni) — scheda di esportazione (Passo 2)
 
-**Blocco:** B · **Varianti:** runtime FileMaker monoutente (Mac e Windows); multiutenza in LAN con FileMaker Pro / FileMaker Server · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere
+**Blocco:** B · **Varianti:** runtime FileMaker monoutente (Mac e Windows); multiutenza in LAN con FileMaker Pro / FileMaker Server · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dall'autore (sito, blog, forum), non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -82,3 +82,71 @@ Problemi documentati:
 1. Su un'installazione con dati fittizi: eseguire `Esporta dati` ed elencare i `temp*.fmp12` (tabelle, campi, eventuale password). Verificare se FileMaker Pro li apre e li esporta in CSV/XLSX.
 2. Dove sono salvate immagini e documenti del paziente (contenitori interni o file esterni).
 3. Domanda all'autore o al programmatore di riferimento: «È possibile ottenere un'esportazione in formato aperto (CSV/XLSX) di tutte le tabelle, e con quali credenziali FileMaker?».
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** Dento 4.x–6.9.8 (FileMaker), Mac e Windows, Italia · **Nessuna prova svolta.** Fonti: forum e articoli del sito dell'autore. Nelle pagine del forum compaiono indirizzi e-mail, password e credenziali predefinite: **non sono riportate qui**.
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+| Percorso | Natura | File | Evidenza (data) |
+|---|---|---|---|
+| Cartella del programma | Applicazione e dati insieme: è la «copia» che gli utenti salvano come backup | Più file FileMaker con estensione **`.usr`**. Citati: `dnt.usr` (file da aprire con FileMaker Pro, 2016–2017), `int.usr` (da trascinare su FileMaker Pro per l'inizializzazione, articolo Dento 6.0), `Hlp.USR` e `Mnl.USR` (in un registro di recupero FileMaker del 2013). Elenco completo non pubblicato | Forum e articoli 2013–2017 |
+| `Impostazioni > Dati studio > Esporta dati` | Export **per la reimportazione in Dento** | 29–34 file `temp<numero>.fmp12` nella cartella Documenti (`.fp7` da Dento 5 / FileMaker 11). Il passaggio da `.fp7` a `.fmp12` richiede una conversione con FileMaker Pro, spiegata nell'articolo Dento 6.0.0 e sconsigliata ai non esperti | Forum 2015–2022 |
+| «invio 730» → «Esporta in formato Excel» | Tracciato fiscale di scambio | File Excel sulla scrivania «con tutti i riferimenti corretti» (colonne non elencate). Le alternative «invia con XDent» e «invia con Alfa Docs» richiedono moduli a parte (`.txt` e `.csv` secondo il passo 2) | Forum 2019 |
+| Riga fattura → genera XML | Documento fiscale | **XML FatturaPA**, un file per fattura, in «XML Fatture» sul desktop con sottocartelle per data (dalla 6.9.x / 6.9.3). Vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Articolo 2018, forum 2019 |
+| Elenco fatture | Elenco | Un utente riesce a esportare «l'elenco completo (ad esempio tutte le fatture del 2019), ma privo di informazioni fondamentali come anagrafica». Formato non indicato | Forum 2019 |
+| Stampa | Documenti | Fatture e preventivi si stampano; il PDF non è generato dal programma. Un utente salva in OXPS e converte; l'autore: «Il gestionale comunque li memorizza» | Forum 2024 |
+
+**Assenze dichiarate dall'autore:**
+- Lista pazienti in Excel: il comando FileMaker «esporta record» è «perennemente disattivo». L'autore spiega che servirebbe «un pulsante ad hoc» oppure dare all'utente i permessi di amministratore, «e non lo farò di certo» (forum 2015).
+- Fatture in CSV: «Non sono estraibili al momento se non per stampa» (gennaio 2016); era «previsto in futuro» un export in Excel. Il successivo export Excel per il 730 (2019) copre la parte fiscale. Non è documentato se esista oggi un export generico.
+
+**Leggibilità fuori da Dento:** i file `.fmp12`/`.usr` si aprono con FileMaker Pro, che chiede un account dell'applicazione. L'esistenza di un file non garantisce che lo studio possa leggerne le tabelle: account e privilegi decidono se l'export FileMaker (CSV, Excel, XML) è disponibile. Secondo l'autore, i privilegi di amministratore non vengono concessi all'utente (forum 2015). Il forum cita credenziali predefinite, non riportate qui: se diano accesso completo, e su quali versioni, **non è accertato**. È un punto da chiarire con un campione, senza usare archivi reali.
+
+### P3.2 Struttura interna documentata
+
+Nessuna. Non sono pubblicati tabelle, campi o relazioni dei file FileMaker, né il contenuto dei singoli `temp*.fmp12`. Non esistono colonne documentate dell'Excel per il 730.
+
+### P3.3 Contenuto per categoria
+
+Riferimento: il pacchetto `Esporta dati`, l'unico che dovrebbe contenere l'archivio. Gli altri percorsi sono indicati a parte.
+
+| Categoria | Codice | Evidenza |
+|---|---|---|
+| Anagrafiche | **D** | Il forum le cita fra i dati da trasferire. Un export Excel della lista pazienti è **escluso** nella copia distribuita (2015) |
+| Agenda | **D** | Fra i dati del programma; nessun dettaglio |
+| Anamnesi, diario, odontogramma | **D** | «Piani di lavoro», scheda dentale e ortodontica migrano tra versioni (passo 2); struttura non documentata |
+| Prestazioni, listini, piani, preventivi | **D** | Tariffario e piani di lavoro migrano (dalle versioni 1.0/2.0 la struttura del tariffario è cambiata) |
+| Fatture, pagamenti, scadenze | **D** + XML/Excel | Nei file FileMaker; inoltre XML FatturaPA per fattura ed Excel per il 730. Prima nota citata; scadenze non accertate |
+| Immagini | **N** (inferenza: interne ai file) | Vedi P3.4. Esistono due sezioni: «rx e immagini» del paziente, con immagini illimitate visibili da tutte le schede, e la sezione immagini della scheda dentale (9–12 posti, poi 24). Le immagini si inseriscono con «nuova» o per trascinamento «nel campo». La copia in un altro programma radiografico (Sopro/AIS, Romexis) avviene trascinando il file in Dento |
+| Consensi e allegati | **N** | I documenti esterni (per esempio esami) si importano nella scheda dentale od ortodontica con «nuovo» (2014). Firme: non documentate |
+
+Esclusione nota: il «MANUALE STUDIO» personalizzato non viene esportato (segnalazione utente, 2017; passo 2) → **E** per quella parte.
+
+### P3.4 Collegamenti fra dati
+
+Non documentati. Indizi sulle immagini, **inferenze da verificare**:
+- l'immagine si inserisce «nel campo» trascinandola, ossia in un campo FileMaker;
+- su Windows, aprire la miniatura produce l'errore «non può essere creato su questo disco», tipico della scrittura su disco di un file temporaneo;
+- le immagini restano visibili nella scheda in cui sono state inserite.
+
+Tutto fa pensare che immagini e documenti siano **memorizzati dentro i file FileMaker** (campi contenitore) e non come riferimenti a file esterni [I]. Non è noto se FileMaker li conservi incorporati o come archiviazione esterna gestita, né se `Esporta dati` li trasferisca [N].
+
+Codifiche dei denti, identificativi dei pazienti e legami fra fatture e piani di lavoro: [N].
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Su un'installazione di prova con dati fittizi (passo 4): eseguire `Esporta dati`, elencare i `temp*.fmp12` e, con FileMaker Pro, vedere tabelle, campi, relazioni e privilegi disponibili. Aprire anche i file `.usr` della cartella.
+2. Verificare se immagini e documenti finiscono nei `temp*.fmp12`, come campi contenitore incorporati o archiviati esternamente.
+3. Colonne dell'Excel «invio 730» e dell'elenco fatture.
+
+**Per dimostrare un limite effettivo:**
+- Il limite più concreto riguarda l'**accesso**, non il formato. Dalle fonti risulta che lo studio non ha privilegi di amministratore e che «esporta record» è disattivato nella copia distribuita. Per provarlo serve la verifica 1 con l'account dello studio. Per superarlo serve una risposta dell'autore o del programmatore di riferimento: possono fornire un export in formato aperto, e con quali credenziali?
+- Nessuna categoria clinica è esplicitamente esclusa dal pacchetto `Esporta dati`. Fa eccezione il manuale studio personalizzato.
+
+**Fonti del passo 3 (forum di dento.it, lette il 2026-12-05):** topic `documenti-generati-dal-sistema-in-pdf`, `esportare-dati`, `esportare-dati-dalla-v4-0-alla-v6-0`, `esportazione-fatture`, `esportazione-importazione-cartelle-pz`, `estrarre-file-fatture-e-convertire-in-csv`, `foto-paziente`, `immagini-status`, `importazione-documenti-esterni-in-dento`, `inserimento-rx`, `problema-esportazione-dati-dento`, `problema-inserimento-immagini` (prefisso `https://dento.it/topic/`, dalla sitemap); https://dento.it/dento-6-0-0/; https://dento.it/backup/; https://dento.it/assistenza-dento/; https://dento.it/trasferimento-dati-da-vecchie-versioni/.

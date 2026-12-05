@@ -1,6 +1,6 @@
 # DentalOpera NEXT (MedicalOpera) — scheda di esportazione (Passo 2)
 
-**Blocco:** B · **Variante:** cloud (web), unica variante commercializzata («DentalOpera NEXT») · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune, da discutere
+**Blocco:** B · **Variante:** cloud (web), unica variante commercializzata («DentalOpera NEXT») · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -78,3 +78,76 @@ Non noti per l'estrazione.
 1. Domanda a MedicalOpera: «In DentalOpera NEXT esiste un'esportazione completa dell'archivio (anagrafiche, agenda, diario/cartella, odontogramma, piani e preventivi, fatture emesse, incassi, consensi firmati, immagini/allegati)? In quale formato? Alla disdetta, entro quanto tempo e a quale costo consegnate i dati?».
 2. Verifica che i pulsanti documentati nel 2019 esistano ancora in NEXT (sessione osservata su demo con dati fittizi).
 3. Copia di condizioni contrattuali e DPA.
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** DentalOpera / DentalOpera NEXT (cloud), Italia · **Nessuna prova svolta.**
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+Nessun pacchetto complessivo è documentato: non c'è un backup scaricabile, un dump o un'API pubblica. Esistono solo download parziali, descritti nelle guide del 2019, e non è verificato che NEXT li conservi.
+
+| Percorso | Natura | Formato dichiarato | Contenuto dichiarato | Data evidenza |
+|---|---|---|---|---|
+| `RICHIAMI` → «⇓» | Elenco | **XLS** («il download del file XLS partirà in automatico») | «i Richiami visualizzati sulla pagina» | 18/07/2019 |
+| `STATISTICHE` → `APPUNTAMENTI` / `PIANI DI CURA` / `ANALISI REDDITUALE` → «⇓ SCARICA» | Tabelle aggregate | Non indicato | Appuntamenti per operatore ed esito; «le due tabelle» dei piani di cura; produttività, andamento reddituale, costi per categoria di prestazioni. Per la sezione `PAZIENTI` non è citato un download | 22/07/2019 |
+| `AMMINISTRAZIONE – FATTURE` → «SCARICA» | Elenco | Non indicato | «il file con le specifiche per delle fatture» (testo originale), filtrabile per periodo o destinatario | 19/07/2019 |
+| `AMMINISTRAZIONE – FATTURE ELETTRONICHE RICEVUTE` → «SCARICA TUTTE» | Documenti fiscali **passivi** | **ZIP** con file **XML** | Fatture elettroniche ricevute dai fornitori (vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md)) | 19/07/2019 |
+| `AMMINISTRAZIONE – INVIO FATTURA ELETTRONICA` | Invio | Download non citato | Fatture emesse con la spunta «FATTURA ELETTRONICA» | 19/07/2019 |
+| Magazzino | Elenco | **XLS** | «Lista Prodotti con i relativi movimenti di carico e scarico» | 19/07/2019 |
+| Pagina «Agenda governata» | Funzione dichiarata | Non indicato | «Export analitico pazienti — Dati esportabili per analisi e reportistica» | Pagina attuale (2026) |
+| Blog «dati sensibili» | Dichiarazione commerciale | Non indicato | «Export dei dati su richiesta, come previsto dal diritto alla portabilità del GDPR… semplice, veloce e completa» | 11/09/2025 |
+
+**Archiviazione dei pazienti:** la guida «Come impostare od archiviare i dati del tuo studio dentistico» (senza data visibile) avverte, a proposito del tasto `ARCHIVIA`, che «per recuperare i dati archiviati dovrai contattare il nostro servizio Clienti». Il paragrafo è confuso (è inserito sotto il titolo sui consensi e parla del «colore» del paziente), quindi non è chiaro che cosa venga archiviato. Se i dati archiviati tornano disponibili solo tramite il fornitore, un export fatto dallo studio potrebbe non comprenderli [I]: da verificare.
+
+### P3.2 Struttura interna documentata
+
+Nessun tracciato, schema o campione dei file scaricabili: le colonne di XLS e tabelle non sono elencate. Le guide descrivono invece **l'organizzazione dei dati nell'interfaccia**. Serve a sapere che cosa cercare in un export, ma non indica che cosa contiene:
+
+- **Sezione paziente** (guida senza data visibile): sei schede, `SCHEDA PAZIENTE`, `PIANI TRATTAMENTO`, `CONTABILITÀ`, `DIARIO CLINICO`, `ANAMNESI`, `PARODONTALE`. Ci sono inoltre la foto del paziente, la sezione `MULTIMEDIA` («CARICA IMMAGINE», per esempio panoramiche e documenti scansionati), i promemoria e i legami familiari con altri pazienti. In `DATI PERSONALI` compaiono «pagatori, famiglia» e consensi ai servizi.
+- **Listino** (`IMPOSTAZIONI – LISTINO – PRESTAZIONI`): colonne a video `NOME`, `CODICE`, `ELEMENTI`, `CATEGORIA`, `TIPOLOGIA`, `DURATA`, `GRAFICA`, `PREZZO`. Ogni prestazione ha anche descrizione, fasi (operatore, minuti, percentuale), più listini con «Quota terzo pagatore» e costi (materiale, manufatto, operatori). La tipologia è «a fasi» oppure «a tempo», con durata in giorni.
+- **Piano di trattamento:** nome, medico responsabile, note di stampa, sconto. Le prestazioni si riferiscono a uno o più denti oppure a zone `OS` (tutta la bocca), `AS`/`AI` (arcate), `Q1`–`Q4` (quadranti). Il piano registra anche dentatura (denti mancanti) e recessioni.
+- **Contabilità:** un blocco per piano di trattamento con scadenze, incassi (con modalità), fatture di acconto e di saldo, note di credito e proforma.
+- **Diario clinico:** prestazioni legate ad appuntamenti, con orari di entrata e uscita, durata, mancate presenze e note.
+- **Parodontale:** denti mancanti, mobilità, impianto, forcazione, placca, margine gengivale, sanguinamento, profondità di sondaggio; più «stati parodontali» confrontabili.
+- **Anamnesi e documenti:** questionari e documenti personalizzati, stampati e fatti firmare su carta. La firma si registra con un interruttore ON-OFF (guida 2019). Le pagine 2025–2026 dichiarano invece «consensi informati firmati digitalmente», senza descrivere il file prodotto.
+
+### P3.3 Contenuto per categoria
+
+| Categoria | Codice | Evidenza |
+|---|---|---|
+| Anagrafiche | **D** | «Export analitico pazienti» (pagina attuale), contenuto non descritto. Statistiche pazienti senza download citato |
+| Agenda | **D** | Solo una tabella statistica degli appuntamenti; nessun elenco degli appuntamenti |
+| Anamnesi, diario, odontogramma, parodontale | **N** | Nessun export citato. La struttura a video esiste (P3.2) |
+| Prestazioni, listini, piani, preventivi | **D** parziale | Tabelle statistiche dei piani di cura e costi per categoria di prestazioni. Listino e dettaglio dei piani non citati come export. Il preventivo è una pagina stampabile |
+| Fatture, pagamenti, scadenze | **D** parziale | «File con le specifiche» delle fatture (formato non indicato); XML solo per le fatture **ricevute**; analisi reddituale aggregata; incassi e scadenze non citati come export |
+| Immagini | **N** | Caricate in `MULTIMEDIA`; nessun export citato |
+| Consensi e allegati | **N** | Archiviati nella scheda paziente; nessun export citato |
+
+Altro: richiami (XLS) e magazzino (XLS), entrambi **D** con formato dichiarato.
+
+### P3.4 Collegamenti fra dati
+
+Gli identificativi esposti negli export non sono documentati. Nell'interfaccia i legami sono paziente → piani di trattamento → prestazioni (dente o zona `OS`/`AS`/`AI`/`Q1–Q4`, fasi, operatore) → contabilità per piano (incassi, fatture, scadenze), più appuntamento → diario clinico e paziente → famiglia/pagatori. La notazione dei denti (FDI o altra) non è dichiarata esplicitamente nelle guide lette [N]. Non è noto se un export riporti queste relazioni [N].
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Sessione osservata su DentalOpera NEXT con dati fittizi: esistono ancora i pulsanti del 2019? Quali colonne hanno XLS e tabelle? Che cosa produce «Export analitico pazienti»?
+2. Risposta scritta di MedicalOpera: esiste un export completo (o un backup consegnabile) e in quale formato; come si recuperano i pazienti archiviati con `ARCHIVIA`; come si esportano i consensi firmati digitalmente e le immagini di `MULTIMEDIA`.
+
+**Per dimostrare un limite effettivo:** nessuna categoria risulta esplicitamente esclusa. Che cartella, odontogramma, immagini e consensi siano esportabili è oggi solo non documentato. Per affermare un limite servono il menu reale (punto 1) o una dichiarazione del fornitore (punto 2).
+
+**Fonti del passo 3 (lette integralmente il 2026-12-05):**
+- Guide 2019 già citate nel passo 2 (richiami, statistiche, amministrazione, fatturazione elettronica, magazzino).
+- https://www.dentalopera.it/guida-alla-sezione-paziente/ (senza data visibile)
+- https://www.dentalopera.it/impostazione-piano-di-trattamento/ (senza data visibile)
+- https://www.dentalopera.it/come-aggiungere-o-modificare-le-prestazioni/ (senza data visibile)
+- https://www.dentalopera.it/come-impostare-le-grafiche-delle-prestazioni/ (senza data visibile)
+- https://www.dentalopera.it/come-impostare-le-schede-di-anamnesi-i-documenti-i-consensi-informati/ (senza data visibile)
+- https://www.dentalopera.it/come-impostare-od-archiviare-i-dati-del-tuo-studio-dentistico/ (senza data visibile)
+- https://www.dentalopera.it/agenda-governata/, https://www.dentalopera.it/percorso-paziente-completo/, https://www.dentalopera.it/controllo-e-sicurezza/ (pagine prodotto NEXT)
+- https://www.dentalopera.it/diario-clinico-digitale-odontoiatrico/ (27/11/2026: nessun riferimento all'export)
