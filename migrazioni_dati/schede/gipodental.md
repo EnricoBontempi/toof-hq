@@ -95,3 +95,10 @@ Non documentati.
 - I codici N restano.
 
 **Fonti del passo 3:** https://gipo.it/prodotto/il-software/gipodental, https://gipo.it/prodotto/funzionalita-piu-amate/gdpr-e-privacy, https://gipo.it/prodotto/funzionalita-piu-amate/report-e-analisi-dati, https://gipo.it/prodotto/funzionalita-piu-amate/documenti-digitali, https://gipo.it/blog/novita-eventi/il-31-marzo-e-la-giornata-mondiale-del-backup-tutti-pronti (lette il 2026-12-05 dopo la consegna); fonti del passo 2; ricerca web del 2026-12-05 (nessun help center trovato; schede Capterra solo descrittive).
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R12). Le evidenze dei passi 2 e 3 restano valide.
+
+- La prova gratuita di un mese e la guida di migrazione passano da un modulo di contatto: non compilato.
+- **Serve:** la prova con dati fittizi, la guida di migrazione, contratto e DPA, e una risposta scritta di Docplanner Italy sul significato operativo della «portabilità» e su eventuali API. **Controllo:** export sul caso fittizio comune (formati, campi, collegamenti). **Sospeso:** tutte le categorie.

@@ -106,3 +106,10 @@ Non documentati.
 - I codici N restano. Le categorie che il servizio di import in entrata dichiara di trattare (anagrafiche, piani, storico clinico) indicano come MIND organizza i dati, non che cosa lo studio possa esportare.
 
 **Fonti del passo 3:** https://mindgestionaleodontoiatrico.andi.it/faq/, https://mindgestionaleodontoiatrico.andi.it/funzionalita/, https://mindgestionaleodontoiatrico.andi.it/piani-e-prezzi/, https://mindgestionaleodontoiatrico.andi.it/news/gestione-radiografie-scheda-rx-digitale-studio-odontoiatrico-mind/ (lette il 2026-12-05 dopo la consegna); fonti del passo 2; ricerca web del 2026-12-05 (nessuna documentazione tecnica di export).
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R11). Le evidenze dei passi 2 e 3 restano valide.
+
+- Servizio riservato ai soci ANDI, con demo su prenotazione: non prenotata, perché nessun account può essere creato senza incarico.
+- **Serve:** il testo del DPA (art. 28: formato e contenuto della restituzione), un account dimostrativo con dati fittizi e una risposta scritta di ANDILAB su formato e contenuto di un'estrazione completa. **Controllo:** funzioni di export sul caso fittizio comune. **Sospeso:** tutte le categorie.

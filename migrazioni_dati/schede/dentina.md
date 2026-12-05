@@ -121,3 +121,10 @@ Non documentati. Le interfacce GDT/VDDS/DICOM servono a passare l'identità del 
 3. Se le radiografie stanno solo nei software radiografici collegati, vanno estratte da quelli: verificabile su un'installazione di prova.
 
 **Fonti del passo 3:** `www.dental-software.it/it/moduls/interfaces.html`, `…/moduls/management.html`, `…/moduls/signature.html`, `…/news/signature.html`, brochure `www.dental-software.it/images/Gestione_Studio_Dentina.pdf` (lette il 2026-12-05; FAQ non raggiungibile in questo passo, contenuto del passo 2).
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R10). Le evidenze dei passi 2 e 3 restano valide.
+
+- Il `robots.txt` di `www.dental-software.it` esclude `/dentina/` e `/downloads/`. La regola è stata rispettata e nessun installer è stato scaricato.
+- **Serve:** un installer di prova fornito direttamente da CompuNet & Partner, da usare in una macchina virtuale isolata, e una risposta scritta su livello della cifratura, export decifrato, ambito di «importa/esporta dati pazienti» e posizione di immagini e PDF firmati. **Controllo:** cartella dati, cifratura, export del modulo Collegamenti, caso fittizio comune. Se le radiografie stanno nei software radiografici collegati, vanno verificate là. **Sospeso:** leggibilità fuori dal programma.

@@ -227,4 +227,5 @@ Formato: **domanda aperta** · **che cosa serve** · **chi e con quale richiesta
 |---|---|---|
 | 1 | AlfaDocs, XDENT, OrisDent | checkpoint 1 `e9544dc` (questo documento, script, output) |
 | 2 | Windent, UNO, ConfiDent | checkpoint 2 `e35b4bc` |
-| 3 | Horizon Blue / Studio D, FACILE.net, DENTIX | checkpoint 3 |
+| 3 | Horizon Blue / Studio D, FACILE.net, DENTIX | checkpoint 3 `dc7550e` |
+| 4 | Dentina, MIND, GipoDental | checkpoint 4 |
