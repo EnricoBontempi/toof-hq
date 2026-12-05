@@ -126,3 +126,46 @@ Non documentati.
 
 - Il `robots.txt` di `www.dentaltrey-uno.it` esclude i client automatici diversi da Google e Bing, e la regola è stata rispettata. Non risultano demo pubbliche.
 - **Serve:** una sessione osservata con dati fittizi, per vedere i report MBC esportati (formato, colonne, dettaglio per record o aggregato), e una risposta scritta di Dental Trey su motore, export completo o tracciato e consegna su richiesta. **Sospeso:** tutte le categorie.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (pagine pubbliche di `dentaltrey-uno.it` lette via browser al passo 2; articolo generico su `unoblog.dentaltrey.it`; nessuna documentazione tecnica pubblica né demo, R5).
+
+### A. Ottenimento dei dati
+
+- **Archivio UNO Desktop/LAN:** nessun percorso di esportazione dell'archivio completo né di backup è pubblicamente documentato. Il contratto di licenza/assistenza software non è pubblico (le condizioni di vendita su `dentaltrey.it` riguardano solo le forniture dentali). Lo studio dispone fisicamente del PC/server LAN su cui è installato UNO, ma motore di database (l'ipotesi SQL Server di ricerche precedenti non ha fonte primaria), posizione dei file, backup ed eventuale cifratura sono ignoti [N].
+- **Modulo My Business Cloud (MBC):** opzionale in alcuni piani commerciali [D]; documenta che i report statistici e di analisi «possono essere esportati nei principali formati standard» (menu, formati esatti e colonne non specificati [N]).
+- **Fatture elettroniche / TS:** funzioni dichiarate, ma il download dei file XML per lo studio non è documentato [N].
+- **Stato verifica:** nessuna prova eseguita (`robots.txt` esclude client automatici; nessuna demo pubblica, R5).
+
+### B. Possibilità di trasferimento
+
+- **Archivio completo:** **non valutabile** per tutte le categorie (anagrafiche, agenda, cartella clinica, odontogramma, piani/preventivi, fatture/pagamenti, immagini, documenti/consensi, dati dell'app companion *UNO Segreteria Digitale*).
+- **Report My Business Cloud (unico output esportabile documentato):** riguardano analisi su appuntamenti, prestazioni, stato preventivi, pazienti e un riassunto per singolo paziente di agenda, cartella clinica, contabilità e prima nota. Si tratta di **analisi e riepiloghi** (non è nemmeno accertato se esportino righe di dettaglio o solo aggregati) e **non** sostituiscono l'archivio strutturato, l'odontogramma, le immagini o i documenti firmati.
+- **Esclusioni vs non verificati:** nessuna categoria risulta esplicitamente esclusa; tutte restano **non verificate** [N].
+- **Condizioni perché funzioni:** accertare il motore del database locale, la presenza o assenza di cifratura/credenziali bloccanti, l'eventuale esistenza di un export strutturato da interfaccia o di un servizio di estrazione Dental Trey.
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Valutazione complessiva:** **non valutabile** (lavoro iniziale, manutenzione e lavoro ricorrente) per completa assenza di dati su formato, schema e accesso.
+- **Ostacoli potenziali da verificare:** motore di database ignoto, possibile cifratura, assenza di documentazione pubblica o API, eventuale separazione degli allegati tra server LAN UNO e companion tablet *UNO Segreteria Digitale*, dipendenza dal modulo opzionale MBC per i report.
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** limitata alla dichiarata esportabilità di report/analisi da *My Business Cloud* (solo se attivo nel piano; procedura esatta non documentata).
+- **Autonomia verificata operativamente:** **nessuna** (R5).
+- **Percorso plausibile:** **percorso ancora non valutabile** per l'archivio completo.
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento dati | Chiarimento su export da UI, motore DB, backup o eventuale consegna dell'archivio completo | Vecchio fornitore (Dental Trey, Customer Care / teleassistenza) | **Non accertata** (la mancanza di documentazione pubblica non dimostra che l'assistenza sia obbligatoria; l'esistenza del servizio di *conversione in ingresso* non implica un servizio in uscita) |
+| Interpretazione e caricamento | Dipende integralmente dal formato accertato in R5 | Assistenza del nuovo sistema | **Non valutabile** |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** verifica del livello di dettaglio effettivo dei report MBC (aggregati vs record) e, una volta individuato il percorso di estrazione del database o dell'export, quadratura completa sul caso fittizio 6.1 (includendo imaging 2D/3D e documenti di *Segreteria Digitale*).
+- **Prova decisiva che può cambiare la valutazione (R5):** una sessione osservata su UNO e *My Business Cloud* popolati con il caso fittizio 6.1 (per verificare menu, formati dei report e struttura della cartella dati locale) e una risposta scritta di Dental Trey su motore del database, cifratura, eventuale export completo e condizioni contrattuali di restituzione.

@@ -148,3 +148,65 @@ Non documentati. Per la copia di immagini e documenti non è indicato come un fi
 
 - Il sito del fornitore (`quadernoelettronico.it`) risponde con un blocco anti-bot (HTTP 999), che non è stato aggirato. Non c'è un installer dimostrativo raggiungibile in modo autorizzato.
 - **Serve:** l'installer dimostrativo, fornito dal produttore e installato in una macchina virtuale isolata, ed esempi di output di Backup Immagini e Documenti, Export RX e CSV/XLS personalizzato. **Richiesta:** al fornitore Windent, testo in R4. **Controllo:** cartella dati, formato (tabelle aperte o proprietarie), password, associazione immagini ↔ paziente, caso fittizio comune. **Sospeso:** leggibilità dell'archivio clinico ed esistenza di un export massivo.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (pagine prodotto e servizi su `quadernoelettronico.it` lette via browser al passo 2; nessuna prova pratica eseguita per blocco HTTP 999 e assenza di demo pubblica, R4). Vanno tenute separate le varianti **Desktop/LAN Windows** e **Quaderno Online** (hosting sui server del fornitore).
+
+### A. Ottenimento dei dati
+
+- **Windent Desktop/LAN Windows:** non è documentato pubblicamente alcun export strutturato massivo dell'intero archivio. Le funzioni documentate sono frammentate tra il programma di base e add-on separati (prezzi non noti, con abbonamento richiesto per aggiornamenti e consulenza):
+  - *Programma di Manutenzione:* esegue backup ripristinabile degli archivi (menu e formato non documentati); richiede accesso al PC/server locale.
+  - *Add-on parziali:* **Export RX su USB/DVD** (solo per singolo paziente: immagini RX, appuntamenti e dati clinici, pensato per la consegna al paziente), **Esportazione Calendar/Smartphone** (sync calendario e contatti rubrica), **Backup Immagini e Documenti** (copia incrementale di file), **Export Commercialista** (tracciati per 13 gestionali contabili o CSV/XLS personalizzati, **configurati tramite l'assistenza**).
+  - *Fatturazione elettronica:* creazione XML FatturaPA per il commercialista (download di copie per lo studio non documentato).
+- **Quaderno Online (hosting remoto):** lo stesso programma gira sui server di Quaderno Elettronico, che gestisce i salvataggi; lo studio non ha accesso fisico al server, quindi l'ottenimento dell'archivio dipende dal fornitore [I]. Le condizioni contrattuali di cessazione non sono pubbliche [N].
+- **Condizioni sconosciute:** formato fisico della cartella dati e del backup di Manutenzione, eventuale password/cifratura, differenze tra archivi pre-2017 (catena aggiornamenti vincolata a versioni minime) e release 2026.08, prezzi degli add-on e regole di uscita per *Quaderno Online*.
+
+### B. Possibilità di trasferimento
+
+- **Archivio completo (da backup di Manutenzione o cartella dati locale):** **non valutabile.** Le sigle `VFP3`/`VFP6` delle build del 2003 indicano storicamente Visual FoxPro [I], ma non provano che gli archivi attuali siano tabelle aperte (es. DBF) né che siano leggibili senza password o strumenti del fornitore.
+- **Percorsi parziali documentati:** anche combinando tutti gli add-on documentati, si otterrebbero solo sottoinsiemi non ricomponibili in una cartella clinica completa:
+  - *Dati strutturati parziali:* contatti rubrica (sync smartphone), appuntamenti (Google Calendar), flussi contabili CSV/XLS personalizzati (solo contabilità, tracciato non pubblico) ed eventuali XML FatturaPA (solo cessionario e righe fiscali, download non confermato).
+  - *Documenti e immagini:* copia di file da *Backup Immagini e Documenti* e documenti stampati nel *Sistema Documentale* (preventivi, consensi, ricette), ma **come i file siano collegati al paziente non è documentato** [N].
+  - *Inadeguatezza per migrazione massiva:* *Export RX* opera per **singolo paziente** su USB/DVD, quindi non è praticabile per un intero archivio.
+- **Esclusioni vs non verificati:** nessuna categoria è provata come esplicitamente esclusa dal backup; cartella clinica strutturata, odontogramma e piani di cura restano **non verificati** [N] per assenza di un export massivo documentato e di ispezione degli archivi.
+- **Condizioni perché funzioni:** ispezionare un'installazione dimostrativa (R4) per verificare se i file archivio/backup siano in formato aperto leggibile, quali tabelle contengano e come si colleghino alle cartelle di immagini e documenti.
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Valutazione complessiva:** **non valutabile** per l'archivio completo prima di R4.
+- **Ostacoli concreti già emersi:**
+  - motore e formato degli archivi attuali non documentati (potenziale formato legacy Visual FoxPro o archivio proprietario);
+  - lunga storia di versioni (dal 2002, con finestra di aggiornamento 2017–2026) che può produrre schemi o file diversi tra studi con installazioni datate e recenti;
+  - assenza di schemi pubblici per DB, backup, Export RX e flussi contabili;
+  - separazione tra archivio gestionale, *Sistema Documentale* e *Backup Immagini e Documenti* (incluse immagini DICOM dichiarate nel confronto Infodent 2025);
+  - per *Quaderno Online*, dipendenza dal fornitore per l'accesso ai file.
+- **Distinzione dei tre livelli:**
+  1. *Lavoro iniziale:* non valutabile (se gli archivi risultassero DBF/tabelle aperte senza cifratura, il lavoro sarebbe incentrato sulla ricostruzione dello schema e delle relazioni con le cartelle immagini; se proprietari/cifrati, potrebbe non essere costruibile senza export del fornitore).
+  2. *Manutenzione:* non valutabile (sensibile alle differenze tra versioni pre-2017 e release correnti).
+  3. *Lavoro ricorrente per studio:* non valutabile per l'archivio completo; un eventuale uso dei flussi CSV/XLS personalizzati introdurrebbe lavoro per singolo studio (configurazione ad hoc tramite assistenza).
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** solo esecuzione di add-on parziali (sync calendario/rubrica, Export RX per singolo paziente, backup di Manutenzione e copia immagini se moduli attivi). Per l'Export Commercialista è documentata l'attivazione tramite assistenza.
+- **Autonomia verificata operativamente:** **nessuna** (R4).
+- **Percorso plausibile:**
+  - *Windent Desktop/LAN:* **ancora non valutabile.** Solo se R4 dimostrasse che il backup di Manutenzione (o la cartella archivi) è aperto e leggibile senza intervento del fornitore si potrebbe progettare un percorso «tutorial + backup/copia cartella + caricamento».
+  - *Quaderno Online:* plausibilmente **richiesta al vecchio fornitore** per ottenere i file dai server remoti, con successiva importabilità ancora **non valutabile**.
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Configurazione Export Commercialista (parziale) | Attivazione e impostazione tracciati CSV/XLS contabili | Vecchio fornitore (Quaderno Elettronico) | **Necessaria per evidenza** (documentata dalla pagina servizio) |
+| Ottenimento archivio — Quaderno Online | Consegna dei dati residenti sui server remoti del fornitore | Vecchio fornitore | **Plausibilmente necessaria [I]**, non documentata contrattualmente |
+| Ottenimento/leggibilità archivio — Desktop/LAN | Chiarimento su formato del backup di Manutenzione o estrazione dell'archivio completo | Vecchio fornitore | **Non accertata** (dipende da R4) |
+| Raccolta e importazione | Gestione di versioni datate (pre-2017), raccolta congiunta di archivio + *Sistema Documentale* + *Backup Immagini*, verifica relazioni | Assistenza del nuovo sistema / tecnico IT dello studio | **Non valutabile / possibile** |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** una volta noto il formato, quadratura su tutte le categorie del caso 6.1, verifica del collegamento tra file di *Backup Immagini e Documenti* / *Sistema Documentale* e anagrafiche paziente, controllo di compatibilità sulle diverse release storiche.
+- **Limiti noti:** nessuna combinazione degli add-on parziali documentati copre in modo massivo e strutturato la cartella clinica e l'odontogramma; i costi degli add-on non sono pubblici.
+- **Prova decisiva che può cambiare la valutazione (R4):** ottenere dal produttore l'installer dimostrativo di Windent, installarlo in VM Windows isolata con il caso fittizio 6.1 e ispezionare cartella dati, backup del programma di Manutenzione (formato, tabelle, password), struttura del *Backup Immagini e Documenti* e un esempio di export CSV/XLS.

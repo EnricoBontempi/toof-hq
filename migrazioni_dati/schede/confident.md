@@ -142,3 +142,61 @@ I codici N restano.
 - installare la demo in una **macchina virtuale isolata**, inserire il caso fittizio comune, eseguire Backup, vCard ed export immagini e confrontarne i file con i `.mdb`;
 - decodificare il formato `.MDR`;
 - per Cloud: `demo.mlsw.com` presenta un certificato autofirmato in HTTPS e il suo nome non si risolve in HTTP. Va chiesto a Media Lab un accesso valido.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4: ispezione statica dell'installer pubblico **ConfiDent Full 9** (V3 svolta, 12 DB Access dimostrativi letti con `mdbtools`, nessun export eseguito), FAQ/moduli `mlsw.com`; **ConfiDent Basic/Pro** e **ConfiDent X (Cloud)** non ispezionati (R6). Le varianti desktop e cloud vanno tenute nettamente separate.
+
+### A. Ottenimento dei dati
+
+- **ConfiDent Full 9 (desktop Windows):** nessuna procedura operativa di esportazione o backup è pubblicamente documentata dal fornitore. Tuttavia:
+  - con la licenza perpetua, software e archivio restano sul PC/server locale dello studio anche dopo la disdetta del contratto di assistenza (modulo M-DSA [D/I]);
+  - l'ispezione statica dell'installer (V3) mostra l'organizzazione locale (`C:\CONFIDENT\Archivi\dati\`: `ConfiDENT.mdb`, `EVENTS.mdb`, `STORICO\ConfiDENT.mdb`, `SKDENT\*.MDR`, `DOCPAZIENTI\`, `xml\INVIATE\`, più `Immagini\IMMAGINI.MDB`, `IMMAGINIOLD.mdb`, `IMMAGINICF.mdb`, `STORIMG\`, `COPIE\`) e individua nel file di layout delle maschere (**N·app**) le funzioni `UtilityBackup`, `UtilityEsportaVCF`, `EsportaImg`, `UtilityExportDatiTS`, `btnGeneraXML` e 13 export contabili.
+  - **Condizioni decisive ancora sconosciute:** un database dimostrativo leggibile nell'installer **non dimostra** che l'archivio reale di uno studio o l'output di `UtilityBackup` sia identico, completo e privo di password/cifratura. In particolare, la FAQ GDPR di Media Lab dichiara un «database criptato» [D], mentre i `.mdb` dimostrativi si sono aperti con `mdbtools` senza fornire password; inoltre l'installer contiene icone «sql» e «conversione archivi» che lasciano aperta la possibilità di installazioni su SQL Server anziché Access.
+- **ConfiDent Basic e Pro (desktop):** installer pubblici disponibili su Google Drive ma non ispezionati; estensione della struttura di Full 9 non verificata.
+- **ConfiDent X (Cloud):** nessuna procedura autonoma o servizio di estrazione documentato; contratto SaaS e DPA non pubblici; la demo `demo.mlsw.com` non era raggiungibile (certificato autofirmato / DNS, R6).
+
+### B. Possibilità di trasferimento
+
+- **ConfiDent Full 9 (desktop) — condizionata alla conferma che i file/backup reali dello studio siano leggibili come quelli dimostrativi (R6):**
+  - *Potenzialmente trasferibili come dati strutturati* (161 tabelle utente osservate in `ConfiDENT.mdb` dimostrativo + `IMMAGINI.MDB`): anagrafiche (`PAZIENTI`, 121 colonne), agenda (`AGENDA`), anamnesi (`ANAMNESI`), diario clinico (`DIARIO`, con `Rif_Dente`), parodontale (`PARODONT`, `DIARPARO`, `PSRPARO`), ortodonzia e gnatologia (`ORTODES`, `ORTOGNAT`, `GNATDES`), schede dentali (`SKEDA`–`SKEDA4`, con `Cod_Dent`/`Cod_Sez`), preventivi/piani (`TESTPREV`, `RIGPREV` con dente, stato e data esecuzione), fatture (`FATTURE`, `FATT_ELE`), spese TS (`SPESETS`), pagamenti/scadenze (`PAGAME`), prima nota (`MOVCONT`), richiami (`RICHIAMI`), ricette (`PAZRICETTE`), metadati immagini (`IMMAGINI.MDB` con `RifDenti`, `TipoImmagine`, `Dose`), metadati documenti (`DOC_PAZ`). **Dati da escludere esplicitamente:** credenziali dell'app paziente memorizzate in `PAZIENTI` (`Pwd_MIODENTISTA`).
+  - *Come documenti storici consultabili / allegati:* documenti in `DOCPAZIENTI\` (riferiti da `DOC_PAZ.Nom_File`), XML fatture in `xml\INVIATE\` (`FATT_ELE.Progr`), PDF fatture numerati per anno e file immagine associati a `IMMAGINI.MDB` (dove la colonna `Immagine` contiene un identificativo paziente+progressivo senza percorso né estensione: la mappatura sul file fisico su disco va verificata in R6).
+  - *Odontogramma disegnato (limite concreto osservato):* mentre i riferimenti al dente sono presenti in forma tabellare (`SKEDA`, `RIGPREV`, `DIARIO`, `Immagini`), la rappresentazione grafica salvata risiede in file proprietari **`Dati\SKDENT\<AAAAMMGG><codice paziente>.MDR`** (formato non riconosciuto, legati a `NewSKDent`) e in coordinate `DISEGNI` (`CordX`, `CordY`, `Tipo`). Senza decodifica di `.MDR`, la componente disegnata non è trasferibile come dato strutturato.
+  - *Collegamenti ricostruibili:* il DB ha **0 vincoli `FOREIGN KEY` dichiarati** (`mdb-schema`), ma le relazioni sono ricostruibili per convenzione verso `PAZIENTI.Codice` gestendo **5 nomi colonna diversi**: `Cod_Paz` (agenda, preventivi, documenti, `NewSKDent`), `CodPaz` (anamnesi, fatture, TS, immagini), `Cod_Cli` (diario, schede), `CodPazFor` (pagamenti, registro passivo: **paziente o fornitore**, richiede filtro di disambiguazione) e `Cod_PazF` (`MOVCONT`).
+  - *Funzioni nel layout (vCard, export immagini, 13 export contabili, TS):* solo nomi osservati nel layout (**N·app**), mai eseguiti; i loro file non sono stati visti e comunque non sostituiscono una migrazione dell'intero archivio (vCard coprirebbe solo contatti).
+  - *Condizioni perché funzioni:* (1) confermare in R6 che il database/backup reale di uno studio sia Access non cifrato (o legittimamente leggibile) e capire il significato pratico della dichiarazione «database criptato»; (2) verificare la risoluzione fisica dei file immagine e l'eventuale presenza di dati storicizzati in `STORICO\ConfiDENT.mdb` e `IMMAGINIOLD.mdb`; (3) escludere o gestire separatamente eventuali installazioni su SQL Server.
+- **ConfiDent Basic / Pro (desktop):** **non verificato** (da riscontrare se condividano gli stessi `.mdb` della Full 9).
+- **ConfiDent X (Cloud):** **non valutabile** per tutte le categorie [N].
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **ConfiDent Full 9 (desktop, condizionata alla leggibilità dei file reali):**
+  - *Lavoro iniziale:* **alto.** Pur essendo Microsoft Access (Jet 3/4) un formato leggibile con strumenti open-source (`mdbtools`), gli ostacoli concreti osservati in V3 sono rilevanti: 161 tabelle utente prive di documentazione e senza chiavi esterne dichiarate; 5 convenzioni di colonna per la chiave paziente inclusa una chiave promiscua paziente/fornitore (`CodPazFor`); dati distribuiti su più file `.mdb` (`ConfiDENT.mdb`, `STORICO`, `EVENTS`, `IMMAGINI`, `IMMAGINIOLD`, `IMMAGINICF`) e più sottocartelle (`SKDENT`, `DOCPAZIENTI`, `xml`, `STORIMG`); formato proprietario `.MDR` per gli odontogrammi grafici; filtraggio obbligatorio di dati tecnici sensibili (`Pwd_MIODENTISTA`); incognita sulla cifratura in produzione e sull'eventuale variante SQL Server.
+  - *Manutenzione:* **media** — possibili differenze di schema tra versioni storiche (tracciate da `VERDB`), edizioni (Basic/Pro/Full) e aggiornamenti nel tempo.
+  - *Lavoro ricorrente per studio:* **basso-medio** una volta costruito l'importatore, condizionato alla raccolta completa di tutti i DB/cartelle (inclusi `STORICO` e `Immagini`) e alla gestione di eventuali record orfani (assenza di vincoli FK).
+- **ConfiDent X (Cloud):** **non valutabile** (lavoro iniziale, manutenzione e lavoro ricorrente).
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** nessuna (nessuna guida pubblica del fornitore).
+- **Autonomia verificata operativamente:** **nessuna** (V3 è lettura statica dell'installer: «nessuna operazione manuale» nell'ispezione automatica **non** equivale a migrazione autonoma dello studio).
+- **Autonomia plausibile dopo lo sviluppo (ancora da provare):**
+  - *ConfiDent Desktop (Full 9):* **parzialmente plausibile con tutorial + caricamento guidato, ma con rischio di attrito nella raccolta file.** Tutta la complessità di lettura Access e riconciliazione delle 161 tabelle può stare sotto il cofano dell'importatore. Tuttavia, per un utente poco esperto il punto critico è **ottenere il set completo di file**: se `UtilityBackup` (da verificare in R6) produce un unico archivio leggibile contenente sia `Dati` sia `Immagini`, l'autonomia del dentista sarebbe buona (esegui backup → carica file → controlla e conferma). Se invece occorresse chiudere il programma e copiare/zippare manualmente più cartelle (`Dati`, `STORICO`, `Immagini`, `DOCPAZIENTI`, `xml`) spesso residenti su un server di rete LAN, è realistico che molti studi abbiano bisogno di supporto tecnico in fase di raccolta (o di un tool guidato di raccolta locale).
+  - *ConfiDent X (Cloud):* **percorso ancora non valutabile.**
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento / leggibilità — Desktop | Verifica se i DB di uno studio reale siano cifrati/protetti da password (FAQ «database criptato») o su SQL Server; supporto solo con contratto annuo attivo | Vecchio fornitore (Media Lab) | **Condizionata** (non necessaria se i file reali sono Access in chiaro come V3; potenzialmente necessaria se cifrati senza chiave utente) |
+| Raccolta file su PC/LAN — Desktop | Individuazione completa di `Dati`, `STORICO`, `Immagini` e cartelle allegati su server locale/LAN; esecuzione a programma chiuso | Assistenza del nuovo sistema o tecnico IT dello studio | **Condizionata** (dipende da cosa include realmente `UtilityBackup`, R6, e dalla configurazione LAN dello studio) |
+| Controllo e anomalie — Desktop | Record orfani (0 FK dichiarate), disambiguazione `CodPazFor` (pazienti vs fornitori), gestione file `.MDR` | Assistenza del nuovo sistema | **Condizionata** ad anomalie del singolo archivio |
+| Ottenimento — ConfiDent X (Cloud) | Nessun export né contratto pubblico documentato | Vecchio fornitore (Media Lab) | **Non accertata** (mancanza di documentazione ≠ obbligo) |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli di completezza e correttezza:** verifica di integrità referenziale su tutte le relazioni ricostruite per convenzione (conteggio e segnalazione di record orfani su `Cod_Paz`/`CodPaz`/`Cod_Cli`/`CodPazFor`/`Cod_PazF`); controllo che fornitori in `PAGAME`/`MOVCONT` non vengano associati a pazienti; verifica dell'esclusione di `Pwd_MIODENTISTA`; quadratura tra archivio attivo e `STORICO\ConfiDENT.mdb`; verifica del numero e dell'apertura di immagini (`IMMAGINI.MDB`) e documenti (`DOCPAZIENTI`); controllo a campione di 5–10 cartelle complete (anamnesi, diario, parodontale, preventivi, fatture, TS).
+- **Limiti e perdite probabili:** gli odontogrammi grafici in formato proprietario `.MDR` restano non importabili come disegno strutturato finché il formato non viene decodificato (restano però i dati tabellari per dente in `SKEDA`, `RIGPREV` e `DIARIO`).
+- **Prova decisiva che può cambiare la valutazione (R6):** (1) installare `CONFIDENT-FULL-9.EXE` in una **macchina virtuale Windows isolata**, inserire il caso fittizio 6.1, eseguire `UtilityBackup`, `UtilityEsportaVCF` ed `EsportaImg`, e verificare se il backup è una copia leggibile degli `.mdb` + immagini o un formato cifrato/diverso, risolvendo la contraddizione con la FAQ «database criptato»; (2) verificare la mappatura fisica dei file immagine e il formato `.MDR`; (3) ottenere da Media Lab conferma sull'eventuale variante SQL Server e un accesso funzionante alla demo di **ConfiDent X (Cloud)**.
