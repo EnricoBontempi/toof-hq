@@ -1,6 +1,6 @@
 # DENTIX (Quartex Informatica) — scheda di esportazione (Passo 2)
 
-**Blocco:** A · **Varianti:** DENTIX desktop/LAN Windows (`Vers. 16.03`); DentixUnikue (estensione con workflow CAD/CAM) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune ampie, da discutere
+**Blocco:** A · **Varianti:** DENTIX desktop/LAN Windows (`Vers. 16.03`); DentixUnikue (estensione con workflow CAD/CAM) · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato con lacune ampie, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -47,3 +47,42 @@ Senza contratto di assistenza attivo non si scaricano aggiornamenti/utilità [D]
 **Verifiche necessarie:**
 1. Domanda a Quartex: «Come può lo studio esportare l'intero archivio DENTIX (anagrafiche, agenda, cartella, odontogramma, piani/preventivi, fatture, pagamenti, immagini, documenti)? Quale motore di database usa e come si esegue il backup? Che cosa fa la funzione Info-Connect? Costi e tempi di un'estrazione per migrazione?».
 2. Sessione osservata su installazione con dati fittizi.
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** DENTIX `Vers. 16.03` (desktop/LAN), DentixUnikue, Italia · **Nessuna prova svolta.**
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+| Percorso | Natura | File e struttura | Evidenza |
+|---|---|---|---|
+| Fatture elettroniche | Documenti fiscali | FatturaPA generata dal programma; ricezione, invio e conservazione tramite servizio web accessorio [D]; vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Pagina versioni (passo 2) |
+| Invio 730 / Sistema TS | Dati fiscali di spesa | Formato del file in uscita [N] | Pagina versioni |
+| Gipsoteca STL (DentixUnikue) | File di impronte | File STL archiviati [D]; organizzazione [N] | Scheda prodotto |
+| Immagini | Modulo separato | Gestione immagini «attraverso modulo **Imagex**» [D, confronto Infodent 2025, dichiarazione del fornitore]; software immagini `Vers. 1.32` (passo 2). Se le immagini stiano nel database DENTIX o nell'archivio del modulo [N] | Infodent 8-9/2025; pagina versioni |
+| Database, backup, «Info-Connect» | — | [N] | — |
+
+### P3.2 Struttura interna documentata
+
+Nessuna.
+
+### P3.3 Contenuto per categoria
+
+Tutte le categorie: **N**, salvo fatture (**S** come FatturaPA) e immagini, gestite da un modulo distinto (**D**, collocazione N).
+
+### P3.4 Collegamenti fra dati
+
+Non documentati. Il collegamento fra DENTIX e il modulo immagini (Imagex / software immagini 1.32) non è descritto: un export dal solo gestionale potrebbe non contenere le immagini [I], da verificare.
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Risposta scritta di Quartex: motore del database, backup, funzione «Info-Connect», export completo o tracciato, archiviazione delle immagini del modulo Imagex.
+2. Sessione osservata con dati fittizi.
+
+**Per dimostrare un limite effettivo:** nessuna fonte esclude categorie; servono gli elementi 1–2.
+
+**Fonti del passo 3:** fonti del passo 2 (`quartex.it`, non incluso tra gli host di questa sessione); confronto Infodent 8-9/2025 (letto); ricerca web del 2026-12-05 (nessuna fonte su backup o export).

@@ -1,6 +1,6 @@
 # FACILE.net (Infomedica) — scheda di esportazione (Passo 2)
 
-**Blocco:** A · **Varianti/ambienti:** on-premise (rete dello studio), ibrida (Remote App con dati nello studio), «cloud» su **Windows 365** (PC Windows ospitato) — lo stesso programma Windows in tre infrastrutture · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere
+**Blocco:** A · **Varianti/ambienti:** on-premise (rete dello studio), ibrida (Remote App con dati nello studio), «cloud» su **Windows 365** (PC Windows ospitato) — lo stesso programma Windows in tre infrastrutture · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -65,3 +65,52 @@ Non noti per l'estrazione. Listino documentato solo per licenze e manutenzione (
 1. Domanda a Infomedica: «Lo studio può esportare l'intero archivio (anagrafiche, agenda, diario, odontogramma, parodontale, piani/preventivi, fatture, pagamenti, documenti MEMORIA ISO, immagini IMAGES.net)? Da quali menu e in quali formati? In alternativa fornite database o tracciati su richiesta, con quali costi e tempi? Quale motore di database usa FACILE.net?».
 2. Copia dei contratti di licenza e manutenzione (clausole su restituzione e cessazione).
 3. Sessione osservata con dati fittizi: export Excel delle analisi «Pazienti» e «Attività clinica»; struttura delle cartelle MEMORIA ISO.
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Ambito:** FACILE.net on-premise, Remote App, Windows 365, Italia · **Nessuna prova svolta.**
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+| Percorso | Natura | File e struttura | Evidenza |
+|---|---|---|---|
+| Export Excel di contabilità e magazzino | Dati tabellari | «Bilanci, stampe dei registri e movimenti… esportati in Excel»; «report esportabili in Excel» [D]; colonne [N] | Scheda prodotto (passo 2) |
+| Analisi del controllo di gestione (Pazienti, Attività clinica, Produzione operatori, Pagamenti e scadenze, Richiami, Immagini) e «analisi personalizzate» | Interrogazioni | Export [N] | Scheda prodotto |
+| Fatture XML | Documenti fiscali | FatturaPA, invio al consulente in XML [D]; vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md) | Scheda prodotto |
+| Modulistica | Documenti | Generata in **Microsoft Word** (preventivi, estratti conto, fatture, lettere, consensi) [D] | Scheda prodotto |
+| Archivio documenti MEMORIA ISO | File allegati alla scheda paziente | Documenti generati (anche firmati con firma grafometrica) e file importati nei formati `.doc .docx .rtf .pdf .xls .xlsx .bmp .jpg .png .mp3 .avi .stl` [D]; struttura su disco, nomi, estrazione in blocco [N] | Scheda prodotto |
+| IMAGES.net | Modulo immagini | Formato e archivio [N] | Scheda prodotto |
+| Database del programma | — | Motore [N]; backup configurati dal fornitore nella formula All Inclusive [D] | Passo 2 |
+
+### P3.2 Struttura interna documentata
+
+Nessuna. L'elenco dei formati accettati da MEMORIA ISO descrive i **file allegati**, non un tracciato dei dati: una volta estratti, quei file restano documenti consultabili, non dati strutturati.
+
+### P3.3 Contenuto per categoria
+
+| Categoria | Excel contabilità/magazzino | Analisi controllo di gestione | XML / Word | MEMORIA ISO |
+|---|---|---|---|---|
+| Anagrafiche | — | Area «Pazienti» (anagrafiche e situazioni contabili) **D**, export N | Cessionario **S** (XML) | — |
+| Agenda | — | Richiami **D**, export N | — | — |
+| Anamnesi, diario, odontogramma | — | Attività clinica **D**, export N | — | Anamnesi come documento generato **D** |
+| Prestazioni, piani, preventivi | — | **N** | Preventivi in Word **D**; righe XML **S** | Preventivi come documenti **D** |
+| Fatture, pagamenti, scadenze | Registri, scadenzari **D** | Pagamenti e scadenze **D** | XML **S**; Word **D** | — |
+| Immagini | — | Ricerca immagini **D** | — | Immagini importate (`.bmp .jpg .png`) **D**; IMAGES.net **N** |
+| Consensi, documenti | — | — | Consensi in Word **D** | Consensi firmati con firma grafometrica **D**; metadati di firma **N** |
+
+### P3.4 Collegamenti fra dati
+
+Non documentati. MEMORIA ISO lega i file alla scheda del paziente nell'applicazione [D]; come il legame sia conservato su disco non è descritto [N].
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. Sessione osservata con dati fittizi: export Excel delle aree «Pazienti» e «Attività clinica», struttura su disco di MEMORIA ISO e IMAGES.net.
+2. Risposta scritta di Infomedica: motore del database, export completo o tracciato, consegna su richiesta.
+
+**Per dimostrare un limite effettivo:** nessuna fonte esclude categorie; servono gli elementi 1–2.
+
+**Fonti del passo 3:** fonti del passo 2 (`imedica.it`, non incluso tra gli host di questa sessione); ricerca web del 2026-12-05 (nessuna fonte tecnica pertinente).

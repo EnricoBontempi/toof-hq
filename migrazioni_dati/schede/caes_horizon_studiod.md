@@ -1,6 +1,6 @@
 # Horizon Blue e Studio D (Caes Software) — scheda di esportazione (Passo 2)
 
-**Blocco:** A · **Varianti:** Horizon Blue (storicamente «Horizon SQL»), Studio D — entrambi Windows locale/LAN · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere
+**Blocco:** A · **Varianti:** Horizon Blue (storicamente «Horizon SQL»), Studio D — entrambi Windows locale/LAN · **Consultazione fonti:** 2026-12-05 · **Stato scheda:** passo 2 completato, da discutere · passo 3 aggiunto in fondo (2026-12-05), da discutere
 
 > Legenda: **[D]** documentato dal fornitore, non provato · **[P]** provato (nessuna prova) · **[I]** inferenza motivata · **[N]** non noto.
 
@@ -82,3 +82,62 @@ Nessun costo documentato per il salvataggio (manuale 2003) né per gli export de
 1. Demo pubblica di Horizon Blue (scaricabile senza lasciare dati): verificare se la procedura del manuale 2003 esiste ancora, il menu attuale di salvataggio, i nomi dei file `.gdb`/`.fdb`, la presenza di credenziali Firebird e dove sono salvate le immagini.
 2. Domanda a Caes: «Le immagini e i documenti dei pazienti sono inclusi nel salvataggio? Il database Firebird è accessibile con credenziali standard? Esiste documentazione dello schema o un export completo?».
 3. Studio D: verificare se usa lo stesso motore e la stessa utility (la documentazione Studio D non ne parla).
+
+---
+
+## Passo 3 — Formati e contenuti
+
+> **Consultazione:** 2026-12-05 · **Nessuna prova svolta.**
+> **Ambiti tenuti distinti:** **[2003]** manuale «HORIZON SQL — Utilità di sistema» (Horizon SQL storico, InterBase), riletto integralmente; **[HB]** documentazione attuale Horizon Blue e pagina download (installer del 26/05/2026, 18/11/2026 e 04/12/2026); **[SD]** documentazione e download di Studio D (installer del 23/11/2026).
+> **Codici:** **S** campi o schema documentati · **C** campione pubblico · **D** dichiarata inclusa senza struttura · **A** assente da una specifica pubblicata · **E** esplicitamente esclusa · **N** non accertata.
+
+### P3.1 Pacchetto e formato effettivo
+
+| Percorso | Natura | File e struttura | Cifratura e strumenti | Evidenza |
+|---|---|---|---|---|
+| Backup **compresso** | Backup ripristinabile | File `.gbk` nel formato di backup InterBase; va ripristinato prima dell'apertura; sottocartelle `1d…7d`, `1w…`, `1m…12m` sotto `…\database\backup\`; log `backup.log` [D-2003] | «Diverse utility per la gestione dei backup compressi in formato Interbase» disponibili su Internet [D-2003]; credenziali del database [N] | [2003] |
+| Backup **non compresso** | Copia dei file del database | Copia dei file `.gdb` apribili direttamente da Horizon: `config.gdb`, «tutti i file dei pazienti», «il file dell'agenda», «il file d'archiviazione della contabilità», più file aggiunti a mano [D-2003]. Esempio di nome: `pazienti.gdb` | Come sopra | [2003] |
+| Database attuale di Horizon Blue | File di database | Motore **Firebird 2.5** (Firebird 5 per i nuovi clienti; 2.5 per Windows 32 bit) [D-HB]. Estensione, nomi e numero dei file attuali [N] (l'estensione `.gdb` è del 2003) | Credenziali, ruoli, cifratura [N] | Pagina download |
+| Database di Studio D | — | **Motore non dichiarato**: a differenza degli installer Horizon, quello di Studio D non cita Firebird [N] | [N] | Pagina download, documentazione [SD] |
+| «Riepiloghi contabili e statistiche» (Horizon Blue) | Interrogazioni tabellari | Excel, testo, XML, HTML [D-HB]; colonne [N] | — | [HB] |
+| Riepiloghi contabili (Studio D) | Report | PDF, invio via e-mail [D-SD] | — | [SD] |
+| Fatture XML | Documenti fiscali | Per **ogni fattura emessa** il programma genera il file XML; quelle non sanitarie sono inviate allo SdI tramite il canale Caes [D-HB]. Vedi [nota FatturaPA](../formati/fatture_xml_e_sistema_ts.md). Posizione dei file [N] | — | [HB] |
+| Documenti firmati digitalmente | File archiviati | Documenti (e, a scelta, immagini acquisite) firmati digitalmente e «archiviati in modalità sostitutiva su una cartella dedicata» [D-HB]; formato della firma e struttura della cartella [N] | — | [HB] |
+| Modulo export contatti CRM | Elenchi di contatti | Liste filtrate esportate «verso il proprio CRM» [D-HB]; formato [N] | — | [HB] |
+
+### P3.2 Struttura interna documentata
+
+- **Nessuno schema delle tabelle** è pubblicato, né per InterBase [2003] né per Firebird [HB].
+- **Organizzazione in più file:** il manuale 2003 distingue configurazione, **più file pazienti** («tutti i file dei pazienti», «file pazienti in apertura automatica»), agenda e contabilità. Non spiega perché esistano più file pazienti (per anno, per studio o per archivio) [N]. La documentazione attuale cita anche «più file magazzino» [D-HB].
+- **Collocazione dei dati clinici:** «I dati dei sondaggi vengono memorizzati direttamente nel file pazienti» [D-HB]. Le prestazioni della cartella clinica portano lo stato pagato/fatturato [D-HB]. Le anagrafiche dei fornitori sono separate da quelle dei pazienti [D-HB].
+- **Ricerca anagrafica:** il manuale 2003 cita un «campo codice di ricerca» nell'anagrafica, usato per le ricerche [D-2003]. Il significato del campo come identificativo non è documentato.
+
+### P3.3 Contenuto per categoria
+
+| Categoria | File di database / backup [2003; HB da verificare] | Riepiloghi HB | XML fatture | Documenti firmati |
+|---|---|---|---|---|
+| Anagrafiche | File pazienti **D** | Elenco clienti/fornitori, elenco cartelle **D** | Cessionario **S** | — |
+| Agenda | File agenda **D** | **N** | — | — |
+| Anamnesi, diario, odontogramma | Cartella clinica nel file pazienti **D**; sondaggi parodontali nel file pazienti **D**; odontogramma: sigle delle prestazioni mostrate sull'odontogramma [D-HB], dato salvato **N** | Statistiche cliniche **D** | — | — |
+| Prestazioni, listini, piani, preventivi | **D** (prestazioni con stato pagato/fatturato; listini in configurazione) | Analisi listini, previsione entrate **D** | Righe **S** | — |
+| Fatture, pagamenti, scadenze | File contabilità **D** | Prima nota, elenco fatture, scadenziario **D** | **S** | — |
+| Immagini | **N**: non elencate tra i file salvati [2003]; la sezione Immagini acquisisce e «collega file esterni» [HB], posizione di archiviazione **N** | — | — | Immagini firmate in cartella dedicata, se configurato **D** |
+| Consensi, documenti | Documenti emessi per paziente **D** (collocazione N) | — | — | Cartella dedicata **D** |
+
+### P3.4 Collegamenti fra dati
+
+Non documentati a livello di tabelle. Le sole indicazioni sono descrittive [D-HB]: i sondaggi sono «collegati direttamente all'anagrafica»; la fattura si compone dalle prestazioni della cartella clinica; i documenti possono essere legati alle prestazioni del listino (es. consenso per gli impianti). Per le immagini, «collegare file esterni» indica che alcune immagini possono restare **file esterni referenziati** e non dati interni al database [I]: da verificare.
+
+### P3.5 Limiti e verifiche residue
+
+**Per conoscere il formato:**
+1. **Demo pubblica di Horizon Blue** (installer scaricabile) con dati fittizi: nomi ed estensioni dei file di database attuali, utility di salvataggio, credenziali Firebird, schema delle tabelle (elenco tabelle e campi), posizione di immagini e documenti firmati.
+2. **Studio D:** motore, file e utility, separatamente.
+3. File di esempio dai «Riepiloghi» in Excel e XML: colonne e codifica.
+4. Domanda a Caes: documentazione dello schema o tracciato di export; credenziali di accesso in sola lettura.
+
+**Per dimostrare un limite effettivo:**
+5. Se le immagini restano fuori dai file salvati: confronto fra cartella immagini e backup su un'installazione di prova.
+6. Lettura con strumenti Firebird generici: possibile o impedita da credenziali/cifratura. Questo stabilisce se copiare i file basta per leggerli.
+
+**Fonti del passo 3:** `ftp.caes.it/Horizon/help/Manutenzione.pdf` (riletto integralmente); `caes.it/horizon/documentazione`, `caes.it/studiod/documentazione`, `caes.it/home/downloads` (lette integralmente il 2026-12-05).
