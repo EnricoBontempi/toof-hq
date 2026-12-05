@@ -26,7 +26,11 @@ Uscite documentate:
 [N] per tutte le categorie salvo XML FatturaPA [D] e file STL nella Gipsoteca (DentixUnikue; struttura [N]).
 
 ## 5. Procedura tramite fornitore
-Necessaria almeno per accedere alle utilità riservate [D]; servizio di estrazione dati non descritto [N]. Canali: telefono e e-mail sopra; pagina `upgrade-dentix.html` («PASSWORD RICHIESTA»).
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** servizio a contratto; tel. +39 02 4984998, `info@quartex.it` [D].
+- **(b) Estrazione in uscita:** nessun servizio documentato [N].
+- **(c) Necessità:** per scaricare aggiornamenti e utilità dall'area riservata servono **credenziali e servizio di assistenza attivo** [D] (pagina `upgrade-dentix.html`: «PASSWORD RICHIESTA»). Se per esportare o copiare i dati serva un'utilità di quell'area o un intervento del fornitore **non è accertato**: non esiste documentazione pubblica di backup o export [N].
 
 ## 6. Costi e tempi
 Non noti.

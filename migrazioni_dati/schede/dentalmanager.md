@@ -28,7 +28,11 @@ Abbonamento attivo («durante tutta la durata del contratto») [D]. Ruoli previs
 | Altre categorie (anagrafiche, agenda, cartella, odontogramma 2D/3D, pagamenti, immagini DICOM, consensi) | Export «in formati universali/standard» dichiarato [D]; dettaglio [N] |
 
 ## 5. Procedura tramite fornitore
-Non descritta per l'uscita. L'import in ingresso dal vecchio gestionale è incluso nell'abbonamento (non nella prova) [D]. Contatti: info@dentalmanager.it, tel./WhatsApp +39 345 239 4557.
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** e-mail, telefono e WhatsApp (info@dentalmanager.it, +39 345 239 4557) [D].
+- **(b) Estrazione in uscita:** nessun servizio documentato. L'import in ingresso dal vecchio gestionale è incluso nell'abbonamento (non nella prova) [D].
+- **(c) Necessità:** **non accertata**. I Termini §2.1 prevedono la *possibilità contrattuale* di esportare («Tali export vengono forniti in formati file universali») [D]. Non dicono se sia una funzione self-service o un export fornito dal fornitore. La FAQ («potrai esportare tutti i tuoi dati») suggerisce un'operazione dell'utente, ma non c'è una procedura documentata [N].
 
 ## 6. Costi e tempi
 Export incluso nel servizio secondo i Termini [D]; tempi [N].

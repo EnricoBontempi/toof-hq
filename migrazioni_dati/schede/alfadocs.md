@@ -21,6 +21,8 @@
 - Nessun software locale richiesto per il backup; per aprire lo ZIP cifrato serve un archiviatore che supporti ZIP con password (la guida cita WinRAR, WinZip, 7-Zip) [D].
 
 ## 3. Procedura autonoma
+> **Completezza:** procedura documentata da una guida del fornitore (non provata). Le Condizioni §2.2 parlano di backup dei «dati principali» e l'odontogramma non compare tra le sezioni di `data.xml`: la completezza non è accertata.
+
 
 ### 3.1 Backup completo (percorso principale per la migrazione) [D]
 1. Accedere con l'account amministratore.
@@ -32,7 +34,7 @@
 
 Il fornitore raccomanda di eseguirlo **la sera, a studio chiuso**: «La procedura di backup potrebbe fallire se si continua a lavorare nel software» [D]. La guida dice che il backup «deve essere eseguito solamente al termine del rapporto… per portare i dati su un nuovo software» (raccomandazione, non divieto).
 
-Ambito: tutto l'archivio dello studio, nessuna selezione di categorie o periodi documentata [D].
+Ambito dichiarato dalla guida: tutto l'archivio dello studio, senza selezione di categorie o periodi [D]. Le Condizioni §2.2 parlano invece di «dati principali» (vedi §5): completezza non accertata.
 
 ### 3.2 Export parziali da interfaccia [D]
 | Export | Percorso | Contenuto dichiarato |
@@ -70,9 +72,11 @@ Ambito: tutto l'archivio dello studio, nessuna selezione di categorie o periodi 
 **Limite contrattuale da segnalare:** Condizioni §2.2: «L'Utente ha la possibilità di effettuare un proprio backup contenente i **dati principali**, backup che tuttavia **non sarà riproducibile**» — cioè non ripristinabile in AlfaDocs e non dichiarato integrale [D]. La guida invece afferma «Il backup contiene tutti i dati inseriti in AlfaDocs». Contraddizione da chiarire.
 
 ## 5. Procedura tramite fornitore
-- Non necessaria per ottenere il backup [D].
-- Supporto: live-chat (citata nella guida), `supporto@alfadocs.com`; credenziali OAuth: `apps@alfadocs.com` (solo Elite).
-- Nessun servizio di estrazione in uscita a pagamento documentato. La «Migrazione Dati» delle Condizioni (§1, §3.2, §13.3) riguarda solo l'importazione **in ingresso** in AlfaDocs.
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** live-chat (citata nella guida), `supporto@alfadocs.com`; credenziali OAuth: `apps@alfadocs.com` (solo Elite) [D].
+- **(b) Estrazione in uscita:** nessun servizio documentato. La «Migrazione Dati» delle Condizioni (§1, §3.2, §13.3) riguarda solo l'importazione **in ingresso** in AlfaDocs [D].
+- **(c) Necessità:** per **scaricare il backup** la guida descrive una procedura eseguibile dall'account amministratore, senza intervento del fornitore [D, non provata]. Se quel backup basti per un'estrazione **completa** non è accertato: le Condizioni §2.2 lo descrivono come backup dei «dati principali» e l'odontogramma non compare tra le 23 sezioni di `data.xml` [D/N].
 
 ## 6. Costi e tempi
 - Backup: nessun costo documentato [D]; **durata di generazione [N]**; lavoro umano stimabile in pochi passaggi (vedi §3.1) ma non misurato.

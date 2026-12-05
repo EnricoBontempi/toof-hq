@@ -31,7 +31,11 @@ Nessun menu di esportazione dell'archivio è documentato. Funzioni di uscita doc
 | Anagrafiche, agenda, cartella, odontogramma, piani, immagini, documenti firmati | Export massivo [N]; database SQL Server Express (cifratura dei dati [D: «archiviazione criptata»]) |
 
 ## 5. Procedura tramite fornitore
-Probabilmente necessaria per un'estrazione completa e per eventuali chiavi di cifratura [I]. La FAQ sul trasferimento riguarda solo l'importazione **in** Dentina («In quasi tutti i casi siamo stati in grado di trasferire i dati anagrafici, i documenti, le immagini e gli appuntamenti…»). Contatti: pagina `it/contact.html`, PEC.
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** contatti dalla pagina `it/contact.html` e PEC [D]; livelli di servizio [N].
+- **(b) Estrazione in uscita:** nessun servizio documentato. La FAQ sul trasferimento riguarda solo l'importazione **in** Dentina («In quasi tutti i casi siamo stati in grado di trasferire i dati anagrafici, i documenti, le immagini e gli appuntamenti…») [D].
+- **(c) Necessità:** **non accertata**. Mancano documentazione sull'export dell'archivio (l'ambito di «importa/esporta dati pazienti» del modulo Collegamenti non è dettagliato) e informazioni su cifratura e chiavi del database (backup e archiviazione dichiarati «crittografati») [D/N].
 
 ## 6. Costi e tempi
 Non noti.

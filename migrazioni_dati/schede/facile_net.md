@@ -40,9 +40,11 @@ Nessuna procedura di export dell'archivio completo documentata. Export **parzial
 | Immagini | IMAGES.net (formato/archivio [N]) |
 
 ## 5. Procedura tramite fornitore
-- Teleassistenza su ogni PC (connessione cifrata) e assistenza telefonica lun–ven 9–13 / 14–19, sab 9–13 [D].
-- Servizi IT di backup, server on-premise/Remote App, «criptazione e wiping» offerti dalla divisione informatica [D].
-- Servizio di estrazione per migrazione verso terzi: [N].
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** teleassistenza su ogni PC (connessione cifrata) e assistenza telefonica lun–ven 9–13 / 14–19, sab 9–13 [D]. Servizi IT di backup, server on-premise/Remote App, «criptazione e wiping» offerti dalla divisione informatica [D].
+- **(b) Estrazione in uscita** per migrazione verso terzi: nessun servizio documentato [N].
+- **(c) Necessità:** **non accertata**. Mancano documentazione su export dell'archivio clinico, motore del database e accesso dello studio ai backup. Nella formula All Inclusive la configurazione dei backup è del fornitore [D], ma non è noto se lo studio possa usarli da sé [N].
 
 ## 6. Costi e tempi
 Non noti per l'estrazione. Listino documentato solo per licenze e manutenzione (sopra).

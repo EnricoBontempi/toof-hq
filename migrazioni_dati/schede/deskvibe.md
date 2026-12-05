@@ -31,9 +31,11 @@ Nessuna esportazione completa self-service è documentata. Export **parziali** d
 | Anagrafiche, agenda, cartella, odontogramma, piani, preventivi, documenti firmati, immagini | [N] |
 
 ## 5. Procedura tramite fornitore
-- **Garanzia 90 giorni:** se lo studio recede nei primi 3 mesi, rimborso integrale e «assistenza specialistica per ri-esportare tutti i tuoi dati in formato aperto e strutturato» [D]. Il formato non è specificato [N].
-- Dopo i 90 giorni, una riconsegna dei dati non è descritta pubblicamente [N]. La pagina prezzi dice «Piano mensile senza vincoli e dati sempre tuoi» [D]: è una dichiarazione commerciale senza procedura.
-- La migrazione in ingresso è gestita dal team («Non ti chiediamo di esportare nulla da solo») [D]. Riguarda l'ingresso, non l'uscita.
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** `hello@deskvibe.ai`; assistenza specialistica e prioritaria nel piano Studio Pro [D].
+- **(b) Estrazione in uscita:** documentata solo nella **garanzia dei 90 giorni**: in caso di recesso nei primi 3 mesi, rimborso e «assistenza specialistica per ri-esportare tutti i tuoi dati in formato aperto e strutturato» [D]; formato [N]. Dopo i 90 giorni non è descritta [N]. «Piano mensile senza vincoli e dati sempre tuoi» è una dichiarazione commerciale senza procedura [D].
+- **(c) Necessità:** **non accertata**. Mancano i ToS SaaS e la documentazione di un eventuale export clinico self-service [N]. La migrazione in ingresso gestita dal team («Non ti chiediamo di esportare nulla da solo») riguarda l'ingresso, non l'uscita [D].
 
 ## 6. Costi e tempi
 - Riesportazione inclusa nella garanzia dei 90 giorni [D]; tempi [N].

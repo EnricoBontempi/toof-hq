@@ -46,10 +46,12 @@ Nessun menu di esportazione completo è documentato pubblicamente. Funzioni di u
 Nessuna combinazione delle funzioni pubbliche costituisce un export strutturato completo dell'archivio [I].
 
 ## 5. Procedura tramite fornitore
-- Consulenza telefonica (da 6 ore, inclusa nell'abbonamento) «fruibile per… Riparazione Archivi e Garanzia Ripristino Ultimo Backup… Assistenza Remota… Personalizzazioni varie… stampe realizzate ad hoc» [D] → canale plausibile per richiedere estrazioni o stampe personalizzate [I].
-- Export Commercialista configurato contattando l'assistenza [D].
-- Canali: assistenza 055 985 0486, `assistenza@quadernoelettronico.it`; commerciale 055 982 476. PEC societaria `gino@pec.quadernoelettronico.it`.
-- Nota: Windent dichiara di **importare** da ~21 gestionali (Class, Equipe, FirstClass, Horizon, Facile, Gold Medical Suite, JDentist, LightingGest, Method 3/4, Orisdent, MACH 3, OdontoLab, PcDental, OdontoMed, Sorriso, SWMain, Tomko, Uno, X-DENT): non prova nulla sull'export da Windent.
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** consulenza telefonica (da 6 ore, inclusa nell'abbonamento) «fruibile per… Riparazione Archivi e Garanzia Ripristino Ultimo Backup… Assistenza Remota… Personalizzazioni varie… stampe realizzate ad hoc» [D]. Canali: assistenza 055 985 0486, `assistenza@quadernoelettronico.it`; commerciale 055 982 476; PEC societaria `gino@pec.quadernoelettronico.it`.
+- **(b) Estrazione:** l'Export Commercialista è configurato contattando l'assistenza [D]. Se la consulenza includa estrazioni dell'archivio per migrazione verso terzi non è documentato [N].
+- **(c) Necessità:** per l'Export Commercialista sì, per la configurazione [D]. Per un'estrazione completa **non accertata**: mancano documentazione di un export massivo e il formato di archivi e backup [N].
+- Nota: Windent dichiara di **importare** da ~21 gestionali (Class, Equipe, FirstClass, Horizon, Facile, Gold Medical Suite, JDentist, LightingGest, Method 3/4, Orisdent, MACH 3, OdontoLab, PcDental, OdontoMed, Sorriso, SWMain, Tomko, Uno, X-DENT). Questo non prova nulla sull'export da Windent.
 
 ## 6. Costi e tempi
 Non noti (add-on e servizi senza prezzo pubblico).

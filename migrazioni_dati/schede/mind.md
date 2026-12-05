@@ -24,9 +24,11 @@ Abbonamento attivo; profili utente con permessi configurabili [D]. Permessi nece
 [N] per tutte le categorie, salvo fatture XML/STS [I].
 
 ## 5. Procedura tramite fornitore
-- Assistenza inclusa nell'abbonamento (telefono, chat, e-mail); per problemi «non imputabili ad ANDILab» costi aggiuntivi **fino a €100/ora** (T&C §2.2) [D] — non specifica se un'estrazione per migrazione rientri in questa voce [N].
-- Alla risoluzione: «ANDILab srl **non ha l'obbligo di mantenere, memorizzare o trasferire alcun dato relativo agli account** dell'Utente. I dati memorizzati all'interno di MIND… seguono… la disciplina… stabilita nell'atto di **Nomina a responsabile esterno ex articolo 28 GDPR** (modello standard fornito alla sottoscrizione)» (§13.3) [D] → la restituzione dipende dal DPA, non pubblico [N].
-- Canali: `mind@andilabsrl.it`, PEC `andilabsrl@pec.it`, tel. 0425 1600105, WhatsApp 377 5927906.
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** inclusa nell'abbonamento (telefono, chat, e-mail); per problemi «non imputabili ad ANDILab» costi aggiuntivi **fino a €100/ora** (T&C §2.2) [D], senza indicare se un'estrazione per migrazione rientri in questa voce [N]. Canali: `mind@andilabsrl.it`, PEC `andilabsrl@pec.it`, tel. 0425 1600105, WhatsApp 377 5927906.
+- **(b) Estrazione in uscita:** nessun servizio documentato. Alla risoluzione: «ANDILab srl **non ha l'obbligo di mantenere, memorizzare o trasferire alcun dato relativo agli account** dell'Utente. I dati memorizzati all'interno di MIND… seguono… la disciplina… stabilita nell'atto di **Nomina a responsabile esterno ex articolo 28 GDPR** (modello standard fornito alla sottoscrizione)» (§13.3) [D]. La restituzione dipende quindi dal DPA, che non è pubblico [N].
+- **(c) Necessità:** **non accertata**. Mancano documentazione di funzioni di export e il testo del DPA [N]. Il divieto di estrazione automatizzata (§8) esclude lo scraping come alternativa contrattualmente ammessa [D].
 
 ## 6. Costi e tempi
 Non documentati per l'estrazione (eventuale tariffa oraria massima €100 se considerata assistenza non imputabile).

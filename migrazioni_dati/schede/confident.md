@@ -28,8 +28,11 @@ Elementi documentati:
 [N] per tutte le categorie salvo fatture XML [D]. Desktop: il database è dichiarato **cifrato** → la copia dei file del database da parte dello studio non garantirebbe dati leggibili [I].
 
 ## 5. Procedura tramite fornitore
-- Probabilmente necessaria per qualsiasi estrazione completa [I], ma nessun servizio di export è descritto.
-- Canali: pagina contatti `mlsw.com/confident/contatti/`, chat in-app, e-mail supporto; `info@mlsw.com`, +39 0187 517775 (da censimento, snippet).
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** per Basic/Pro/Full solo con contratto di assistenza annuale; canali: pagina contatti `mlsw.com/confident/contatti/`, chat in-app, e-mail supporto; `info@mlsw.com`, +39 0187 517775 (da censimento, snippet) [D].
+- **(b) Estrazione in uscita:** nessun servizio documentato [N].
+- **(c) Necessità:** **non accertata**. Mancano documentazione pubblica su export o backup e il contratto Cloud. Il database è dichiarato cifrato [D], ma non è noto se lo studio possa ottenerne da sé una copia o un export leggibile [N].
 
 ## 6. Costi e tempi
 Non noti.

@@ -47,8 +47,11 @@ Dichiarazione generica (blog, 11/09/2025): «Export dei dati su richiesta, come 
 Nessuno di questi download costituisce un archivio completo e ricaricabile [I].
 
 ## 5. Procedura tramite fornitore
-- Non è documentato un servizio di estrazione per chi lascia DentalOpera [N].
-- La pagina prezzi parla di migrazione solo **in ingresso** («Valutiamo insieme e ti inseriamo la migrazione in modo chiaro nell'offerta») e promette di spiegare «tempi, modalità e gestione dati» della disdetta prima dell'attivazione [D] → le condizioni di uscita esistono ma non sono pubbliche [I].
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** canali e livelli di assistenza non descritti nelle fonti lette, salvo la demo guidata [N].
+- **(b) Estrazione in uscita:** nessun servizio documentato per chi lascia DentalOpera [N]. La pagina prezzi parla di migrazione solo **in ingresso** e indica che «tempi, modalità e gestione dati» della disdetta sono spiegati prima dell'attivazione [D]; il contenuto di queste condizioni non è pubblico [N].
+- **(c) Necessità:** **non accertata**. Sono documentati solo download parziali (guide 2019). L'export «completo» è solo una dichiarazione del blog, senza procedura. Non è noto se in NEXT esista un export completo self-service [N].
 
 ## 6. Costi e tempi
 Non noti per l'estrazione.

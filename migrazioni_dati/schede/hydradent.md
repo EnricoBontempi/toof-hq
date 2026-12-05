@@ -16,6 +16,8 @@
 Account dello studio. L'export vale anche su piano scaduto (vedi sotto) [D]. Ruoli [N].
 
 ## 3. Procedura autonoma
+> **Sintesi:** export JSON e file dichiarato dal fornitore. Se l'export sia autonomo o su richiesta non è accertato. Nessuna procedura self-service (menu, passaggi) è documentata e i Termini sono un «template iniziale» provvisorio.
+
 - Termini §6: «Il Cliente può richiedere in qualsiasi momento, gratuitamente, l'esportazione completa dei dati in formato strutturato (**JSON**); i file (radiografie, audio, PDF) si scaricano a parte» [D]. Il verbo «richiedere» lascia aperto se l'export sia self-service o a richiesta [N].
 - FAQ: «Export dei dati in JSON in qualsiasi momento (art. 20 GDPR)» [D]. Nella tabella comparativa: «GDPR export totale studio» [D].
 - Pagina sicurezza: «Esportazione completa dei dati del paziente (JSON, file a parte)» — ✓ Attivo [D]. Riguarda il singolo paziente.
@@ -25,12 +27,16 @@ Account dello studio. L'export vale anche su piano scaduto (vedi sotto) [D]. Ruo
 ## 4. Risultato ottenuto
 | Categoria | Documentato |
 |---|---|
-| Tutte le entità dello studio (anagrafiche, cartelle, fatture «ecc.») | JSON strutturato [D]; schema [N] |
+| Tutte le entità dello studio (anagrafiche, cartelle, fatture «ecc.») | JSON strutturato dichiarato [D]; modalità (autonoma o su richiesta) [N]; schema e completezza per categoria [N] |
 | Radiografie, CBCT, STL, foto, audio, PDF | Scaricabili a parte [D]; struttura dell'archivio [N] |
 | Fatture B2B | XML FatturaPA [D] |
 
 ## 5. Procedura tramite fornitore
-Non necessaria secondo i documenti; supporto via e-mail nei giorni lavorativi [D]. Per i piani Enterprise: «Repository codice cliente disponibile come escrow» [D].
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** supporto via e-mail (support@hydradent.com) nei giorni lavorativi [D]. Per i piani Enterprise: «Repository codice cliente disponibile come escrow» [D].
+- **(b) Estrazione:** i Termini §6 prevedono che il Cliente possa «**richiedere**» gratuitamente l'esportazione completa in JSON [D]. Il testo non chiarisce se la richiesta si soddisfi con una funzione dell'applicazione o con un'esportazione eseguita dal fornitore [N].
+- **(c) Necessità:** **non accertata**. Non c'è una procedura self-service documentata (menu, passaggi) per l'export dell'intero studio. La FAQ («Export dei dati in JSON in qualsiasi momento») non indica chi lo esegua [D/N]. Non si può quindi considerare superflua l'assistenza. I termini sono dichiarati dal fornitore stesso «template iniziale» provvisorio [D].
 
 ## 6. Costi e tempi
 Export «gratuitamente» [D]; tempi [N].

@@ -24,7 +24,11 @@
 [N] per tutte le categorie.
 
 ## 5. Procedura tramite fornitore
-Termini §8: per «esportazione, conservazione e richieste sui dati» rimandano all'informativa privacy e ai documenti del contratto. La disdetta, il recesso e la cancellazione di account o dati sono «operazioni distinte» [D]. Contatti: info@gestionaledentale.it, tel. 049 6747089.
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** info@gestionaledentale.it, tel. 049 6747089 [D].
+- **(b) Estrazione in uscita:** nessun servizio documentato. I Termini §8 rinviano, per «esportazione, conservazione e richieste sui dati», all'informativa privacy e ai documenti del contratto, che non sono pubblici [D/N].
+- **(c) Necessità:** **non accertata**. Il fornitore rimanda alla demo la verifica di «quali dati esportare e in quali formati» [D].
 
 ## 6. Costi e tempi
 Non noti.

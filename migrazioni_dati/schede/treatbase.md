@@ -24,7 +24,11 @@
 [N] per tutte le categorie.
 
 ## 5. Procedura tramite fornitore
-Probabile [I]. Contatti: info@treatbase.com, PEC.
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** contatti info@treatbase.com e PEC [D]; livelli di servizio [N].
+- **(b) Estrazione in uscita:** nessun servizio documentato [N]. La migrazione «gratis e in poche ore» riguarda l'ingresso [D].
+- **(c) Necessità:** **non accertata**. Contratto, funzioni di export e API (il fornitore dichiara che i dettagli API non sono pubblici) non sono documentati [N].
 
 ## 6. Costi e tempi
 Non noti.

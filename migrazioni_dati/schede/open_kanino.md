@@ -17,7 +17,7 @@
 - Il piano FREE dichiara che «Tutti gli utenti possono effettuare il backup e il download dei dati» (FAQ) [D]. Il FREE ha funzionalità ridotte; se l'export completo sia incluso anche nel FREE non è indicato esplicitamente nei T&C [N].
 
 ## 3. Procedura autonoma
-**Documentata nel contratto, non provata:**
+**Possibilità contrattuale con percorso di menu indicato (`Impostazioni → Account`), non procedura documentata passo per passo:** nessuna guida operativa pubblica; non provata.
 - DPA §11.2: «Per tutta la durata del contratto il Titolare può esportare in autonomia tutti i propri dati dall'account principale (`Impostazioni → Account`): tabelle in formato XML, immagini diagnostiche e documenti in archivio ZIP» [D].
 - T&C §2.1: il fornitore offre «la possibilità di scaricare dei propri backup contenenti i dati principali… Il backup completo è scaricabile in qualsiasi momento dall'account principale (`Impostazioni → Account`): i dati in formato XML, le immagini diagnostiche e i documenti in un archivio ZIP» [D].
 - Home: «Scarica in qualsiasi momento un backup dei tuoi dati, crea archivi personalizzati o esporta istantaneamente qualsiasi tabella in un formato universale» [D]. Il «formato universale» non è specificato [N].
@@ -36,12 +36,14 @@
 | Fatture elettroniche | XML FatturaPA [D] |
 
 ## 5. Procedura tramite fornitore
-- Non necessaria per l'export, secondo i documenti [D]. Per le richieste che il titolare «non può soddisfare in autonomia», il fornitore presta assistenza (DPA §9.2) [D].
-- Assistenza PLUS via `support@openkanino.it` o telefono, risposta entro 24 ore lavorative (T&C All. A) [D].
-- L'import da altri gestionali in Open Kanino richiede il personale tecnico (FAQ) [D]. Riguarda l'ingresso, non l'uscita.
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** PLUS via `support@openkanino.it` o telefono, risposta entro 24 ore lavorative (T&C All. A) [D]. Per le richieste che il titolare «non può soddisfare in autonomia», il fornitore presta assistenza (DPA §9.2) [D].
+- **(b) Estrazione tramite fornitore:** nessun servizio specifico descritto oltre all'assistenza generica del DPA §9.2 [N]. L'import da altri gestionali richiede il personale tecnico (FAQ) [D], ma riguarda l'ingresso.
+- **(c) Necessità:** secondo DPA §11.2 e T&C §2.1 l'export si fa «in autonomia» da `Impostazioni → Account` [D: **possibilità contrattuale con percorso indicato**]. Una guida operativa con i passaggi non è pubblicata e l'export non è stato provato. Se il risultato sia completo non è accertato: i T&C parlano anche di backup dei «dati principali» [D/N].
 
 ## 6. Costi e tempi
-- Export autonomo incluso nel servizio; nessun costo documentato [D].
+- Export autonomo previsto dal contratto senza costi indicati [D].
 - Tempi di generazione e dimensione dei file [N].
 - Cancellazione su richiesta a fine rapporto: account e dati entro 7 giorni dalla conferma, backup e snapshot entro i 7 giorni successivi, conferma scritta (DPA §11.3) [D].
 

@@ -47,8 +47,11 @@ Problemi documentati:
 **Leggibilità da terzi:** i `.fmp12` sono file FileMaker. Si leggono con FileMaker Pro, se l'account e la password lo consentono. Il messaggio di errore su «account e password» fa pensare che i file siano protetti [I]. L'esportazione è pensata per essere reimportata **in Dento**, non per un altro programma [D].
 
 ## 5. Procedura tramite fornitore
-- Non c'è un fornitore commerciale: la licenza esclude manutenzione e personalizzazioni (§3.4) [D].
-- Trasferimenti di dati: l'autore indica un programmatore disponibile «per chi lo richiede» (2012) e check-up dei dati durante i corsi (2019) [D]. Contatti sul sito; tariffe [N].
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** non c'è un fornitore commerciale: la licenza esclude manutenzione e personalizzazioni (§3.4) [D]. C'è un forum pubblico con risposte dell'autore [D].
+- **(b) Estrazione:** l'autore indica un programmatore disponibile per i trasferimenti di dati «per chi lo richiede» (2012) e check-up dei dati durante i corsi (2019) [D]. Contatti sul sito; tariffe [N].
+- **(c) Necessità:** la funzione `Esporta dati` è eseguita dall'utente [D, forum]. Per **leggere** i file `.fmp12` fuori da Dento servono FileMaker e, forse, credenziali. Se queste siano ottenibili senza l'autore o un programmatore **non è accertato** [N].
 
 ## 6. Costi e tempi
 - Programma: gratuito [D].

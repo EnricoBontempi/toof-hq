@@ -23,7 +23,11 @@ Ricerche effettuate: sito `gipo.it` (home, prezzi GipoDental, pagina prodotto, G
 [N] per tutte le categorie.
 
 ## 5. Procedura tramite fornitore
-Probabile [I]; canali: `gipo.it/contattaci`, area login. Nessun servizio di estrazione descritto.
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** canali `gipo.it/contattaci` e area login [D]; livelli di servizio [N].
+- **(b) Estrazione in uscita:** nessun servizio documentato [N].
+- **(c) Necessità:** **non accertata**. Il significato operativo della «portabilità dei dati» dichiarata, il contratto e qualsiasi documentazione di export non sono pubblici [N].
 
 ## 6. Costi e tempi
 Non noti.

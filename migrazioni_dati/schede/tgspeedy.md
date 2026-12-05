@@ -46,9 +46,11 @@ Nessuna procedura di **backup o esportazione dell'intero archivio** è documenta
 | Immagini, documenti, consensi firmati | Fascicoli e conservazione [D]; estrazione [N] |
 
 ## 5. Procedura tramite fornitore
-- I dati stanno sui server del fornitore [D] → senza un export completo, un'estrazione richiede SIRIO Informatica [I].
-- Il servizio documentato è solo il **recupero in ingresso**: lo staff «dopo aver studiato il database di origine» completa il recupero «entro 5 giorni lavorativi dalla data di attivazione», di norma «dietro l'approvazione di una esplicita offerta economica» [D]. Questo riguarda l'importazione in TGSpeedy, non l'export.
-- Canali: telefono 0735 568375, area clienti `web.tgspeedy.it`, pagina supporto tecnico.
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** telefono 0735 568375, area clienti `web.tgspeedy.it`, pagina supporto tecnico [D].
+- **(b) Estrazione in uscita:** nessun servizio documentato. L'unico servizio descritto è il **recupero in ingresso**: lo staff «dopo aver studiato il database di origine» completa il recupero «entro 5 giorni lavorativi dalla data di attivazione», di norma «dietro l'approvazione di una esplicita offerta economica» [D]. Riguarda l'importazione in TGSpeedy.
+- **(c) Necessità:** **non accertata**. I dati stanno sui server del fornitore [D]. Non è documentato né un export completo self-service né un servizio di estrazione, e il contratto non è pubblico [N].
 
 ## 6. Costi e tempi
 Non noti per l'estrazione.

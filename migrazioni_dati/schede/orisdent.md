@@ -28,9 +28,11 @@ Funzioni da cui potrebbero derivare export parziali (non documentati come tali):
 [N] per tutte le categorie. Unico output plausibile documentato indirettamente: XML delle fatture elettroniche [I].
 
 ## 5. Procedura tramite fornitore
-- La pagina supporto elenca tra i servizi «**backup da remoto, installazione, trasferimento dati** e aggiornamenti» [D] — senza specificare se «trasferimento dati» includa la consegna di un export a terzi.
-- Canali: pagina contatti orisline.com; area clienti; tel. +39 02 89617547 (brochure); `support@orisline.com` e +39 02 36740690 (snippet, non verificati).
-- Contratto di licenza/SaaS e DPA: non pubblici [N].
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** canali: pagina contatti orisline.com; area clienti; tel. +39 02 89617547 (brochure); `support@orisline.com` e +39 02 36740690 (snippet, non verificati).
+- **(b) Estrazione:** la pagina supporto elenca tra i servizi «**backup da remoto, installazione, trasferimento dati** e aggiornamenti» [D]. Non specifica se «trasferimento dati» includa la consegna di un export a terzi [N].
+- **(c) Necessità:** **non accertata** per tutte le varianti. Manca documentazione pubblica di backup o export (la documentazione è nell'area clienti riservata) e non sono pubblici contratto di licenza/SaaS e DPA [N].
 
 ## 6. Costi e tempi
 Non noti.

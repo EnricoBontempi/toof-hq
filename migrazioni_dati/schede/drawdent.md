@@ -56,9 +56,11 @@ Nessuna esportazione completa è documentata. Export **parziali** dichiarati nel
 Il backup Desktop è una copia degli archivi del programma: non è documentato che un altro software possa leggerlo [I].
 
 ## 5. Procedura tramite fornitore
-- Assistenza via e-mail, WhatsApp, teleassistenza (Desktop: «gratuita a vita»; Cloud: inclusa nel canone) [D].
-- Un servizio di estrazione dei dati **in uscita** non è descritto [N].
-- In ingresso: per il Cloud l'assistenza «importa senza costi le anagrafiche dei pazienti da formati compatibili, come Excel o CSV. Non è previsto il trasferimento dello storico clinico, degli appuntamenti, dei documenti o delle fatture». Per il Desktop il fornitore valuta l'import «in base al formato disponibile» [D]. Queste informazioni riguardano l'importazione in DrawDent, non l'esportazione.
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** e-mail, WhatsApp, teleassistenza (Desktop: «gratuita a vita»; Cloud: inclusa nel canone) [D].
+- **(b) Estrazione in uscita:** nessun servizio documentato [N]. In ingresso, per il Cloud l'assistenza «importa senza costi le anagrafiche dei pazienti da formati compatibili, come Excel o CSV. Non è previsto il trasferimento dello storico clinico, degli appuntamenti, dei documenti o delle fatture». Per il Desktop il fornitore valuta l'import «in base al formato disponibile» [D]. Riguarda l'importazione in DrawDent, non l'export.
+- **(c) Necessità:** **non accertata** per entrambe le varianti. Desktop: il backup degli archivi è dichiarato come funzione dello studio [D], ma menu, formato e leggibilità esterna non sono documentati [N]. Cloud: sono documentati solo export parziali; non è noto se un export completo sia possibile da sé o tramite il fornitore [N].
 
 ## 6. Costi e tempi
 Non noti per l'estrazione.

@@ -29,7 +29,11 @@
 [N] per tutte le categorie, salvo stampe e dati TS/fatture XML [D].
 
 ## 5. Procedura tramite fornitore
-Probabilmente necessaria [I]. Canali: pagina `it/contattaci/`, teleassistenza. Un servizio di estrazione non è descritto [N].
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** pagina `it/contattaci/`, teleassistenza; formazione in teleassistenza nei piani Premium ed Elite [D].
+- **(b) Estrazione in uscita:** nessun servizio documentato [N].
+- **(c) Necessità:** **non accertata**. Mancano menu e formato del backup dichiarato, export documentati e informazioni sulle chiavi dei campi cifrati [N].
 
 ## 6. Costi e tempi
 Non noti.

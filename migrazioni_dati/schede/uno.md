@@ -31,9 +31,11 @@ Export parziale documentato:
 | Fatture | XML elettronico [I] |
 
 ## 5. Procedura tramite fornitore
-- Customer Care UNO: numero verde **800-213730 opzione 2**; ticket da UNO o e-mail (Standard), operatore diretto (Gold Care); teleassistenza integrata in UNO; assistenza on-site [D].
-- Pagina «Migrazione dati» (`conversione-dati/`) riguarda l'importazione **in UNO** [D].
-- MBC: «Gli studi possono richiedere a Dental Trey la realizzazione di analisi specifiche» [D] — non è un servizio di export.
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** Customer Care UNO, numero verde **800-213730 opzione 2**; ticket da UNO o e-mail (Standard), operatore diretto (Gold Care); teleassistenza integrata in UNO; assistenza on-site [D].
+- **(b) Estrazione in uscita:** nessun servizio documentato. La pagina «Migrazione dati» (`conversione-dati/`) riguarda l'importazione **in UNO** [D]. MBC: «Gli studi possono richiedere a Dental Trey la realizzazione di analisi specifiche» [D]: non è un servizio di export.
+- **(c) Necessità:** **non accertata**. Mancano documentazione su export dell'archivio, motore del database e backup, e il contratto di licenza/assistenza [N].
 
 ## 6. Costi e tempi
 Non noti.

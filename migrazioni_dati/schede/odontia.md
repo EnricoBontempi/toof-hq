@@ -16,6 +16,8 @@
 Account attivo. L'export autonomo vale «finché il contratto è attivo» [D]. Ruoli abilitati [N].
 
 ## 3. Procedura autonoma
+**Possibilità contrattuale, non procedura documentata:** le Condizioni prevedono l'export autonomo, ma nessuna guida pubblica ne descrive menu e passaggi [N]; non provato.
+
 - Condizioni art. 17: «Prima della cessazione il Cliente può esportare in autonomia i dati per cui il Servizio prevede l'esportazione, **ad esempio i documenti e i PDF dei Pazienti, le fatture e i report**» [D]. Quindi l'export autonomo è documentato **solo per alcune categorie**; menu e formati [N].
 - Art. 8(j): lo studio deve «esportare periodicamente e conservare per proprio conto una copia dei dati… in particolare della documentazione clinica, con le funzioni del Servizio **o chiedendone l'esportazione a Ingenia**» [D].
 - Art. 21-bis: «Il Cliente può consultare ed esportare in autonomia i dati disponibili nel Servizio finché il contratto è attivo» [D].
@@ -25,16 +27,20 @@ Account attivo. L'export autonomo vale «finché il contratto è attivo» [D]. R
 ## 4. Risultato ottenuto
 | Categoria | Documentato |
 |---|---|
-| Documenti e PDF dei pazienti | Export autonomo [D] |
-| Fatture | Export autonomo [D]; XML SdI [D] |
-| Report | Export autonomo [D] |
+| Documenti e PDF dei pazienti | Export autonomo previsto dal contratto [D]; menu e formato [N] |
+| Fatture | Export autonomo previsto dal contratto [D]; XML SdI [D] |
+| Report | Export autonomo previsto dal contratto [D]; menu e formato [N] |
 | Anagrafiche, agenda, cartella, odontogramma, piani, preventivi, pagamenti, immagini | Autonomo [N]; dopo la cessazione, export «in un formato elettronico di uso comune» su richiesta [D] |
 
 ## 5. Procedura tramite fornitore
-- **A fine contratto** (art. 17): l'accesso cessa; i dati restano conservati **90 giorni** «per consentire una riattivazione oppure, su richiesta del Cliente, l'esportazione dei dati in un formato elettronico di uso comune». Dopo i 90 giorni Ingenia può cancellarli [D].
-- **Durante una sospensione per mancato pagamento** (art. 14): su richiesta scritta, Ingenia fornisce «entro un tempo ragionevole l'esportazione dei dati necessari alla continuità delle cure dei Pazienti» [D].
-- Supporto oltre l'export autonomo (per esempio estrazioni a fini di prova): «a discrezione, a pagamento secondo preventivo» (art. 21-bis) [D].
-- Canali: tel. 0825 1620027, e-mail di assistenza indicata nelle condizioni (art. 11) [D].
+> Tre fatti distinti: **(a)** esiste un servizio di assistenza; **(b)** esiste un servizio di estrazione dei dati in uscita; **(c)** è necessario usarlo per ottenere i dati. L'assenza di documentazione pubblica non dimostra né (b) né (c).
+
+- **(a) Assistenza:** da remoto, tel. 0825 1620027, e-mail di assistenza indicata nelle condizioni (art. 11), nei giorni e orari lavorativi [D].
+- **(b) Estrazione tramite fornitore**, prevista dal contratto:
+  - **A fine contratto** (art. 17): l'accesso cessa; i dati restano conservati **90 giorni** «per consentire una riattivazione oppure, su richiesta del Cliente, l'esportazione dei dati in un formato elettronico di uso comune». Dopo i 90 giorni Ingenia può cancellarli [D].
+  - **Durante una sospensione per mancato pagamento** (art. 14): su richiesta scritta, Ingenia fornisce «entro un tempo ragionevole l'esportazione dei dati necessari alla continuità delle cure dei Pazienti» [D].
+  - Supporto oltre l'export autonomo (per esempio estrazioni a fini di prova): «a discrezione, a pagamento secondo preventivo» (art. 21-bis) [D].
+- **(c) Necessità:** per documenti e PDF dei pazienti, fatture e report le Condizioni prevedono l'export autonomo [D, possibilità contrattuale; menu e formati non documentati]. Per le altre categorie (anagrafiche, agenda, cartella, odontogramma, piani, pagamenti, immagini) **non è accertato** se esista un export autonomo durante il contratto. Dopo la cessazione l'unica via descritta è la richiesta a Ingenia [D].
 
 ## 6. Costi e tempi
 - L'export a fine contratto su richiesta non ha un costo indicato [N]. Il supporto extra è a preventivo [D].
