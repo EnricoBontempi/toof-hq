@@ -173,3 +173,62 @@ Codifiche di denti e superfici: il manuale descrive l'odontogramma grafico (simb
 
 - Nessuna demo pubblica dell'edizione italiana: la home page `www.xdent.it` non ha link di download. Il manuale sudafricano (passo 3) resta l'unica fonte sul backup, e vale per l'edizione ZA.
 - **Serve:** un backup di prova dell'edizione italiana con dati fittizi, e la specifica del formato consegnato con il servizio dell'art. 8.5. **Richiesta:** a CGM Italia, testo in R2. **Controllo:** motore, cifratura, apertura senza XDENT, caso fittizio comune. **Sospeso:** ottenibilità e leggibilità per l'edizione italiana.
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (Condizioni italiane CGM XDent 02/07/2024 e CGM Italia 09/07/2024; manuale dell'edizione **sudafricana** v1.2 2016 e schede 2022 come pista non estendibile automaticamente all'Italia; nessuna prova pratica eseguita, R2). Le varianti **Cloud**, **Locale LAN (32-bit/64-bit)** e **Ibrida Xsync** vanno tenute separate.
+
+### A. Ottenimento dei dati
+
+- **XDENT Cloud (fonte italiana):** non è documentata alcuna funzione self-service di esportazione dell'archivio. L'unico percorso documentato nelle Condizioni italiane (art. 8.5) è la **richiesta a CGM Italia a pagamento**: €30 + IVA durante il contratto (consegna tramite «sistema di interscambio elettronico») oppure €80 + IVA a fine contratto (dati + applicazione desktop CGM di sola lettura per Windows/macOS). Lo studio deve richiedere l'estrazione **prima o al momento della cessazione**, poiché le Condizioni CGM Italia (art. 8.4) prevedono la cancellazione entro **30 giorni** dalla chiusura. Restano sconosciuti: eventuale export self-service nell'edizione italiana, tempi di consegna, formato effettivo e inclusione di documenti/immagini eventualmente residenti su server locale.
+- **XDENT Locale LAN (64-bit post-2019 e 32-bit precedenti) e Ibrida Xsync:** nessun manuale italiano pubblico è disponibile (CGM PORTAL è riservato). Il manuale dell'edizione **sudafricana** (v1.2, 2016) documenta `Operation > Backup` (cartella con data/ora, ripristinabile in XDENT) ed export parziali (elenco ricevute HTML/Text/CSV/Excel, report Excel, elenco pazienti), ma **applicabilità e menu nell'edizione italiana non sono verificati**. Le Condizioni italiane menzionano l'obbligo del cliente di eseguire backup (art. 8.1–8.2) e un servizio a pagamento di copie di backup inviate da CGM (art. 8.4). XBackup (remoto cifrato su server CGM) serve alla continuità e non consegna dati leggibili da terzi. Per le fatture elettroniche la generazione XML FatturaPA è solo inferita e il download non è documentato.
+- **Stato verifica:** nessuna procedura italiana è stata provata né osservata (R2).
+
+### B. Possibilità di trasferimento
+
+- **Archivio completo (Cloud, Locale, Xsync):** **non valutabile allo stato attuale.** Né il formato del backup locale italiano né il formato della consegna Cloud ex art. 8.5 sono noti o osservati.
+  - *Indizio critico su XDENT Cloud:* la fornitura di un'applicazione CGM desktop di sola lettura a fine contratto (art. 8.5) fa presumere [I] un formato proprietario o cifrato non immediatamente aperto, quindi **non** garantisce la possibilità di trasferire dati strutturati senza un parser dedicato (o senza un diverso export in formato aperto).
+  - *Export parziali (solo da fonte ZA, non confermata in Italia):* qualora esistessero anche nell'edizione italiana, elenchi ricevute, elenco pazienti e report Excel coprirebbero al massimo elenchi tabellari o aggregati (anagrafiche parziali, appuntamenti, ricevute, anamnesi aggregata), **non** la cartella clinica completa, l'odontogramma, i piani di cura strutturati o gli allegati. Eventuali XML FatturaPA (download non confermato) coprirebbero solo i dati fiscali del cessionario e delle righe fattura, non il clinico.
+  - *Immagini e documenti:* nel manuale ZA risultano due incertezze strutturali rilevanti: ambiguità se le radiografie PACS siano solo riferite (`reference`) o copiate nell'archivio multimediale, e indicazione che l'archivio documenti sta sul server locale (sincronizzato con XSync), lasciando incerto se la consegna Cloud art. 8.5 li contenga.
+  - *Collegamenti:* completamente non documentati in ogni percorso [N].
+  - *Esclusioni vs non verificati:* nessuna categoria è provata come esplicitamente esclusa; tutte le categorie dell'archivio completo sono **non verificate** per l'edizione italiana.
+  - *Condizioni perché funzioni:* verificare che il backup locale o la consegna art. 8.5 siano leggibili fuori da XDENT (non cifrati o decifrabili legittimamente) e conoscere motore, schema e posizione degli allegati.
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Valutazione complessiva:** **non valutabile** finché non si ispezionano un backup italiano e la consegna art. 8.5 (R2).
+- **Ostacoli concreti già emersi dalle fonti:**
+  - motore di database dell'edizione italiana non confermato (la vecchia pista 4D non ha fonti primarie);
+  - dati clinici dichiarati cifrati (pagina GDPR), con livello e chiavi non noti;
+  - probabile formato proprietario nella consegna Cloud art. 8.5 (richiede un'app CGM di sola lettura);
+  - nessun tracciato o schema pubblico (nemmeno per i report del manuale ZA, dove il capitolo 16 è «Pending»);
+  - possibili differenze strutturali tra versioni 32-bit pre-2019, 64-bit post-2019, Cloud e configurazioni ibride Xsync;
+  - separazione potenziale tra database CGM, archivio documenti locale e immagini PACS esterne.
+- **Distinzione dei tre livelli:**
+  1. *Lavoro iniziale:* non valutabile (potenzialmente **alto** se il formato è proprietario o cifrato e diviso per generazioni 32/64-bit).
+  2. *Manutenzione:* non valutabile (dipende dalla stabilità del formato tra release e varianti).
+  3. *Lavoro ricorrente per studio:* non valutabile; nelle configurazioni locali/Xsync o con PACS esterno è probabile una raccolta separata di cartelle locali oltre al database.
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** nessuna per l'edizione italiana (per il Cloud è documentato un percorso mediato dal fornitore a pagamento; per il Locale manca documentazione italiana).
+- **Autonomia verificata operativamente:** **nessuna** (R2).
+- **Percorso plausibile:**
+  - *XDENT Cloud:* allo stato delle fonti italiane, il percorso delineato è **richiesta al vecchio fornitore (€30 o €80 + IVA) e ricezione file**; il successivo caricamento e trasferimento automatico è **ancora non valutabile** perché il formato consegnato non è noto (un'app di sola lettura per lo studio non equivale a dati importabili).
+  - *XDENT Locale / Xsync:* **percorso ancora non valutabile.** Prima di immaginare un tutorial self-service occorre verificare se esista il comando di backup/export nell'edizione italiana e se l'output sia leggibile senza il fornitore.
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento dati (Cloud) | Richiesta della copia dati / consegna a fine contratto (art. 8.5, €30/€80 + IVA) entro i 30 giorni dalla chiusura | Vecchio fornitore (CGM Italia), su richiesta dello studio | **Documentata come via prevista dal contratto** (resta non accertato se esista un export self-service alternativo) |
+| Ottenimento / leggibilità (Locale e Xsync) | Verifica menu italiani, eventuale decifratura o fornitura di un formato leggibile se il backup locale risultasse proprietario/cifrato | Vecchio fornitore (CGM Italia) | **Non accertata / possibile** (dipende dalla leggibilità del backup locale) |
+| Raccolta allegati locali / PACS e caricamento | Individuazione di archivio documenti su server locale o immagini PACS, gestione di eventuali formati proprietari | Assistenza del nuovo sistema / tecnico IT dello studio | **Non valutabile / possibile** (dipende dagli esiti di R2) |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli necessari:** una volta noto il formato, quadratura su tutte le categorie del caso fittizio 6.1, con particolare attenzione alla presenza effettiva di documenti locali e immagini PACS (rischio perdita se restano fuori dalla consegna Cloud art. 8.5) e alla fedeltà di odontogramma e piani di cura.
+- **Limiti e rischi noti:** finestra ristretta di 30 giorni dalla chiusura nel Cloud prima della cancellazione; costo contrattuale della consegna Cloud; rischio che l'output dell'art. 8.5 sia consultabile solo tramite il viewer CGM e non importabile strutturalmente.
+- **Prova decisiva che può cambiare la valutazione (R2):** ispezione di un backup di prova generato da **XDENT edizione italiana** (con il caso fittizio 6.1), sessione osservata sui menu italiani (verifica della corrispondenza con il manuale ZA) e specifica o campione fittizio del pacchetto consegnato da CGM ai sensi dell'art. 8.5.

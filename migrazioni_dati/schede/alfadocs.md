@@ -197,3 +197,67 @@ La dichiarazione «Il backup contiene tutti i dati inseriti in AlfaDocs» resta 
   - **Nessun campo dente**, nessun endpoint per anamnesi, diario od odontogramma.
 - **Conclusione limitata:** l'API copre anagrafica, agenda, piani, fatture, transazioni e documenti. Le categorie cliniche assenti dall'API **non** sono per questo assenti dal backup `data.xml`: schema API ≠ schema del backup.
 - **Non eseguito:** nessun backup né chiamata API, perché serve un account. Prova residua: R1 (backup di un archivio di prova con il caso fittizio comune, dizionario di `data.xml`).
+
+---
+
+## Passo 5 — Fattibilità e autonomia
+
+> **Valutazione:** 2026-12-05 · **Sintesi comparativa:** [`05_fattibilita.md`](../05_fattibilita.md). Basata sulle evidenze dei passi 2–4 (guide ufficiali e Condizioni lette integralmente; specifica OpenAPI 1.1.1 analizzata in V4; nessuna prova su account reale, R1). I tre percorsi disponibili vanno tenuti distinti: **Backup ZIP (`data.xml` + file)**, **API REST 1.1.1** e **Export contabili (CSV/XML)**.
+
+### A. Ottenimento dei dati
+
+- **Backup ZIP (`data.xml` + allegati):** percorso self-service documentato dalla guida ufficiale (`Impostazioni > Studio > scarica backup > Crea Backup`, con account amministratore, password di accesso e nuova password di protezione dello ZIP, eseguito a studio chiuso; il file viene generato in modo asincrono ed eliminato dal server dopo 30 giorni). Non richiede l'intervento del vecchio fornitore secondo la guida, ma va eseguito **prima della cessazione del contratto** (preavviso di disdetta 90 giorni via PEC; §14.3 prevede il blocco degli accessi alla chiusura e nessun periodo di accesso post-cessazione è documentato). Restano sconosciuti: durata di generazione per archivi grandi, comportamento esatto tra invio della disdetta e scadenza, contenuto del DPA art. 28 (accessibile solo in registrazione).
+- **API REST 1.1.1:** il dentista (o chi lo assiste) può generare autonomamente `X-Api-Key`, `Practice ID` e `Archive ID` da `Impostazioni → Studio → Chiavi`, oppure usare OAuth2 (le credenziali OAuth per applicazioni richiedono contatto con `apps@alfadocs.com`). **Condizione vincolante:** le API sono riservate al **piano Elite** [D] (prezzo non pubblico). Vigono rate limit (10 req/s) e finestre massime di 31 giorni per fatture e transazioni.
+- **Export contabili (CSV / CSV con prestazioni / Fatture XML / TeamSystem):** self-service da `Contabilità > Fatture > Download` (elaborazione asincrona via email/`Download`).
+- **Stato verifica:** nessuno dei percorsi è stato provato operativamente su un account (R1).
+
+### B. Possibilità di trasferimento
+
+- **Backup ZIP (`data.xml` + allegati):** è il percorso con potenziale copertura più ampia verso una destinazione adattabile.
+  - *Potenzialmente trasferibili come dati strutturati* (23 sezioni nominate dalla guida [D], ma solo `<care_category>` osservata nello screenshot del 2023 [C]): anagrafiche, agenda, anamnesi, note, stato parodontale, listini, categorie prestazioni, prestazioni, piani di trattamento, fatture, pagamenti, scadenze, prescrizioni, magazzino, operatori, poltrone, banche/casse.
+  - *Come documenti storici consultabili / allegati:* `file_document_N` (documenti e plausibilmente radiografie importate in «Doc.» [I]) e `file_signed_document_N` (documenti firmati). Le estensioni dei file mancano nello screenshot 2023.
+  - *Collegamenti:* lo screenshot mostra `id`, `deleted` (0/1) e `reference` (`<tipo>_<id>`), ma come i record si colleghino fra loro e agli allegati è **non verificato** [N].
+  - *Non verificati (non provati esclusi):* schema di 22 sezioni su 23, contenuto di `data.zip`, presenza di diario clinico e soprattutto di **odontogramma / denti e superfici** (assenti dall'elenco delle 23 sezioni), metadati di firma elettronica, riconciliazione tra la frase della guida («tutti i dati») e le Condizioni §2.2 («dati principali»).
+  - *Fuori dall'archivio AlfaDocs:* le radiografie rimaste nel software radiografico locale non importate in AlfaDocs.
+  - *Condizione perché funzioni:* ispezionare un backup reale con dati fittizi (R1) per ricavare schema, collegamenti e tipo degli allegati, e disporre della password scelta dall'utente al momento della creazione dello ZIP.
+- **API REST 1.1.1 (percorso parziale, schema verificato staticamente in V4):**
+  - *Trasferibili come dati strutturati:* anagrafiche complete (con telefoni, documento d'identità, campi personalizzati), appuntamenti, piani di cura e voci di piano (senza dente/superficie), testate fatture, scadenze (inclusi codici TS), transazioni/incassi, tabelle di supporto (operatori, poltrone, colori, conti, tipi di pagamento).
+  - *Come documenti/file binari:* documenti paziente (`xray`, `image`, `identification`, firme) tramite `…/patients/{patientId}/documents` e `…/content`.
+  - *Collegamenti conservabili o ricostruibili:* `patientId` diretto in appuntamenti e piani; appuntamento ↔ voci via `…/appointments/{id}/entries`; voce → piano e documento → paziente dal percorso dell'endpoint; scadenze e transazioni → `billId`. Per le **fatture**, l'assenza di `patientId` diretto in `BillItem` **non** impedisce sempre il collegamento: è ricostruibile indirettamente tramite `carePlanId` → `CarePlanItem.patientId` per le fatture associate a un piano, oppure tramite `counterpartItalianFiscalCode` (che però identifica la controparte fiscale e non necessariamente il paziente, es. genitore di un minore o terzo pagante; restano quindi casi ambigui o fatture non legate a piano da gestire).
+  - *Esplicitamente assenti dalla specifica API [A]:* anamnesi, diario/note cliniche, odontogramma e campo dente sulle voci di piano, stato parodontale, listini e catalogo prestazioni, prescrizioni, magazzino, righe di fattura (payload `bills/{billId}` senza proprietà descritte), nomi delle cartelle (`folderId`), metadati completi di firma (solo booleano `isSigned` e accettazione termini). L'API **non basta da sola** per trasferire la cartella clinica completa.
+  - *Condizioni perché funzioni:* piano Elite attivo, verifica su risposte reali dell'unità degli importi interi nei piani (euro vs centesimi) e dei payload `bills/{billId}` e `patients/{id}/stream`.
+- **Export contabili (CSV/XML):** coprono solo fatture e dati parziali di cessionario/righe; nell'XML FatturaPA sono **esplicitamente escluse** le proforma e le **fatture importate da altro software** [E]. Utili solo come integrazione o controllo incrociato contabile, non come migrazione dell'archivio.
+
+### C. Difficoltà di costruzione, manutenzione e lavoro ricorrente
+
+- **Percorso Backup ZIP (`data.xml` + allegati):**
+  - *Lavoro iniziale:* **medio-alto, non pienamente quantificabile prima di R1.** Il formato è aperto (ZIP cifrato + XML), ma lo schema è proprietario e non pubblicato: va ricostruito interamente da campioni reali su 23 sezioni, gestendo record cancellati logicamente (`deleted=1`), `data.zip` interno, identificazione del tipo MIME/estensione degli allegati privi di estensione, collegamento record ↔ allegati e verifica dell'eventuale codifica clinica/dentale. La decifratura dello ZIP può essere automatizzata nell'importatore chiedendo la password allo studio.
+  - *Manutenzione:* **media.** Essendo un SaaS a rilascio continuo senza schema contrattualmente versionato per il backup (il campione pubblico è del 2023), modifiche silenziose a tag XML o nomi dei file possono rompere il parser.
+  - *Lavoro ricorrente per studio:* **basso** una volta stabilizzato l'importatore; eventuali interventi solo per archivi molto pesanti, anomalie dati o radiografie rimaste nel software radiografico locale.
+- **Percorso API REST 1.1.1 (parziale):**
+  - *Lavoro iniziale:* **basso-medio.** Formato JSON aperto e specifica OpenAPI 3.0.0 pubblica; gli ostacoli concreti sono il rate limit (10 req/s), la paginazione limitata ai soli pazienti, l'estrazione a finestre di massimo 31 giorni per fatture e transazioni, la ricostruzione indiretta del paziente sulle fatture (con eccezioni da gestire), il download binario di molti allegati e le aree non specificate (`bills/{billId}`, `stream`, unità degli importi).
+  - *Manutenzione:* **bassa-media** (API versionata `v1`, ma il fornitore si riserva limiti e costi futuri).
+  - *Lavoro ricorrente per studio:* **molto basso** per i dati coperti, con eventuale revisione manuale dei soli casi contabili ambigui (fatture senza `carePlanId` o con controparte diversa dal paziente).
+- **Percorso combinato (Backup + API/CSV):** tecnicamente possibile per colmare o incrociare i dati, ma introduce la difficoltà aggiuntiva di riconciliare entità tra due tracciati distinti (`snake_case` XML vs `camelCase` JSON).
+
+### D. Autonomia del dentista
+
+- **Autonomia documentata:** alta per la generazione e il download del backup ZIP (6 passaggi via browser da admin), per il download CSV/XML delle fatture e per la creazione della chiave API (solo piano Elite).
+- **Autonomia verificata operativamente:** **nessuna** (nessun test su account reale, R1).
+- **Autonomia plausibile dopo lo sviluppo (ancora da provare):**
+  - *Percorso Backup (tutorial + esportazione + caricamento):* **molto plausibile per un utente poco esperto.** Azioni reali dello studio: accedere da admin la sera a studio chiuso → generare il backup impostando una password → attendere il completamento e scaricare lo ZIP entro 30 giorni → caricare lo ZIP sul nuovo sistema inserendo la password (evitando allo studio di decomprimere con WinRAR/7-Zip) → controllare il riepilogo e confermare. Punti in cui può servire aiuto: tempi/dimensioni di upload per studi con molti GB di immagini, rispetto della finestra prima della disdetta, recupero separato delle RX rimaste nel software radiografico locale.
+  - *Percorso API (collegamento autorizzato):* **plausibile** (OAuth2 o copia guidata di API Key, `Practice ID` e `Archive ID`), ma utilizzabile solo da studi con **piano Elite** e con copertura solo **parziale** (senza parte clinica).
+
+### E. Assistenza
+
+| Fase | Problema concreto | Chi interviene | Natura della necessità |
+|---|---|---|---|
+| Ottenimento backup | Procedura ordinaria da account admin attivo | Studio (nessun intervento del fornitore secondo la guida) | Non necessaria (documentata) |
+| Ottenimento backup / dati | Chiarimento o richiesta di dati eventualmente esclusi da «dati principali», assenza credenziali admin o account già chiuso; attivazione OAuth2 app (`apps@alfadocs.com`) | Vecchio fornitore (AlfaDocs) | **Condizionata** al verificarsi del problema (o per OAuth2) |
+| Caricamento e controllo | File ZIP molto grandi / upload interrotti; gestione fatture ambigue (controparte ≠ paziente); recupero separato di immagini dal software RX locale; eventuali cambi di schema in `data.xml` | Assistenza del nuovo sistema | **Condizionata** a questi casi specifici, non obbligatoria per ogni studio |
+
+### F. Controlli, limiti e prove decisive
+
+- **Controlli di completezza e correttezza:** confronto numerico su pazienti (filtrando `deleted=1`), appuntamenti, piani di cura e voci, totale fatturato e incassato (quadratura incrociabile con il CSV fatture scaricabile dal menu); verifica di decifratura, tipo MIME e abbinamento paziente di tutti i `file_document_N` e `file_signed_document_N`; controllo a campione su 5–10 cartelle complete (inclusi minori, fatture a terzi e piani parzialmente eseguiti).
+- **Limiti/perdite residue note o probabili:** con la sola API si perdono anamnesi, diario, odontogramma, parodontale, listini e righe fattura; con l'XML fatture si perdono proforma e fatture importate da gestionali precedenti; le immagini rimaste nel software radiografico locale non sono incluse nel backup AlfaDocs; i metadati probatori delle firme elettroniche non sono garantiti.
+- **Prova decisiva che può cambiare la valutazione (R1):** un backup ZIP recente generato da un account AlfaDocs popolato con il caso fittizio comune (`04_verifiche.md` §6.1), insieme all'eventuale dizionario dati di `data.xml` e a risposte di prova dell'API su `bills/{billId}` e `stream`. Permetterà di confermare se `data.xml` include odontogramma/denti, diario e collegamenti agli allegati e se il percorso self-service copre davvero l'intero archivio.
