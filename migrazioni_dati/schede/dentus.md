@@ -105,3 +105,10 @@ Non documentati.
 **Per dimostrare un limite effettivo:** il punto critico è la cifratura dei dati dei pazienti senza consenso esplicito. Per affermare che una copia del database sia inutilizzabile senza il fornitore serve sapere dove risiede la chiave (punto 1). Oggi è solo un rischio plausibile [I], non un limite accertato.
 
 **Fonti del passo 3:** https://www.dentus.it/it/caratteristiche-software-dentale/ e https://www.dentus.it/it/software-gestionale-dentale/gestione-studio/ (rilette il 2026-12-05); altre fonti del passo 2; ricerca web del 2026-12-05, senza risultati pertinenti.
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R17). Le evidenze dei passi 2 e 3 restano valide.
+
+- La prova («Prova Dentus subito») si richiede con un modulo che chiede nome, email, telefono, ragione sociale e partita IVA. Non è stato compilato.
+- **Serve:** che un soggetto autorizzato chieda la prova. Poi un backup del caso fittizio comune, per osservarne i file, e una risposta scritta di jErgoSoft su motore e versione del database, formato del backup (dump SQL o copia dei file), campi cifrati e gestione della chiave, export dei «Riepiloghi». **Sospeso:** tutte le categorie.

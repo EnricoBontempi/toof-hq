@@ -155,3 +155,10 @@ Gli identificativi negli export non sono documentati. Il modello interno collega
 **Per dimostrare un limite effettivo:** nessuna categoria clinica è dichiarata esclusa. Le esportazioni documentate sono però tutte fiscali o contabili, e i dati stanno sui server del fornitore. Il dato clinico resta quindi non accertato finché il punto 1 non ha risposta.
 
 **Fonti del passo 3 (lette integralmente il 2026-12-05, prefisso `https://www.tgspeedy.it/documentazione-tecnica/`):** `esportazione-fatture-elettroniche/` (con lo screenshot `wp-content/uploads/2019/12/image-80.png`), `trasmissione-dati-portale-tessera-sanitaria/`, `conservazione-sostitutiva/`, `gestire-i-fascicoli/`, `importare-immagini-dicom/`, `firmare-un-documento-con-inchiostro-elettronico/`, `generare-un-preventivo-da-un-intervento/`, `procedura-di-gestione-della-prescrizione-odontotecnica/`, `gestione-oggetti/`, `importazione-persone/`, `importazione-modelli/`, `ottenere-un-elenco-completo-persone/`, `stampa-di-massa-movimenti-di-prima-nota/`, `impostare-un-segnalibro-nelle-griglie/`, `visualizzare-i-totali-di-colonna/`, `gestione-maschere-configurate/`.
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R16). Le evidenze dei passi 2 e 3 restano valide.
+
+- Servizio nella server farm del fornitore, senza demo pubblica.
+- **Serve:** una risposta scritta di SIRIO Informatica (estrazione del database del verticale dentale e suo formato; download e struttura del pacchetto di conservazione sostitutiva; export delle griglie) e una demo con dati fittizi, per vedere le voci della maschera «Esportazioni contabili». **Sospeso:** tutte le categorie. La conservazione sostitutiva resta un archivio legale, non un export.

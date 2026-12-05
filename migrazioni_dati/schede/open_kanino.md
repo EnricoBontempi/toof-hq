@@ -151,3 +151,10 @@ Non documentati nell'export. La home dichiara che immagini e radiografie si asso
 **Per dimostrare un limite effettivo:** oggi il contratto impegna il fornitore all'export completo (DPA §11.2). Un limite sarebbe dimostrato solo da un campione in cui una categoria dell'allegato 1 manca, oppure da una risposta del fornitore che restringa i «dati principali». In assenza di entrambi, non va presentato alcun limite.
 
 **Fonti del passo 3 (lette integralmente il 2026-12-05):** https://www.openkanino.it/docs/OpenKanino_AccordoTrattamentoDati_v2.1.pdf (§7, §9.2, §11, allegato 1; il recapito personale del DPO non è riportato); https://www.openkanino.it/terms-and-conditions (§2.1, §7.4, allegati A–C); https://www.openkanino.it/ (sezioni «Backup e archivi», «Immagini diagnostiche», «Firma grafometrica», FAQ); https://www.openkanino.it/sitemap.xml (3 URL).
+
+## Passo 4 — Verifiche
+
+> **Data:** 2026-12-05 · **Esito:** **non eseguibile** · Dettaglio in [`04_verifiche.md`](../04_verifiche.md) (R18). Le evidenze dei passi 2 e 3 restano valide.
+
+- L'account FREE richiede una registrazione: non creato.
+- **Serve:** una decisione interna sull'account, poi l'export da `Impostazioni → Account` sul caso fittizio comune (file, formato, entità, collegamenti). Serve anche la risposta del fornitore: «dati principali» o «tutti i dati»; esistenza di uno schema XML; significato di «formato universale» e «archivi personalizzati». **Sospeso:** completezza dell'export dichiarato.
