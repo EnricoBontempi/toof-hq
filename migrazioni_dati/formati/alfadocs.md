@@ -107,9 +107,9 @@ La guida elenca 23 sezioni contenute in `data.xml` [D]: Anamnesi, Appuntamenti, 
 
 **Tipi di documento.** Lo schema di creazione dei documenti elenca i valori `text`, `xray`, `image`, `identification`, `electronic_signature_patient_details`, `electronic_signature_patient_details_and_terms_and_conditions`, `other`. L'elenco dei documenti non ha campi per tipo MIME, firma, firmatario o data di firma: della firma la specifica espone solo `isSigned` del piano e l'accettazione dei termini di firma elettronica del paziente (`patientAcceptedTermsAndConditions`).
 
-### 2.3 Assenze nella specifica [S, per assenza]
+### 2.3 Informazioni non descritte nella specifica e risposte non specificate *(rettifica in revisione passo 5)*
 
-Nessun endpoint o campo per: anamnesi, diario clinico/note, odontogramma o stato dei denti, stato parodontale, catalogo delle prestazioni e listini (solo `priceListId`), categorie prestazioni, prescrizioni, magazzino, entità *Finding*, imprese/fornitori (solo `companyId`), righe di fattura. Le immagini sono raggiungibili **come documenti del paziente** (`type: xray` / `image`), non come dati DICOM strutturati.
+Nessun endpoint o campo descritto negli schemi pubblicati per: anamnesi, diario clinico/note, odontogramma o stato dei denti, stato parodontale, catalogo delle prestazioni e listini (solo `priceListId`), categorie prestazioni, prescrizioni, magazzino, entità *Finding*, imprese/fornitori (solo `companyId`). Le immagini sono raggiungibili **come documenti del paziente** (`type: xray` / `image`), non come dati DICOM strutturati. **Risposte non specificate da verificare su chiamate reali:** le **righe di fattura** non sono documentate, ma la loro presenza va verificata nella risposta di dettaglio `GET …/bills/{billId}` (`data: object` senza proprietà); analogamente, eventuali note o eventi clinici nella timeline `GET …/patients/{patientId}/stream` (array senza schema degli elementi) non si possono escludere né presumere senza risposta reale.
 
 ### 2.4 `data.xml` e API: due tracciati distinti
 
