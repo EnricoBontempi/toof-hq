@@ -10,7 +10,7 @@ Questo passo verifica le evidenze. **Non** formula il verdetto di fattibilità (
 
 ## 1. Sintesi
 
-1. **Prove eseguite davvero: 4 su 3 prodotti.** Tutte sono ispezioni statiche di materiale pubblico. Non è stato eseguito nessun export: le prove nei programmi richiedevano un account, una prova o un ambiente isolato, e nessuno di questi era disponibile o autorizzato.
+1. **Prove eseguite davvero: 4, su 3 voci della matrice** (CAES, ConfiDent, AlfaDocs). Tutte sono ispezioni statiche di materiale pubblico. Non è stato eseguito nessun export: le prove nei programmi richiedevano un account, una prova o un ambiente isolato, e nessuno di questi era disponibile o autorizzato.
    - **Studio D (CAES):** installer pubblico estratto senza eseguirlo; letti i database dimostrativi Firebird e lo script DDL incluso. → **svolta** per Studio D.
    - **Horizon Blue (CAES):** installer scaricato. Il formato Inno Setup 6.7 non è supportato dallo strumento di estrazione disponibile. → **parziale**.
    - **ConfiDent Full 9 (desktop):** installer pubblico estratto senza eseguirlo; letti i 12 database Access dimostrativi e l'elenco dei file installati. → **svolta** per la versione desktop. La demo Cloud non è raggiungibile.
@@ -24,7 +24,7 @@ Questo passo verifica le evidenze. **Non** formula il verdetto di fattibilità (
    - Le immagini di ConfiDent stanno in un **database separato**; gli odontogrammi disegnati in **file `.MDR`** proprietari, nominati con data e codice paziente.
    - Nell'interfaccia di ConfiDent, il file di layout contiene una funzione «Backup», un export **vCard** dei pazienti, un **export immagini**, **13 export contabili** e l'export TS. Le funzioni esistono; i file che producono non sono stati visti.
    - **AlfaDocs API:** fatture, voci di piano e transazioni **non hanno un campo paziente**. Non c'è nessun campo **dente** né endpoint per anamnesi o odontogramma.
-3. **Prove non eseguibili: 21 prodotti** e parti di altri 2. Il blocco più frequente è l'account o la prova (12 prodotti cloud). Altri blocchi: download dietro registrazione o modulo, protezioni anti-bot o `robots.txt` da rispettare, nessun ambiente isolato per eseguire un programma. Per ciascuno, il §6 indica il file o l'accesso necessario, a chi chiederlo e quale controllo fare.
+3. **Prove non eseguibili: 20 prodotti**, più ConfiDent Cloud e le parti bloccate di AlfaDocs e Horizon Blue. Il blocco più frequente è l'account o la prova (12 prodotti cloud). Altri blocchi: download dietro registrazione o modulo, protezioni anti-bot o `robots.txt` da rispettare, nessun ambiente isolato per eseguire un programma. Per ciascuno, il §6 indica il file o l'accesso necessario, a chi chiederlo e quale controllo fare.
 4. **Ciò che resta sospeso.**
    - Nessuna prova dimostra che un backup prodotto da uno studio sia completo e leggibile. I database ispezionati sono **archivi dimostrativi del fornitore**, non output di un salvataggio.
    - Lo schema osservato vale per **la versione ispezionata**, non per tutte.
@@ -232,4 +232,5 @@ Formato: **domanda aperta** · **che cosa serve** · **chi e con quale richiesta
 | 5 | DentalOpera, Dento, DrawDent | checkpoint 5 `bac1fff` |
 | 6 | TGSpeedy, Dentus, Open Kanino | checkpoint 6 `2c59762` |
 | 7 | Deskvibe, Odontia, GestionaleDentale | checkpoint 7 `46a1351` |
-| 8 | DentalManager, Hydradent, Treatbase | checkpoint 8 |
+| 8 | DentalManager, Hydradent, Treatbase | checkpoint 8 `fb2ddfd` |
+| — | Chiusura: roadmap aggiornata | commit di chiusura |
